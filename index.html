@@ -243,7 +243,33 @@ input[type=checkbox],.choice input{accent-color:#19563e}
 .dark .dayrow.today strong,.dark .dayrow.today small{color:#97d2ae}
 .dayrow.today strong{border-left:3px solid currentColor;padding-left:4px}
 .weekhead .weekgrid{padding-top:5px}
-.sharing button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;opacity:.72;cursor:default;padding:12px 4px}.sharing svg{margin:0;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sharing p{font-size:14px;margin:6px 0 10px}</style>
+.sharing button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;opacity:.72;cursor:default;padding:12px 4px}.sharing svg{margin:0;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sharing p{font-size:14px;margin:6px 0 10px}
+.palette>span{flex:1;min-width:0;font-size:15px;font-weight:650}
+.palette{gap:20px;cursor:pointer}
+.swatches{display:flex;overflow:hidden;border-radius:8px;margin-top:8px;outline:1px solid #8883}
+.swatches i{height:20px;flex:1}
+.palettes label:last-child{border:0}
+.tinted{--sheet:color-mix(in srgb,var(--paper) 50%,white);--ink:color-mix(in srgb,var(--night) 60%,#151515);--panel:color-mix(in srgb,var(--paper) 12%,white);--accent:var(--brand);--contrast:white;--wash:color-mix(in srgb,var(--tone) 13%,var(--sheet));--hint:color-mix(in srgb,var(--ink) 76%,var(--sheet));--edge:color-mix(in srgb,var(--ink) 14%,transparent)}
+.tinted.dark{--sheet:color-mix(in srgb,var(--night) 32%,#101116);--panel:color-mix(in srgb,var(--night) 34%,#22232b);--ink:color-mix(in srgb,var(--light) 17%,white);--accent:color-mix(in srgb,var(--light) 85%,white);--contrast:#14141b;--wash:color-mix(in srgb,var(--light) 14%,var(--sheet))}
+html.tinted main{--sheet:inherit;background:var(--sheet);color:var(--ink)}
+.tinted body{background:color-mix(in srgb,var(--tone) 14%,var(--sheet));color:var(--ink)}
+.tinted :is(article,dialog,#card,.behind){background:var(--panel);color:var(--ink);border-color:var(--edge)}
+.tinted :is(header b,.dayrow.today strong,.dayrow.today small,.caption h1,.book){color:var(--accent)}
+.tinted :is(button,input,textarea,select,.editor input,.editor textarea,#search,.duo span,.caption span,.filled,.burst strong,.actions button:first-child),.tinted #view article>form.row{background:var(--wash);color:var(--ink)}
+.tinted :is(button.primary,.duo span:first-child,.heart small,.actions button:last-child:not(:only-child),#msg){background:var(--accent);color:var(--contrast)}
+.tinted .duo span{box-shadow:0 0 0 2px var(--sheet)}
+.tinted :is(.choice input,input[type=checkbox]){accent-color:var(--accent)}
+.tinted #bar{background:color-mix(in srgb,var(--sheet) 63%,transparent)}
+.tinted #bar button{background:transparent;color:var(--ink)}
+.tinted #bar:before{background:color-mix(in srgb,var(--pop) 23%,transparent)}
+.tinted #bar button[aria-current=page]{color:var(--accent)}
+.tinted #bar button:nth-child(3) svg{color:color-mix(in srgb,var(--pop) 65%,var(--accent))}
+.tinted .dayrow .vacant,.tinted .item button,.tinted #profiles .heart,.tinted #choices .book{background:transparent;color:var(--hint)}
+.tinted .item button[aria-pressed=true]{color:var(--accent)}
+.tinted #card .food,.tinted .behind .food{background:linear-gradient(140deg,var(--wash),color-mix(in srgb,var(--pop) 26%,var(--panel)))}
+.tinted .burst i{color:var(--pop)}
+.tinted :focus-visible{outline-color:var(--accent)}
+</style>
 <main><header><b>Miam à deux</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div>
 <script>
 const data=[
@@ -275,7 +301,28 @@ s.lists=[['Courses',rows]];s.l=0;s.memo=texts.join('\n\n');s.unified=true;delete
 }
 const systemTheme=window.matchMedia('(prefers-color-scheme: dark)')
 s.theme??=s.dark==null?'auto':s.dark?'dark':'light'
-function applyTheme(){document.documentElement.classList.toggle('dark',s.theme==='auto'?systemTheme.matches:s.theme==='dark')}
+const palettes=[
+['Miam à deux · Originale','19563E FCFAF4 CC302B 272925'],
+['Fissure de vie','E35336 F5F5DC F4A460 A0522D',3,1,2,0,3],
+['Enfant de la pluie','E10600 9B0000 FFD166 F9F2C6 111827',1,3,2,0,4],
+['Offshore','0B2545 4B88A2 BFD7EA F5E6CC FFFFFF',0,4,2,1,0,3],
+['Nouveau produit','000000 D1D0D0 988686 5C4E4E',3,1,1,2,0],
+['Pacifique','B2AC88 898989 F2F0EF 4B6E48',3,2,0,1,3],
+['Orbite','F4ECFF D2C6FF A7B5FF 7E8DFF 4852B8',4,0,2,3,4,1],
+['Orbite · Nuit','2A124F 3B1C7A 4D2DB7 2F6BFF A7D1FF',2,4,4,3,0,1]
+]
+function paletteSettings(){
+return '<article class="palettes"><h2>Palette de couleurs</h2>'+palettes.map(([name,colors],i)=>'<label class="choice palette"><span>'+name+'<span class="swatches" aria-hidden="true">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</span></span><input type="radio" name="palette" value="'+i+'" '+((s.palette||0)===i?'checked':'')+' onchange="s.palette=+this.value;applyTheme();persist()"></label>').join('')+'</article>'
+}
+function applyTheme(){
+const root=document.documentElement
+root.classList.toggle('dark',s.theme==='auto'?systemTheme.matches:s.theme==='dark')
+const p=palettes[s.palette]
+root.classList.toggle('tinted',!!p&&!!s.palette)
+if(!p||!s.palette)return
+const c=p[1].split(' ')
+;['--brand','--paper','--light','--pop','--night','--tone'].forEach((v,k)=>root.style.setProperty(v,'#'+c[p[k+2]??p[2]]))
+}
 systemTheme.addEventListener?.('change',applyTheme)
 s.friendCode??=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('')
 async function copyCode(el){
@@ -293,7 +340,7 @@ return
 pop('<h1>Mon duo</h1><article class=invite><small>Mon code ami</small><div class=row><strong>'+s.friendCode.slice(0,4)+'-'+s.friendCode.slice(4)+'</strong><button onclick="copyCode(this)">Copier</button></div><form onsubmit="event.preventDefault();previewInvite(this)"><label for=friend>Code de mon partenaire</label><div class=row><input required id=friend maxlength=10 autocomplete=off placeholder="ABCD-2345"><button class=primary>Simuler</button></div><output aria-live=polite>Démo locale · Les téléphones ne sont pas encore reliés.</output></form></article>')
 }
 function preferences(){
-view.innerHTML='<div class=tools><h1>Paramètres</h1></div><article><h2>Mon profil</h2><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'
+view.innerHTML='<div class=tools><h1>Paramètres</h1></div><article><h2>Mon profil</h2><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
 }
 function saveProfile(f){
 if(!f[0].value.trim())return
