@@ -328,12 +328,19 @@ label:has(input[type=checkbox]:checked),.dark label:has(input[type=checkbox]:che
 @keyframes matchPop{0%{opacity:0;transform:translateY(22px) scale(.86)}14%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px) scale(.95)}}
 @media(prefers-reduced-motion:reduce){.matchToast,.matchToast strong,.matchToast i,#profiles .heart.pop{animation:none}}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-main{--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);height:100dvh;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;padding-top:0;padding-bottom:calc(96px + var(--safe-bot))}
+main{--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);height:100dvh;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;padding-top:0;padding-bottom:calc(112px + var(--safe-bot))}
 header{top:0;height:calc(var(--top) + var(--safe-top));padding-top:var(--safe-top);z-index:3}
 .tools{top:calc(var(--top) + var(--safe-top))}
-#view article>form.row{top:calc(var(--top) + var(--safe-top) + 62px)}
+#view article>form.row{top:calc(var(--top) + var(--safe-top) + 60px)}
+#bar{bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 10px))}
+main:after{content:"";position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,530px);height:calc(36px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--sheet) 55%,transparent);pointer-events:none;z-index:2}
+.tools .listBar{flex:1;padding:0}
+.tools #search{margin-top:0;flex:1;min-width:0}
+.tools>button{flex:none;white-space:nowrap}
+.weekAction{margin-bottom:4px}
+.weekAction button{width:100%}
 main:has(.deck){overflow-y:hidden}
-main:has(.deck) .art{height:clamp(160px,calc(100dvh - 455px - var(--safe-top) - var(--safe-bot)),430px)}
+main:has(.deck) .art{height:clamp(165px,calc(100dvh - 445px - var(--safe-top) - var(--safe-bot)),435px)}
 main:has(.deck) .deck{margin-bottom:16px}
 main:has(.weekrows){overflow-y:hidden}
 #view:has(.weekrows){height:calc(100dvh - var(--top) - var(--safe-top) - 96px - var(--safe-bot));min-height:0}
@@ -343,7 +350,7 @@ main:has(.weekrows){overflow-y:hidden}
 .dayrow button{min-height:36px;padding:4px}
 @media(max-width:540px){:root{--sheet:#fcfaf4}.dark{--sheet:#1b1b1c}body{background:var(--sheet)}}
 </style>
-<main><header><b>Miam à deux</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div>
+<main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div>
 <script>
 const data=[
 ['Pizza maison','🍕',null,35,'Pâte à pizza,Tomates,Mozzarella,Basilic','1513104890138-7c749659a591'],
@@ -487,7 +494,7 @@ async function uploadPhoto(el){
 let f=el.files[0];if(!f)return
 try{let img=await createImageBitmap(f),c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=160;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);img.close();s.avatar=c.toDataURL('image/jpeg',.82);persist();document.querySelector('.duo span').innerHTML=avatar();document.getElementById('portrait').innerHTML=avatar()}catch{alert('Photo non enregistrée. Essaie une image JPEG.')}}
 function preferences(){
-view.innerHTML='<div class=tools><h1>Paramètres</h1></div><article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span>Changer ma photo<input hidden type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+field('Allergènes',s.allergies||'')+'<h3>Mes équipements</h3>'+gearFields(s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
+view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span>Changer ma photo<input hidden type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+field('Allergènes',s.allergies||'')+'<h3>Mes équipements</h3>'+gearFields(s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
 }
 function saveProfile(f){
 if(!f[0].value.trim())return
@@ -515,6 +522,7 @@ modal.setAttribute('closedby','any')
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}})
 function render(){
 persist();applyTheme()
+pageTitle.textContent=({0:'Découvrir',2:'Nos menus',3:'Courses',4:'Mes recettes',5:'Paramètres'})[page]||'Miam à deux'
 let count=matches().length
 profiles.innerHTML='<button class=heart aria-label="Nos matchs ('+count+')" onclick="showMatches()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21 3.6 12.6C-2 6.6 6 0 12 6.5 18 0 26 6.6 20.4 12.6Z"/></svg>'+(count?'<small>'+count+'</small>':'')+'</button><button class=duo aria-label="Mon duo" onclick="duoSettings()"><span>'+avatar()+'</span><span>'+(s.demoPartner||'＋')+'</span></button>'
 const tabs=[
@@ -545,7 +553,7 @@ pop('<h1>Explorer par envie</h1><div class=catGrid>'+CATS.map(([id,label,em,desc
 function renderGroceries(){
 const cur=s.lists[s.l]
 const listBar='<div class=listBar>'+s.lists.map(([name,arr],idx)=>btn(esc(name)+' · '+arr.length,'selectList('+idx+')',idx===s.l?'primary':'')).join('')+btn('＋ Liste','openNewList()','secondary')+'</div>'
-view.innerHTML='<div class="row tools"><h1>Courses</h1><button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'+listBar+suggestions()+'<article><div class=listTools><h2>'+esc(cur[0])+' · '+list().length+'</h2>'+btn('Gérer','manageList()','secondary')+'</div><div class=editor><textarea aria-label="Texte libre" rows=2 placeholder="Note libre pour cette liste…" oninput="setListMemo(this.value)">'+esc(listMemo())+'</textarea></div><form class=row onsubmit="event.preventDefault();addItem(this.elements[0].value)"><input required aria-label="Ajouter un article" placeholder="Ajouter un article"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form>'+(grouped(ordered(),k=>list()[k][2]?'★ Priorités':category(list()[k][0]),k=>{const [t,b,star]=list()[k];return '<div class="row item"><input aria-label="Cocher" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><input aria-label="Contenu" style="flex:1;'+(b?'text-decoration:none;opacity:.65':'')+'" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist()"><button class=fav aria-label="Priorité pour '+esc(t)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button>'+btn('×','list().splice('+k+',1);render()')+'</div>'})||'<p class=empty>Rien à acheter pour le moment.</p>')+'</article>'
+view.innerHTML='<div class="row tools">'+listBar+'<button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'+suggestions()+'<article><div class=listTools><h2>'+esc(cur[0])+' · '+list().length+'</h2>'+btn('Gérer','manageList()','secondary')+'</div><div class=editor><textarea aria-label="Texte libre" rows=2 placeholder="Note libre pour cette liste…" oninput="setListMemo(this.value)">'+esc(listMemo())+'</textarea></div><form class=row onsubmit="event.preventDefault();addItem(this.elements[0].value)"><input required aria-label="Ajouter un article" placeholder="Ajouter un article"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form>'+(grouped(ordered(),k=>list()[k][2]?'★ Priorités':category(list()[k][0]),k=>{const [t,b,star]=list()[k];return '<div class="row item"><input aria-label="Cocher" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><input aria-label="Contenu" style="flex:1;'+(b?'text-decoration:none;opacity:.65':'')+'" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist()"><button class=fav aria-label="Priorité pour '+esc(t)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button>'+btn('×','list().splice('+k+',1);render()')+'</div>'})||'<p class=empty>Rien à acheter pour le moment.</p>')+'</article>'
 }
 function selectList(idx){s.l=idx;render()}
 function openNewList(){
@@ -662,7 +670,7 @@ modal.addEventListener('close',checkDate)
 function shortDate(d){return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
 function rangeText(){let end=shift(anchor,6);return shortDate(anchor)+' – '+shortDate(end)+' '+end.getFullYear()}
 function week(){
-view.innerHTML='<div class="tools weekhead"><div class=row><h1>Nos menus</h1>'+btn('Courses de la semaine','shop(Object.values(s.plan))','primary')+'</div><div class="row dates"><button aria-label="Semaine précédente" onclick="turnWeek(-1)">‹</button><button class=range title="Revenir à cette semaine" onclick="turnWeek(0)">'+rangeText()+(followToday?'':'<small>Revenir à cette semaine</small>')+'</button><button aria-label="Semaine suivante" onclick="turnWeek(1)">›</button></div><div class=weekgrid><span></span><b>Midi</b><b>Soir</b></div></div><div class=weekrows>'+days.map((day,k)=>{
+view.innerHTML='<div class="tools weekhead"><div class="row weekAction">'+btn('Courses de la semaine','shop(Object.values(s.plan))','primary')+'</div><div class="row dates"><button aria-label="Semaine précédente" onclick="turnWeek(-1)">‹</button><button class=range title="Revenir à cette semaine" onclick="turnWeek(0)">'+rangeText()+(followToday?'':'<small>Revenir à cette semaine</small>')+'</button><button aria-label="Semaine suivante" onclick="turnWeek(1)">›</button></div><div class=weekgrid><span></span><b>Midi</b><b>Soir</b></div></div><div class=weekrows>'+days.map((day,k)=>{
 const date=shift(anchor,k),keyDay=stampDate(date),now=stampDate(new Date())
 return '<div class="weekgrid dayrow '+(keyDay<now?'past':keyDay===now?'today':'')+'"><strong>'+day+'<small>'+shortDate(date)+'</small></strong>'+['midi','soir'].map((t,j)=>{
 const n=k*2+j,a=s.plan[n]
@@ -823,7 +831,7 @@ pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div><p>Préparation '+M
 serving(i,m.people)
 }
 function cookbook(){
-view.innerHTML='<div class=tools><div class=row><h1>Mes recettes</h1>'+btn('＋ Ajouter','custom()','primary')+'</div><p><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)"></p></div><div id=results></div>'
+view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div id=results></div>'
 filterBook('')
 }
 function norm(t){return key(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('œ','oe').replaceAll('æ','ae')}
