@@ -349,6 +349,35 @@ main:has(.weekrows){overflow-y:hidden}
 .dayrow{padding:3px 0}
 .dayrow button{min-height:36px;padding:4px}
 @media(max-width:540px){:root{--sheet:#fcfaf4}.dark{--sheet:#1b1b1c}body{background:var(--sheet)}}
+/* Finitions : cibles tactiles, chevrons, alignements, états vides */
+.catBar,.listBar{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.catBar button,.listBar button{min-height:40px}
+.listTools button{min-height:40px;padding:8px 15px;font-size:13px}
+.dates button{width:44px;height:44px}
+.step{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:20px;line-height:1}
+#modal .editor .part{grid-template-columns:1fr 21% 26% 44px;gap:6px}
+#modal .part>*{min-height:44px}
+#modal .part button{width:44px;height:44px;border-radius:50%}
+summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;margin:0 4px 3px auto;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .2s var(--ease)}
+details[open]>summary::after{rotate:225deg;margin-bottom:-3px}
+.ideas{padding:2px 14px;margin-top:10px}.ideas[open]{padding-bottom:14px}
+.editor .clock{display:grid;grid-template-columns:6.6em 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.editor .clock b{padding-right:4px}
+.editor .clock select{width:100%;margin:0;padding-inline:12px 6px;text-align:left}
+#amounts{list-style:none;padding:0;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+#amounts li{padding:11px 2px;border-bottom:1px solid var(--edge)}
+#amounts li:last-child{border-bottom:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.tag{background:var(--wash);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.emptyState{text-align:center;padding:36px 12px 12px}
+.emptyState b{display:block;font-size:19px;margin-bottom:6px}
+.emptyState p{margin:0 auto 16px;max-width:30ch}
+.emptyState button{margin:4px}
+.photoBtn{margin-left:auto;background:var(--wash);border-radius:999px;padding:10px 16px;font-weight:650;font-size:14px}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+label:has(.srOnly:focus-visible) .photoBtn{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div>
 <script>
@@ -494,7 +523,7 @@ async function uploadPhoto(el){
 let f=el.files[0];if(!f)return
 try{let img=await createImageBitmap(f),c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=160;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);img.close();s.avatar=c.toDataURL('image/jpeg',.82);persist();document.querySelector('.duo span').innerHTML=avatar();document.getElementById('portrait').innerHTML=avatar()}catch{alert('Photo non enregistrée. Essaie une image JPEG.')}}
 function preferences(){
-view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span>Changer ma photo<input hidden type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+field('Allergènes',s.allergies||'')+'<h3>Mes équipements</h3>'+gearFields(s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
+view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+field('Allergènes',s.allergies||'')+'<h3>Mes équipements</h3>'+gearFields(s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
 }
 function saveProfile(f){
 if(!f[0].value.trim())return
@@ -502,7 +531,7 @@ s.favorite=f[1].value;s.allergies=f[2].value;s.gear=new FormData(f).getAll("gear
 }
 function showMatches(){
 const sorted=matches().sort((a,b)=>Number(isSuper(b))-Number(isSuper(a)))
-pop('<h1>Nos matchs</h1>'+(sorted.map(i=>'<article><h2>'+title(i)+(isSuper(i)?'<span class=matchBadge>★ Grosse envie</span>':'')+'</h2>'+btn('Recette','detail('+i+')')+' '+btn('📅','scheduleMeal('+i+')','primary')+'</article>').join('')||'<p>Les plats que vous aimez tous les deux apparaîtront ici.</p>'))
+pop('<h1>Nos matchs</h1>'+(sorted.map(i=>'<article><h2>'+title(i)+(isSuper(i)?'<span class=matchBadge>★ Grosse envie</span>':'')+'</h2>'+btn('Recette','detail('+i+')')+' '+btn('📅','scheduleMeal('+i+')','primary')+'</article>').join('')||'<p>Les plats que vous aimez tous les deux apparaîtront ici.</p>'+btn('Découvrir des plats','go(0)','primary')))
 }
 migrate();function persist(){s.recipes=data;localStorage.miamEssai=JSON.stringify(s)}
 let page=0,timer
@@ -827,7 +856,7 @@ function detail(i){
 let d=data[i],m=meta(i)
 let pic=d[5]?'<img alt="" src="https://images.unsplash.com/photo-'+d[5]+'?w=900&fit=crop&h=700" onerror="this.remove()">':''
 let risks=[['gluten',/pate|farine|pain|tortilla|nouille|lasagne/],['lait',/lait(?! de coco)|creme|mozzarella|cheddar|parmesan|feta|bechamel/],['œufs',/oeuf/],['soja',/soja/],['arachides',/arachide|cacahuete/],['fruits à coque',/pesto|amande|noix/]].filter(a=>a[1].test(norm(d[4]))).map(a=>a[0])
-pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div><p>Préparation '+Math.max(0,d[3]-m.cook)+' min · Cuisson '+m.cook+' min'+(m.price?' · '+esc(m.price)+' €':'')+'</p><p>'+esc(m.tools.join(' · '))+'</p><details><summary>Allergènes possibles</summary><p>'+esc([m.allergy,...risks].filter(Boolean).join(', ')||'Non renseignés')+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)')+'</div></div><ul id=amounts></ul><h3>Préparation</h3><p class=pre>'+esc(d[6]||m.steps||'Non renseignée')+'</p>'+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+'<div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
+pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div><p>Préparation '+Math.max(0,d[3]-m.cook)+' min · Cuisson '+m.cook+' min'+(m.price?' · '+esc(m.price)+' €':'')+'</p>'+(m.tools.length?'<p class=tags>'+m.tools.map(x=>'<span class=tag>'+esc(x)+'</span>').join('')+'</p>':'')+'<details><summary>Allergènes possibles</summary><p>'+esc([m.allergy,...risks].filter(Boolean).join(', ')||'Non renseignés')+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><h3>Préparation</h3><p class=pre>'+esc(d[6]||m.steps||'Non renseignée')+'</p>'+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+'<div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
 serving(i,m.people)
 }
 function cookbook(){
@@ -844,7 +873,11 @@ for(let c of a){let next=[row[0]+1];for(let j=1;j<=w.length;j++)next.push(Math.m
 return row[w.length]<=1}))
 }
 function filterBook(q){
-document.getElementById('results').innerHTML=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>(i>=14||d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))&&searchHit(d[0]+' '+d[4],q)).map(([d,i])=>btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min</small></span>›','detail('+i+')','book')).join('')||'Aucun résultat. Aime un plat ou ajoute ta propre recette.'
+const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>i>=14||d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
+const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4],q))
+document.getElementById('results').innerHTML=hits.map(([d,i])=>btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min</small></span>›','detail('+i+')','book')).join('')||(mine.length
+?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
+:'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Découvrir des plats','go(0)')+btn('Ajouter une recette','custom()','primary')+'</div>')
 }
 function field(name,t,rows=0,attrs=''){
 return '<label>'+name+(rows?'<textarea rows="'+rows+'" '+attrs+'>'+esc(t)+'</textarea>':'<input value="'+esc(t)+'" '+attrs+'>')+'</label>'
@@ -854,10 +887,10 @@ return '<div class=part><input aria-label="Ingrédient" placeholder="Ingrédient
 }
 function adjust(id,step){let el=document.getElementById(id);el.value=Math.max(+el.min,Math.min(+el.max,+el.value+step))}
 function stepper(id,label,n,min,max){
-return '<label>'+label+'</label><div class=row><button type=button onclick="adjust(&quot;'+id+'&quot;,-1)">−</button><input id="'+id+'" aria-label="'+label+'" type=number required min='+min+' max='+max+' value='+n+'><button type=button onclick="adjust(&quot;'+id+'&quot;,1)">+</button></div>'
+return '<label>'+label+'</label><div class=row><button type=button class=step aria-label="Moins" onclick="adjust(&quot;'+id+'&quot;,-1)">−</button><input id="'+id+'" aria-label="'+label+'" type=number required min='+min+' max='+max+' value='+n+'><button type=button class=step aria-label="Plus" onclick="adjust(&quot;'+id+'&quot;,1)">+</button></div>'
 }
 function clock(id,t,n){
-return '<div class=row><b>'+t+'</b><select aria-label="Heures" name='+id+'h>'+opts(Array.from({length:49},(_,k)=>[k,k+' h']),Math.floor(n/60))+'</select><select aria-label="Minutes" name='+id+'m>'+opts(Array.from({length:60},(_,k)=>[k,k+' min']),n%60)+'</select></div>'
+return '<div class=clock><b>'+t+'</b><select aria-label="Heures" name='+id+'h>'+opts(Array.from({length:49},(_,k)=>[k,k+' h']),Math.floor(n/60))+'</select><select aria-label="Minutes" name='+id+'m>'+opts(Array.from({length:60},(_,k)=>[k,k+' min']),n%60)+'</select></div>'
 }
 function custom(i=-1){
 let d=data[i]||['','',null,20,''],m=meta(i)
