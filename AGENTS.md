@@ -30,10 +30,10 @@ Ouvre la page dans Chromium, clique chaque onglet, recharge, et échoue sur tout
 
 ## Travail à plusieurs agents
 
-Une seule personne code, avec trois agents (Claude, ChatGPT, Antigravity), et presque tout est dans un seul fichier.
+Deux personnes codent (les deux propriétaires du dépôt), chacune avec des agents (Claude, ChatGPT, Antigravity), et presque tout est dans un seul fichier : les conflits arrivent vite.
 
 - On travaille directement sur `main`, sans branche ni pull request. Chaque push sur `main` met le site GitHub Pages à jour.
-- Avant de commencer : `git pull`, car un autre agent a pu pousser entre-temps.
+- Juste avant de commencer, et encore juste avant de pousser : `git pull`, car l'autre personne ou un autre agent a pu pousser entre-temps. Si le push est refusé, refais `git pull`, résous les conflits éventuels sans écraser le travail de l'autre, relance le test, puis repousse. Jamais de `git push --force` sur `main`.
 - Une tâche = un changement ciblé. Ne reformate pas, ne renomme pas et ne réordonne pas du code hors de ta tâche.
 - Lance `node tests/smoke.mjs` avant de pousser : ce qui arrive sur `main` est en ligne.
 - Commits petits, message en français à l'impératif (« Ajouter le filtre végétarien »).
