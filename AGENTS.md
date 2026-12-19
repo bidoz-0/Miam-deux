@@ -35,5 +35,5 @@ Trois agents (Claude, ChatGPT, Antigravity) travaillent sur ce dépôt, et presq
 - Avant de commencer : `git pull` sur `main`, puis une branche par tâche, préfixée par l'agent (`claude/…`, `chatgpt/…`, `antigravity/…`).
 - Une tâche = un changement ciblé. Ne reformate pas, ne renomme pas et ne réordonne pas du code hors de ta tâche : ça casse les fusions des autres.
 - Commits petits, message en français à l'impératif (« Ajouter le filtre végétarien »).
-- On fusionne dans `main` par pull request, relue par l'humain. Ne pousse pas directement sur `main`.
+- Les agents IA fusionnent dans `main` uniquement par pull request, relue par l'humain : ne pousse jamais directement sur `main`. Le propriétaire du dépôt, lui, peut pousser directement sur `main` ; pense à `git pull` avant de commencer pour récupérer ses changements.
 - Note les décisions produit importantes dans la section « État du projet » du `README.md`, pour que les autres agents les voient.
