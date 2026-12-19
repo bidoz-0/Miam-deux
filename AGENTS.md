@@ -30,10 +30,11 @@ Ouvre la page dans Chromium, clique chaque onglet, recharge, et échoue sur tout
 
 ## Travail à plusieurs agents
 
-Trois agents (Claude, ChatGPT, Antigravity) travaillent sur ce dépôt, et presque tout est dans un seul fichier : les conflits arrivent vite.
+Une seule personne code, avec trois agents (Claude, ChatGPT, Antigravity), et presque tout est dans un seul fichier.
 
-- Avant de commencer : `git pull` sur `main`, puis une branche par tâche, préfixée par l'agent (`claude/…`, `chatgpt/…`, `antigravity/…`).
-- Une tâche = un changement ciblé. Ne reformate pas, ne renomme pas et ne réordonne pas du code hors de ta tâche : ça casse les fusions des autres.
+- On travaille directement sur `main`, sans branche ni pull request. Chaque push sur `main` met le site GitHub Pages à jour.
+- Avant de commencer : `git pull`, car un autre agent a pu pousser entre-temps.
+- Une tâche = un changement ciblé. Ne reformate pas, ne renomme pas et ne réordonne pas du code hors de ta tâche.
+- Lance `node tests/smoke.mjs` avant de pousser : ce qui arrive sur `main` est en ligne.
 - Commits petits, message en français à l'impératif (« Ajouter le filtre végétarien »).
-- Les agents IA fusionnent dans `main` uniquement par pull request, relue par l'humain : ne pousse jamais directement sur `main`. Le propriétaire du dépôt, lui, peut pousser directement sur `main` ; pense à `git pull` avant de commencer pour récupérer ses changements.
 - Note les décisions produit importantes dans la section « État du projet » du `README.md`, pour que les autres agents les voient.
