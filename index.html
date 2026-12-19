@@ -867,6 +867,18 @@ go(4);detail(i)
 }
 render()
 
+// Mise à jour auto : si GitHub Pages sert une version plus récente que celle en cache, on recharge.
+async function checkUpdate(){
+if(!location.protocol.startsWith('http'))return
+try{
+const r=await fetch(location.pathname,{cache:'reload'})
+const fresh=Date.parse(r.headers.get('last-modified')),mine=Date.parse(document.lastModified)
+if(fresh-mine>2000&&sessionStorage.miamReload!==String(fresh)){sessionStorage.miamReload=fresh;location.reload()}
+}catch{}
+}
+checkUpdate()
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()})
+
 function slidingNav(nav){
 const pages=[2,3,0,4,5]
 let drag=null
