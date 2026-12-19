@@ -1,0 +1,14 @@
+# Fichiers personnels des agents
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+
+# Divers
+node_modules/
+.DS_Store
+test-results/
+*.png
+!assets/**/*.png

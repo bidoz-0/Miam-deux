@@ -1,0 +1,30 @@
+// Test de fumée : ouvre index.html, parcourt les onglets et échoue sur toute erreur JS.
+// Lancer : node tests/smoke.mjs   (nécessite Playwright : npm i -g playwright && npx playwright install chromium)
+import { createRequire } from 'node:module'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
+
+const require = createRequire(import.meta.url)
+const { chromium } = require('playwright')
+
+const errors = []
+const browser = await chromium.launch()
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+page.on('pageerror', e => errors.push('pageerror: ' + e.message))
+page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push('console: ' + m.text()) })
+
+await page.goto(pathToFileURL(resolve('index.html')).href)
+await page.waitForSelector('nav button')
+
+const tabs = await page.locator('nav button').count()
+for (let i = 0; i < tabs; i++) {
+  await page.locator('nav button').nth(i).click()
+  await page.waitForTimeout(150)
+}
+// Recharge pour vérifier que l'état sauvegardé se relit sans erreur.
+await page.reload()
+await page.waitForSelector('nav button')
+
+await browser.close()
+if (errors.length) { console.error('ÉCHEC\n' + errors.join('\n')); process.exit(1) }
+console.log(`OK : ${tabs} onglets parcourus, aucune erreur JS`)

@@ -6,6 +6,14 @@
 
 Télécharger le dépôt, décompresser l’archive et ouvrir `index.html` dans un navigateur récent. Aucun paquet à installer. Le HTML, le CSS et le JavaScript sont réunis dans ce fichier. Certaines photos nécessitent une connexion Internet.
 
+## Vérifier
+
+```bash
+node tests/smoke.mjs
+```
+
+Voir `AGENTS.md` pour les prérequis et les règles de travail (Claude, ChatGPT, Antigravity).
+
 ## Tester le parcours
 
 1. Balayer les cartes et ouvrir le cœur pour consulter les matchs de démonstration.
