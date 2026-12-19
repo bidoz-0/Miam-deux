@@ -292,8 +292,43 @@ summary{cursor:pointer;font-weight:700}
 .ideas button{margin:8px 4px 0 0;font-size:14px;background:var(--panel)}
 .group{font-size:15px;margin-top:22px;color:var(--accent)}
 label:has(input[type=checkbox]:checked),.dark label:has(input[type=checkbox]:checked){color:inherit;text-decoration:none}
+.catBar,.listBar{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.catBar::-webkit-scrollbar,.listBar::-webkit-scrollbar{display:none}
+.catBar button,.listBar button{flex:none;font-size:13px;padding:8px 13px;border-radius:999px;white-space:nowrap}
+.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.catTile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:14px;border-radius:20px;min-height:92px}
+.catTile b{font-size:15px}
+.catTile small{font-size:12px;opacity:.78;font-weight:500;line-height:1.25}
+.catTile .catEmoji{font-size:24px;line-height:1;margin-bottom:2px}
+.listTools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.listTools h2{margin:0}
+.listTools button{font-size:12px;padding:6px 11px;border-radius:999px}
+.shopTarget{border:0;padding:4px 0 10px;font-size:14px;font-weight:700}
+.shopTarget select{display:block;width:100%;margin-top:6px;border-radius:12px;padding:10px}
+.stapleTitle{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--hint);margin:14px 0 2px}
+.stapleTag{font-size:11px;font-weight:650;color:var(--hint);margin-left:6px}
+.actions{gap:clamp(10px,4vw,20px)}
+.actions button.superBtn{width:54px;height:54px;font-size:24px;background:#fff4d4;color:#a86400;box-shadow:0 3px 14px #29292a14,inset 0 0 0 1px var(--edge)}
+.dark .actions button.superBtn{background:#433517;color:#ffd369}
+.tinted .actions button.superBtn{background:color-mix(in srgb,var(--pop) 22%,var(--panel));color:var(--accent)}
+.deck .stamp.super{left:50%;right:auto;top:24px;transform:translateX(-50%);background:#8a5200d6;color:#ffe69b}
+.caption small.superHint{color:#b36b00}
+.dark .caption small.superHint{color:#ffd369}
+.tinted .caption small.superHint{color:var(--accent)}
+.matchBadge{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--wash);color:var(--accent);margin-left:6px;vertical-align:middle}
+#matchFx{position:fixed;inset:0;pointer-events:none;z-index:6;display:grid;place-items:center}
+#matchFx:empty{display:none}
+.matchToast{position:relative;display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:999px;background:var(--panel);color:var(--ink);border:1px solid var(--edge);box-shadow:0 16px 40px #0000002e;animation:matchPop 1.65s var(--ease) both}
+.matchToast strong{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--contrast,white);font-size:21px;animation:beat .7s both}
+.matchToast span{font-size:15px;font-weight:800;line-height:1.2}
+.matchToast small{display:block;font-size:12px;font-weight:600;color:var(--hint)}
+.matchToast i{position:absolute;left:34px;top:50%;font-style:normal;font-size:15px;color:#eaa35c;opacity:0;animation:spark 1.05s .08s ease-out both}
+.tinted .matchToast i{color:var(--pop)}
+#profiles .heart.pop{animation:beat .55s both}
+@keyframes matchPop{0%{opacity:0;transform:translateY(22px) scale(.86)}14%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px) scale(.95)}}
+@media(prefers-reduced-motion:reduce){.matchToast,.matchToast strong,.matchToast i,#profiles .heart.pop{animation:none}}
 </style>
-<main><header><b>Miam à deux</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div>
+<main><header><b>Miam à deux</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div>
 <script>
 const data=[
 ['Pizza maison','🍕',null,35,'Pâte à pizza,Tomates,Mozzarella,Basilic','1513104890138-7c749659a591'],
@@ -310,7 +345,7 @@ const data=[
 ['Salade grecque','🥗',null,10,'Concombre,Tomates,Feta,Olives'],
 ['Lasagnes','🍝',null,75,'Feuilles de lasagnes,Bœuf haché,Tomates,Béchamel'],
 ['Curry de légumes','🍛',null,25,'Courgettes,Carottes,Curry,Riz,Lait de coco']]
-let s=JSON.parse(localStorage.miamEssai||localStorage.miamPop||'null')||{u:0,v:[[],[[0,true],[2,true],[4,true],[7,true]]],lists:[['Lidl',[]],['E.Leclerc',[]],['Maison',[]]],l:0,plan:{},extra:[]}
+let s=JSON.parse(localStorage.miamEssai||localStorage.miamPop||'null')||{u:0,v:[[],[[0,true],[2,true,true],[4,true],[7,true]]],lists:[['Lidl',[]],['E.Leclerc',[]],['Maison',[]]],l:0,plan:{},extra:[]}
 data.push(...s.extra)
 if(s.recipes)data.splice(0,data.length,...s.recipes)
 data.forEach(d=>d[2]=null);s.extra=[];if(!s.unified){
@@ -322,6 +357,69 @@ for(let [t,b] of items)rows.push([name+' · '+t,b])
 }
 s.lists=[['Courses',rows]];s.l=0;s.memo=texts.join('\n\n');s.unified=true;delete s.notes
 }
+if(!Array.isArray(s.lists)||!s.lists.length)s.lists=[['Courses',[]]]
+if(typeof s.l!=='number'||s.l<0||s.l>=s.lists.length)s.l=0
+s.memo??=''
+s.cat??='all'
+s.cats??={}
+const CATS=[
+['all','Toutes','🍽️','Tout le catalogue'],
+['gros','Bouffe de gros','🔥','Généreux & réconfort'],
+['flemme','Flemme','⚡','Express & sans prise de tête'],
+['healthy','Healthy','🥗','Équilibré & léger'],
+['recherche','Plus recherché','✨','Plats du monde & mijotés'],
+['vege','Végé','🌿','Sans viande ni poisson']
+]
+const CAT_MAP={
+'pizza maison':['gros'],
+'pâtes au pesto':['flemme'],
+'burger maison':['gros'],
+'tacos au poulet':['flemme','gros'],
+'pancakes':['gros','flemme'],
+'ramen aux œufs':['flemme'],
+'dahl de lentilles':['healthy'],
+'gratin dauphinois':['gros'],
+'poulet rôti':['recherche'],
+'risotto aux champignons':['recherche'],
+'gyozas':['recherche'],
+'salade grecque':['healthy','flemme'],
+'lasagnes':['gros','recherche'],
+'curry de légumes':['healthy']
+}
+const MEAT_RE=/poulet|bœuf|boeuf|porc|steak|viande|lardon|jambon|saumon|thon|cabillaud|crevette|poisson|saucisse|chorizo|bacon|dinde|canard|agneau|veau/i
+function dishCats(i){
+const d=data[i];if(!d)return []
+const k=key(d[0]),out=new Set(s.cats[k]?[s.cats[k]]:(CAT_MAP[k]||[]))
+const full=(d[0]+' '+d[4]).toLowerCase()
+if(!out.size){
+if(d[3]<=20)out.add('flemme')
+if(/salade|dahl|lentille|légume|legume|bowl|poké|poke|shakshuka|pois chiche|quinoa|soupe|velouté/.test(full))out.add('healthy')
+if(/pizza|burger|gratin|lasagne|poutine|tteokbokki|katsudon|raclette|nachos|cheddar|fromage|frite/.test(full))out.add('gros')
+if(d[3]>=35||/risotto|gyoza|mafé|mafe|tajine|pad |ceviche|khachapuri|rôti|roti/.test(full))out.add('recherche')
+if(!out.size)out.add('flemme')
+}
+if(!MEAT_RE.test(full))out.add('vege')
+return [...out]
+}
+function partnerSupers(){
+const other=s.v[1-s.u]||[]
+return new Set(other.filter(a=>a[1]&&a[2]).map(a=>a[0]))
+}
+function isSuper(i){return s.v.some(v=>v.some(a=>a[0]===i&&a[1]&&a[2]))}
+function deckIndices(cat=s.cat){
+const v=s.v[s.u]||[],boost=partnerSupers()
+return data.map((_,i)=>i)
+.filter(i=>!v.some(a=>a[0]===i)&&(cat==='all'||dishCats(i).includes(cat)))
+.sort((a,b)=>Number(boost.has(b))-Number(boost.has(a))||a-b)
+}
+function stripAmount(t){
+const parts=String(t).split(' · ')
+return parts[parts.length-1].trim()
+}
+const STAPLE_RE=/^(sel|poivre|huile|vinaigre|sucre|farine|levure|beurre(?! de cacahu)|ail|thym|laurier|origan|herbes|curry|cumin|paprika|curcuma|piment|epices|bouillon|cube de bouillon|moutarde|sauce soja|miel|graines de sesame|sesame)\b/i
+function isPantryStaple(t){return STAPLE_RE.test(norm(stripAmount(t)))}
+function listMemo(){return s.l===0?(s.memo||''):(s.lists[s.l][2]||'')}
+function setListMemo(val){if(s.l===0)s.memo=val;else s.lists[s.l][2]=val;persist()}
 const systemTheme=window.matchMedia('(prefers-color-scheme: dark)')
 s.theme??=s.dark==null?'auto':s.dark?'dark':'light'
 const palettes=[
@@ -381,7 +479,8 @@ if(!f[0].value.trim())return
 s.favorite=f[1].value;s.allergies=f[2].value;s.gear=new FormData(f).getAll("gear");s.profileName=f[0].value.trim();render();note('Profil enregistré')
 }
 function showMatches(){
-pop('<h1>Nos matchs</h1>'+(matches().map(i=>'<article><h2>'+title(i)+'</h2>'+btn('Recette','detail('+i+')')+' '+btn('📅','scheduleMeal('+i+')','primary')+'</article>').join('')||'<p>Les plats que vous aimez tous les deux apparaîtront ici.</p>'))
+const sorted=matches().sort((a,b)=>Number(isSuper(b))-Number(isSuper(a)))
+pop('<h1>Nos matchs</h1>'+(sorted.map(i=>'<article><h2>'+title(i)+(isSuper(i)?'<span class=matchBadge>★ Grosse envie</span>':'')+'</h2>'+btn('Recette','detail('+i+')')+' '+btn('📅','scheduleMeal('+i+')','primary')+'</article>').join('')||'<p>Les plats que vous aimez tous les deux apparaîtront ici.</p>'))
 }
 migrate();function persist(){s.recipes=data;localStorage.miamEssai=JSON.stringify(s)}
 let page=0,timer
@@ -412,35 +511,68 @@ if(!bar.children.length)bar.innerHTML=tabs.map(([n,t,path])=>'<button aria-label
 bar.style.setProperty('--pos',tabs.findIndex(a=>a[0]===page))
 Array.from(bar.children).forEach((el,k)=>el.setAttribute('aria-current',tabs[k][0]===page?'page':'false'))
 
-if(page===5)return preferences();if(page===4)return cookbook();let v=s.v[s.u],i=data.findIndex((d,j)=>!v.some(a=>a[0]==j)),d=data[i]
+if(page===5)return preferences();if(page===4)return cookbook()
 if(!page){
-const face=d=>'<div id=card role=button tabindex=0 aria-label="Voir la recette"><div class=art><div class=food>'+d[1]+(d[5]?'<img draggable=false alt="" onerror="this.remove()" src="https://images.unsplash.com/photo-'+d[5]+'?w=760&fit=crop&h=760">':'')+'</div><div class=stamp></div></div><div class=caption><div><small>À DÉCOUVRIR</small><h1>'+esc(d[0])+'</h1></div></div></div>'
-const next=data.find((_,j)=>j>i&&!v.some(a=>a[0]===j))
-view.innerHTML=(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d)+'</div>':'<article>Tu as vu tous les plats. Ajoute un plat dans Recettes.</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
+const queue=deckIndices(),i=queue[0],d=i==null?null:data[i],nextIdx=queue[1],next=nextIdx==null?null:data[nextIdx],boost=partnerSupers()
+const catBar='<div class=catBar>'+btn('Explorer','openCategories()',s.cat==='all'?'':'secondary')+CATS.map(([id,label,em])=>btn(em+' '+label,'setCat(\''+id+'\')',s.cat===id?'primary':'')).join('')+'</div>'
+const face=(dish,idx)=>{const hi=idx!=null&&boost.has(idx);return '<div id=card role=button tabindex=0 aria-label="Voir la recette"><div class=art><div class=food>'+dish[1]+(dish[5]?'<img draggable=false alt="" onerror="this.remove()" src="https://images.unsplash.com/photo-'+dish[5]+'?w=760&fit=crop&h=760">':'')+'</div><div class=stamp></div></div><div class=caption><div><small'+(hi?' class=superHint':'')+'>'+(hi?'★ GROSSE ENVIE DE TON DUO':'À DÉCOUVRIR')+'</small><h1>'+esc(dish[0])+'</h1></div></div></div>'}
+view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(s.cat==='all'?'Tu as vu tous les plats. Ajoute un plat dans Recettes.':'Plus aucun plat à découvrir dans cette catégorie.')+(s.cat!=='all'?'<p>'+btn('Voir toutes les envies','setCat(\'all\')','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
 if(d)bindSwipe(document.querySelector('#card'),i)
 }
 
 if(page==2)week()
-if(page==3)view.innerHTML='<div class="row tools"><h1>Courses</h1><button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'+suggestions()+'<article><div class=editor><textarea aria-label="Texte libre" rows=3 placeholder="Écrire quelque chose…" oninput="s.memo=this.value;persist()">'+esc(s.memo)+'</textarea></div><h2>À acheter · '+list().length+'</h2><form class=row onsubmit="event.preventDefault();addItem(this.elements[0].value)"><input required aria-label="Ajouter un article" placeholder="Ajouter un article"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form>'+(grouped(ordered(),k=>list()[k][2]?'★ Priorités':category(list()[k][0]),k=>{const [t,b,star]=list()[k];return '<div class="row item"><input aria-label="Cocher" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><input aria-label="Contenu" style="flex:1;'+(b?'text-decoration:none;opacity:.65':'')+'" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist()">'+'<button class=fav aria-label="Priorité pour '+esc(t)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button>'+btn('×','list().splice('+k+',1);render()')+'</div>'})||'<p class=empty>Rien à acheter pour le moment.</p>')+'</article>'
+if(page==3)renderGroceries()
+}
+function setCat(id){s.cat=id;modal.close();render()}
+function openCategories(){
+pop('<h1>Explorer par envie</h1><div class=catGrid>'+CATS.map(([id,label,em,desc])=>{const n=deckIndices(id).length;return '<button class="catTile'+(s.cat===id?' primary':'')+'" onclick="setCat(\''+id+'\')"><span class=catEmoji>'+em+'</span><b>'+esc(label)+'</b><small>'+esc(desc)+' · '+n+' plat'+(n>1?'s':'')+'</small></button>'}).join('')+'</div>')
+}
+function renderGroceries(){
+const cur=s.lists[s.l]
+const listBar='<div class=listBar>'+s.lists.map(([name,arr],idx)=>btn(esc(name)+' · '+arr.length,'selectList('+idx+')',idx===s.l?'primary':'')).join('')+btn('＋ Liste','openNewList()','secondary')+'</div>'
+view.innerHTML='<div class="row tools"><h1>Courses</h1><button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'+listBar+suggestions()+'<article><div class=listTools><h2>'+esc(cur[0])+' · '+list().length+'</h2>'+btn('Gérer','manageList()','secondary')+'</div><div class=editor><textarea aria-label="Texte libre" rows=2 placeholder="Note libre pour cette liste…" oninput="setListMemo(this.value)">'+esc(listMemo())+'</textarea></div><form class=row onsubmit="event.preventDefault();addItem(this.elements[0].value)"><input required aria-label="Ajouter un article" placeholder="Ajouter un article"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form>'+(grouped(ordered(),k=>list()[k][2]?'★ Priorités':category(list()[k][0]),k=>{const [t,b,star]=list()[k];return '<div class="row item"><input aria-label="Cocher" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><input aria-label="Contenu" style="flex:1;'+(b?'text-decoration:none;opacity:.65':'')+'" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist()"><button class=fav aria-label="Priorité pour '+esc(t)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button>'+btn('×','list().splice('+k+',1);render()')+'</div>'})||'<p class=empty>Rien à acheter pour le moment.</p>')+'</article>'
+}
+function selectList(idx){s.l=idx;render()}
+function openNewList(){
+pop('<h2>Nouvelle liste de courses</h2><form class=editor onsubmit="event.preventDefault();createList(this)">'+field('Nom de la liste','',0,'required maxlength=30 placeholder="Ex. Lidl, Appart, Soirée…"')+btn('Créer la liste','','primary')+'</form>')
+}
+function createList(f){
+const name=f[0].value.trim();if(!name)return
+s.lists.push([name,[],'']);s.l=s.lists.length-1;modal.close();render();note('Liste « '+name+' » créée')
+}
+function manageList(){
+const name=s.lists[s.l][0]
+pop('<h2>Gérer la liste</h2><form class=editor onsubmit="event.preventDefault();renameList(this)">'+field('Nom de la liste',name,0,'required maxlength=30')+btn('Renommer','','primary')+'</form>'+(s.lists.length>1?btn('Supprimer cette liste','deleteCurrentList()'):''))
+}
+function renameList(f){
+const name=f[0].value.trim();if(!name)return
+s.lists[s.l][0]=name;modal.close();render();note('Liste renommée')
+}
+function deleteCurrentList(){
+if(s.lists.length<=1)return
+const removed=s.lists.splice(s.l,1)[0][0]
+if(s.l>=s.lists.length)s.l=0
+modal.close();render();note('Liste « '+removed+' » supprimée')
 }
 const days='Lundi Mardi Mercredi Jeudi Vendredi Samedi Dimanche'.split(' ')
 
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)')
-function mark(el,yes,amount){
+function mark(el,yes,amount,sup=false){
 let tag=el.querySelector('.stamp')
-tag.textContent=yes?'CHAUD 🔥':'PAS CE SOIR'
-tag.classList.toggle('no',!yes)
+tag.textContent=sup?'GROSSE ENVIE ★':yes?'CHAUD 🔥':'PAS CE SOIR'
+tag.classList.toggle('no',!yes&&!sup)
+tag.classList.toggle('super',sup)
 tag.style.opacity=amount
 }
-function choose(i,b){
+function choose(i,b,sup=false){
 let card=document.querySelector('#card')
 if(!card||card.dataset.busy)return
 card.dataset.busy='1'
-mark(card,b,1)
+mark(card,b,1,sup)
 card.parentElement.classList.add('leaving')
-if(reducedMotion.matches||!card.animate)return vote(i,b)
-let sign=b?1:-1
-card.animate([{transform:getComputedStyle(card).transform,opacity:1},{transform:'translateX('+sign*118+'%) rotate('+sign*14+'deg)',opacity:0}],{duration:190,easing:'cubic-bezier(.3,0,.7,.4)',fill:'forwards'}).onfinish=()=>{if(card.isConnected)vote(i,b)}
+if(reducedMotion.matches||!card.animate)return vote(i,b,sup)
+let end=sup?'translateY(-115%) scale(.94)':'translateX('+(b?1:-1)*118+'%) rotate('+(b?1:-1)*14+'deg)'
+card.animate([{transform:getComputedStyle(card).transform,opacity:1},{transform:end,opacity:0}],{duration:190,easing:'cubic-bezier(.3,0,.7,.4)',fill:'forwards'}).onfinish=()=>{if(card.isConnected)vote(i,b,sup)}
 }
 function bindSwipe(el,i){
 const stamp=el.querySelector('.stamp')
@@ -461,22 +593,29 @@ el.onpointermove=e=>{
 if(!start||!e.isPrimary)return
 let x=e.clientX-start[0],y=e.clientY-start[1]
 if(Math.hypot(x,y)>8)start[3]=true
+if(y<-14&&Math.abs(y)>Math.abs(x)){
+el.style.transform='translate3d(0,'+y+'px,0)'
+mark(el,true,Math.min(1,Math.abs(y)/75),true)
+el.parentElement.classList.add('moving')
+return
+}
 if(Math.abs(x)<4){stamp.style.opacity=0;el.style.transform='';el.parentElement.classList.remove('moving');return}
 el.style.transform='translate3d('+x+'px,0,0) rotate('+(reducedMotion.matches?0:x/25)+'deg)'
-mark(el,x>0,Math.min(1,Math.abs(x)/60))
+mark(el,x>0,Math.min(1,Math.abs(x)/60),false)
 el.parentElement.classList.add('moving')
 }
 el.oncontextmenu=e=>e.preventDefault();el.onpointercancel=reset;el.onlostpointercapture=()=>{if(start)reset()}
 el.onpointerup=e=>{
 if(!start||!e.isPrimary)return
 let x=e.clientX-start[0],dt=Math.max(1,e.timeStamp-start[2]),y=e.clientY-start[1]
-if(Math.abs(x)>Math.abs(y)&&(Math.abs(x)>el.clientWidth*.23||Math.abs(x)>32&&Math.abs(x)/dt>.55)){start=null;choose(i,x>0)}
+if(y<-70&&Math.abs(y)>Math.abs(x)){start=null;choose(i,true,true)}
+else if(Math.abs(x)>Math.abs(y)&&(Math.abs(x)>el.clientWidth*.23||Math.abs(x)>32&&Math.abs(x)/dt>.55)){start=null;choose(i,x>0,false)}
 else{const tap=!start[3]&&dt<350&&Math.hypot(x,y)<8;reset();if(tap)detail(i)}
 }
-let labels=['Passer','Annuler le dernier vote','Aimer']
-document.querySelectorAll('.actions button').forEach((b,j)=>b.setAttribute('aria-label',labels[j]))
+let labels=['Passer','Annuler le dernier vote','Grosse envie','Aimer']
+document.querySelectorAll('.actions button').forEach((b,j)=>b.setAttribute('aria-label',labels[j]||''))
 }
-function vote(i,b){s.v[s.u].push([i,b]);render();if(matches().includes(i))celebrate(i);else note(b?'Coup de cœur ♥':'Passé')}
+function vote(i,b,sup=false){s.v[s.u].push(sup?[i,true,true]:[i,b]);render();if(matches().includes(i))celebrate(i);else note(sup?'Grosse envie ★ (prioritaire pour ton duo)':b?'Coup de cœur ♥':'Passé')}
 function undoVote(){if(document.querySelector("#card")?.dataset.busy)return;if(s.v[s.u].pop()){render();note('Vote annulé')}else note('Aucun vote à annuler')}
 
 
@@ -537,7 +676,7 @@ document.getElementById('search').value=''
 mealOptions(n,'')
 }
 function rankedMeals(n){
-let liked=new Set(),rejected=new Set()
+let liked=new Set(),rejected=new Set(),boost=partnerSupers()
 for(let votes of s.v)for(let [i,b] of votes)(b?liked:rejected).add(i)
 let mutual=new Set(matches());let planned=Object.entries(s.plan).filter(([k,i])=>+k!==n&&s.eaten?.[k]!==i).map(([,i])=>i)
 let eaten=Object.entries(s.eaten||{}).filter(([k,i])=>s.plan[k]===i).map(([,i])=>i)
@@ -546,9 +685,9 @@ let favorites=new Set([...liked].flatMap(keys)), recent=new Set(eaten.flatMap(ke
 return data.flatMap((d,i)=>{
 if(i===s.plan[n]||planned.includes(i)||mutual.has(i)||rejected.has(i))return []
 let items=keys(i),common=items.filter(t=>favorites.has(t)),repeat=items.filter(t=>recent.has(t)).length
-let cooked=s.cooked[i]>0,solo=liked.has(i)
-let score=(cooked||solo?15:0)+Math.min(3,common.length)-Math.min(4,repeat*2)-Math.min(2,items.filter(t=>week.has(t)).length)-(eaten.includes(i)?3:0)
-let why=[cooked?(eaten.includes(i)?'Déjà cuisiné cette semaine':'Déjà cuisiné'):'',solo?'Liké par un seul de vous':''].filter(Boolean).join(' · ')||(common.length?'Dans vos likes · '+common[0]:'Pour varier')
+let cooked=s.cooked[i]>0,solo=liked.has(i),sup=boost.has(i)
+let score=(sup?12:0)+(cooked||solo?15:0)+Math.min(3,common.length)-Math.min(4,repeat*2)-Math.min(2,items.filter(t=>week.has(t)).length)-(eaten.includes(i)?3:0)
+let why=[sup?'Grosse envie de ton duo ★':'',cooked?(eaten.includes(i)?'Déjà cuisiné cette semaine':'Déjà cuisiné'):'',solo&&!sup?'Liké par un seul de vous':''].filter(Boolean).join(' · ')||(common.length?'Dans vos likes · '+common[0]:'Pour varier')
 return [{i,score,why}]
 }).sort((a,b)=>b.score-a.score)
 }
@@ -561,7 +700,17 @@ document.getElementById('choices').innerHTML=rows.map(({i,why})=>btn('<span clas
 }
 function setMeal(n,i){if(s.eaten)delete s.eaten[n];if(i==null)delete s.plan[n];else s.plan[n]=i;modal.close();render()}
 function scheduleMeal(i,n=0){pop('<h2>Au menu</h2><p>'+rangeText()+'</p><select id=dish>'+opts(data.map((d,k)=>[k,d[0]]),i)+'</select><p><select id=slot>'+opts(days.flatMap((t,k)=>[[2*k,t+' '+shortDate(shift(anchor,k))+' midi'],[2*k+1,t+' '+shortDate(shift(anchor,k))+' soir']]),n)+'</select></p>'+btn('Enregistrer ce repas','if(s.eaten)delete s.eaten[slot.value];s.plan[slot.value]=+dish.value;go(2)','primary'))}
-function shop(ids,people){if(!ids.length)return note('Menu vide');pop('<h2>À acheter</h2>'+[...new Set(ids.flatMap(i=>(people?amountsFor(i,people):ingredients(i)).map(t=>t.trim())).filter(Boolean))].map(t=>'<label><input type=checkbox checked value="'+esc(t)+'">'+esc(t)+'</label>').join('')+btn('Ajouter la sélection','transfer()','primary'))}
+function shop(ids,people){
+if(!ids.length)return note('Menu vide')
+const seen=new Set(),regular=[],staples=[]
+for(const raw of ids.flatMap(i=>(people?amountsFor(i,people):ingredients(i)).map(t=>t.trim())).filter(Boolean)){
+const k=key(raw);if(seen.has(k))continue;seen.add(k)
+;(isPantryStaple(raw)?staples:regular).push(raw)
+}
+const targetSel=s.lists.length>1?'<label class=shopTarget>Ajouter dans la liste<select id=shopList>'+opts(s.lists.map((l,idx)=>[idx,l[0]]),s.l)+'</select></label>':''
+const row=(t,checked)=>'<label><input type=checkbox '+(checked?'checked ':'')+'value="'+esc(t)+'"> '+esc(t)+(checked?'':'<span class=stapleTag>au placard</span>')+'</label>'
+pop('<h2>À acheter</h2>'+targetSel+regular.map(t=>row(t,true)).join('')+(staples.length?'<div class=stapleTitle>Basiques du placard (pré-décochés)</div>'+staples.map(t=>row(t,false)).join(''):'')+btn('Ajouter la sélection','transfer()','primary'))
+}
 function key(t){return t.trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('fr')}
 function remember(t){
 if(!key(t))return
@@ -570,9 +719,11 @@ s.pantry.unshift(t.trim())
 }
 function migrate(){
 s.pantry??=[]
-const rows=s.lists[s.l][1]
+for(const entry of s.lists){
+const rows=entry[1]
 rows.filter(a=>a[1]).forEach(a=>remember(a[0]))
-s.lists[s.l][1]=rows.filter(a=>!a[1])
+entry[1]=rows.filter(a=>!a[1])
+}
 }
 function bought(k){
 remember(list()[k][0]);list().splice(k,1);render()
@@ -583,8 +734,14 @@ list().push([t.trim(),false,false]);return true
 }
 function repeatItem(k,button){queueItem(s.pantry[k]);render();button.outerHTML='<small role=status>✓ Dans la liste</small>'}
 function category(t){
-let v=norm(t)
-for(let [icon,rx] of [['🍗 Viandes et poissons',/poulet|steak|porc|boeuf|jambon|saumon|thon|poisson/],['🥛 Frais',/lait(?! de coco)|creme|oeuf|beurre|fromage|mozzarella|feta|parmesan|cheddar|yaourt/],['🥕 Fruits et légumes',/tomate|pomme|carotte|chou|basilic|ail|salade|courgette|avocat|champignon|banane|concombre|oignon|fruit|citron/],['🥫 Épicerie',/pate|pesto|riz|farine|curry|sauce|bouillon|huile|lentille|sel|sucre|pain|nouille|levure/]])if(rx.test(v))return icon
+let v=norm(stripAmount(t))
+for(let [icon,rx] of [
+['🍗 Viandes et poissons',/poulet|steak|porc|boeuf|jambon|saumon|thon|poisson|cabillaud|crevette|lardon|saucisse|chorizo|bacon|dinde/],
+['🥛 Frais',/lait(?! de coco)|creme|oeuf|beurre(?! de cacahu)|fromage|mozzarella|feta|parmesan|cheddar|yaourt|skyr|tofu|pate a |pate feuilletee|pate brisee|ravioli|gnocchi|bechamel/],
+['🥕 Fruits et légumes',/tomate|pomme|carotte|chou|basilic|ail|salade|courgette|avocat|champignon|banane|concombre|oignon|fruit|citron|poivron|epinard|brocoli|patate|gingembre|coriandre|persil|thym|roquette/],
+['🥖 Boulangerie',/pain|baguette|tortilla|naan|pita|brioche|bagel|galette/],
+['❄️ Surgelés',/surgele|frite|edamame|glace/],
+['🥫 Épicerie',/pate|pesto|riz|farine|curry|sauce|bouillon|huile|lentille|sel|sucre|nouille|levure|pois chiche|haricot|mais|olive|cornichon|mayonnaise|moutarde|tahini|cacahuete|lasagne|gochujang|sesame|chapelure|panko|miel|vinaigre|poivre|epice|cumin|paprika|curcuma/]])if(rx.test(v))return icon
 return '🛍️ Autres'
 }
 function grouped(indices,get,draw){
@@ -601,20 +758,21 @@ function pantry(){
 let active=new Set(list().map(a=>key(a[0])))
 return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=empty>Déjà achetés</p>'+(grouped(s.pantry.map((_,k)=>k),k=>category(s.pantry[k]),k=>{let t=s.pantry[k];return '<div class="row item"><span>'+esc(t)+'</span>'+(active.has(key(t))?'<small>✓ Dans la liste</small>':'<button aria-label="Ajouter '+esc(t)+' à la liste" onclick="repeatItem('+k+',this)">＋</button>')+'</div>'})||'<p class=empty>Les articles cochés apparaîtront ici.</p>')+'</article>'
 }
-function transfer(){modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value));go(3)}
+function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value;modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value));go(3)}
 function ordered(){return list().map((_,k)=>k).sort((a,b)=>Number(!!list()[b][2])-Number(!!list()[a][2]))}
 function addItem(t){if(!queueItem(t)&&key(t))note('Déjà dans la liste');render();view.querySelector('form input').focus()}
 function ingredients(i){return data[i][7]||data[i][4].split(',').map(t=>t.trim()).filter(Boolean)}
+let matchTimer
 function celebrate(i){
-modal.classList.add('match')
-modal.setAttribute('aria-labelledby','matchTitle')
-modal.addEventListener('close',()=>{modal.classList.remove('match');modal.removeAttribute('aria-labelledby')},{once:true})
-let stars=Array.from({length:14},(_,k)=>{
-let a=k*Math.PI/7
-return '<i style="--x:'+Math.cos(a)*125+'px;--y:'+Math.sin(a)*87+'px">'+(k%3?'✦':'♥')+'</i>'
+clearTimeout(matchTimer)
+let stars=Array.from({length:10},(_,k)=>{
+let a=k*Math.PI/5
+return '<i style="--x:'+Math.round(Math.cos(a)*78)+'px;--y:'+Math.round(Math.sin(a)*54)+'px">'+(k%2?'✦':'♥')+'</i>'
 }).join('')
-modal.innerHTML='<div class=burst aria-hidden=true>'+stars+'<strong>♥</strong></div><h1 id=matchTitle>Ça matche !</h1><p>'+title(i)+'</p>'+btn('On continue','modal.close()','primary')
-modal.showModal()
+matchFx.innerHTML='<div class=matchToast>'+stars+'<strong>♥</strong><span>Ça matche !<small>'+title(i)+'</small></span></div>'
+const heartBtn=profiles.querySelector('.heart')
+if(heartBtn){heartBtn.classList.remove('pop');void heartBtn.offsetWidth;heartBtn.classList.add('pop')}
+matchTimer=setTimeout(()=>matchFx.innerHTML='',1700)
 }
 const presets=[
 ['1 2 125g 5g',20,'Four','Étale la pâte, ajoute les tomates et la mozzarella. Enfourne à 220 °C et termine avec le basilic.'],
