@@ -328,8 +328,9 @@ label:has(input[type=checkbox]:checked),.dark label:has(input[type=checkbox]:che
 #profiles .heart.pop{animation:beat .55s both}
 @keyframes matchPop{0%{opacity:0;transform:translateY(22px) scale(.86)}14%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px) scale(.95)}}
 @media(prefers-reduced-motion:reduce){.matchToast,.matchToast strong,.matchToast i,#profiles .heart.pop{animation:none}}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-main{--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);height:100dvh;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;padding-top:0;padding-bottom:calc(112px + var(--safe-bot))}
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+main{--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;padding-top:0;padding-bottom:calc(112px + var(--safe-bot))}
+body:has(input:not([type=checkbox]):not([type=radio]):focus,textarea:focus) :is(#bar,main:after){opacity:0;pointer-events:none}
 header{top:0;height:calc(var(--top) + var(--safe-top));padding-top:var(--safe-top);z-index:3}
 .tools{top:calc(var(--top) + var(--safe-top))}
 #view article>form.row{top:calc(var(--top) + var(--safe-top) + 60px)}
@@ -351,7 +352,7 @@ main:has(.weekrows){overflow-y:hidden}
 .dayrow button{min-height:36px;padding:4px}
 :root{--sheet:#fcfaf4;--contrast:#fff}
 .dark{--sheet:#1b1b1c;--contrast:#123426}
-@media(max-width:540px){body{background:var(--sheet)}}
+@media(max-width:540px){html,body{background:var(--sheet)}}
 /* Finitions : cibles tactiles, chevrons, alignements, états vides */
 .catBar,.listBar{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .catBar button,.listBar button{min-height:40px}
@@ -578,7 +579,7 @@ const duoText=cloud.partner?'Relié en direct à '+esc(cloud.partner.display_nam
 return '<article><div class=row><h2>Compte &amp; synchro</h2><span class="syncBadge live"><i></i>En ligne</span></div><p><b>'+esc(cloud.user.email||'Compte connecté')+'</b><br><small>'+duoText+'</small></p><div class=authRow>'+btn('Synchroniser','pullCloudState(true)','secondary')+btn('Se déconnecter','cloudSignOut()')+'</div></article>'
 }
 const adminBox=s.admin?'<article><div class=row><h2>Mode test (djimti)</h2><span class="syncBadge live"><i></i>Admin local</span></div><p class=empty>Accès rapide local pour tester sans mot de passe (aucun accès aux vrais comptes Supabase). Joueur actif : <b>'+(s.u===0?'Joueur 1':'Joueur 2')+'</b>.</p><div class=authRow>'+btn('Changer de joueur','s.u=1-s.u;render();note(\'Actif : Joueur \'+(s.u+1))','primary')+btn('Reset swipes','s.v[s.u]=[];render();note(\'Swipes réinitialisés\')','secondary')+'</div><div class=authRow>'+btn('Tester anim match','celebrate(0)','secondary')+btn('Quitter mode test','exitAdminTest()')+'</div></article>':''
-return adminBox+'<article><div class=row><h2>Compte &amp; synchro</h2><span class=syncBadge><i></i>Local</span></div><p class=empty>Connecte-toi (email + mot de passe) pour synchroniser tes matchs, menus et listes entre plusieurs téléphones.</p><form class=editor id=authForm novalidate onsubmit="event.preventDefault();cloudAuth(this,\'login\')">'+field('Email','',0,'type=text name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete=current-password placeholder="6 caractères minimum"')+'<div class=authRow><button type=submit class=primary>Se connecter</button><button type=button onclick="cloudAuth(document.getElementById(\'authForm\'),\'signup\')">Créer un compte</button></div><p class=authMsg id=authMsg aria-live=polite></p></form></article>'
+return adminBox+'<article><div class=row><h2>Compte &amp; synchro</h2><span class=syncBadge><i></i>Local</span></div><p class=empty>Connecte-toi (email + mot de passe) pour synchroniser tes matchs, menus et listes entre plusieurs téléphones.</p><form class=editor id=authForm novalidate onsubmit="event.preventDefault();cloudAuth(this,\'login\')">'+field('Email','',0,'type=text inputmode=email autocapitalize=none autocorrect=off spellcheck=false name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete=current-password placeholder="6 caractères minimum"')+'<div class=authRow><button type=submit class=primary>Se connecter</button><button type=button onclick="cloudAuth(document.getElementById(\'authForm\'),\'signup\')">Créer un compte</button></div><p class=authMsg id=authMsg aria-live=polite></p></form></article>'
 }
 function preferences(){
 view.innerHTML=accountCard()+'<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+field('Allergènes',s.allergies||'')+'<h3>Mes équipements</h3>'+gearFields(s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
@@ -1305,7 +1306,7 @@ return
 }
 if(cloud.user){authGate.innerHTML='';return}
 const isSignup=authMode==='signup'
-authGate.innerHTML='<div class=gateBox><div class=gateHead><div class=gateLogo aria-hidden=true>🍽️</div><h1>Miam à deux</h1><p>Choisissez vos plats à deux, planifiez vos menus et partagez vos courses en direct.</p></div><article><div class=gateTabs><button type=button class="'+(isSignup?'':'primary')+'" onclick="openAuthGate(\'login\')">Se connecter</button><button type=button class="'+(isSignup?'primary':'')+'" onclick="openAuthGate(\'signup\')">Créer un compte</button></div><form class=editor novalidate onsubmit="event.preventDefault();cloudAuth(this,\''+authMode+'\')">'+(isSignup?field('Prénom ou pseudo',s.profileName==='G'||s.profileName==='L'?'':s.profileName,0,'name=displayName maxlength=30 autocomplete=nickname placeholder="Ex. Gabriel"'):'')+field('Email ou identifiant','',0,'type=text name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete="'+(isSignup?'new-password':'current-password')+'" placeholder="6 caractères minimum"')+'<button type=submit class=primary>'+(isSignup?'Créer mon compte':'Se connecter')+'</button><p class=authMsg aria-live=polite></p></form></article><button type=button class=gateSkip onclick="continueAsGuest()">Continuer sans compte (essai local)</button></div>'
+authGate.innerHTML='<div class=gateBox><div class=gateHead><div class=gateLogo aria-hidden=true>🍽️</div><h1>Miam à deux</h1><p>Choisissez vos plats à deux, planifiez vos menus et partagez vos courses en direct.</p></div><article><div class=gateTabs><button type=button class="'+(isSignup?'':'primary')+'" onclick="openAuthGate(\'login\')">Se connecter</button><button type=button class="'+(isSignup?'primary':'')+'" onclick="openAuthGate(\'signup\')">Créer un compte</button></div><form class=editor novalidate onsubmit="event.preventDefault();cloudAuth(this,\''+authMode+'\')">'+(isSignup?field('Prénom ou pseudo',s.profileName==='G'||s.profileName==='L'?'':s.profileName,0,'name=displayName maxlength=30 autocomplete=nickname placeholder="Ex. Gabriel"'):'')+field('Email ou identifiant','',0,'type=text inputmode=email autocapitalize=none autocorrect=off spellcheck=false name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete="'+(isSignup?'new-password':'current-password')+'" placeholder="6 caractères minimum"')+'<button type=submit class=primary>'+(isSignup?'Créer mon compte':'Se connecter')+'</button><p class=authMsg aria-live=polite></p></form></article><button type=button class=gateSkip onclick="continueAsGuest()">Continuer sans compte (essai local)</button></div>'
 }
 async function joinCloudDuo(form){
 const out=form.querySelector('output')
@@ -1328,6 +1329,8 @@ note('Duo quitté')
 }
 render()
 initCloud()
+window.addEventListener('focusout',()=>setTimeout(()=>window.scrollTo(0,0),60))
+window.visualViewport?.addEventListener('resize',()=>{if(window.visualViewport.height>window.innerHeight*.85)window.scrollTo(0,0)})
 
 // Mise à jour auto : si GitHub Pages sert une version plus récente que celle en cache, on recharge.
 async function checkUpdate(){
