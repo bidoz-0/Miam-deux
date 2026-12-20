@@ -1,0 +1,160 @@
+{
+  "id": "REC-085",
+  "slug": "spaghetti-alla-puttanesca-aux-olives-noires-capres-et-anchoi",
+  "title": "Spaghetti alla puttanesca aux olives noires, câpres et anchois",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 1,
+  "prep_time_min": 5,
+  "cook_time_min": 13,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "petit_budget",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Les filets d'anchois fondent littéralement dans l'huile chaude en 30 secondes : tu n'as aucun goût fort de poisson, juste une profondeur umami incroyable.",
+  "emoji": "🍝",
+  "allergens": [
+    "Gluten",
+    "Poisson"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [
+    "Version végétarienne -> Supprime les anchois et ajoute 1 c. à café de concentré de tomate et un peu plus de câpres"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_spaghetti_secs",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomates_concassees_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.17,
+      "display_qty": 170,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_olives_noires_denoyautees",
+      "group_name": "Principal",
+      "quantity_base": 0.035,
+      "display_qty": 35,
+      "display_unit": "g",
+      "preparation_note": "coupées en deux",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_capres_egouttees",
+      "group_name": "Principal",
+      "quantity_base": 0.012,
+      "display_qty": 12,
+      "display_unit": "g",
+      "preparation_note": "1 c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filets_d_anchois_a_l_huile",
+      "group_name": "Principal",
+      "quantity_base": 0.012,
+      "display_qty": 12,
+      "display_unit": "g",
+      "preparation_note": "2 à 3 filets",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail_piment_en_flocons",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "ail émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive_persil_plat",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Porte 1 L d'eau peu salée à ébullition (100 °C) et cuis les 110 g de spaghetti 8 min (1 min avant al dente). Pendant ce temps, émince l'ail et coupe les olives en deux.",
+      "timer_minutes": 9
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans ta poêle à feu moyen-doux (130 °C), chauffe les 15 ml d'huile d'olive, ajoute les 2 à 3 filets d'anchois, l'ail et une pincée de piment, et écrase les anchois à la cuillère 1 min jusqu'à ce qu'ils fondent complètement.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse les 170 g de tomates concassées, les 35 g d'olives noires et les 12 g de câpres. Laisse mijoter 7 min à feu moyen (105 °C) jusqu'à ce que la sauce épaississe et devienne brillante.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Transfère les spaghetti légèrement sous-cuits dans la poêle avec 40 ml de leur eau de cuisson et poursuis 1 min 30 sur feu moyen en remuant pour qu'ils boivent la sauce.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Goûte avant de saler (olives, câpres et anchois le sont déjà), parsème de persil ciselé et sers aussitôt.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Spaghetti_alla_puttanesca_(2010)_-_RaBoe.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Spaghetti_alla_puttanesca_(2010)_-_RaBoe.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Ra Boe / CC-BY-SA-3.0",
+    "source_page_url": null
+  }
+}

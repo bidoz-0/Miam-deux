@@ -1,0 +1,151 @@
+{
+  "id": "REC-087",
+  "slug": "tagliatelles-cremeuses-au-saumon-epinards-frais-et-zeste-de-",
+  "title": "Tagliatelles crémeuses au saumon, épinards frais et zeste de citron",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 1,
+  "prep_time_min": 6,
+  "cook_time_min": 12,
+  "active_time_min": 11,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Le zeste de citron râpé dans la crème apporte tout le parfum agrume sans jamais faire cailler la crème comme le ferait trop de jus.",
+  "emoji": "🍋",
+  "allergens": [
+    "Gluten",
+    "Poisson",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.95,
+  "equipment_plan_b": [
+    "Budget plus doux -> Utilise un pavé de saumon rose surgelé MDD décongelé (environ 1,43 €) plutôt que du saumon frais"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_tagliatelles_seches_ou_fraiches",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pave_de_saumon_frais_ou_surgele_decongele",
+      "group_name": "Principal",
+      "quantity_base": 0.125,
+      "display_qty": 125,
+      "display_unit": "g",
+      "preparation_note": "sans peau en gros cubes",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pousses_d_epinards_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.07,
+      "display_qty": 70,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_15_ou_30",
+      "group_name": "Principal",
+      "quantity_base": 0.07,
+      "display_qty": 70,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_citron_jaune_non_traite",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": "zeste + 10 ml jus",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": "20 g échalote + 5 ml huile",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Porte 1 L d'eau salée à ébullition (100 °C) et cuis les 100 g de tagliatelles selon le paquet (7–8 min pour des sèches, 3 min pour des fraîches). Cisèle l'échalote et coupe le saumon en gros cubes de 2 cm.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Chauffe les 5 ml d'huile d'olive dans ta poêle à feu moyen (155 °C), fais revenir l'échalote 1 min puis saisis les cubes de saumon 2 min en retournant une fois : ils doivent rester encore nacrés au cœur. Réserve le saumon.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à feu doux (110 °C), ajoute les 70 g d'épinards frais dans la poêle et fais-les tomber 1 min, puis verse les 70 ml de crème fraîche et le zeste finement râpé du citron. Laisse frémir 1 min.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Égoutte les tagliatelles en gardant 40 ml d'eau de cuisson. Ajoute les pâtes, l'eau réservée et le saumon dans la poêle et mélange délicatement 30 s sans briser le poisson.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 10 ml de jus de citron hors du feu, poivre généreusement et sers aussitôt dans une assiette creuse.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_rape_fine",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Mizuna_and_pasta_and_salmon.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Mizuna_and_pasta_and_salmon.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA",
+    "attribution_text": "Toshimasa / Wikimedia Commons",
+    "source_page_url": null
+  }
+}

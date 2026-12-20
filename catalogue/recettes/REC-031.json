@@ -1,0 +1,160 @@
+{
+  "id": "REC-031",
+  "slug": "poutine-etudiante-aux-frites-croustillantes-sauce-brune-et-m",
+  "title": "Poutine étudiante aux frites croustillantes, sauce brune et mozzarella",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Canada",
+  "servings": 1,
+  "prep_time_min": 5,
+  "cook_time_min": 18,
+  "active_time_min": 12,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "petit_budget"
+  ],
+  "chef_tip_student": "Déchire la boule de mozzarella bien égouttée en gros morceaux irréguliers à la main : elle imite le fromage en grains québécois bien mieux que du fromage râpé.",
+  "emoji": "🍟",
+  "allergens": [
+    "Gluten",
+    "Lait",
+    "Soja"
+  ],
+  "budget_per_person_eur": 1.85,
+  "equipment_plan_b": [
+    "Sans four ni airfryer -> Cuis les frites surgelées dans une grande poêle avec 2 c. à soupe d'huile 12 min à feu vif en remuant souvent"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_frites_surgelees",
+      "group_name": "Principal",
+      "quantity_base": 0.22,
+      "display_qty": 220,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mozzarella_boule",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": "bien égouttée et déchirée en cubes",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_boeuf_ou_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "g",
+      "preparation_note": "1/2 cube",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": "1 c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "ml",
+      "preparation_note": "pour la couleur brune",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Cuis les 220 g de frites surgelées à l'airfryer à 200 °C pendant 15 min (en secouant à mi-cuisson) ou au four à 220 °C pendant 18 min jusqu'à ce qu'elles soient bien dorées et croustillantes.",
+      "timer_minutes": 16
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, dissous le demi-cube de bouillon dans 200 ml d'eau très chaude avec les 10 ml de sauce soja.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans ta petite casserole sur feu moyen (140 °C), fais fondre les 15 g de beurre, ajoute les 15 g de farine et fouette 2 min jusqu'à obtenir un roux couleur noisette.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse le bouillon chaud en filet en fouettant vigoureusement pour éviter tout grumeau, poivre généreusement et laisse réduire 3 min à feu moyen jusqu'à une sauce brune brillante qui nappe la cuillère.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mets les frites brûlantes dans une assiette creuse, répartis les 80 g de cubes de mozzarella dessus, puis nappe aussitôt de sauce brune très chaude pour faire ramollir le fromage.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Poutine_Qu%C3%A9b%C3%A9coise.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Poutine_Qu%C3%A9b%C3%A9coise.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Cregim / CC-BY-SA-4.0",
+    "source_page_url": null
+  }
+}

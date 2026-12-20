@@ -1,0 +1,150 @@
+{
+  "id": "REC-042",
+  "slug": "quesadilla-xxl-au-poulet-grille-double-cheddar-et-sauce-barb",
+  "title": "Quesadilla XXL au poulet grillé, double cheddar et sauce barbecue",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Mexique",
+  "servings": 1,
+  "prep_time_min": 6,
+  "cook_time_min": 10,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Coupe le poulet en tout petits dés de 1 cm : il cuit en 4 minutes chrono et se répartit uniformément dans chaque bouchée de quesadilla.",
+  "emoji": "🌮",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.65,
+  "equipment_plan_b": [
+    "Sans poulet cru -> Remplace par 100 g d'émincés de poulet rôti déjà cuits pour réduire la cuisson à 5 min"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_tortillas_de_ble_moyennes",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": "2 galettes",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "en petits dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cheddar_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.07,
+      "display_qty": 70,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_barbecue",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": "1,5 c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_rouge_ou_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": "émincé très fin",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Chauffe 5 ml d'huile dans ta poêle à feu vif (180 °C) et fais sauter les 120 g de dés de poulet salés et poivrés pendant 4 à 5 min jusqu'à belle coloration dorée et cœur cuit.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le feu, ajoute les 25 g de sauce barbecue directement sur le poulet chaud pour bien le laquer, puis réserve dans une assiette et essuie la poêle.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pose une première tortilla dans la poêle froide légèrement huilée (5 ml). Répartis 35 g de cheddar, le poulet barbecue, les 30 g d'oignon fin et les 35 g de cheddar restants, puis pose la seconde tortilla dessus.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Allume à feu moyen (150 °C) et cuis 3 min en appuyant légèrement à la spatule jusqu'à ce que le dessous soit bien doré et que le fromage commence à souder les deux galettes.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Retourne délicatement (aide-toi d'une assiette plate si besoin) et dore la seconde face 2 min. Glisse sur la planche, coupe en 4 triangles et sers brûlant.",
+      "timer_minutes": 2
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_large",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_spatule",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Quesadilla_2.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Quesadilla_2.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Popo le Chien / CC-BY-SA-3.0",
+    "source_page_url": null
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "REC-063",
+  "slug": "pave-de-colin-d-alaska-en-papillote-vapeur-au-micro-ondes-co",
+  "title": "Pavé de colin d'Alaska en papillote vapeur au micro-ondes, courgettes et riz basmati",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 6,
+  "cook_time_min": 12,
+  "active_time_min": 11,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_gluten",
+    "petit_budget",
+    "sans_porc"
+  ],
+  "chef_tip_student": "La papillote au micro-ondes cuit le poisson blanc en 4 minutes chrono sans aucune odeur dans ton studio et sans jamais le dessécher.",
+  "emoji": "🐟",
+  "allergens": [
+    "Poisson"
+  ],
+  "budget_per_person_eur": 1.95,
+  "equipment_plan_b": [
+    "Sans plaque (T0) -> Utilise 150 g de riz basmati micro-ondable pour réaliser 100 % du repas au micro-ondes",
+    "Four -> 190 °C pendant 15 min"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_colin_d_alaska_surgele",
+      "group_name": "Principal",
+      "quantity_base": 0.13,
+      "display_qty": 130,
+      "display_unit": "g",
+      "preparation_note": "décongelé ou encore froid",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_courgette",
+      "group_name": "Principal",
+      "quantity_base": 0.13,
+      "display_qty": 130,
+      "display_unit": "g",
+      "preparation_note": "en demi-rondelles très fines",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_basmati_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_aneth_ou_herbes_de_provence",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Rince les 75 g de riz basmati puis cuis-le 10 min à couvert sur feu doux (95 °C) dans 140 ml d'eau salée jusqu'à absorption.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, tranche les 130 g de courgette en demi-rondelles de 2 mm d'épaisseur. Pose une grande feuille de papier cuisson (35x35 cm) sur une assiette creuse.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dispose les rondelles de courgette au centre du papier, pose le filet de colin (130 g) dessus, arrose des 10 ml d'huile d'olive et des 15 ml de jus de citron, sale, poivre et saupoudre d'herbes.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Replie hermétiquement la feuille en papillote en torsadant les deux extrémités comme un bonbon. Cuis au micro-ondes à 800 W pendant 4 min (5 min si le colin était encore congelé).",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Laisse reposer 1 min fermé, ouvre avec précaution (vapeur brûlante), vérifie que la chair du colin s'effeuille facilement à la fourchette et sers avec le riz basmati et le jus citronné.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_papier_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_assiette_creuse",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-063.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-063.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

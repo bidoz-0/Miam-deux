@@ -1,0 +1,151 @@
+{
+  "id": "REC-088",
+  "slug": "poulet-cremeux-aux-poireaux-fondants-moutarde-a-l-ancienne-e",
+  "title": "Poulet crémeux aux poireaux fondants, moutarde à l'ancienne et riz basmati",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 7,
+  "cook_time_min": 16,
+  "active_time_min": 13,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Fends toujours le poireau en deux dans la longueur et rince-le sous le robinet en écartant les feuilles : aucun grain de terre ne survit.",
+  "emoji": "🍗",
+  "allergens": [
+    "Lait",
+    "Moutarde"
+  ],
+  "budget_per_person_eur": 2.45,
+  "equipment_plan_b": [
+    "Sans poireau frais -> Utilise 150 g de fondue de poireaux nature surgelée MDD pour gagner 5 min de lavage et découpe"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.13,
+      "display_qty": 130,
+      "display_unit": "g",
+      "preparation_note": "en morceaux",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poireau_blanc_et_vert_tendre",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 160,
+      "display_unit": "g",
+      "preparation_note": "lavé et en fines rondelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_basmati_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.07,
+      "display_qty": 70,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_15_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_a_l_ancienne",
+      "group_name": "Principal",
+      "quantity_base": 0.012,
+      "display_qty": 12,
+      "display_unit": "g",
+      "preparation_note": "1 c. à café bombée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Rince et cuis les 70 g de riz basmati dans 130 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min. Lave soigneusement le poireau (160 g) et émince-le finement.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre les 10 g de beurre dans ta poêle à feu moyen-vif (165 °C) et fais dorer les 130 g de morceaux de poulet salés et poivrés pendant 4 min.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le poireau émincé et 40 ml d'eau. Baisse à feu moyen-doux (125 °C), couvre et laisse compoter 8 min en remuant une fois jusqu'à ce que le poireau soit totalement fondant.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Découvre, verse les 60 ml de crème fraîche et les 12 g de moutarde à l'ancienne, puis laisse frémir doucement 2 min jusqu'à obtenir une sauce onctueuse qui enrobe la volaille.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Rectifie en poivre noir et sers aussitôt sur le riz basmati chaud.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole_a_riz",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-088.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-088.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "REC-084",
+  "slug": "poulet-teriyaki-laque-au-sesame-sur-bol-de-riz-japonais",
+  "title": "Poulet teriyaki laqué au sésame sur bol de riz japonais",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Japon",
+  "servings": 1,
+  "prep_time_min": 6,
+  "cook_time_min": 14,
+  "active_time_min": 12,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Fais cuire le poulet presque entièrement avant d'ajouter la sauce teriyaki : le sucre caramélise vite et laque la viande en 90 secondes sans jamais brûler.",
+  "emoji": "🍗",
+  "allergens": [
+    "Soja",
+    "Sésame",
+    "Gluten"
+  ],
+  "budget_per_person_eur": 2.45,
+  "equipment_plan_b": [
+    "Sans filet de poulet -> Encore plus juteux avec 1 haut de cuisse de poulet désossé (beaucoup moins cher au kilo)"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_ou_haut_de_cuisse_de_poulet_desosse",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 140,
+      "display_unit": "g",
+      "preparation_note": "en morceaux de 2 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_rond_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_brocolis_surgeles_ou_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_miel_liquide_ou_sucre_brun",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": "1 c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vinaigre_de_cidre_ou_riz_gingembre",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_graines_de_sesame_ciboule",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Rince et cuis les 80 g de riz rond dans 150 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min. Pendant les 4 dernières minutes, pose les 100 g de brocolis sur le riz pour les cuire à la vapeur sans casserole supplémentaire.",
+      "timer_minutes": 11
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans un petit bol, mélange les 20 ml de sauce soja, les 15 g de miel, les 10 ml de vinaigre, 1/2 cuillère à café de gingembre moulu et 20 ml d'eau.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Chauffe 1 cuillère à café d'huile dans ta poêle à feu vif (180 °C) et fais dorer les 140 g de morceaux de poulet pendant 5 min en les retournant jusqu'à belle couleur dorée.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à feu moyen (145 °C), verse la sauce teriyaki dans la poêle et laisse réduire 2 min en enrobant le poulet jusqu'à ce que la sauce devienne sirupeuse, sombre et brillante.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dresse le riz et les brocolis vapeur dans un bol profond, dépose le poulet laqué avec tout son glaçage dessus et parsème de graines de sésame et ciboule.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_antiadhesive",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole_a_riz",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petit_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-084.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-084.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

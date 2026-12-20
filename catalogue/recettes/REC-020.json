@@ -1,0 +1,145 @@
+{
+  "id": "REC-020",
+  "slug": "riz-cremeux-facon-risotto-minute-au-bouillon-et-parmesan",
+  "title": "Riz crémeux façon risotto minute au bouillon et parmesan",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 1,
+  "prep_time_min": 3,
+  "cook_time_min": 14,
+  "active_time_min": 9,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": true,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Ne rince surtout pas le riz rond avant cuisson : son amidon de surface est ce qui rend la sauce naturellement veloutée sans crème.",
+  "emoji": "🍚",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.1,
+  "equipment_plan_b": [
+    "Sans riz rond -> Fonctionne aussi avec 80 g de riz long non rincé pour conserver l'amidon"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_rond_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.085,
+      "display_qty": 85,
+      "display_unit": "g",
+      "preparation_note": "non rincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_legumes_ou_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "g",
+      "preparation_note": "1/2 cube",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote_ou_oignon",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": "finement haché",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Dissous le demi-cube de bouillon dans 300 ml d'eau très chaude (bouilloire ou micro-ondes). Hache finement les 25 g d'échalote.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre 5 g de beurre dans ta casserole à feu moyen (140 °C), fais revenir l'échalote 1 min, puis ajoute les 85 g de riz rond et remue 1 min jusqu'à ce que les grains deviennent légèrement nacrés.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse les deux tiers du bouillon chaud (200 ml), baisse à feu moyen-doux (frémissement régulier à 95 °C) et cuis 6 min en remuant toutes les 2 min.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 100 ml de bouillon restants et poursuis 5 à 6 min en remuant plus souvent : le riz doit être tendre avec une très légère résistance au cœur et entouré d'un jus crémeux.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le feu, ajoute les 10 g de beurre froid restants, les 30 g de parmesan râpé et le poivre. Mélange vigoureusement 30 s pour lier et sers immédiatement.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_cuillere_en_bois",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-020.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-020.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

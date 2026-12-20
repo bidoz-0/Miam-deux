@@ -1,0 +1,130 @@
+{
+  "id": "REC-083",
+  "slug": "spaghetti-cacio-e-pepe-a-l-emulsion-de-pecorino",
+  "title": "Spaghetti cacio e pepe à l'émulsion de pecorino",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 1,
+  "prep_time_min": 4,
+  "cook_time_min": 11,
+  "active_time_min": 8,
+  "diff_technique": 3,
+  "diff_parallelism": 3,
+  "diff_active_time": 3,
+  "diff_dishwashing": 3,
+  "difficulty_score": 3,
+  "difficulty_level": 3,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Cuis les pâtes dans MOINS d'eau que d'habitude (650 ml pour 110 g) : l'eau ultra-concentrée en amidon garantit une crème de fromage parfaitement lisse sans jamais faire de paquets élastiques.",
+  "emoji": "🍝",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [
+    "1 seule plaque -> Fais torréfier le poivre dans la casserole vide juste après avoir égoutté les pâtes"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_spaghetti_ou_tonnarelli_secs",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": "de préférence tréfilés au bronze",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pecorino_romano_rape_tres_fin_ou_parmesan",
+      "group_name": "Principal",
+      "quantity_base": 0.055,
+      "display_qty": 55,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir_en_grains_fraichement_concasse",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": "1 c. à café",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": "peu salé",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Porte seulement 650 ml d'eau légèrement salée à ébullition (100 °C) dans une casserole ou sauteuse afin de concentrer l'amidon. Râpe ou mets les 55 g de pecorino très fin dans un bol.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Cuis les 110 g de spaghetti 7 min (2 min sous le temps du paquet) en remuant souvent pour libérer un maximum d'amidon trouble dans l'eau.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "À 3 min de la fin, torréfie les 3 g de poivre noir concassé à sec dans ta poêle à feu moyen (145 °C) pendant 45 s jusqu'à odeur boisée, puis ajoute aussitôt 80 ml d'eau de cuisson des pâtes.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Prélève encore 60 ml d'eau de cuisson tiédie dans un verre et ajoute-la cuillère par cuillère dans le bol de pecorino en fouettant jusqu'à obtenir une pâte crémeuse lisse. Transfère les spaghetti dans la poêle au poivre pour finir 2 min.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe impérativement le feu et attends 20 s que la poêle descende vers 70 °C. Verse la crème de pecorino sur les pâtes et mélange vigoureusement 45 s jusqu'à nappage soyeux et brillant.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Cacio_e_pepe.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Cacio_e_pepe.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Popo le Chien / CC-BY-SA-3.0",
+    "source_page_url": null
+  }
+}

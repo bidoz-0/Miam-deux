@@ -1,0 +1,161 @@
+{
+  "id": "REC-089",
+  "slug": "riz-saute-au-poulet-epice-sauce-huitre-et-oeuf-facon-street-",
+  "title": "Riz sauté au poulet épicé, sauce huître et œuf façon street-food",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Chine",
+  "servings": 1,
+  "prep_time_min": 8,
+  "cook_time_min": 14,
+  "active_time_min": 14,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Étale le riz cuit 3 minutes sur une assiette large pour le faire sécher en surface avant le wok : il grille grain par grain comme au restaurant asiatique.",
+  "emoji": "🍛",
+  "allergens": [
+    "Œufs",
+    "Soja",
+    "Mollusques"
+  ],
+  "budget_per_person_eur": 2.45,
+  "equipment_plan_b": [
+    "Sans sauce huître -> Mélange 10 ml de sauce soja + 5 g de sucre + 1 pincée d'ail en poudre"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_thai_ou_long_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": "ou 220 g riz cuit de la veille",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "en petits dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_uf_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivron_rouge_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 90,
+      "display_unit": "g",
+      "preparation_note": "en brunoise fine",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ciboule_1_gousse_d_ail",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": "ciselés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_huitre_sauce_soja_piment",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "ml",
+      "preparation_note": "15 ml sauce huître + 10 ml soja",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Si tu n'as pas de reste de riz froid, cuis les 80 g de riz dans 150 ml d'eau 10 min à feu doux (95 °C), puis étale-le 3 min sur une assiette plate pour évaporer la vapeur.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Chauffe 10 ml d'huile dans ton wok à feu très vif (190 °C). Saisis les 120 g de dés de poulet avec l'ail et les petits dés de carotte et poivron pendant 4 min jusqu'à belle dorure.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pousse tout sur un côté, verse 5 ml d'huile, casse l'œuf dans le vide et brouille-le vivement 45 s en petits flocons dorés.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le riz sec et égrené, puis saute énergiquement 3 min à feu vif en laissant le riz accrocher 15 s entre chaque remuage pour développer l'arôme grillé.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse les 15 ml de sauce huître, les 10 ml de sauce soja et le piment, mélange 45 s sur feu vif, ajoute la ciboule ciselée et sers brûlant.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_wok_ou_grande_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_spatule",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Fried_Rice.JPG",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Fried_Rice.JPG?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Poorna Shaji / CC-BY-SA-4.0",
+    "source_page_url": null
+  }
+}

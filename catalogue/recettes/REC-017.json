@@ -1,0 +1,163 @@
+{
+  "id": "REC-017",
+  "slug": "wrap-froid-au-thon-mais-yaourt-moutarde-et-crudites",
+  "title": "Wrap froid au thon, maïs, yaourt-moutarde et crudités",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 7,
+  "cook_time_min": 0,
+  "active_time_min": 7,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T0",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "express",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Pose les feuilles de salade en barrière entre la tortilla et la garniture humide : ton wrap ne se détrempera pas si tu l'emportes à la fac.",
+  "emoji": "🌯",
+  "allergens": [
+    "Gluten",
+    "Poisson",
+    "Lait",
+    "Moutarde"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [
+    "Envie de chaud -> Passe le wrap roulé 2 min à sec dans une poêle à feu moyen (150 °C) côté pliure vers le bas"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_tortilla_de_ble_grand_format",
+      "group_name": "Principal",
+      "quantity_base": 0.065,
+      "display_qty": 65,
+      "display_unit": "g",
+      "preparation_note": "1 galette",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thon_au_naturel_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 90,
+      "display_unit": "g",
+      "preparation_note": "poids net égoutté",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mais_doux_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": "égoutté",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_yaourt_nature_ou_fromage_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": "2 c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_douce_ou_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.008,
+      "display_qty": 8,
+      "display_unit": "g",
+      "preparation_note": "1 c. à café",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_salade_verte_lavee",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomate_ou_concombre",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "g",
+      "preparation_note": "en petits dés",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Égoutte soigneusement les 90 g de thon et les 40 g de maïs en pressant bien pour éviter tout excès d'eau. Coupe les 50 g de tomate ou concombre en petits dés.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans un bol, fouette les 40 g de yaourt nature avec les 8 g de moutarde, une pincée de sel et du poivre noir jusqu'à obtenir une sauce lisse.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le thon émietté, le maïs et les dés de crudités dans la sauce, puis mélange sans écraser les légumes.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Étale la tortilla à plat, dépose les 30 g de salade au centre en laissant 4 cm libres sur les bords, puis ajoute la garniture au thon en bande horizontale.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Rabats les deux côtés gauche et droit vers l'intérieur, puis roule fermement du bas vers le haut. Coupe en deux en biais et déguste frais.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fourchette",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Smoked_chicken_and_avocado_wrap.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Smoked_chicken_and_avocado_wrap.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA",
+    "attribution_text": "Takeaway / Wikimedia Commons",
+    "source_page_url": null
+  }
+}

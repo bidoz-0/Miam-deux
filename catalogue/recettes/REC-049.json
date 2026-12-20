@@ -1,0 +1,151 @@
+{
+  "id": "REC-049",
+  "slug": "galette-de-sarrasin-complete-jambon-oeuf-miroir-et-emmental",
+  "title": "Galette de sarrasin complète jambon, œuf miroir et emmental",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 3,
+  "cook_time_min": 6,
+  "active_time_min": 5,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Étale légèrement le blanc d'œuf autour du jaune avec le dos d'une cuillère dès qu'il tombe sur la galette : il cuit deux fois plus vite sans brûler la galette dessous.",
+  "emoji": "🥞",
+  "allergens": [
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [
+    "Grosse faim -> Utilise 2 galettes empilées ou ajoute 50 g de champignons poêlés au beurre"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_galette_de_sarrasin_prete_a_garnir",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "g",
+      "preparation_note": "1 grande galette",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_uf_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": "1 tranche coupée en morceaux",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.012,
+      "display_qty": 12,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre 8 g de beurre demi-sel dans ta grande poêle à feu moyen (150 °C) jusqu'à ce qu'il mousse doucement.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dépose la galette de sarrasin bien à plat et répartis aussitôt les 45 g d'emmental râpé au centre en formant un carré, puis pose les morceaux de jambon blanc autour du centre.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à feu doux (125 °C), casse l'œuf au milieu du carré, étale délicatement le blanc autour du jaune et couvre 3 min jusqu'à ce que le blanc soit bien opaque et le fromage fondu.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Replie les quatre bords de la galette vers l'intérieur à la spatule en laissant le jaune bien visible au centre. Glisse les 4 g de beurre restants sous la galette pour la rendre croustillante.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Poivre le jaune d'œuf, fais glisser la galette sur ton assiette chaude et déguste aussitôt.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_grande_poele_antiadhesive",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_spatule",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Galette_compl%C3%A8te_in_Annecy,_France_-_20130714.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Galette_compl%C3%A8te_in_Annecy,_France_-_20130714.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA",
+    "attribution_text": "Wikimedia Commons (Galette_complète_in_Annecy,_France_-_20130714.jpg)",
+    "source_page_url": null
+  }
+}

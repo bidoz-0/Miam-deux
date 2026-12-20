@@ -1,0 +1,150 @@
+{
+  "id": "REC-018",
+  "slug": "patate-douce-rotie-au-micro-ondes-fromage-blanc-ciboulette-e",
+  "title": "Patate douce rôtie au micro-ondes, fromage blanc ciboulette et lardons",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 4,
+  "cook_time_min": 10,
+  "active_time_min": 8,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T0",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "express"
+  ],
+  "chef_tip_student": "Pique bien la peau de la patate douce sur toute sa surface avant le micro-ondes pour laisser la vapeur s'échapper et éviter qu'elle n'éclate.",
+  "emoji": "🍠",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.75,
+  "equipment_plan_b": [
+    "Avec four -> 200 °C pendant 40 min",
+    "Sans lardons -> Remplace par 50 g de feta émiettée ou thon pour une version 100 % T0"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_patate_douce_moyenne",
+      "group_name": "Principal",
+      "quantity_base": 0.26,
+      "display_qty": 260,
+      "display_unit": "g",
+      "preparation_note": "lavée et brossée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_fromage_blanc_3_ou_yaourt_grec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lardons_fumes",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ciboulette_surgelee_ou_fraiche",
+      "group_name": "Principal",
+      "quantity_base": 0.004,
+      "display_qty": 4,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Lave la patate douce (260 g), essuie-la et pique-la 10 à 12 fois tout autour avec les dents d'une fourchette.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pose la patate douce sur une assiette et cuis-la au micro-ondes à 800 W pendant 4 min, retourne-la, puis poursuis 3 à 4 min jusqu'à ce qu'une pointe de couteau s'enfonce sans résistance jusqu'au cœur.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant les 2 dernières minutes, fais dorer les 60 g de lardons à sec dans une petite poêle à feu moyen-vif (160 °C) ou entre 2 feuilles d'essuie-tout au micro-ondes 2 min à 800 W jusqu'à ce qu'ils soient croustillants.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange les 80 g de fromage blanc avec la ciboulette, les 5 ml de jus de citron, une pincée de sel et du poivre noir.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Incise la patate douce brûlante dans la longueur, presse les côtés pour ouvrir la chair orange fumante, garnis de fromage blanc frais et parsème des lardons croustillants.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_fourchette",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_assiette_creuse",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_micro_ondes",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Baked_Sweet_Potato_on_Salad.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Baked_Sweet_Potato_on_Salad.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "Jonas Zeschke / CC-BY-SA-2.0",
+    "source_page_url": null
+  }
+}

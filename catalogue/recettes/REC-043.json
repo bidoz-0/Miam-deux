@@ -1,0 +1,161 @@
+{
+  "id": "REC-043",
+  "slug": "hachis-parmentier-individuel-au-boeuf-et-croute-d-emmental",
+  "title": "Hachis parmentier individuel au bœuf et croûte d'emmental",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 10,
+  "cook_time_min": 25,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Raye le dessus de la purée avec les dents d'une fourchette avant d'ajouter l'emmental : les crêtes dorent beaucoup plus vite et créent un gratin croustillant.",
+  "emoji": "🥔",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.75,
+  "equipment_plan_b": [
+    "Sans four -> Dresse la purée chaude sur la viande dans une assiette creuse et saupoudre d'emmental + 45 s au micro-ondes",
+    "Airfryer -> 195 °C pendant 8 min"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pommes_de_terre_a_puree",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "g",
+      "preparation_note": "pelées et en cubes",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.035,
+      "display_qty": 35,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": "haché finement",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_concentre_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": "1 c. à café",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe ton four à 210 °C. Cuis les 250 g de cubes de pommes de terre 15 min dans une casserole d'eau bouillante salée (100 °C) jusqu'à ce qu'elles s'écrasent facilement.",
+      "timer_minutes": 15
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, fais revenir l'oignon haché et les 120 g de bœuf haché dans une poêle avec 1 cuillère à café d'huile à feu vif (180 °C) pendant 4 min. Ajoute le concentré de tomate, 30 ml d'eau, sel et poivre, et laisse réduire 1 min.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Égoutte les pommes de terre, écrase-les à la fourchette avec les 15 g de beurre et les 50 ml de lait tiédi, puis rectifie en sel, poivre et muscade.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Étale la viande bien tassée au fond de ton plat individuel, recouvre avec la purée, strie le dessus à la fourchette et parsème les 35 g d'emmental râpé.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 10 min à 210 °C (mode gril les 2 dernières minutes) jusqu'à croûte dorée et bouillonnante sur les bords.",
+      "timer_minutes": 10
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petit_plat_a_gratin",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Hachis_parmentier_01.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Hachis_parmentier_01.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA",
+    "attribution_text": "Wikimedia Commons / CC-BY-SA",
+    "source_page_url": null
+  }
+}

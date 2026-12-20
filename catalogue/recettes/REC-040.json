@@ -1,0 +1,151 @@
+{
+  "id": "REC-040",
+  "slug": "quiche-lorraine-individuelle-sans-prise-de-tete",
+  "title": "Quiche lorraine individuelle sans prise de tête",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 8,
+  "cook_time_min": 25,
+  "active_time_min": 18,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "petit_budget"
+  ],
+  "chef_tip_student": "Garde la moitié restante de la pâte brisée roulée au frigo pour un deuxième dîner (ou congèle-la à plat) : zéro gaspillage.",
+  "emoji": "🥧",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.95,
+  "equipment_plan_b": [
+    "Sans pâte brisée -> Réalise une quiche sans pâte en ajoutant 20 g de farine dans l'appareil œuf-crème",
+    "Airfryer -> 175 °C pendant 18 min"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_brisee_prete_a_derouler",
+      "group_name": "Principal",
+      "quantity_base": 0.115,
+      "display_qty": 115,
+      "display_unit": "g",
+      "preparation_note": "1/2 disque",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lardons_fumes",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_15_ou_30",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": "option gourmande",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_muscade_rapee_et_poivre",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe ton four à 190 °C. Fais dorer les 75 g de lardons à sec dans une poêle à feu moyen (160 °C) pendant 4 min jusqu'à légère coloration, puis égoutte le gras rendu.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fonce ton moule individuel (14–16 cm) avec la demi-pâte brisée et son papier cuisson, puis pique le fond à la fourchette.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans un bol, fouette les 2 œufs avec les 100 ml de crème fraîche, du poivre noir et une pincée de muscade (ne sale presque pas à cause des lardons).",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Répartis les lardons dorés au fond de la pâte, verse l'appareil œuf-crème par-dessus et parsème les 30 g d'emmental râpé.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 25 min à 190 °C jusqu'à ce que la garniture soit gonflée, dorée et ne tremble plus au centre. Laisse tiédir 3 min avant de démouler.",
+      "timer_minutes": 25
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_petit_moule_a_tarte_14_16_cm_ou_ramequin_large",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/54._Quiche_lorraine.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/54._Quiche_lorraine.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Claude Humbert / CC-BY-SA-4.0",
+    "source_page_url": null
+  }
+}

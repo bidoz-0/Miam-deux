@@ -1,0 +1,149 @@
+{
+  "id": "REC-028",
+  "slug": "tartiflette-individuelle-au-reblochon-et-lardons-fumes",
+  "title": "Tartiflette individuelle au reblochon et lardons fumés",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 10,
+  "cook_time_min": 25,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten"
+  ],
+  "chef_tip_student": "Pose le reblochon croûte vers le haut : en fondant au four, la croûte forme un chapeau gratiné croustillant pendant que la pâte coule dans les pommes de terre.",
+  "emoji": "🫕",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.45,
+  "equipment_plan_b": [
+    "Sans four -> Pose le reblochon sur les pommes de terre dans la poêle, couvre et cuis 8 min à feu très doux",
+    "Airfryer -> 185 °C pendant 12 min"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pommes_de_terre_a_chair_ferme",
+      "group_name": "Principal",
+      "quantity_base": 0.26,
+      "display_qty": 260,
+      "display_unit": "g",
+      "preparation_note": "pelées et en rondelles de 4 mm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_reblochon_ou_fromage_a_tartiflette",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "1/4 de reblochon",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lardons_fumes",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": "1 petit oignon émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "ml",
+      "preparation_note": "2 c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_blanc_sec_ou_eau",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "ml",
+      "preparation_note": "facultatif",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 200 °C. Coupe les 260 g de pommes de terre en rondelles fines et pré-cuis-les 6 min au micro-ondes dans un bol couvert avec 2 cuillères d'eau (ou 10 min à l'eau bouillante) jusqu'à ce qu'elles soient presque tendres.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans ta poêle à feu moyen (155 °C), fais revenir les 80 g de lardons et les 60 g d'oignon émincé pendant 5 min jusqu'à coloration dorée.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les pommes de terre égouttées, verse les 30 ml de vin blanc (ou d'eau) pour déglacer les sucs, laisse évaporer 2 min, poivre généreusement et ajoute les 30 ml de crème fraîche.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Transvase tout dans un plat à gratin individuel. Tranche les 120 g de reblochon en deux dans l'épaisseur et pose-les dessus, croûte tournée vers le haut.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 15 min à 200 °C jusqu'à ce que le fromage soit totalement fondu, bouillonnant et bien doré en surface. Laisse reposer 2 min avant de plonger ta fourchette.",
+      "timer_minutes": 15
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petit_plat_a_gratin",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-028.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-028.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

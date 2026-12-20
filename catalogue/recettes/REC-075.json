@@ -1,0 +1,150 @@
+{
+  "id": "REC-075",
+  "slug": "soupe-complete-poulet-vermicelles-carottes-et-coriandre-faco",
+  "title": "Soupe complète poulet-vermicelles, carottes et coriandre façon pho express",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "Vietnam",
+  "servings": 1,
+  "prep_time_min": 6,
+  "cook_time_min": 12,
+  "active_time_min": 11,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Tranche le filet de poulet le plus finement possible (3 mm) : il poche directement dans le bouillon frémissant en 3 minutes et reste ultra-tendre.",
+  "emoji": "🍜",
+  "allergens": [
+    "Soja"
+  ],
+  "budget_per_person_eur": 2.15,
+  "equipment_plan_b": [
+    "Sans coriandre fraîche -> Remplace par de la ciboulette ou ciboule et un zeste de citron vert"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "en très fines lamelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vermicelles_de_riz_secs",
+      "group_name": "Principal",
+      "quantity_base": 0.065,
+      "display_qty": 65,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": "en fins bâtonnets",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "g",
+      "preparation_note": "1/2 cube",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_gingembre_moulu_cannelle",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "ml",
+      "preparation_note": "10 ml soja + 1 pincée gingembre + 1 pointe cannelle",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron_vert_ou_jaune_coriandre",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le filet de poulet (120 g) en lamelles de 3 mm et la carotte (80 g) en fins bâtonnets (allumettes).",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans ta casserole, porte 550 ml d'eau à ébullition (100 °C) avec le demi-cube de bouillon, les 10 ml de sauce soja, le gingembre et une toute petite pointe de cannelle (qui rappelle l'anis étoilé du pho). Ajoute la carotte et cuis 5 min.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à léger frémissement (90 °C), plonge les fines lamelles de poulet et poche-les 3 min jusqu'à ce qu'elles deviennent totalement blanches et tendres.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 65 g de vermicelles de riz dans le bouillon chaud et cuis 3 min (ou selon le paquet) jusqu'à ce qu'ils soient translucides et souples.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse toute la soupe brûlante dans un grand bol, presse le jus de citron vert ou jaune et parsème de coriandre fraîche ciselée.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couteau",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_grand_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Pho_ga_%28noodle_soup_with_chicken%29,_Hanoi_%286945821707%29.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Pho_ga_%28noodle_soup_with_chicken%29,_Hanoi_%286945821707%29.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA",
+    "attribution_text": "Wikimedia Commons (Pho_ga_(noodle_soup_with_chicken),_Hanoi_(6945821707).jpg)",
+    "source_page_url": null
+  }
+}

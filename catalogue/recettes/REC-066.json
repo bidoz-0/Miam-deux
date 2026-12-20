@@ -1,0 +1,142 @@
+{
+  "id": "REC-066",
+  "slug": "omelette-proteinee-aux-epinards-frais-et-feta-emiettee",
+  "title": "Omelette protéinée aux épinards frais et feta émiettée",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 4,
+  "cook_time_min": 6,
+  "active_time_min": 6,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "riche_en_proteines",
+    "express"
+  ],
+  "chef_tip_student": "Fais tomber les épinards 1 minute à la poêle avant de verser les œufs : leur volume fond de 80 % et ils ne rendent plus d'eau dans l'omelette.",
+  "emoji": "🥬",
+  "allergens": [
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [
+    "Sans épinards frais -> Utilise 80 g d'épinards en branches surgelés bien pressés pour retirer toute l'eau"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 3,
+      "display_qty": 3,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pousses_d_epinards_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.07,
+      "display_qty": 70,
+      "display_unit": "g",
+      "preparation_note": "lavées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_feta",
+      "group_name": "Principal",
+      "quantity_base": 0.035,
+      "display_qty": 35,
+      "display_unit": "g",
+      "preparation_note": "émiettée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail_en_poudre_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Casse les 3 œufs dans un bol avec du poivre noir et une pincée d'ail en poudre (ne sale pas, la feta suffit), puis bats 20 s à la fourchette.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Chauffe les 5 ml d'huile d'olive dans ta poêle à feu moyen (150 °C) et fais tomber les 70 g d'épinards frais pendant 1 min 30 en remuant jusqu'à ce qu'ils soient tendres et qu'il n'y ait plus d'eau au fond.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Répartis les épinards uniformément dans la poêle, baisse à feu moyen-doux (130 °C) et verse les œufs battus par-dessus.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Laisse prendre 2 min en ramenant délicatement les bords vers le centre. Quand le dessus est encore brillant et baveux, émiette les 35 g de feta sur une moitié.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le feu, plie l'omelette en deux à la spatule et laisse reposer 30 s avant de glisser sur ton assiette.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_antiadhesive_20_cm",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_spatule",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Spinach_omelette_(3278835124).jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Spinach_omelette_(3278835124).jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA",
+    "attribution_text": "Wikimedia Commons (Spinach_omelette_(3278835124).jpg)",
+    "source_page_url": null
+  }
+}

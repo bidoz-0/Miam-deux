@@ -1,0 +1,161 @@
+{
+  "id": "REC-099",
+  "slug": "blanquette-de-poulet-express-aux-carottes-champignons-et-riz",
+  "title": "Blanquette de poulet express aux carottes, champignons et riz pilaf",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 8,
+  "cook_time_min": 22,
+  "active_time_min": 17,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Mélange le jaune d'œuf avec la crème et quelques gouttes de citron dans un bol, puis incorpore-le HORS du feu dans la blanquette : la sauce devient soyeuse et nacrée sans jamais coaguler.",
+  "emoji": "🍲",
+  "allergens": [
+    "Gluten",
+    "Lait",
+    "Œufs"
+  ],
+  "budget_per_person_eur": 2.65,
+  "equipment_plan_b": [
+    "Sans jaune d'œuf -> Laisse réduire la crème seule 3 min de plus avec 1 c. à café de fécule de maïs diluée dans un peu d'eau froide"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 140,
+      "display_unit": "g",
+      "preparation_note": "en cubes de 2,5 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 90,
+      "display_unit": "g",
+      "preparation_note": "en fines rondelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_champignons_de_paris",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": "en quartiers",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_long_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_1_jaune_d_oeuf",
+      "group_name": "Principal",
+      "quantity_base": 0.065,
+      "display_qty": 65,
+      "display_unit": "g",
+      "preparation_note": "50 ml crème + 1 jaune",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_farine_1_2_cube_bouillon_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": "10 g beurre + 10 g farine",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron_oignon",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": "30 g oignon + 10 ml citron",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le poulet en cubes, la carotte en fines rondelles de 3 mm, les champignons en quartiers et hache les 30 g d'oignon.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre 10 g de beurre dans ta casserole à feu moyen (140 °C). Fais revenir l'oignon, les carottes et le poulet 3 min sans trop colorer (la blanquette reste claire), puis saupoudre les 10 g de farine et mélange 30 s.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse 240 ml d'eau chaude, le demi-cube de bouillon de volaille et les 80 g de champignons. Porte à frémissement, couvre et laisse mijoter 14 min à feu doux (95 °C) jusqu'à ce que carottes et poulet soient tendres.",
+      "timer_minutes": 14
+    },
+    {
+      "section_title": null,
+      "instruction_text": "En parallèle, cuis les 75 g de riz dans 150 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans un petit bol, fouette le jaune d'œuf avec les 50 ml de crème fraîche et les 10 ml de jus de citron. Coupe le feu sous la casserole, verse la liaison et remue 1 min sur chaleur résiduelle jusqu'à sauce veloutée. Sers brûlant avec le riz.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole_moyenne",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole_a_riz",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petit_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-099.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-099.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

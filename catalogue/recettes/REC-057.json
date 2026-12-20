@@ -1,0 +1,160 @@
+{
+  "id": "REC-057",
+  "slug": "ratatouille-express-a-la-poele-et-oeuf-poche-minute",
+  "title": "Ratatouille express à la poêle et œuf poché minute",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 8,
+  "cook_time_min": 18,
+  "active_time_min": 15,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Coupe les légumes en dés réguliers de 1,5 cm maximum : ils confisent en 15 minutes au lieu de 45 minutes.",
+  "emoji": "🍆",
+  "allergens": [
+    "Œufs"
+  ],
+  "budget_per_person_eur": 1.95,
+  "equipment_plan_b": [
+    "Budget ou temps ultra-serré -> Utilise 250 g de légumes pour ratatouille surgelés MDD directement dans la poêle pour gagner 8 min de découpe"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_courgette",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "en dés de 1,5 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_aubergine",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": "en dés de 1,5 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomates_concassees_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune_1_gousse_d_ail",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": "émincés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_herbes_de_provence",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Lave et coupe la courgette (120 g) et l'aubergine (100 g) en petits dés de 1,5 cm. Émince l'oignon et hache la gousse d'ail.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Chauffe les 15 ml d'huile d'olive dans ta poêle à feu moyen-vif (170 °C). Saisis d'abord les dés d'aubergine et d'oignon 5 min en remuant jusqu'à ce qu'ils dorent et s'assouplissent.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les dés de courgette, l'ail et les herbes de Provence, puis poursuis 4 min à feu moyen (150 °C) jusqu'à ce que la courgette colore légèrement.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse les 150 g de tomates concassées, sale et poivre. Couvre et laisse mijoter 6 min à feu doux (100 °C) jusqu'à ce que tous les légumes soient tendres à la pointe du couteau.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Creuse deux empreintes dans la ratatouille, casse les 2 œufs dedans, couvre et laisse pocher 4 min à feu doux jusqu'à blancs pris et jaunes coulants.",
+      "timer_minutes": 4
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_profonde_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couteau",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-057.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-057.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

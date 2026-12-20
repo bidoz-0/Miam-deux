@@ -1,0 +1,434 @@
+[
+  {
+    "id": "eq_3_assiettes",
+    "name_fr": "3 assiettes",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_airfryer_ou_four",
+    "name_fr": "Airfryer ou four",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_assiette_creuse",
+    "name_fr": "Assiette creuse",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_assiette_creuse_ou_saladier",
+    "name_fr": "Assiette creuse ou saladier",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_assiette_plate",
+    "name_fr": "Assiette plate",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_bol",
+    "name_fr": "Bol",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_bol_avec_assiette_couvercle",
+    "name_fr": "Bol avec assiette couvercle",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_bol_profond",
+    "name_fr": "Bol profond",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_bouilloire",
+    "name_fr": "Bouilloire",
+    "equipment_category": "Cuisson",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_casserole",
+    "name_fr": "Casserole",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_casserole_a_riz",
+    "name_fr": "Casserole à riz",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_casserole_avec_couvercle",
+    "name_fr": "Casserole avec couvercle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_casserole_moyenne",
+    "name_fr": "Casserole moyenne",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_casserole_ou_sauteuse",
+    "name_fr": "Casserole ou sauteuse",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_couteau",
+    "name_fr": "Couteau",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_couvercle",
+    "name_fr": "Couvercle",
+    "equipment_category": "Préparation",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_cuillere",
+    "name_fr": "Cuillère",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_cuillere_en_bois",
+    "name_fr": "Cuillère en bois",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_econome",
+    "name_fr": "Économe",
+    "equipment_category": "Préparation",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_ecumoire",
+    "name_fr": "Écumoire",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_fouet",
+    "name_fr": "Fouet",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_four_ou_airfryer",
+    "name_fr": "Four ou airfryer",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_fourchette",
+    "name_fr": "Fourchette",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_grand_bol",
+    "name_fr": "Grand bol",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_grand_mug_350_ml",
+    "name_fr": "Grand mug 350 ml",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_grande_poele_antiadhesive",
+    "name_fr": "Grande poêle antiadhésive",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_grille_pain_ou_poele",
+    "name_fr": "Grille-pain ou poêle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_micro_ondes",
+    "name_fr": "Micro-ondes",
+    "equipment_category": "Cuisson",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_mixeur_plongeant",
+    "name_fr": "Mixeur plongeant",
+    "equipment_category": "Spécifique",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_papier_cuisson",
+    "name_fr": "Papier cuisson",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_passoire",
+    "name_fr": "Passoire",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_passoire_fine",
+    "name_fr": "Passoire fine",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_petit_bol",
+    "name_fr": "Petit bol",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_petit_moule_a_tarte_14_16_cm_ou_ramequin_large",
+    "name_fr": "Petit moule à tarte 14–16 cm ou ramequin large",
+    "equipment_category": "Préparation",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_petit_plat_a_gratin",
+    "name_fr": "Petit plat à gratin",
+    "equipment_category": "Préparation",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_petit_plat_a_gratin_individuel",
+    "name_fr": "Petit plat à gratin individuel",
+    "equipment_category": "Préparation",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_petit_plat_rectangulaire_15x10_cm",
+    "name_fr": "Petit plat rectangulaire 15x10 cm",
+    "equipment_category": "Préparation",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_petite_casserole",
+    "name_fr": "Petite casserole",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_petite_casserole_ou_bouilloire",
+    "name_fr": "Petite casserole (ou bouilloire)",
+    "equipment_category": "Cuisson",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_petite_casserole_ou_poele",
+    "name_fr": "Petite casserole ou poêle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_petite_poele",
+    "name_fr": "Petite poêle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_petite_poele_antiadhesive_18_20_cm",
+    "name_fr": "Petite poêle antiadhésive 18–20 cm",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_planche",
+    "name_fr": "Planche",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_planche_et_couteau",
+    "name_fr": "Planche et couteau",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_plaque_de_cuisson",
+    "name_fr": "Plaque de cuisson",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_plat_passant_au_four",
+    "name_fr": "Plat passant au four",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele",
+    "name_fr": "Poêle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_antiadhesive",
+    "name_fr": "Poêle antiadhésive",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_antiadhesive_20_cm",
+    "name_fr": "Poêle antiadhésive 20 cm",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_antiadhesive_avec_couvercle",
+    "name_fr": "Poêle antiadhésive avec couvercle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_avec_couvercle",
+    "name_fr": "Poêle avec couvercle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_large",
+    "name_fr": "Poêle large",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_lourde_ou_inox",
+    "name_fr": "Poêle lourde ou inox",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_ou_micro_ondes",
+    "name_fr": "Poêle ou micro-ondes",
+    "equipment_category": "Cuisson",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_poele_ou_wok",
+    "name_fr": "Poêle ou wok",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_profonde",
+    "name_fr": "Poêle profonde",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_profonde_avec_couvercle",
+    "name_fr": "Poêle profonde avec couvercle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_profonde_ou_sauteuse",
+    "name_fr": "Poêle profonde ou sauteuse",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_poele_profonde_ou_wok",
+    "name_fr": "Poêle profonde ou wok",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_presse_puree_ou_fourchette",
+    "name_fr": "Presse-purée ou fourchette",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_rape",
+    "name_fr": "Râpe",
+    "equipment_category": "Spécifique",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_rape_fine",
+    "name_fr": "Râpe fine",
+    "equipment_category": "Spécifique",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_saladier",
+    "name_fr": "Saladier",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_sauteuse",
+    "name_fr": "Sauteuse",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_sauteuse_avec_couvercle",
+    "name_fr": "Sauteuse avec couvercle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_sauteuse_ou_casserole_avec_couvercle",
+    "name_fr": "Sauteuse ou casserole avec couvercle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_sauteuse_ou_casserole_large",
+    "name_fr": "Sauteuse ou casserole large",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_sauteuse_ou_poele_profonde",
+    "name_fr": "Sauteuse ou poêle profonde",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  },
+  {
+    "id": "eq_spatule",
+    "name_fr": "Spatule",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_spatule_plate_rigide",
+    "name_fr": "Spatule plate rigide",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_spatule_souple",
+    "name_fr": "Spatule souple",
+    "equipment_category": "Préparation",
+    "crous_allowed": true
+  },
+  {
+    "id": "eq_wok_ou_grande_poele",
+    "name_fr": "Wok ou grande poêle",
+    "equipment_category": "Cuisson",
+    "crous_allowed": false
+  }
+]

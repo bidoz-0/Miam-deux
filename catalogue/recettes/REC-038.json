@@ -1,0 +1,160 @@
+{
+  "id": "REC-038",
+  "slug": "spaghetti-bolognaise-mijotee-express-au-boeuf-et-parmesan",
+  "title": "Spaghetti bolognaise mijotée express au bœuf et parmesan",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 6,
+  "cook_time_min": 18,
+  "active_time_min": 13,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Fais caraméliser 1 cuillère à café de concentré de tomate avec la viande avant de verser la pulpe : la sauce a le goût d'un mijotage de 2 heures en 15 minutes.",
+  "emoji": "🍝",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.75,
+  "equipment_plan_b": [
+    "1 seule plaque -> Prépare la sauce bolognaise en premier, couvre pour garder au chaud, puis cuis les spaghetti"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_spaghetti_secs",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pulpe_ou_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.18,
+      "display_qty": 180,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_concentre_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": "1 c. à café bombée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": "1/2 oignon haché",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_origan_ou_herbes_de_provence",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Hache le demi-oignon (40 g). Chauffe 1 cuillère à café d'huile dans ta sauteuse à feu vif (180 °C), fais revenir l'oignon 1 min puis ajoute les 120 g de bœuf haché et saisis 3 min en l'émiettant jusqu'à belle coloration brune.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 10 g de concentré de tomate et les herbes, remue 1 min sur feu moyen pour torréfier légèrement la tomate.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse les 180 g de pulpe de tomate et 30 ml d'eau. Sale, poivre, baisse à feu doux (95 °C) et laisse mijoter 12 min en remuant de temps en temps jusqu'à sauce riche et nappante.",
+      "timer_minutes": 12
+    },
+    {
+      "section_title": null,
+      "instruction_text": "En parallèle, porte 1 L d'eau salée à ébullition (100 °C) et cuis les 110 g de spaghetti 9 min pour les garder al dente, puis égoutte-les.",
+      "timer_minutes": 9
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange les spaghetti chauds directement dans la sauce 30 s pour bien les enrober, dresse en nid dans une assiette creuse et recouvre des 25 g de parmesan râpé.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_sauteuse_ou_poele_profonde",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-038.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-038.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

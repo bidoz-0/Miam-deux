@@ -1,0 +1,148 @@
+{
+  "id": "REC-071",
+  "slug": "poelee-de-courgettes-champignons-de-paris-poulet-et-riz-semi",
+  "title": "Poêlée de courgettes, champignons de Paris, poulet et riz semi-complet",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 6,
+  "cook_time_min": 16,
+  "active_time_min": 12,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Ne sale jamais les champignons au début de la cuisson : le sel fait sortir toute leur eau et les empêche de dorer.",
+  "emoji": "🍄",
+  "allergens": [],
+  "budget_per_person_eur": 2.35,
+  "equipment_plan_b": [
+    "Sans champignons frais -> Utilise 120 g de champignons émincés surgelés MDD directement poêlés à feu vif"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "en dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_courgette",
+      "group_name": "Principal",
+      "quantity_base": 0.13,
+      "display_qty": 130,
+      "display_unit": "g",
+      "preparation_note": "en demi-rondelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_champignons_de_paris",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": "nettoyés et émincés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_semi_complet_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.07,
+      "display_qty": 70,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive_thym_ou_persil",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Cuis les 70 g de riz semi-complet 15 à 16 min dans une grande casserole d'eau bouillante salée (100 °C), puis égoutte-le.",
+      "timer_minutes": 16
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, chauffe 5 ml d'huile d'olive dans ta poêle à feu vif (185 °C) et fais dorer les 110 g de champignons émincés sans sel pendant 4 min jusqu'à belle couleur noisette.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 5 ml d'huile restants et les 120 g de dés de poulet. Fais sauter 4 min à feu vif jusqu'à ce que le poulet soit bien doré.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 130 g de demi-rondelles de courgette, l'ail haché et le thym. Sale, poivre et poursuis 5 min à feu moyen (150 °C) jusqu'à ce que la courgette soit tendre-croquante.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dresse le riz semi-complet dans une assiette creuse et couvre de la poêlée chaude parfumée au thym.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele_large",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-071.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-071.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

@@ -1,0 +1,81 @@
+# Catalogue de recettes : les fichiers de catalogue/ sont la source, Supabase suit.
+# - Pull request : vérifie les fichiers et affiche ce qui changera dans Supabase (lecture seule).
+# - Fusion dans main : envoie les changements dans Supabase (secret SUPABASE_SECRET_KEY).
+# - Lancement manuel « exporter » : recopie Supabase dans les fichiers, sur une branche à relire.
+name: Catalogue
+
+on:
+  pull_request:
+    paths: ['catalogue/**', 'scripts/catalogue.mjs', '.github/workflows/catalogue.yml']
+  push:
+    branches: [main]
+    paths: ['catalogue/**', 'scripts/catalogue.mjs', '.github/workflows/catalogue.yml']
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "envoyer = dépôt → Supabase ; exporter = Supabase → dépôt (nouvelle branche)"
+        type: choice
+        options: [envoyer, exporter]
+        default: envoyer
+
+concurrency:
+  group: catalogue-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verifier:
+    name: Vérifier le catalogue
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/catalogue.mjs plan
+
+  envoyer:
+    name: Envoyer dans Supabase
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.action == 'envoyer')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/catalogue.mjs envoyer
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+
+  exporter:
+    name: Exporter Supabase vers le dépôt
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'exporter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/catalogue.mjs exporter
+      - name: Proposer les changements sur une branche
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Le dépôt est déjà identique à Supabase."; exit 0; fi
+          branche="catalogue/export-$(date +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branche"
+          git commit -qam "Recopier le catalogue depuis Supabase"
+          git push -q origin "$branche"
+          gh pr create --base main --head "$branche" --title "Recopier le catalogue depuis Supabase" \
+            --body "Changements faits directement dans Supabase, recopiés dans le dépôt. À relire avant fusion." \
+            || echo "Branche $branche poussée : ouvre la pull request à la main."

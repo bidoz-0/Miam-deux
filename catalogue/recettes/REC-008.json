@@ -1,0 +1,157 @@
+{
+  "id": "REC-008",
+  "slug": "omelette-baveuse-au-fromage-rape-et-ciboulette",
+  "title": "Omelette baveuse au fromage râpé et ciboulette",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 3,
+  "cook_time_min": 5,
+  "active_time_min": 5,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": true,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Choisis une petite poêle (20–22 cm) : dans une poêle trop grande, 3 œufs s'étalent en crêpe sèche en moins de 30 secondes.",
+  "emoji": "🥚",
+  "allergens": [
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.15,
+  "equipment_plan_b": [
+    "Grande poêle 28 cm -> Incline la poêle au début pour garder une belle épaisseur sur la moitié de la surface"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 3,
+      "display_qty": 3,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.035,
+      "display_qty": 35,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "ml",
+      "preparation_note": "1 c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ciboulette_surgelee_ou_fraiche",
+      "group_name": "Principal",
+      "quantity_base": 0.004,
+      "display_qty": 4,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Casse les 3 œufs dans un bol avec les 15 ml de lait, une pincée de sel, du poivre et la moitié de la ciboulette. Bats énergiquement 20 s à la fourchette.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre les 10 g de beurre dans ta poêle antiadhésive à feu moyen (140 °C) jusqu'à ce qu'il mousse légèrement sans brunir.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse les œufs d'un coup. Laisse prendre 20 s puis ramène délicatement les bords cuits vers le centre en inclinant la poêle pour faire couler l'œuf liquide vers les bords.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à feu doux (110 °C) quand le dessus est encore brillant et baveux. Répartis les 35 g d'emmental râpé au centre et attends 45 s qu'il commence à fondre.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le feu, plie l'omelette en deux ou en trois avec ta spatule, fais-la glisser sur ton assiette et parsème du reste de ciboulette.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_antiadhesive_20_cm",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fourchette",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_spatule",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-008.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-008.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

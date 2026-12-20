@@ -1,0 +1,150 @@
+{
+  "id": "REC-033",
+  "slug": "croque-madame-bechamel-express-et-oeuf-coulant",
+  "title": "Croque-madame béchamel express et œuf coulant",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 6,
+  "cook_time_min": 14,
+  "active_time_min": 12,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "petit_budget"
+  ],
+  "chef_tip_student": "Fais gratiner le croque avec une fine couche de béchamel et d'emmental sur le dessus pendant que tu cuis l'œuf au plat à part : zéro risque d'œuf trop cuit.",
+  "emoji": "🍳",
+  "allergens": [
+    "Gluten",
+    "Lait",
+    "Œufs"
+  ],
+  "budget_per_person_eur": 1.85,
+  "equipment_plan_b": [
+    "Sans four -> Cuis le croque-monsieur à la poêle à couvert puis fais glisser l'œuf au plat par-dessus"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pain_de_mie_grandes_tranches",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "g",
+      "preparation_note": "2 tranches",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": "1 tranche",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.055,
+      "display_qty": 55,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_uf_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_farine",
+      "group_name": "Principal",
+      "quantity_base": 0.018,
+      "display_qty": 18,
+      "display_unit": "g",
+      "preparation_note": "10 g beurre + 8 g farine",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe ton four à 210 °C. Dans une petite casserole sur feu doux (120 °C), fais fondre 7 g de beurre, ajoute les 8 g de farine, puis verse les 80 ml de lait en fouettant 3 min jusqu'à béchamel épaisse. Sale, poivre et ajoute une pointe de muscade.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Étale un peu de béchamel sur une tranche de pain, pose 30 g d'emmental, la tranche de jambon, puis referme avec la seconde tranche. Nappe le dessus du reste de béchamel et des 25 g d'emmental restants.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 9 min à 210 °C (ou 7 min à l'airfryer à 195 °C) jusqu'à ce que le dessus soit gonflé et gratiné brun doré.",
+      "timer_minutes": 9
+    },
+    {
+      "section_title": null,
+      "instruction_text": "À 3 min de la fin, fais fondre les 3 g de beurre restants dans ta poêle à feu doux (130 °C) et cuis l'œuf au plat 3 min jusqu'à blanc bien pris et jaune coulant.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Sors le croque brûlant sur ton assiette, glisse délicatement l'œuf au plat dessus, donne un tour de moulin à poivre et déguste aussitôt.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_four_ou_airfryer",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Croque_Madame_(405043479).jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Croque_Madame_(405043479).jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "mastermaq / CC-BY-SA-2.0",
+    "source_page_url": null
+  }
+}

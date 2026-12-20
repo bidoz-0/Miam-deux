@@ -1,0 +1,165 @@
+{
+  "id": "REC-079",
+  "slug": "butter-chicken-onctueux-aux-epices-douces-et-riz-basmati",
+  "title": "Butter chicken onctueux aux épices douces et riz basmati",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Inde",
+  "servings": 1,
+  "prep_time_min": 10,
+  "cook_time_min": 18,
+  "active_time_min": 17,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Fais saisir le poulet très chaud pour le caraméliser avant de baisser le feu pour la sauce tomate-beurre-crème : tu obtiens ce petit goût grillé typique du four tandoor.",
+  "emoji": "🍛",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.95,
+  "equipment_plan_b": [
+    "Sans garam masala -> Remplace par 1/2 c. à café de curry doux + 1/2 c. à café de cumin + 1 pincée de cannelle"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 140,
+      "display_unit": "g",
+      "preparation_note": "en cubes de 2 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_basmati_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.13,
+      "display_qty": 130,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_30_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_yaourt_grec_ou_nature",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": "pour mariner",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_garam_masala_paprika_ail_gingembre",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Enrobe les 140 g de cubes de poulet avec les 30 g de yaourt, la moitié des épices, 1 pincée de sel et 1 cuillère à café de jus de citron. Lance la cuisson des 80 g de riz basmati dans 150 ml d'eau salée (10 min à couvert, feu doux 95 °C).",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre 8 g de beurre dans ta sauteuse à feu vif (180 °C) et saisis les cubes de poulet 4 à 5 min sans trop remuer au début jusqu'à obtenir de belles taches dorées. Réserve le poulet.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à feu moyen (140 °C), ajoute les 7 g de beurre restants, 1/2 gousse d'ail hachée, le reste des épices et fais revenir 1 min jusqu'à parfum intense.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse les 130 g de coulis de tomate, 30 ml d'eau et 1 pincée de sucre. Laisse mijoter 7 min à feu doux (100 °C) jusqu'à ce que la sauce réduise et devienne rouge orangé velouté.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Incorpore les 50 ml de crème fraîche et remets le poulet avec son jus. Laisse frémir doucement 3 min pour que la sauce nappe bien la viande sans bouillir fort.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Sers le butter chicken brûlant à côté du riz basmati fumant, avec un filet de crème ou quelques feuilles de coriandre si tu en as.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_profonde_ou_sauteuse",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/The_best_Butter_Chicken.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/The_best_Butter_Chicken.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Peppergarlickitchen / CC-BY-SA-4.0",
+    "source_page_url": null
+  }
+}

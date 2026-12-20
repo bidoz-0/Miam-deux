@@ -1,0 +1,161 @@
+{
+  "id": "REC-041",
+  "slug": "lasagnes-individuelles-express-a-la-bolognaise-et-bechamel",
+  "title": "Lasagnes individuelles express à la bolognaise et béchamel",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 1,
+  "prep_time_min": 10,
+  "cook_time_min": 25,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Casse simplement les plaques de lasagnes sèches pour qu'elles épousent exactement la taille de ton petit plat étudiant, et noie bien les coins de sauce pour éviter les bords durs.",
+  "emoji": "🍝",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.05,
+  "equipment_plan_b": [
+    "Sans béchamel -> Remplace la béchamel par 70 ml de crème liquide salée-poivrée et muscadée pour gagner 5 min",
+    "Sans four -> Casse les feuilles de lasagnes dans la sauce à la poêle couverte 12 min à feu doux (lasagne one-pot)"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_feuilles_de_lasagnes_seches_sans_precuisson",
+      "group_name": "Principal",
+      "quantity_base": 0.065,
+      "display_qty": 65,
+      "display_unit": "g",
+      "preparation_note": "3 à 4 feuilles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_ou_pulpe_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.17,
+      "display_qty": 170,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_ou_bechamel",
+      "group_name": "Principal",
+      "quantity_base": 0.07,
+      "display_qty": 70,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_ou_mozzarella_rapee",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.035,
+      "display_qty": 35,
+      "display_unit": "g",
+      "preparation_note": "émincé finement",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_herbes_de_provence",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe ton four à 195 °C. Dans une poêle à feu vif (180 °C) avec 1 cuillère à café d'huile, fais dorer l'oignon émincé et les 110 g de bœuf haché pendant 4 min en émiettant bien.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 170 g de coulis de tomate, 40 ml d'eau (indispensable pour cuire les pâtes sèches), les herbes, du sel et du poivre. Laisse frémir 5 min sur feu moyen.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans un bol, assaisonne les 70 ml de crème fraîche d'une pincée de sel, de poivre et de muscade. Huile légèrement ton petit plat.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Monte en couches : un fond de bolognaise, une couche de lasagnes cassées à la bonne taille, bolognaise, un filet de crème, et répète 3 fois. Termine par de la crème et les 45 g de fromage râpé.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 22 min à 195 °C (couvre d'alu les 10 premières minutes si ton mini-four chauffe très fort par le haut) jusqu'à ce qu'une pointe de couteau glisse facilement dans les pâtes et que le dessus soit gratiné.",
+      "timer_minutes": 22
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_petit_plat_rectangulaire_15x10_cm",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Lasagne_in_Glasform.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Lasagne_in_Glasform.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0-AT",
+    "attribution_text": "Anna reg / CC-BY-SA-3.0-AT",
+    "source_page_url": null
+  }
+}
