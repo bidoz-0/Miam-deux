@@ -416,6 +416,7 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 .tipBox b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
 .bookTabs{display:flex;gap:8px;margin:8px 0 4px}
 .bookTabs button{flex:1;font-size:13px;padding:9px 10px;border-radius:999px}
+.pick input,.editor input,.editor textarea{scroll-margin-top:calc(var(--top,60px) + var(--safe-top,0px) + 70px)}
 </style>
 <main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
@@ -610,7 +611,7 @@ const plain=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const pickSort=(a,b)=>a.localeCompare(b,'fr')
 function pickField(k,saved){
 let c=PICK[k];c.list=(Array.isArray(saved)?saved:String(saved||'').split(',')).map(x=>Object.keys(c.items).find(a=>plain(a)==plain(String(x).trim()))).filter((x,i,a)=>x&&a.indexOf(x)==i).sort(pickSort)
-return '<div class=pick><label>'+c.label+'</label><input id=in_'+k+' aria-label="'+c.label+'" placeholder="'+c.hint+'" autocomplete=off role=combobox aria-expanded=false aria-controls=ls_'+k+' oninput="pickSuggest(\''+k+'\')" onfocus="pickSuggest(\''+k+'\')" onclick="pickSuggest(\''+k+'\')" onkeydown="pickKey(event,\''+k+'\')" onblur="setTimeout(()=>pickSuggest(\''+k+'\',1),150)"><ul id=ls_'+k+' role=listbox hidden></ul><div id=tg_'+k+' class=tags>'+pickTags(k)+'</div></div>'
+return '<div class=pick><label>'+c.label+'</label><input id=in_'+k+' aria-label="'+c.label+'" placeholder="'+c.hint+'" autocomplete=off role=combobox aria-expanded=false aria-controls=ls_'+k+' oninput="pickSuggest(\''+k+'\')" onfocus="pickSuggest(\''+k+'\');pickReveal(\''+k+'\')" onclick="pickSuggest(\''+k+'\');pickReveal(\''+k+'\')" onkeydown="pickKey(event,\''+k+'\')" onblur="setTimeout(()=>pickSuggest(\''+k+'\',1),150)"><ul id=ls_'+k+' role=listbox hidden></ul><div id=tg_'+k+' class=tags>'+pickTags(k)+'</div></div>'
 }
 function pickDraw(k){let b=document.getElementById('tg_'+k);if(b)b.innerHTML=pickTags(k)}
 function pickTags(k){
@@ -619,6 +620,9 @@ let c=PICK[k];return c.list.map((a,i)=>'<span class=tag><i class=ico>'+c.items[a
 function pickMatches(k){
 let c=PICK[k],q=plain(document.getElementById('in_'+k).value.trim())
 return Object.keys(c.items).filter(a=>!c.list.includes(a)&&plain(a).includes(q)).sort(pickSort).sort((a,b)=>plain(b).startsWith(q)-plain(a).startsWith(q))
+}
+function pickReveal(k){
+for(const d of [60,350])setTimeout(()=>{let i=document.getElementById('in_'+k);if(i&&document.activeElement==i)i.scrollIntoView({block:'start',behavior:'smooth'})},d)
 }
 function pickSuggest(k,close){
 let l=document.getElementById('ls_'+k),i=document.getElementById('in_'+k);if(!l)return
@@ -1517,8 +1521,21 @@ note('Duo quitté')
 }
 render()
 initCloud()
-window.addEventListener('focusout',()=>setTimeout(()=>window.scrollTo(0,0),60))
-window.visualViewport?.addEventListener('resize',()=>{if(window.visualViewport.height>window.innerHeight*.85)window.scrollTo(0,0)})
+// Champs texte : on remonte le champ au-dessus du clavier, puis on revient à la position d'avant le clic
+const TEXTFIELD='input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=button]):not([type=submit]),textarea'
+let backY=null
+const typing=()=>document.activeElement?.matches?.(TEXTFIELD)
+function restoreScroll(){
+if(typing())return
+let y=backY,m=document.querySelector('main');backY=null;window.scrollTo(0,0);if(y!=null)m.scrollTo({top:y,behavior:'smooth'})
+}
+window.addEventListener('focusin',e=>{
+let el=e.target;if(!el.matches?.(TEXTFIELD)||el.closest('dialog'))return
+if(backY==null)backY=document.querySelector('main').scrollTop
+for(const d of [60,350])setTimeout(()=>{if(document.activeElement==el)el.scrollIntoView({block:'start',behavior:'smooth'})},d)
+})
+window.addEventListener('focusout',()=>setTimeout(restoreScroll,120))
+window.visualViewport?.addEventListener('resize',()=>{if(window.visualViewport.height>window.innerHeight*.85)restoreScroll()})
 
 // Mise à jour auto : si GitHub Pages sert une version plus récente que celle en cache, on recharge.
 async function checkUpdate(){
