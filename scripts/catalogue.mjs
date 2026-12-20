@@ -3,6 +3,7 @@
 //   node scripts/catalogue.mjs verifier          vérifie les fichiers (sans réseau)
 //   node scripts/catalogue.mjs plan              montre ce qui changera dans Supabase (lecture seule)
 //   node scripts/catalogue.mjs envoyer           applique les changements (clé secrète requise)
+//   node scripts/catalogue.mjs supprimer-absentes supprime de Supabase les recettes retirées du dépôt
 //   node scripts/catalogue.mjs exporter [dossier] réécrit les fichiers depuis Supabase
 //                                                (ou depuis un dossier d'export brut)
 //
@@ -324,5 +325,26 @@ else if (cmd === 'plan') {
   const n = reste.ingredients.length + reste.equipment.length + reste.recipes.length + reste.children.length
   if (n) { console.error('❌ Après envoi, il reste des différences :\n' + describe(reste)); process.exit(1) }
   console.log('✅ Supabase est à jour.')
+} else if (cmd === 'supprimer-absentes') {
+  const key = process.env.SUPABASE_SECRET_KEY
+  if (!key) { console.error('❌ Secret SUPABASE_SECRET_KEY manquant : ajoute-le dans GitHub → Settings → Secrets and variables → Actions.'); process.exit(1) }
+  const repo = verifyOrExit()
+  const p = plan(repo, await readSupabase(key))
+  if (!p.absentes.length) { console.log('✅ Aucune recette absente à supprimer dans Supabase.'); process.exit(0) }
+  console.log(`Suppression de ${p.absentes.length} recette(s) absente(s) du dépôt…`)
+  for (const label of p.absentes) {
+    const rawId = label.split(' ')[0]
+    const id = encodeURIComponent(rawId)
+    for (const t of ['recipe_ingredients', 'recipe_steps', 'recipe_equipment', 'recipe_images', 'swipes']) {
+      await api(key, 'DELETE', `${t}?recipe_id=eq.${id}`, null, 'return=minimal').catch(e => {
+        console.log(`  (note ${t} ${rawId} : ${e.message.slice(0, 120)})`)
+      })
+    }
+    await api(key, 'DELETE', `recipes?id=eq.${id}`, null, 'return=minimal')
+    console.log(`  🗑 ${label}`)
+  }
+  const apres = plan(repo, await readSupabase(key))
+  if (apres.absentes.length) { console.error('❌ Il reste des recettes absentes :', apres.absentes); process.exit(1) }
+  console.log('✅ Toutes les recettes absentes ont été supprimées de Supabase.')
 } else if (cmd === 'exporter') exportTo(arg ? readExportDir(arg) : await readSupabase())
-else { console.error('Commande : verifier | plan [dossier] | envoyer | exporter [dossier]'); process.exit(1) }
+else { console.error('Commande : verifier | plan [dossier] | envoyer | supprimer-absentes | exporter [dossier]'); process.exit(1) }
