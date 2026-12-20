@@ -445,8 +445,17 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 .stepBody{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .extLink{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 10px;padding:10px 14px;border-radius:14px;background:var(--wash);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
 .hint{margin:4px 0 12px;color:var(--hint);font-size:14px}.fopts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;max-height:52vh;overflow:auto}.fopt{cursor:pointer;display:block;border:0;padding:0}.fopt input{position:absolute;opacity:0;pointer-events:none}.fopt span{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 14px;border-radius:999px;background:var(--wash);font-weight:650;font-size:15px;border:2px solid transparent}.fopt small{flex-basis:100%;font-weight:500;font-size:12px;color:var(--hint)}.fopt em{font-style:normal;font-size:12px;color:var(--hint);font-weight:600}.fopt input:disabled+span{opacity:.38}.fopt:has(input:disabled){cursor:not-allowed}.fopt input:checked+span{border-color:var(--accent);background:var(--panel);box-shadow:inset 0 0 0 1px var(--accent)}.fopt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+#splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--sheet,#fcfaf4);color:var(--ink,#242425);transition:opacity .4s var(--ease,ease),visibility .4s}
+@media(prefers-color-scheme:dark){#splash{background:var(--sheet,#1b1b1c);color:var(--ink,#f5f5f6)}}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.sLogo{display:grid;place-items:center;width:84px;height:84px;border-radius:28px;background:var(--wash,#efeff0);font-size:46px;animation:sPop .55s cubic-bezier(.2,.9,.3,1.3) both,sBeat 1.6s .6s ease-in-out infinite}
+.sName{font-size:24px;font-weight:800;letter-spacing:-.045em;animation:sUp .5s .2s ease-out both}
+@keyframes sPop{from{opacity:0;transform:scale(.55) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes sBeat{50%{transform:scale(1.07)}}
+@keyframes sUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sLogo,.sName{animation:none}#splash{transition-duration:.01s}}
 </style>
-<main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
+<div id=splash aria-hidden=true><div class=sLogo>🍽️</div><div class=sName>Miam à deux</div></div><main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
 const data=[
 ['Pizza maison','🍕',null,35,'Pâte à pizza,Tomates,Mozzarella,Basilic','1513104890138-7c749659a591'],
@@ -1734,7 +1743,13 @@ await pullCloudState(false,true)
 note('Duo quitté')
 }
 render()
-initCloud()
+// Écran de démarrage : masque le chargement (rendu, session, catalogue), puis s'efface
+const splashStart=performance.now()
+function hideSplash(){
+const el=document.getElementById('splash');if(!el)return
+setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),500)},Math.max(0,750-(performance.now()-splashStart)))
+}
+Promise.race([Promise.resolve().then(()=>initCloud()),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(hideSplash)
 // Champs texte : on remonte le champ au-dessus du clavier, puis on revient à la position d'avant le clic
 const TEXTFIELD='input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=button]):not([type=submit]),textarea'
 let backY=null
