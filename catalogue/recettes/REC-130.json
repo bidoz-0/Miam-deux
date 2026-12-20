@@ -142,11 +142,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Entrec%C3%B4te_charolais_01_(fcm).jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-130.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-130.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-SA-3.0",
-    "attribution_text": "Frank C. Müller, Baden-Baden / CC BY-SA 3.0",
-    "source_page_url": "https://commons.wikimedia.org/wiki/File:Entrec%C3%B4te_charolais_01_(fcm).jpg"
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
   }
 }

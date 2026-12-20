@@ -145,11 +145,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Festival_de_la_Enchilada_59.jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-177.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-177.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-SA-4.0",
-    "attribution_text": "Lameirasb / CC BY-SA 4.0",
-    "source_page_url": "https://commons.wikimedia.org/wiki/File:Festival_de_la_Enchilada_59.jpg"
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
   }
 }

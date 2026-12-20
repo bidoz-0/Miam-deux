@@ -13,9 +13,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "envoyer = dépôt → Supabase ; exporter = Supabase → dépôt (nouvelle branche)"
+        description: "envoyer = dépôt → Supabase ; supprimer_absentes = retire de Supabase les recettes supprimées ; exporter = Supabase → dépôt"
         type: choice
-        options: [envoyer, exporter]
+        options: [envoyer, supprimer_absentes, exporter]
         default: envoyer
 
 concurrency:
@@ -48,6 +48,22 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/catalogue.mjs envoyer
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+
+  supprimer_absentes:
+    name: Supprimer les recettes retirées
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.action == 'supprimer_absentes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/catalogue.mjs supprimer-absentes
         env:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
 
