@@ -99,6 +99,33 @@ return '<details><summary><span>Compte &amp; synchro</span><small>En ligne</smal
 const adminBox=s.admin?'<details><summary><span>Mode test (djimti)</span><small>Admin local</small></summary><p class=empty>Accès rapide local pour tester sans mot de passe (aucun accès aux vrais comptes Supabase). Joueur actif : <b>'+(s.u===0?'Joueur 1':'Joueur 2')+'</b>.</p><div class=authRow>'+btn('Changer de joueur','s.u=1-s.u;render();note(\'Actif : Joueur \'+(s.u+1))','primary')+btn('Reset swipes','s.v[s.u]=[];render();note(\'Swipes réinitialisés\')','secondary')+'</div><div class=authRow>'+btn('Tester anim match','celebrate(0)','secondary')+btn('Quitter mode test','exitAdminTest()')+'</div></details>':''
 return adminBox+'<details><summary><span>Compte &amp; synchro</span><small>Local</small></summary><p class=empty>Connecte-toi (email + mot de passe) pour synchroniser tes matchs, menus et listes entre plusieurs téléphones.</p><form class=editor id=authForm novalidate onsubmit="event.preventDefault();cloudAuth(this,\'login\')">'+field('Email','',0,'type=text inputmode=email autocapitalize=none autocorrect=off spellcheck=false name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete=current-password placeholder="6 caractères minimum"')+'<div class=authRow><button type=submit class=primary>Se connecter</button><button type=button onclick="cloudAuth(document.getElementById(\'authForm\'),\'signup\')">Créer un compte</button></div><p class=authMsg id=authMsg aria-live=polite></p></form></details>'
 }
+let changelogCache=null
+async function openChangelog(){
+pop('<h1>Nouveautés</h1><p class=empty>Chargement…</p>')
+try{
+if(!changelogCache){
+if(!location.protocol.startsWith('http'))throw new Error('offline')
+const r=await fetch('changelog.json',{cache:'no-cache'})
+if(!r.ok)throw new Error('http '+r.status)
+changelogCache=await r.json()
+}
+if(!Array.isArray(changelogCache)||!changelogCache.length){
+pop('<h1>Nouveautés</h1><p class=empty>Aucune mise à jour enregistrée pour l’instant.</p>')
+return
+}
+const groups=new Map()
+for(const e of changelogCache){
+const d=e.date?new Date(e.date):null
+const day=d&&Number.isFinite(d.getTime())?d.toLocaleDateString('fr-FR',{dateStyle:'long'}):'Mises à jour'
+if(!groups.has(day))groups.set(day,[])
+groups.get(day).push(e)
+}
+const html=[...groups.entries()].map(([day,items])=>'<div class=clDay><h2>'+esc(day)+'</h2><ul>'+items.map(e=>'<li>'+esc(e.title)+(e.pr?' <small>#'+esc(e.pr)+'</small>':'')+'</li>').join('')+'</ul></div>').join('')
+pop('<h1>Nouveautés</h1><div class=clList>'+html+'</div>')
+}catch{
+pop('<h1>Nouveautés</h1><p class=empty>Historique disponible sur la version en ligne (impossible de charger <code>changelog.json</code> ici).</p>')
+}
+}
 function lastUpdateLabel(){
 const meta=document.querySelector('meta[name=app-updated]')?.content
 const ts=meta&&meta!=='dev'?Date.parse(meta):Date.parse(document.lastModified)
@@ -107,7 +134,7 @@ return 'Dernière mise à jour\u00a0: '+new Date(ts).toLocaleString('fr-FR',{dat
 }
 function preferences(){
 const upd=lastUpdateLabel()
-view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+'<div class=center>'+btn('Enregistrer','','primary')+'</div>'+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article class=cats><details><summary><span>Thème</span><small>'+({auto:'Système',light:'Clair',dark:'Sombre'}[s.theme]||'')+'</small></summary>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();this.closest(\'details\').querySelector(\'summary small\').textContent=({auto:\'Système\',light:\'Clair\',dark:\'Sombre\'})[this.value]||\'\';persist()"></label>').join('')+'</details>'+paletteSettings()+accountCard()+'</article>'+(upd?'<p class=lastUpdate>'+esc(upd)+'</p>':'')
+view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+'<div class=center>'+btn('Enregistrer','','primary')+'</div>'+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article class=cats><details><summary><span>Thème</span><small>'+({auto:'Système',light:'Clair',dark:'Sombre'}[s.theme]||'')+'</small></summary>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();this.closest(\'details\').querySelector(\'summary small\').textContent=({auto:\'Système\',light:\'Clair\',dark:\'Sombre\'})[this.value]||\'\';persist()"></label>').join('')+'</details>'+paletteSettings()+accountCard()+'</article>'+(upd?'<button type=button class=lastUpdate onclick="openChangelog()">'+esc(upd)+' · <u>Nouveautés</u></button>':'')
 }
 function saveProfile(f){
 if(!f[0].value.trim())return

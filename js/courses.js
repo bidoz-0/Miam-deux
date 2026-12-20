@@ -114,16 +114,18 @@ if(close){l.hidden=true;i.setAttribute('aria-expanded',false);return}
 const active=new Set(list().map(a=>key(a[0])))
 if(q){
 m=shopPool().filter(t=>!active.has(key(t))&&norm(t).includes(q)).sort((a,b)=>norm(b).startsWith(q)-norm(a).startsWith(q)||a.localeCompare(b,'fr')).slice(0,40)
+head='<li class=head><span>Résultats</span><button type=button aria-label="Fermer la liste" onclick="shopSuggest(1)">Fermer</button></li>'
 }else{
-m=shopIdeas();head=m.length?'<li class=head>Suggestions</li>':'<li class=head>Articles courants</li>'
+m=shopIdeas();const lbl=m.length?'Suggestions':'Articles courants'
 if(!m.length)m=KNOWN_ITEMS.map(x=>x[0]).filter(t=>!active.has(key(t))).slice(0,20)
+head='<li class=head><span>'+lbl+'</span><button type=button aria-label="Fermer la liste" onclick="shopSuggest(1)">Fermer</button></li>'
 }
 const exact=q&&(m.some(t=>norm(t)===q)||active.has(key(i.value)))
 const add=q&&!exact?'<li role=option data-v="'+esc(capital(i.value))+'" onmousedown="event.preventDefault();addItem(this.dataset.v)"><i class=ico>＋</i> Ajouter «\u00a0'+esc(i.value.trim())+'\u00a0»</li>':''
 l.innerHTML=head+m.map(t=>'<li role=option data-v="'+esc(t)+'" onmousedown="event.preventDefault();addItem(this.dataset.v)"><i class=ico>'+itemIcon(t)+'</i> '+esc(t)+'</li>').join('')+add
-l.hidden=!l.innerHTML;i.setAttribute('aria-expanded',!l.hidden)
+l.hidden=!m.length&&!add;i.setAttribute('aria-expanded',!l.hidden)
 }
-document.addEventListener('pointerdown',e=>{const l=document.getElementById('shopSug');if(l&&!l.hidden&&!e.target.closest('#shopSug,#shopIn'))shopSuggest(1)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const l=document.getElementById('shopSug');if(l&&!l.hidden)shopSuggest(1)}})
 function shopSubmit(f){
 const v=f.elements[0].value.trim();if(!v)return
 const hit=shopPool().find(t=>norm(t)===norm(v))

@@ -36,12 +36,16 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       # Numéro de version dans les liens CSS/JS : les téléphones chargent tout de suite les nouveaux fichiers
       - run: sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" index.html
       # Date de la dernière mise en ligne affichée en bas de Paramètres
       - run: sed -i "s/name=\"app-updated\" content=\"dev\"/name=\"app-updated\" content=\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"/" index.html
       - name: Préparer le site
         run: mkdir _site && cp -r index.html manifest.webmanifest css js assets _site/
+      - name: Générer le changelog
+        run: node scripts/changelog.mjs _site/changelog.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
