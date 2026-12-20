@@ -1199,7 +1199,7 @@ return row[w.length]<=1}))
 function filterBook(q){
 const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||!!d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
 const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q))
-document.getElementById('results').innerHTML=hits.map(([d,i])=>(!bookAll&&d[8]?.own?'<div class=bookRow>':'')+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(!bookAll&&d[8]?.own?'<button class=trash aria-label="Supprimer '+esc(d[0])+'" onclick="askDelete('+i+')">🗑</button></div>':'')).join('')||(mine.length
+document.getElementById('results').innerHTML=hits.map(([d,i])=>(!bookAll?'<div class=bookRow>':'')+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(!bookAll?'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">🗑</button></div>':'')).join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
 :'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Voir tout le catalogue','bookAll=true;cookbook()','primary')+btn('Découvrir des plats','go(0)')+'</div>')
 }
@@ -1223,6 +1223,14 @@ pop('<h2>'+(i<0?'Nouvelle recette':'Modifier la recette')+'</h2><form class=edit
 function askDelete(i){
 let d=data[i];if(!d||!d[8]?.own)return
 pop('<h2>Supprimer cette recette ?</h2><p><b>'+esc(d[1]+' '+d[0])+'</b></p><p class=empty>Elle disparaît de ton carnet, de tes menus et de tes matchs. Cette action est définitive.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Supprimer','deleteDish('+i+')','danger')+'</div>')
+}
+function askUnfav(i){
+let d=data[i];if(!d)return
+pop('<h2>Retirer des favoris ?</h2><p><b>'+esc(d[1]+' '+d[0])+'</b></p><p class=empty>Elle reste dans le catalogue et pourra t’être reproposée plus tard dans Découvrir.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Retirer','unfav('+i+')','danger')+'</div>')
+}
+function unfav(i){
+s.v[s.u]=(s.v[s.u]||[]).filter(a=>a[0]!==i)
+persist();modal.close();render();note('Retirée des favoris')
 }
 function deleteDish(i){
 let d=data[i];if(!d||!d[8]?.own)return
