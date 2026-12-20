@@ -570,7 +570,8 @@ if(cloud.user){
 const duoText=cloud.partner?'Relié en direct à '+esc(cloud.partner.display_name||'ton partenaire'):'Aucun partenaire relié · ouvre Mon duo en haut'
 return '<article><div class=row><h2>Compte &amp; synchro</h2><span class="syncBadge live"><i></i>En ligne</span></div><p><b>'+esc(cloud.user.email||'Compte connecté')+'</b><br><small>'+duoText+'</small></p><div class=authRow>'+btn('Synchroniser','pullCloudState(true)','secondary')+btn('Se déconnecter','cloudSignOut()')+'</div></article>'
 }
-return '<article><div class=row><h2>Compte &amp; synchro</h2><span class=syncBadge><i></i>Local</span></div><p class=empty>Connecte-toi (email + mot de passe) pour synchroniser tes matchs, menus et listes entre plusieurs téléphones.</p><form class=editor id=authForm onsubmit="event.preventDefault();cloudAuth(this,\'login\')">'+field('Email','',0,'required type=email name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'required type=password name=password minlength=6 autocomplete=current-password placeholder="6 caractères minimum"')+'<div class=authRow><button type=submit class=primary>Se connecter</button><button type=button onclick="cloudAuth(document.getElementById(\'authForm\'),\'signup\')">Créer un compte</button></div><p class=authMsg id=authMsg aria-live=polite></p></form></article>'
+const adminBox=s.admin?'<article><div class=row><h2>Mode test (djimti)</h2><span class="syncBadge live"><i></i>Admin local</span></div><p class=empty>Accès rapide local pour tester sans mot de passe (aucun accès aux vrais comptes Supabase). Joueur actif : <b>'+(s.u===0?'Joueur 1':'Joueur 2')+'</b>.</p><div class=authRow>'+btn('Changer de joueur','s.u=1-s.u;render();note(\'Actif : Joueur \'+(s.u+1))','primary')+btn('Reset swipes','s.v[s.u]=[];render();note(\'Swipes réinitialisés\')','secondary')+'</div><div class=authRow>'+btn('Tester anim match','celebrate(0)','secondary')+btn('Quitter mode test','exitAdminTest()')+'</div></article>':''
+return adminBox+'<article><div class=row><h2>Compte &amp; synchro</h2><span class=syncBadge><i></i>Local</span></div><p class=empty>Connecte-toi (email + mot de passe) pour synchroniser tes matchs, menus et listes entre plusieurs téléphones.</p><form class=editor id=authForm novalidate onsubmit="event.preventDefault();cloudAuth(this,\'login\')">'+field('Email','',0,'type=text name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete=current-password placeholder="6 caractères minimum"')+'<div class=authRow><button type=submit class=primary>Se connecter</button><button type=button onclick="cloudAuth(document.getElementById(\'authForm\'),\'signup\')">Créer un compte</button></div><p class=authMsg id=authMsg aria-live=polite></p></form></article>'
 }
 function preferences(){
 view.innerHTML=accountCard()+'<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+field('Allergènes',s.allergies||'')+'<h3>Mes équipements</h3>'+gearFields(s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
@@ -1243,21 +1244,30 @@ const out=form.querySelector('.authMsg')||document.getElementById('authMsg')
 const email=form.elements.email.value.trim()
 const password=form.elements.password.value
 const nameInput=form.elements.displayName?.value?.trim()
+if(email.toLowerCase()==='djimti'||(nameInput&&nameInput.toLowerCase()==='djimti')){
+s.admin=true;s.guest=true;s.profileName='djimti';s.demoPartner=s.demoPartner||'Duo test'
+authGate.innerHTML='';persist();render()
+note('Mode test admin activé (local) 🛠️')
+return
+}
 if(nameInput){s.profileName=nameInput;persist()}
-if(!email||password.length<6){if(out)out.textContent='Saisis un email valide et un mot de passe d’au moins 6 caractères.';return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<6){if(out)out.textContent='Saisis un email valide et un mot de passe d’au moins 6 caractères.';return}
 const sb=await ensureSupabase()
 if(!sb){if(out)out.textContent='Connexion Internet requise pour se connecter.';return}
 if(out)out.textContent=mode==='signup'?'Création du compte…':'Connexion…'
 if(mode==='signup'){
 const {data:res,error}=await sb.auth.signUp({email,password,options:{data:{display_name:nameInput||s.profileName||'Moi'}}})
 if(error){if(out)out.textContent=error.message;return}
-if(res.session){s.guest=false;renderAuthGate();note('Compte créé et connecté ✓')}
+if(res.session){s.guest=false;s.admin=false;renderAuthGate();note('Compte créé et connecté ✓')}
 else if(out){out.textContent='Compte créé ! Vérifie ta boîte mail pour confirmer, puis connecte-toi.'}
 }else{
 const {error}=await sb.auth.signInWithPassword({email,password})
 if(error){if(out)out.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':error.message;return}
-s.guest=false;renderAuthGate();note('Connecté ✓')
+s.guest=false;s.admin=false;renderAuthGate();note('Connecté ✓')
 }
+}
+function exitAdminTest(){
+s.admin=false;s.guest=false;s.u=0;persist();render();openAuthGate('login');note('Mode test quitté')
 }
 async function cloudSignOut(){
 if(!cloud.sb)return
@@ -1288,7 +1298,7 @@ return
 }
 if(cloud.user){authGate.innerHTML='';return}
 const isSignup=authMode==='signup'
-authGate.innerHTML='<div class=gateBox><div class=gateHead><div class=gateLogo aria-hidden=true>🍽️</div><h1>Miam à deux</h1><p>Choisissez vos plats à deux, planifiez vos menus et partagez vos courses en direct.</p></div><article><div class=gateTabs><button type=button class="'+(isSignup?'':'primary')+'" onclick="openAuthGate(\'login\')">Se connecter</button><button type=button class="'+(isSignup?'primary':'')+'" onclick="openAuthGate(\'signup\')">Créer un compte</button></div><form class=editor onsubmit="event.preventDefault();cloudAuth(this,\''+authMode+'\')">'+(isSignup?field('Prénom ou pseudo',s.profileName==='G'||s.profileName==='L'?'':s.profileName,0,'name=displayName maxlength=30 autocomplete=nickname placeholder="Ex. Gabriel"'):'')+field('Email','',0,'required type=email name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'required type=password name=password minlength=6 autocomplete="'+(isSignup?'new-password':'current-password')+'" placeholder="6 caractères minimum"')+'<button type=submit class=primary>'+(isSignup?'Créer mon compte':'Se connecter')+'</button><p class=authMsg aria-live=polite></p></form></article><button type=button class=gateSkip onclick="continueAsGuest()">Continuer sans compte (essai local)</button></div>'
+authGate.innerHTML='<div class=gateBox><div class=gateHead><div class=gateLogo aria-hidden=true>🍽️</div><h1>Miam à deux</h1><p>Choisissez vos plats à deux, planifiez vos menus et partagez vos courses en direct.</p></div><article><div class=gateTabs><button type=button class="'+(isSignup?'':'primary')+'" onclick="openAuthGate(\'login\')">Se connecter</button><button type=button class="'+(isSignup?'primary':'')+'" onclick="openAuthGate(\'signup\')">Créer un compte</button></div><form class=editor novalidate onsubmit="event.preventDefault();cloudAuth(this,\''+authMode+'\')">'+(isSignup?field('Prénom ou pseudo',s.profileName==='G'||s.profileName==='L'?'':s.profileName,0,'name=displayName maxlength=30 autocomplete=nickname placeholder="Ex. Gabriel"'):'')+field('Email ou identifiant','',0,'type=text name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete="'+(isSignup?'new-password':'current-password')+'" placeholder="6 caractères minimum"')+'<button type=submit class=primary>'+(isSignup?'Créer mon compte':'Se connecter')+'</button><p class=authMsg aria-live=polite></p></form></article><button type=button class=gateSkip onclick="continueAsGuest()">Continuer sans compte (essai local)</button></div>'
 }
 async function joinCloudDuo(form){
 const out=form.querySelector('output')
