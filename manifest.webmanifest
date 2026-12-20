@@ -1,0 +1,15 @@
+{
+  "name": "Miam à deux",
+  "short_name": "Miam à deux",
+  "description": "Choisir ses plats à deux, planifier ses repas et préparer ses courses.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#fcfaf4",
+  "theme_color": "#1d5a41",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
