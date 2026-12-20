@@ -1,7 +1,8 @@
 // Données et état sauvegardé : catalogue, objet `s` (localStorage) et ses migrations.
 const data=[]
 let catalogLoading=location.protocol.startsWith('http')
-let s=JSON.parse(localStorage.miamEssai||localStorage.miamPop||'null')||{u:0,v:[[],[]],lists:[['Lidl',[]],['E.Leclerc',[]],['Maison',[]]],l:0,plan:{},extra:[],catalogVer:2}
+let lastSaved=localStorage.miamEssai
+let s=JSON.parse(lastSaved||localStorage.miamPop||'null')||{u:0,v:[[],[]],lists:[['Lidl',[]],['E.Leclerc',[]],['Maison',[]]],l:0,plan:{},extra:[],catalogVer:2}
 if(s.catalogVer!==2){
 s.recipes=(s.recipes||[]).filter(d=>d?.[8]?.own)
 s.v=[[],[]];s.plan={};s.eaten={};s.weeks=null;s.cooked={}

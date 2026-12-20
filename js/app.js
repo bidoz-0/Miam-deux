@@ -1,9 +1,12 @@
 // Coquille de l’appli : rendu des pages, écran de démarrage, clavier mobile, mise à jour auto, barre du bas.
+function renderProfiles(){
+let count=matches().length
+profiles.innerHTML='<button class=heart aria-label="Nos matchs ('+count+')" onclick="showMatches()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21 3.6 12.6C-2 6.6 6 0 12 6.5 18 0 26 6.6 20.4 12.6Z"/></svg>'+(count?'<small>'+count+'</small>':'')+'</button><button class=duo aria-label="Mon duo" onclick="duoSettings()"><span>'+avatar()+'</span><span>'+partnerAvatar()+'</span>'+(cloud.user&&cloud.duo?'<i class=liveDot aria-hidden=true></i>':'')+'</button>'
+}
 function render(){
 persist();applyTheme()
 pageTitle.textContent=({0:'Découvrir',2:'Nos menus',3:'Courses',4:'Mes recettes',5:'Paramètres'})[page]||'Miam à deux'
-let count=matches().length
-profiles.innerHTML='<button class=heart aria-label="Nos matchs ('+count+')" onclick="showMatches()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21 3.6 12.6C-2 6.6 6 0 12 6.5 18 0 26 6.6 20.4 12.6Z"/></svg>'+(count?'<small>'+count+'</small>':'')+'</button><button class=duo aria-label="Mon duo" onclick="duoSettings()"><span>'+avatar()+'</span><span>'+partnerAvatar()+'</span>'+(cloud.user&&cloud.duo?'<i class=liveDot aria-hidden=true></i>':'')+'</button>'
+renderProfiles()
 const tabs=[
 [2,'Menus','M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5ZM3 10H21M8 3V7M16 3V7M8 15H9M14 15H15'],
 [3,'Courses','M2 3H5L8 16H19L22 7H6M9 20h.5M18 20h.5'],
