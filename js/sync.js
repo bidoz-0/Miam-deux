@@ -92,7 +92,7 @@ credit:im?.attribution_text||'',steps:stepsText,stepList,catalog:true,recipeId:r
 nextCatalog.push([r.title,r.emoji||emojiForRecipe(r),null,(r.prep_time_min||0)+(r.cook_time_min||0),names.join(','),im?.image_url_thumb||im?.image_url_full||'',stepsText,names,m])
 }
 const ownOnly=data.filter(d=>d?.[8]?.own)
-data.splice(0,data.length,...nextCatalog,...ownOnly)
+replaceDishes([...nextCatalog,...ownOnly])
 catalogLoading=false
 cloud.applying=false
 render()
