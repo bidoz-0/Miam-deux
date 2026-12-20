@@ -1,0 +1,11 @@
+{
+  "name": "miam-deux",
+  "private": true,
+  "description": "Miam à deux : choisir ses plats à deux, planifier ses repas, faire ses courses.",
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -1,5 +1,6 @@
-// Test de fumée : ouvre index.html, parcourt les onglets et échoue sur toute erreur JS.
-// Lancer : node tests/smoke.mjs   (nécessite Playwright : npm i -g playwright && npx playwright install chromium)
+// Test de fumée : ouvre index.html, vérifie que tous les fichiers CSS/JS se chargent,
+// parcourt les onglets et échoue sur toute erreur JS.
+// Lancer : npm install, npx playwright install chromium (une seule fois), puis npm test
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
@@ -11,6 +12,7 @@ const errors = []
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
 page.on('pageerror', e => errors.push('pageerror: ' + e.message))
+page.on('requestfailed', r => { if (r.url().startsWith('file:')) errors.push('fichier introuvable : ' + r.url()) })
 page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push('console: ' + m.text()) })
 
 await page.goto(pathToFileURL(resolve('index.html')).href)
