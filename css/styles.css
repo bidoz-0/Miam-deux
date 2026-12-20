@@ -480,6 +480,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .clDay ul{margin:0;padding-left:18px;display:grid;gap:6px}
 .clDay li{font-size:14.5px;line-height:1.4;color:var(--ink)}
 .clDay li small{color:var(--hint);font-weight:700;margin-left:4px;font-size:12px}
+/* En-tête de la liste de suggestions des courses avec bouton Fermer */
+.sugList li.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sugList li.head button,.dark .sugList li.head button,.tinted .sugList li.head button{background:transparent;color:var(--accent);font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;padding:4px 8px;min-height:28px;border-radius:8px;box-shadow:none}
 /* Swipe fluide : calque GPU, carte suivante qui grossit progressivement sans à-coup */
 .deck.moving #card,.deck.settling #card,.deck.leaving #card{will-change:transform}
 .deck.settling .behind{visibility:visible}
