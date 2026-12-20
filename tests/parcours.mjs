@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict'
+
+// Utiliser uniquement des données fictives en local, sans compte ni accès à Supabase.
+export async function parcours(page) {
+  const button = name => page.getByRole('button', { name, exact: true })
+  await page.evaluate(() => {
+    data.push(['Soupe', '🥣', null, 20, 'Carottes', '', '', ['Carottes'],
+      { catalog: true, recipeId: 42, people: 2, parts: [['Carottes', 300, 'g']] }])
+    s.v[1] = [[0, true]]
+    render()
+  })
+  await button('Aimer').click()
+  await button('Nos matchs (1)').waitFor()
+  await button('Menus').click()
+  await button('Lundi midi · Choisir un plat').click()
+  await page.locator('#choices button').filter({ hasText: 'Soupe' }).click()
+  await button('Courses de la semaine').click()
+  await button('Ajouter la sélection').click()
+  assert.match(await page.getByLabel('Contenu').inputValue(), /Carottes/)
+  await page.getByLabel('Cocher').click()
+  await button('Terminer les courses (1)').click()
+  await page.reload()
+  assert.deepEqual(await page.evaluate(() => [matches(), s.plan[0], list().length, stripAmount(s.pantry[0])]),
+    [[0], 0, 0, 'Carottes'])
+  console.log('OK : match, menu, courses et placard après rechargement')
+
+  // Reproduire les réponses Supabase, y compris les erreurs renvoyées sans exception.
+  await page.evaluate(() => {
+    window.tables = { recipes: [{ id: 8, title: 'Riz' }, { id: 42, title: 'Velouté' }] }
+    cloud.sb = {
+      from(table) {
+        const query = {
+          select: () => query, eq: () => query, order: () => query, or: () => query,
+          maybeSingle: () => query,
+          then(resolve) {
+            resolve(table === window.failedTable ? { data: null, error: new Error(table) }
+              : { data: table in tables ? tables[table] : [] })
+          }
+        }
+        return query
+      }
+    }
+    data.push(['Tarte', '🥧', null, 30, '', '', '', [], { own: true }],
+      ['Ancien plat', '🍲', null, 15, '', '', '', [], { recipeId: 99 }])
+    // Ancienne recette sans identifiant avec une casse différente.
+    data.push(['RIZ', '🍚', null, 10, 'Riz'])
+    s.v[0].push([1, true, true], [2, false], [3, false])
+    s.eaten[0] = 0
+    s.weeks['2020-01-06'] = { plan: { 1: 1, 2: 2 }, eaten: { 1: 1 } }
+    s.cooked = { 0: 2, 1: 3, 2: 1 }
+    persist()
+  })
+  await page.evaluate(() => {
+    window.failedTable = 'recipe_ingredients'
+    return loadCatalogFromSupabase()
+  })
+  assert.equal(await page.evaluate(() => data[0][0]), 'Soupe')
+  await page.evaluate(() => {
+    window.failedTable = null
+    return loadCatalogFromSupabase()
+  })
+  const snapshot = () => page.evaluate(() => ({
+    votes: s.v, plan: s.plan, eaten: s.eaten, past: s.weeks['2020-01-06'], cooked: s.cooked
+  }))
+  assert.deepEqual(await snapshot(), {
+    votes: [[[1, true], [2, true, true], [0, false]], [[1, true]]], plan: { 0: 1 }, eaten: { 0: 1 },
+    past: { plan: { 1: 2 }, eaten: { 1: 2 } }, cooked: { 1: 2, 2: 3 }
+  })
+  await page.evaluate(() => {
+    go(4)
+    deleteDish(2)
+  })
+  assert.deepEqual(await snapshot(), {
+    votes: [[[1, true], [0, false]], [[1, true]]], plan: { 0: 1 }, eaten: { 0: 1 },
+    past: { plan: {}, eaten: {} }, cooked: { 1: 2 }
+  })
+  await page.evaluate(() => restoreBin(0))
+  assert.deepEqual(await page.evaluate(() => s.v[0].at(-1)), [2, true, true])
+  console.log('OK : changement du catalogue, historique, suppression et restauration')
+
+  await page.evaluate(() => {
+    tables.profiles = { id: 'moi' }
+    tables.duos = null
+    tables.meal_plans = [{ week_start: stampDate(anchor), slot: 1, dish_key: 'riz' }]
+    tables.swipes = [{ user_id: 'moi', dish_key: 'riz', liked: true }]
+    cloud.user = { id: 'moi' }
+    window.failedTable = 'shopping_items'
+  })
+  const before = await snapshot()
+  await page.evaluate(() => pullCloudState(true, true))
+  assert.deepEqual(await snapshot(), before)
+  assert.equal(await page.evaluate(() => cloud.loaded), false)
+  await page.evaluate(() => {
+    window.failedTable = null
+    return pullCloudState(true)
+  })
+  assert.deepEqual((await snapshot()).plan, { 1: 0 })
+  assert.equal(await page.evaluate(() => cloud.dirty), false)
+  assert.deepEqual(await page.evaluate(() => {
+    let writes = 0
+    const original = Storage.prototype.setItem
+    Storage.prototype.setItem = function (...args) {
+      writes++
+      return original.apply(this, args)
+    }
+    go(3)
+    go(2)
+    Storage.prototype.setItem = original
+    return [writes, cloud.dirty]
+  }), [0, false])
+  assert.equal(await page.evaluate(async () => {
+    const pending = pullCloudState(true)
+    setMeal(2, 1)
+    clearTimeout(cloud.pushTimer)
+    await pending
+    return cloud.dirty
+  }), true)
+  assert.deepEqual((await snapshot()).plan, { 1: 0, 2: 1 })
+  await page.reload()
+  assert.deepEqual((await snapshot()).plan, { 1: 0, 2: 1 })
+  console.log('OK : lecture partielle refusée, reprise et synchronisation des modifications')
+}

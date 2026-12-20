@@ -4,6 +4,7 @@
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
+import { parcours } from './parcours.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
@@ -27,6 +28,7 @@ for (let i = 0; i < tabs; i++) {
 await page.reload()
 await page.waitForSelector('nav button')
 
+await parcours(page)
 await browser.close()
 if (errors.length) { console.error('ÉCHEC\n' + errors.join('\n')); process.exit(1) }
 console.log(`OK : ${tabs} onglets parcourus, aucune erreur JS`)
