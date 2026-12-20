@@ -6,6 +6,8 @@ Fichier lu par Claude Code (via `CLAUDE.md`), ChatGPT/Codex et Antigravity (via 
 
 Prototype mobile en français : swipe de plats en couple, planning hebdo, carnet de recettes, liste de courses. Tout tient dans `index.html` (HTML + CSS + JS, sans build ni dépendance). Ouvrir le fichier dans un navigateur suffit.
 
+En ligne : https://bidoz-0.github.io/Miam-deux/ (GitHub Pages, publié depuis `main` environ une minute après chaque fusion ; l'appli se recharge seule quand une nouvelle version sort).
+
 ## Vérifier un changement
 
 ```bash
@@ -32,9 +34,12 @@ Ouvre la page dans Chromium, clique chaque onglet, recharge, et échoue sur tout
 
 Deux personnes codent (les deux propriétaires du dépôt), chacune avec des agents (Claude, ChatGPT, Antigravity), et presque tout est dans un seul fichier : les conflits arrivent vite.
 
-- On travaille directement sur `main`, sans branche ni pull request. Chaque push sur `main` met le site GitHub Pages à jour.
-- Juste avant de commencer, et encore juste avant de pousser : `git pull`, car l'autre personne ou un autre agent a pu pousser entre-temps. Si le push est refusé, refais `git pull`, résous les conflits éventuels sans écraser le travail de l'autre, relance le test, puis repousse. Jamais de `git push --force` sur `main`.
-- Une tâche = un changement ciblé. Ne reformate pas, ne renomme pas et ne réordonne pas du code hors de ta tâche.
-- Lance `node tests/smoke.mjs` avant de pousser : ce qui arrive sur `main` est en ligne.
+- Ne pousse jamais directement sur `main`. Chaque push sur `main` met le site GitHub Pages en ligne : on n'y arrive que par pull request.
+- Avant de commencer : `git checkout main && git pull`, puis une branche par tâche, préfixée par l'agent (`claude/…`, `chatgpt/…`, `antigravity/…`).
+- Une tâche = une branche = une pull request. Ne reformate pas, ne renomme pas et ne réordonne pas du code hors de ta tâche : ça crée des conflits avec l'autre personne.
+- Lance `node tests/smoke.mjs` avant de pousser ta branche, et indique le résultat dans la description de la pull request.
+- Si `main` a bougé et que la pull request est en conflit : fusionne `main` dans ta branche (`git merge origin/main`), résous sans écraser le travail de l'autre, relance le test. Jamais de `git push --force`.
+- Ne fusionne pas la pull request toi-même : un des deux propriétaires la relit et la fusionne.
+- Pour voir une branche avant fusion : `https://htmlpreview.github.io/?https://github.com/bidoz-0/Miam-deux/blob/<branche>/index.html`.
 - Commits petits, message en français à l'impératif (« Ajouter le filtre végétarien »).
 - Note les décisions produit importantes dans la section « État du projet » du `README.md`, pour que les autres agents les voient.

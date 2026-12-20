@@ -4,6 +4,12 @@
 
 ## Lancer le prototype
 
+**En ligne :** https://bidoz-0.github.io/Miam-deux/ — mis à jour automatiquement à chaque fusion dans `main`. Sur téléphone, « Ajouter à l’écran d’accueil ».
+
+**Voir une branche avant fusion :** `https://htmlpreview.github.io/?https://github.com/bidoz-0/Miam-deux/blob/<branche>/index.html`
+
+**En local :**
+
 Télécharger le dépôt, décompresser l’archive et ouvrir `index.html` dans un navigateur récent. Aucun paquet à installer. Le HTML, le CSS et le JavaScript sont réunis dans ce fichier. Certaines photos nécessitent une connexion Internet.
 
 ## Vérifier
