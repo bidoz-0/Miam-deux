@@ -30,16 +30,6 @@ return
 }
 pop('<h1>Mon duo</h1><article><h2>Synchroniser à deux</h2><p class=empty>Crée un compte gratuit ou connecte-toi pour obtenir un vrai code ami et synchroniser vos deux téléphones en direct.</p>'+btn('Connexion / Inscription','modal.close();openAuthGate(\'login\')','primary')+'</article><article class=invite><small>Mode essai local · Code démo</small><div class=row><strong>'+pretty+'</strong><button onclick="copyCode(this)">Copier</button></div><form onsubmit="event.preventDefault();previewInvite(this)"><label for=friend>Tester un duo simulé</label><div class=row><input required id=friend maxlength=10 autocomplete=off placeholder="ABCD-2345"><button>Simuler</button></div><output aria-live=polite>Démo locale · Non synchronisé entre téléphones.</output></form></article>')
 }
-function openProfilePrefs(){
-const row=(kind,list,on)=>Object.entries(list).sort((a,b)=>a[0].localeCompare(b[0],'fr')).map(([name,em])=>'<label class=fopt><input type=checkbox '+(on.includes(name)?'checked ':'')+'data-n="'+esc(name)+'" onchange="togglePref(\''+kind+'\',this.dataset.n,this.checked)"><span><i class=ico>'+em+'</i> '+esc(name)+'</span></label>').join('')
-pop('<h1>🧑‍🍳 Mon profil</h1><p class=hint>Coche tes allergènes et ton équipement. Les plats qui ne te conviennent pas ne sont pas supprimés : ils passent simplement en fin de pile.</p><h3>Mes allergènes</h3><div class=fopts>'+row('allergy',PICK.allergy.items,myAllergens())+'</div><h3>Mon équipement</h3><div class=fopts>'+row('gear',PICK.gear.items,Array.isArray(s.gear)?s.gear:[])+'</div>'+btn('Terminé','modal.close()','primary'))
-}
-function togglePref(kind,name,on){
-const set=new Set(kind==='allergy'?myAllergens():(Array.isArray(s.gear)?s.gear:[]));on?set.add(name):set.delete(name)
-const list=[...set].sort((a,b)=>a.localeCompare(b,'fr'))
-if(kind==='allergy')s.allergies=list.join(', ');else s.gear=list
-persist();render()
-}
 const gear=['Four','Plaques','Airfryer','Cuiseur à riz','Micro-ondes','Mixeur','Robot','Cocotte']
 function gearFields(active){return '<div class=gear>'+gear.map(t=>'<label><input type=checkbox name=gear value="'+t+'" '+(active?.includes(t)?'checked':'')+'> '+t+'</label>').join('')+'</div>'}
 async function shareDuo(el){

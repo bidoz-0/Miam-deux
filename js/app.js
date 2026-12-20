@@ -16,7 +16,7 @@ Array.from(bar.children).forEach((el,k)=>el.setAttribute('aria-current',tabs[k][
 if(page===5)return preferences();if(page===4)return cookbook()
 if(!page){
 const queue=deckIndices(),i=queue[0],d=i==null?null:data[i],nextIdx=queue[1],next=nextIdx==null?null:data[nextIdx],boost=partnerSupers()
-const catBar='<div class=catBar>'+Object.entries(FILTER_KINDS).map(([k,f])=>{const n=s.filters[k]?.length||0;return btn(f.emoji+' '+f.label+(n?' · '+n:''),'openFilter(\''+k+'\')',n?'primary':'')}).join('')+btn('🧑‍🍳 Mon profil'+(myAllergens().length+(s.gear?.length||0)?' · '+(myAllergens().length+(s.gear?.length||0)):''),'openProfilePrefs()',myAllergens().length+(s.gear?.length||0)?'primary':'')+(filtersCount()?btn('✕ Effacer','clearFilters()','secondary'):'')+'</div>'
+const catBar='<div class=catBar>'+Object.entries(FILTER_KINDS).map(([k,f])=>{const n=s.filters[k]?.length||0;return btn(f.emoji+' '+f.label+(n?' · '+n:''),'openFilter(\''+k+'\')',n?'primary':'')}).join('')+(filtersCount()?btn('✕ Effacer','clearFilters()','secondary'):'')+'</div>'
 const face=(dish,idx)=>{
 const hi=idx!=null&&boost.has(idx),m=dish[8]
 const metaBits=[m?.country,m?.pricePer?Number(m.pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'',m?.tier,dish[3]?dish[3]+'\u00a0min':''].filter(Boolean).join(' · ')
