@@ -415,7 +415,7 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 .tipBox{background:var(--wash);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.4;margin:10px 0}
 .tipBox b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
 .bookTabs{display:flex;gap:8px;margin:8px 0 4px}
-.bookTabs button{flex:1;font-size:13px;padding:9px 10px;border-radius:999px}
+.bookTabs{align-items:center}.bookTabs button{flex:1;font-size:12.5px;padding:6px 10px;min-height:34px;border-radius:999px}.bookTabs .binBtn{flex:0 0 34px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;position:relative}.binBtn svg{width:17px;height:17px;margin:0}.binBtn small{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#b3261e;color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center}
 .pick input,.editor input,.editor textarea{scroll-margin-top:calc(var(--top,60px) + var(--safe-top,0px) + 70px)}
 .recStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:12px 0}
 .recStat{background:var(--wash);border-radius:14px;padding:10px 8px;text-align:center}
@@ -455,6 +455,7 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 @keyframes sUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.sLogo,.sName{animation:none}#splash{transition-duration:.01s}}
 .bookRow{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid #8e8e8f45}.bookRow .book{border-bottom:0;flex:1;min-width:0}.trash{flex:none;width:48px;align-self:center;height:44px;padding:0;border-radius:14px;background:transparent;font-size:19px}.danger{background:#b3261e;color:#fff}
+.binHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 2px}.binHead small{color:var(--hint);font-weight:600}.binHead button{font-size:13px;padding:7px 12px;min-height:34px;border-radius:999px}.restore{flex:none;font-size:13px;padding:8px 12px;border-radius:999px;align-self:center}.bookRow .book{cursor:default}
 </style>
 <div id=splash aria-hidden=true><div class=sLogo>🍽️</div><div class=sName>Miam à deux</div></div><main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
@@ -484,6 +485,7 @@ s.cat??='all'
 s.cats??={}
 s.filters??={}
 s.deleted??=[]
+s.bin??=[]
 if(s.cat&&s.cat!=='all'&&!s.filters.envie)s.filters.envie=[s.cat]
 s.cat='all'
 const CATS=[
@@ -1182,9 +1184,10 @@ const marmitonUrl='https://www.marmiton.org/recettes/recherche.aspx?aqt='+encode
 pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div>'+statsHtml+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+toolsHtml+tipHtml+'<details><summary>Allergènes possibles</summary><p>'+esc(allergyTxt)+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><h3>Préparation</h3>'+stepsHtml+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<a class=extLink target=_blank rel="noopener noreferrer" href="'+marmitonUrl+'">🔎 Voir des variantes sur Marmiton ↗</a><div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
 serving(i,m.people===1?2:m.people)
 }
-let bookAll=false
+let bookAll=false,bookBin=false
 function cookbook(){
-view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;cookbook()',bookAll?'':'primary')+btn('Catalogue ('+data.length+')','bookAll=true;cookbook()',bookAll?'primary':'')+'</div><div id=results></div>'
+const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
+view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;bookBin=false;cookbook()',!bookAll&&!bookBin?'primary':'')+btn('Catalogue ('+data.length+')','bookAll=true;bookBin=false;cookbook()',bookAll&&!bookBin?'primary':'')+'<button class="binBtn'+(bookBin?' primary':'')+'" aria-label="Corbeille ('+s.bin.length+')" title="Corbeille" onclick="bookBin=true;cookbook()">'+TRASH+(s.bin.length?'<small>'+s.bin.length+'</small>':'')+'</button></div><div id=results></div>'
 filterBook('')
 }
 function norm(t){return key(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('œ','oe').replaceAll('æ','ae')}
@@ -1197,6 +1200,7 @@ for(let c of a){let next=[row[0]+1];for(let j=1;j<=w.length;j++)next.push(Math.m
 return row[w.length]<=1}))
 }
 function filterBook(q){
+if(bookBin)return binList(q)
 const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||!!d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
 const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q))
 document.getElementById('results').innerHTML=hits.map(([d,i])=>(!bookAll?'<div class=bookRow>':'')+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(!bookAll?'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">🗑</button></div>':'')).join('')||(mine.length
@@ -1220,21 +1224,52 @@ function custom(i=-1){
 let d=data[i]||['','',null,20,''],m=meta(i)
 pop('<h2>'+(i<0?'Nouvelle recette':'Modifier la recette')+'</h2><form class=editor onsubmit="event.preventDefault();saveDish(this,'+i+')">'+field('Nom du plat',d[0],0,'required name=dishName')+stepper('persons','Personnes',m.people,1,99)+'<h3>Ingrédients</h3><div id=parts>'+m.parts.map(partRow).join('')+'</div><div><button type=button onclick="document.getElementById(&quot;parts&quot;).insertAdjacentHTML(&quot;beforeend&quot;,partRow())">＋ Nouvel ingrédient</button></div><h3>Minuterie</h3>'+clock('prep','Préparation',d[3]-m.cook)+clock('cook','Cuisson',m.cook)+field('Prix total facultatif (€)',m.price||'',0,'name=price type=number step=0.01 min=0')+'<h3>Équipements</h3>'+gearFields(m.tools)+field('Allergènes à signaler',m.allergy||'',0,'name=allergy')+field('Étapes',d[6]||m.steps||'',5,'name=steps')+btn('Enregistrer','','primary')+'</form>')
 }
+function binList(q){
+const rows=s.bin.map((e,n)=>[e,n]).reverse().filter(([e])=>!q.trim()||searchHit(e.t==='own'?e.d[0]:e.name,q))
+const label=e=>e.t==='own'?'Recette supprimée':'Retirée des favoris'
+document.getElementById('results').innerHTML=(s.bin.length?'<div class=binHead><small>'+s.bin.length+' élément'+(s.bin.length>1?'s':'')+'</small>'+btn('Vider la corbeille','askEmptyBin()','danger')+'</div>':'')+(rows.map(([e,n])=>{const name=e.t==='own'?e.d[0]:e.name,em=e.t==='own'?e.d[1]:e.emoji;return '<div class=bookRow><div class=book><span>'+em+'</span><span>'+esc(name)+'<small>'+label(e)+' · '+binAge(e.at)+'</small></span></div><button class=restore aria-label="Récupérer '+esc(name)+'" onclick="restoreBin('+n+')">↩ Récupérer</button></div>'}).join('')||'<div class=emptyState><b>'+(q.trim()?'Rien dans la corbeille pour «\u00a0'+esc(q.trim())+'\u00a0»':'La corbeille est vide')+'</b><p class=empty>Les recettes supprimées et les plats retirés des favoris arrivent ici : tu peux les récupérer tant que tu ne vides pas la corbeille.</p></div>')
+}
+function binAge(at){
+const m=Math.floor((Date.now()-at)/60000)
+return m<1?'à l’instant':m<60?'il y a '+m+'\u00a0min':m<1440?'il y a '+Math.floor(m/60)+'\u00a0h':'il y a '+Math.floor(m/1440)+'\u00a0j'
+}
+function restoreBin(n){
+const e=s.bin[n];if(!e)return
+if(e.t==='own'){
+if(dishIdxByKey(e.k)>=0){note('Une recette du même nom existe déjà');return}
+const idx=data.length;data.push(e.d)
+;(e.v||[]).forEach((v,p)=>{if(v&&s.v[p])s.v[p].push([idx,...v])})
+s.deleted=(s.deleted||[]).filter(x=>x!==e.k)
+note('Recette récupérée')
+}else{
+const idx=dishIdxByKey(e.k)
+if(idx<0){note('Cette recette n’est plus au catalogue')}
+else{if(!s.v[s.u].some(a=>a[0]===idx))s.v[s.u].push([idx,...e.v]);note('Remise dans tes favoris')}
+}
+s.bin.splice(n,1);persist();render()
+}
+function askEmptyBin(){
+pop('<h2>Vider la corbeille ?</h2><p class=empty>Les '+s.bin.length+' éléments seront supprimés pour de bon, tu ne pourras plus les récupérer.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Vider','emptyBin()','danger')+'</div>')
+}
+function emptyBin(){s.bin=[];persist();modal.close();render();note('Corbeille vidée')}
 function askDelete(i){
 let d=data[i];if(!d||!d[8]?.own)return
-pop('<h2>Supprimer cette recette ?</h2><p><b>'+esc(d[1]+' '+d[0])+'</b></p><p class=empty>Elle disparaît de ton carnet, de tes menus et de tes matchs. Cette action est définitive.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Supprimer','deleteDish('+i+')','danger')+'</div>')
+pop('<h2>Supprimer cette recette ?</h2><p><b>'+esc(d[1]+' '+d[0])+'</b></p><p class=empty>Elle disparaît de ton carnet, de tes menus et de tes matchs. Tu pourras la récupérer dans la corbeille.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Supprimer','deleteDish('+i+')','danger')+'</div>')
 }
 function askUnfav(i){
 let d=data[i];if(!d)return
-pop('<h2>Retirer des favoris ?</h2><p><b>'+esc(d[1]+' '+d[0])+'</b></p><p class=empty>Elle reste dans le catalogue et pourra t’être reproposée plus tard dans Découvrir.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Retirer','unfav('+i+')','danger')+'</div>')
+pop('<h2>Retirer des favoris ?</h2><p><b>'+esc(d[1]+' '+d[0])+'</b></p><p class=empty>Elle reste dans le catalogue et pourra t’être reproposée plus tard dans Découvrir. Tu peux aussi la récupérer dans la corbeille.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Retirer','unfav('+i+')','danger')+'</div>')
 }
 function unfav(i){
+const d=data[i],old=(s.v[s.u]||[]).find(a=>a[0]===i)
+if(d&&old)s.bin.push({t:'fav',k:key(d[0]),name:d[0],emoji:d[1],v:old.slice(1),at:Date.now()})
 s.v[s.u]=(s.v[s.u]||[]).filter(a=>a[0]!==i)
-persist();modal.close();render();note('Retirée des favoris')
+persist();modal.close();render();note('Retirée des favoris · corbeille')
 }
 function deleteDish(i){
 let d=data[i];if(!d||!d[8]?.own)return
 const k=key(d[0]);(s.deleted??=[]).includes(k)||s.deleted.push(k)
+s.bin.push({t:'own',k,d:JSON.parse(JSON.stringify(d)),v:(s.v||[]).map(v=>{const a=v.find(x=>x[0]===i);return a?a.slice(1):null}),at:Date.now()})
 const fix=j=>j===i?null:j>i?j-1:j
 data.splice(i,1)
 s.v=(s.v||[]).map(v=>v.filter(a=>fix(a[0])!==null).map(a=>[fix(a[0]),...a.slice(1)]))
