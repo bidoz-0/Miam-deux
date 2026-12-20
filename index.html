@@ -379,7 +379,7 @@ details[open]>summary::after{rotate:225deg;margin-bottom:-3px}
 .photoBtn{margin-left:auto;background:var(--wash);border-radius:999px;padding:10px 16px;font-weight:650;font-size:14px}
 .srOnly{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 label:has(.srOnly:focus-visible) .photoBtn{outline:2px solid var(--accent);outline-offset:2px}
-.allergy{display:grid;gap:6px;position:relative;font-weight:700}.allergy .tags{display:flex;flex-wrap:wrap;gap:6px}.allergy .tags:empty{display:none}.allergy .tag button{all:unset;cursor:pointer;margin-left:4px;font-size:16px;line-height:1;padding:0 2px}.allergy ul{position:absolute;top:100%;left:0;right:0;z-index:5;margin:4px 0 0;padding:4px;list-style:none;background:var(--panel);border:1px solid var(--edge);border-radius:14px;box-shadow:0 8px 24px #0002}.allergy li{padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600}.allergy li{color:var(--ink)}.allergy li.on,.allergy li:hover{background:var(--wash);color:var(--ink)}.allergy li.none{color:var(--hint);cursor:default}
+.pick{display:grid;gap:6px;position:relative;font-weight:700}.pick .tags{display:flex;flex-wrap:wrap;gap:6px}.pick .tags:empty{display:none}.pick .tag button{all:unset;cursor:pointer;margin-left:4px;font-size:16px;line-height:1;padding:0 2px}.pick ul{position:absolute;top:calc(100% - 6px);left:0;right:0;z-index:5;margin:4px 0 0;padding:4px;list-style:none;background:var(--panel);border:1px solid var(--edge);border-radius:14px;box-shadow:0 8px 24px #0002;max-height:220px;overflow:auto}.pick ul[hidden]{display:none}.pick li{padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink)}.pick li.on,.pick li:hover{background:var(--wash)}.pick li.none{color:var(--hint);cursor:default}
 </style>
 <main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div>
 <script>
@@ -524,40 +524,44 @@ function avatar(){return s.avatar?'<img class=photo src="'+esc(s.avatar)+'" alt=
 async function uploadPhoto(el){
 let f=el.files[0];if(!f)return
 try{let img=await createImageBitmap(f),c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=160;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);img.close();s.avatar=c.toDataURL('image/jpeg',.82);persist();document.querySelector('.duo span').innerHTML=avatar();document.getElementById('portrait').innerHTML=avatar()}catch{alert('Photo non enregistrée. Essaie une image JPEG.')}}
-const ALLERGENS=['Gluten','Blé','Seigle','Orge','Avoine','Crustacés','Œufs','Poisson','Arachides','Soja','Lait','Lactose','Fruits à coque','Amandes','Noisettes','Noix','Noix de cajou','Pistaches','Céleri','Moutarde','Sésame','Sulfites','Lupin','Mollusques','Maïs','Kiwi','Sarrasin']
-let draftAllergies=[]
+const PICK={
+allergy:{label:'Allergènes',hint:'Tes allergènes',items:{'Gluten':'🌾','Blé':'🌾','Seigle':'🌾','Orge':'🍺','Avoine':'🌾','Sarrasin':'🥞','Crustacés':'🦐','Mollusques':'🐚','Œufs':'🥚','Poisson':'🐟','Arachides':'🥜','Soja':'🫘','Lait':'🥛','Lactose':'🧀','Fruits à coque':'🌰','Amandes':'🌰','Noisettes':'🌰','Noix':'🌰','Noix de cajou':'🥜','Pistaches':'🌱','Céleri':'🥬','Moutarde':'🟡','Sésame':'🥯','Sulfites':'🍷','Lupin':'🌼','Maïs':'🌽','Kiwi':'🥝'},list:[]},
+gear:{label:'Mes équipements',hint:'Tes équipements',items:{'Four':'🔥','Plaques':'🍳','Airfryer':'🍟','Cuiseur à riz':'🍚','Micro-ondes':'⚡','Mixeur':'🥤','Robot':'🤖','Cocotte':'🥘'},list:[]}
+}
 const plain=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-function allergyField(){
-draftAllergies=(s.allergies||'').split(',').map(x=>ALLERGENS.find(a=>plain(a)==plain(x.trim()))).filter((x,i,a)=>x&&a.indexOf(x)==i)
-return '<div class=allergy><label for=allergyInput>Allergènes</label><div id=allergyTags class=tags></div><input id=allergyInput placeholder="Écris puis choisis dans la liste" autocomplete=off role=combobox aria-expanded=false aria-controls=allergyList oninput="allergySuggest()" onkeydown="allergyKey(event)" onblur="setTimeout(()=>allergySuggest(true),150)"><ul id=allergyList role=listbox hidden></ul></div>'+(setTimeout(allergyDraw),'')
+function pickField(k,saved){
+let c=PICK[k];c.list=(Array.isArray(saved)?saved:String(saved||'').split(',')).map(x=>Object.keys(c.items).find(a=>plain(a)==plain(String(x).trim()))).filter((x,i,a)=>x&&a.indexOf(x)==i)
+setTimeout(()=>pickDraw(k))
+return '<div class=pick><label for=in_'+k+'>'+c.label+'</label><input id=in_'+k+' placeholder="'+c.hint+'" autocomplete=off role=combobox aria-expanded=false aria-controls=ls_'+k+' oninput="pickSuggest(\''+k+'\')" onfocus="pickSuggest(\''+k+'\')" onkeydown="pickKey(event,\''+k+'\')" onblur="setTimeout(()=>pickSuggest(\''+k+'\',1),150)"><ul id=ls_'+k+' role=listbox hidden></ul><div id=tg_'+k+' class=tags></div></div>'
 }
-function allergyDraw(){
-let b=document.getElementById('allergyTags');if(b)b.innerHTML=draftAllergies.map((a,i)=>'<span class=tag>'+esc(a)+' <button type=button aria-label="Retirer '+esc(a)+'" onclick="allergyAdd('+i+',1)">×</button></span>').join('')
+function pickDraw(k){
+let b=document.getElementById('tg_'+k),c=PICK[k];if(b)b.innerHTML=c.list.map((a,i)=>'<span class=tag>'+c.items[a]+' '+esc(a)+' <button type=button aria-label="Retirer '+esc(a)+'" onclick="pickAdd(\''+k+'\','+i+',1)">×</button></span>').join('')
 }
-function allergyMatches(){
-let q=plain(document.getElementById('allergyInput').value.trim())
-return q?ALLERGENS.filter(a=>!draftAllergies.includes(a)&&plain(a).includes(q)).sort((a,b)=>plain(b).startsWith(q)-plain(a).startsWith(q)).slice(0,6):[]
+function pickMatches(k){
+let c=PICK[k],q=plain(document.getElementById('in_'+k).value.trim())
+return Object.keys(c.items).filter(a=>!c.list.includes(a)&&plain(a).includes(q)).sort((a,b)=>plain(b).startsWith(q)-plain(a).startsWith(q))
 }
-function allergySuggest(close){
-let l=document.getElementById('allergyList'),i=document.getElementById('allergyInput');if(!l)return
-let m=close?[]:allergyMatches(),q=i.value.trim()
-l.hidden=!q&&!m.length;i.setAttribute('aria-expanded',!l.hidden)
-l.innerHTML=m.length?m.map((a,k)=>'<li role=option'+(k?'':' class=on')+' onmousedown="event.preventDefault();allergyAdd(\''+a.replace(/'/g,"\\'")+'\')">'+esc(a)+'</li>').join(''):(q&&!close?'<li class=none>Aucun allergène connu pour « '+esc(q)+' »</li>':'');l.hidden=!l.innerHTML
+function pickSuggest(k,close){
+let l=document.getElementById('ls_'+k),i=document.getElementById('in_'+k);if(!l)return
+let m=close?[]:pickMatches(k),q=i.value.trim(),c=PICK[k]
+l.innerHTML=m.length?m.map((a,n)=>'<li role=option'+(n?'':' class=on')+' data-v="'+esc(a)+'" onmousedown="event.preventDefault();pickAdd(\''+k+'\',this.dataset.v)">'+c.items[a]+' '+esc(a)+'</li>').join(''):(q&&!close?'<li class=none>Aucun choix pour\u00a0«\u00a0'+esc(q)+'\u00a0»</li>':'')
+l.hidden=!l.innerHTML;i.setAttribute('aria-expanded',!l.hidden)
 }
-function allergyAdd(a,rm){
-if(rm)draftAllergies.splice(a,1);else if(!draftAllergies.includes(a))draftAllergies.push(a)
-let i=document.getElementById('allergyInput');if(!rm){i.value=''}allergyDraw();allergySuggest()
+function pickAdd(k,a,rm){
+let c=PICK[k]
+if(rm)c.list.splice(a,1);else if(!c.list.includes(a)){c.list.push(a);document.getElementById('in_'+k).value=''}
+pickDraw(k);pickSuggest(k)
 }
-function allergyKey(e){
-if(e.key=='Enter'){e.preventDefault();let m=allergyMatches();if(m[0])allergyAdd(m[0])}
-else if(e.key=='Backspace'&&!e.target.value&&draftAllergies.length)allergyAdd(draftAllergies.length-1,1)
+function pickKey(e,k){
+if(e.key=='Enter'){e.preventDefault();let m=pickMatches(k);if(m[0]&&e.target.value.trim())pickAdd(k,m[0])}
+else if(e.key=='Backspace'&&!e.target.value&&PICK[k].list.length)pickAdd(k,PICK[k].list.length-1,1)
 }
 function preferences(){
-view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+allergyField()+'<h3>Mes équipements</h3>'+gearFields(s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
+view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
 }
 function saveProfile(f){
 if(!f[0].value.trim())return
-s.favorite=f[1].value;s.allergies=draftAllergies.join(', ');s.gear=new FormData(f).getAll("gear");s.profileName=f[0].value.trim();render();note('Profil enregistré')
+s.favorite=f[1].value;s.allergies=PICK.allergy.list.join(', ');s.gear=[...PICK.gear.list];s.profileName=f[0].value.trim();render();note('Profil enregistré')
 }
 function showMatches(){
 const sorted=matches().sort((a,b)=>Number(isSuper(b))-Number(isSuper(a)))
