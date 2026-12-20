@@ -1,0 +1,152 @@
+{
+  "id": "REC-106",
+  "slug": "moules-marinieres",
+  "title": "Moules marinières",
+  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 8,
+  "active_time_min": 15,
+  "diff_technique": 2,
+  "diff_parallelism": 1,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "sans_porc",
+    "riche_en_proteines",
+    "express"
+  ],
+  "chef_tip_student": "Ne sale pas pendant la cuisson : les moules sont déjà naturellement iodées. Jette celles qui restent fermées après cuisson et celles qui étaient cassées avant.",
+  "emoji": "🦪",
+  "allergens": [
+    "Mollusques",
+    "Lait"
+  ],
+  "budget_per_person_eur": 4.5,
+  "equipment_plan_b": [
+    "Sans vin blanc -> Remplace par 100 ml d’eau + 1 filet de jus de citron"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_moules_fraiches",
+      "group_name": "Principal",
+      "quantity_base": 1.2,
+      "display_qty": 1.2,
+      "display_unit": "kg",
+      "preparation_note": "triées et rincées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": "finement ciselées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_persil_plat_surgele_ou_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": "haché",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Trie 1,2 kg de moules : jette les coquilles cassées ou ouvertes qui ne se referment pas quand on les tapote, et rince-les rapidement à l’eau froide.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Cisèle finement 2 échalotes et hache le persil.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans une grande sauteuse ou casserole avec couvercle, fais fondre 25 g de beurre à feu moyen et fais suer les échalotes 2 min sans les colorer.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse 150 ml de vin blanc sec et poivre généreusement. Porte à vive ébullition pendant 1 min.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Jette les moules d’un coup, couvre et cuis à feu vif 5 min en secouant la casserole (avec des maniques) à mi-cuisson jusqu’à ce que toutes les coquilles soient ouvertes.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Parsème de persil haché, mélange une dernière fois et sers immédiatement avec du pain grillé ou des frites pour tremper dans le jus.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_large",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Moules_marini%C3%A8res.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Moules_marini%C3%A8res.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Thomon / CC-BY-SA-4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Moules_marini%C3%A8res.jpg"
+  }
+}

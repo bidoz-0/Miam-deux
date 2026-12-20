@@ -264,6 +264,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_boeuf_bourguignon",
+    "name_fr": "Bœuf à bourguignon (paleron ou macreuse)",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_boulgour_sec",
     "name_fr": "Boulgour sec",
     "aisle_category": "Épicerie",
@@ -418,6 +429,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_cerises",
+    "name_fr": "Cerises dénoyautées (fraîches ou surgelées)",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_champignons_de_paris",
     "name_fr": "Champignons de Paris",
     "aisle_category": "Fruits et légumes",
@@ -506,9 +528,31 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_chocolat_noir",
+    "name_fr": "Chocolat noir pâtissier 70 %",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_chorizo_doux_ou_fort",
     "name_fr": "Chorizo doux ou fort",
     "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_choucroute_crue",
+    "name_fr": "Choucroute crue ou cuite au naturel",
+    "aisle_category": "Frais",
     "base_unit": "kg",
     "ciqual_code": null,
     "kcal_per_100g": null,
@@ -2035,6 +2079,28 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_morue_dessalee",
+    "name_fr": "Morue dessalée (ou dos de cabillaud)",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_moules_fraiches",
+    "name_fr": "Moules de bouchot fraîches",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_moutarde_a_l_ancienne",
     "name_fr": "Moutarde à l'ancienne",
     "aisle_category": "Épicerie",
@@ -2156,6 +2222,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_navet",
+    "name_fr": "Navet",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_noisettes_ou_amandes_concassees",
     "name_fr": "Noisettes ou amandes concassées",
     "aisle_category": "Épicerie",
@@ -2164,6 +2241,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_noix_de_muscade",
+    "name_fr": "Noix de muscade moulue",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": true,
     "created_by_user_id": null
   },
   {
@@ -2761,6 +2849,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_piment_doux_ou_ras_el_hanout",
+    "name_fr": "Ras-el-hanout (ou épices couscous)",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": true,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_piment_en_flocons",
     "name_fr": "Piment en flocons",
     "aisle_category": "Épicerie",
@@ -2983,6 +3082,17 @@
   {
     "id": "ing_pommes_de_terre_rissolees_en_des_surgelees",
     "name_fr": "Pommes de terre rissolées en dés surgelées",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_potiron_ou_potimarron",
+    "name_fr": "Potiron ou potimarron",
     "aisle_category": "Fruits et légumes",
     "base_unit": "kg",
     "ciqual_code": null,
@@ -3443,6 +3553,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_sucre_en_poudre",
+    "name_fr": "Sucre en poudre",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": true,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_sucre_ou_vinaigre_balsamique",
     "name_fr": "Sucre ou vinaigre balsamique",
     "aisle_category": "Épicerie",
@@ -3473,6 +3594,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_thym_et_laurier",
+    "name_fr": "Bouquet garni (thym et laurier)",
+    "aisle_category": "Épicerie",
+    "base_unit": "piece",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": true,
     "created_by_user_id": null
   },
   {
@@ -3674,6 +3806,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_veau_saute",
+    "name_fr": "Veau pour blanquette (épaule ou tendron)",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_vermicelles_de_riz_secs",
     "name_fr": "Vermicelles de riz secs",
     "aisle_category": "Épicerie",
@@ -3726,6 +3869,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": true,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_vin_rouge",
+    "name_fr": "Vin rouge de cuisine (Bourgogne ou côtes-du-rhône)",
+    "aisle_category": "Boissons",
+    "base_unit": "L",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
     "created_by_user_id": null
   },
   {

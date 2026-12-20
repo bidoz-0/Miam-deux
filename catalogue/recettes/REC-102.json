@@ -1,0 +1,220 @@
+{
+  "id": "REC-102",
+  "slug": "blanquette-de-veau",
+  "title": "Blanquette de veau",
+  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 75,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 1,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc"
+  ],
+  "chef_tip_student": "Ne fais jamais bouillir la sauce après avoir ajouté le jaune d’œuf et la crème : coupe le feu pour éviter qu’elle ne tranche.",
+  "emoji": "🥘",
+  "allergens": [
+    "Lait",
+    "Œufs",
+    "Gluten"
+  ],
+  "budget_per_person_eur": 5.2,
+  "equipment_plan_b": [
+    "Utilise une casserole large avec couvercle à la place d’une cocotte"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_veau_saute",
+      "group_name": "Principal",
+      "quantity_base": 0.4,
+      "display_qty": 400,
+      "display_unit": "g",
+      "preparation_note": "en morceaux de 4 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": "en rondelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "coupé en 4",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_champignons_de_paris",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "émincés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_boeuf_ou_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "cube",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_epaisse",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_uf_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "jaune",
+      "preparation_note": "pour lier la sauce",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_et_laurier",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "bouquet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.004,
+      "display_qty": 4,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Place 400 g de veau dans une casserole d’eau froide à hauteur, porte à ébullition 2 min puis égoutte et rince rapidement (blanchiment pour une sauce bien claire).",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Remets la viande dans la casserole avec 2 carottes en rondelles, 1 oignon en quartiers, le bouquet garni et 1 cube de bouillon. Couvre d’eau (environ 600 ml), porte à frémissement, couvre et cuis 1 h à feu doux.",
+      "timer_minutes": 60
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Égoutte la viande et les légumes en gardant précieusement le bouillon filtré. Ajoute les 120 g de champignons dans une petite poêle avec un filet d’eau 5 min puis réserve.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans la casserole, fais fondre 25 g de beurre à feu doux, ajoute 25 g de farine et fouette 2 min sans colorer (roux blanc). Verse 350 ml de bouillon chaud petit à petit en fouettant pour épaissir pendant 5 min.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Hors du feu, incorpore 60 g de crème épaisse, 1 jaune d’œuf battu et 1 c. à soupe de jus de citron. Remets la viande, les carottes et les champignons, réchauffe 2 min à feu très doux sans bouillir, rectifie sel/poivre et sers avec du riz.",
+      "timer_minutes": 3
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Blanquette_de_veau.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Blanquette_de_veau.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Magali Kunstmann-Pelchat / CC-BY-SA-3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Blanquette_de_veau.jpg"
+  }
+}
