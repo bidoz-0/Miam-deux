@@ -457,23 +457,15 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 </style>
 <div id=splash aria-hidden=true><div class=sLogo>🍽️</div><div class=sName>Miam à deux</div></div><main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
-const data=[
-['Pizza maison','🍕',null,35,'Pâte à pizza,Tomates,Mozzarella,Basilic','1513104890138-7c749659a591'],
-['Pâtes au pesto','🍝',null,15,'Pâtes,Pesto,Parmesan','1473093295043-cdd812d0e601'],
-['Burger maison','🍔',null,25,'Pains burger,Steaks,Cheddar,Salade','1568901346375-23c9450c58cd'],
-['Tacos au poulet','🌮',null,20,'Tortillas,Poulet,Tomates,Avocat','1551504734-5ee1c4a1479b'],
-['Pancakes','🥞',null,20,'Farine,Lait,Œufs,Levure','1528207776546-365bb710ee93'],
-['Ramen aux œufs','🍜',null,15,'Nouilles,Œufs,Bouillon,Sauce soja','1569718212165-3a8278d5f624'],
-['Dahl de lentilles','🍛',null,30,'Lentilles corail,Lait de coco,Curry,Riz'],
-['Gratin dauphinois','🥔',null,70,'Pommes de terre,Crème,Ail,Lait'],
-['Poulet rôti','🍗',null,80,'Poulet,Thym,Ail,Pommes de terre'],
-['Risotto aux champignons','🍄',null,35,'Riz,Champignons,Parmesan,Bouillon'],
-['Gyozas','🥟',null,45,'Pâte à gyoza,Porc haché,Chou,Sauce soja'],
-['Salade grecque','🥗',null,10,'Concombre,Tomates,Feta,Olives'],
-['Lasagnes','🍝',null,75,'Feuilles de lasagnes,Bœuf haché,Tomates,Béchamel'],
-['Curry de légumes','🍛',null,25,'Courgettes,Carottes,Curry,Riz,Lait de coco']]
-let s=JSON.parse(localStorage.miamEssai||localStorage.miamPop||'null')||{u:0,v:[[],[[0,true],[2,true,true],[4,true],[7,true]]],lists:[['Lidl',[]],['E.Leclerc',[]],['Maison',[]]],l:0,plan:{},extra:[]}
-data.push(...s.extra)
+const data=[]
+let catalogLoading=location.protocol.startsWith('http')
+let s=JSON.parse(localStorage.miamEssai||localStorage.miamPop||'null')||{u:0,v:[[],[]],lists:[['Lidl',[]],['E.Leclerc',[]],['Maison',[]]],l:0,plan:{},extra:[],catalogVer:2}
+if(s.catalogVer!==2){
+s.recipes=(s.recipes||[]).filter(d=>d?.[8]?.own)
+s.v=[[],[]];s.plan={};s.eaten={};s.weeks=null;s.cooked={}
+s.catalogVer=2
+}
+data.push(...(s.extra||[]))
 if(s.recipes)data.splice(0,data.length,...s.recipes)
 data.forEach(d=>d[2]=null);s.extra=[];if(!s.unified){
 let rows=[],texts=[]
@@ -500,22 +492,6 @@ const CATS=[
 ['recherche','Plus recherché','✨','Plats du monde & mijotés'],
 ['vege','Végé','🌿','Sans viande ni poisson']
 ]
-const CAT_MAP={
-'pizza maison':['gros'],
-'pâtes au pesto':['flemme'],
-'burger maison':['gros'],
-'tacos au poulet':['flemme','gros'],
-'pancakes':['gros','flemme'],
-'ramen aux œufs':['flemme'],
-'dahl de lentilles':['healthy'],
-'gratin dauphinois':['gros'],
-'poulet rôti':['recherche'],
-'risotto aux champignons':['recherche'],
-'gyozas':['recherche'],
-'salade grecque':['healthy','flemme'],
-'lasagnes':['gros','recherche'],
-'curry de légumes':['healthy']
-}
 const MEAT_RE=/poulet|bœuf|boeuf|porc|steak|viande|lardon|jambon|saumon|thon|cabillaud|crevette|poisson|saucisse|chorizo|bacon|dinde|canard|agneau|veau/i
 function photoUrl(raw,w=760,h=760){
 if(!raw)return ''
@@ -523,7 +499,7 @@ return /^https?:\/\//.test(raw)?raw:'https://images.unsplash.com/photo-'+raw+'?w
 }
 function dishCats(i){
 const d=data[i];if(!d)return []
-const k=key(d[0]),m=d[8],out=new Set(s.cats[k]?[s.cats[k]]:m?.style?[m.style]:(CAT_MAP[k]||[]))
+const k=key(d[0]),m=d[8],out=new Set(s.cats[k]?[s.cats[k]]:m?.style?[m.style]:[])
 const full=(d[0]+' '+d[4]).toLowerCase()
 if(!out.size){
 if(d[3]<=20)out.add('flemme')
@@ -552,12 +528,11 @@ const other=s.v[1-s.u]||[]
 return new Set(other.filter(a=>a[1]&&a[2]).map(a=>a[0]))
 }
 function isSuper(i){return s.v.some(v=>v.some(a=>a[0]===i&&a[1]&&a[2]))}
-const COUNTRY_OF={'pizza maison':'Italie','pâtes au pesto':'Italie','burger maison':'États-Unis','tacos au poulet':'Mexique','pancakes':'États-Unis','ramen aux œufs':'Japon','dahl de lentilles':'Inde','gratin dauphinois':'France','poulet rôti':'France','risotto aux champignons':'Italie','gyozas':'Japon','salade grecque':'Grèce','lasagnes':'Italie','curry de légumes':'Inde'}
-const FLAGS={'france':'🇫🇷','italie':'🇮🇹','espagne':'🇪🇸','portugal':'🇵🇹','grece':'🇬🇷','allemagne':'🇩🇪','belgique':'🇧🇪','suisse':'🇨🇭','royaume-uni':'🇬🇧','angleterre':'🇬🇧','irlande':'🇮🇪','pologne':'🇵🇱','georgie':'🇬🇪','turquie':'🇹🇷','liban':'🇱🇧','israel':'🇮🇱','maroc':'🇲🇦','tunisie':'🇹🇳','algerie':'🇩🇿','egypte':'🇪🇬','senegal':'🇸🇳','mali':'🇲🇱','cameroun':'🇨🇲','ethiopie':'🇪🇹','afrique du sud':'🇿🇦','inde':'🇮🇳','thailande':'🇹🇭','vietnam':'🇻🇳','chine':'🇨🇳','japon':'🇯🇵','coree':'🇰🇷','coree du sud':'🇰🇷','indonesie':'🇮🇩','philippines':'🇵🇭','etats-unis':'🇺🇸','usa':'🇺🇸','hawai':'🌺','canada':'🇨🇦','mexique':'🇲🇽','perou':'🇵🇪','bresil':'🇧🇷','argentine':'🇦🇷','jamaique':'🇯🇲','cuba':'🇨🇺','australie':'🇦🇺'}
+const FLAGS={'france':'🇫🇷','italie':'🇮🇹','espagne':'🇪🇸','portugal':'🇵🇹','grece':'🇬🇷','allemagne':'🇩🇪','belgique':'🇧🇪','suisse':'🇨🇭','suede':'🇸🇪','royaume-uni':'🇬🇧','angleterre':'🇬🇧','irlande':'🇮🇪','pologne':'🇵🇱','georgie':'🇬🇪','turquie':'🇹🇷','liban':'🇱🇧','israel':'🇮🇱','maroc':'🇲🇦','tunisie':'🇹🇳','algerie':'🇩🇿','egypte':'🇪🇬','senegal':'🇸🇳','mali':'🇲🇱','cameroun':'🇨🇲','ethiopie':'🇪🇹','afrique du sud':'🇿🇦','inde':'🇮🇳','thailande':'🇹🇭','vietnam':'🇻🇳','chine':'🇨🇳','japon':'🇯🇵','coree':'🇰🇷','coree du sud':'🇰🇷','indonesie':'🇮🇩','philippines':'🇵🇭','etats-unis':'🇺🇸','usa':'🇺🇸','hawai':'🌺','canada':'🇨🇦','mexique':'🇲🇽','perou':'🇵🇪','bresil':'🇧🇷','argentine':'🇦🇷','jamaique':'🇯🇲','cuba':'🇨🇺','australie':'🇦🇺'}
 const flagOf=name=>FLAGS[norm(name)]||'🌍'
 function dishCountries(i){
 const d=data[i];if(!d)return []
-let src=d[8]?.country||COUNTRY_OF[key(d[0])]||''
+let src=d[8]?.country||''
 return [...new Set(String(src).split(/\s*[\/,;]\s*/).map(x=>x.trim()).filter(Boolean))]
 }
 const FILTER_KINDS={
@@ -753,7 +728,7 @@ pop('<h1>Nos matchs</h1>'+(sorted.map(i=>'<article><h2>'+title(i)+(isSuper(i)?'<
 }
 migrate();function persist(){s.recipes=data;localStorage.miamEssai=JSON.stringify(s);scheduleCloudPush()}
 let page=0,timer
-const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),matches=()=>data.map((_,i)=>i).filter(i=>s.v.every(v=>v.some(([j,b])=>j===i&&b))),title=i=>data[i][1]+' '+esc(data[i][0]),list=()=>s.lists[s.l][1],btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',go=n=>{document.querySelector('main').scrollTop=0;window.scrollTo(0,0);page=n;modal.close();render()},note=t=>{msg.textContent=t;clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',1800)},pop=h=>{
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),matches=()=>data.map((_,i)=>i).filter(i=>s.v.every(v=>v.some(([j,b])=>j===i&&b))),title=i=>data[i]?data[i][1]+' '+esc(data[i][0]):'',list=()=>s.lists[s.l][1],btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',go=n=>{document.querySelector('main').scrollTop=0;window.scrollTo(0,0);page=n;modal.close();render()},note=t=>{msg.textContent=t;clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',1800)},pop=h=>{
 modal.innerHTML='<div class=dialogHead></div><div class=scrollBody>'+h+'</div><footer></footer>'
 const [head,body,foot]=modal.children
 const heading=body.querySelector(':scope > h1,:scope > h2')
@@ -791,7 +766,7 @@ const metaBits=[m?.country,m?.pricePer?Number(m.pricePer).toLocaleString('fr-FR'
 const src=photoUrl(dish[5],760,760)
 return '<div id=card role=button tabindex=0 aria-label="Voir la recette"><div class=art><div class=food>'+dish[1]+(src?'<img draggable=false alt="" onerror="this.remove()" src="'+esc(src)+'">':'')+'</div><div class=stamp></div></div><div class=caption><div><small'+(hi?' class=superHint':'')+'>'+(hi?'★ GROSSE ENVIE DE TON DUO':'À DÉCOUVRIR')+'</small><h1>'+esc(dish[0])+'</h1>'+(metaBits?'<div class=cardMeta>'+esc(metaBits)+'</div>':'')+'</div></div></div>'
 }
-view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(filtersCount()?'Plus aucun plat à découvrir avec ces filtres.':'Tu as vu tous les plats. Ajoute un plat dans Recettes.')+(filtersCount()?'<p>'+btn('Effacer les filtres','clearFilters()','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
+view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(catalogLoading&&!data.length?'Chargement des recettes…':filtersCount()?'Plus aucun plat à découvrir avec ces filtres.':'Tu as vu tous les plats. Ajoute un plat dans Recettes.')+(filtersCount()?'<p>'+btn('Effacer les filtres','clearFilters()','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
 if(d)bindSwipe(document.querySelector('#card'),i)
 }
 
@@ -937,15 +912,15 @@ function week(){
 view.innerHTML='<div class="tools weekhead"><div class="row weekAction">'+btn('Courses de la semaine','shop(Object.values(s.plan))','primary')+'</div><div class="row dates"><button aria-label="Semaine précédente" onclick="turnWeek(-1)">‹</button><button class=range title="Revenir à cette semaine" onclick="turnWeek(0)">'+rangeText()+(followToday?'':'<small>Revenir à cette semaine</small>')+'</button><button aria-label="Semaine suivante" onclick="turnWeek(1)">›</button></div><div class=weekgrid><span></span><b>Midi</b><b>Soir</b></div></div><div class=weekrows>'+days.map((day,k)=>{
 const date=shift(anchor,k),keyDay=stampDate(date),now=stampDate(new Date())
 return '<div class="weekgrid dayrow '+(keyDay<now?'past':keyDay===now?'today':'')+'"><strong>'+day+'<small>'+shortDate(date)+'</small></strong>'+['midi','soir'].map((t,j)=>{
-const n=k*2+j,a=s.plan[n]
-return '<button class="'+(a==null?'vacant':'filled')+'" aria-label="'+day+' '+t+' · '+(a==null?'Choisir un plat':esc(data[a][0]))+'" onclick="pickMeal('+n+')">'+(a==null?'＋':(s.eaten?.[n]===a?'✓ ':'')+title(a))+'</button>'
+const n=k*2+j,a=s.plan[n],ok=a!=null&&!!data[a]
+return '<button class="'+(ok?'filled':'vacant')+'" aria-label="'+day+' '+t+' · '+(ok?esc(data[a][0]):'Choisir un plat')+'" onclick="pickMeal('+n+')">'+(ok?(s.eaten?.[n]===a?'✓ ':'')+title(a):'＋')+'</button>'
 }).join('')+'</div>'}).join('')+'</div>'
 }
 let suggestionMode=false
 function pickMeal(n){
 suggestionMode=false
-const a=s.plan[n]
-pop('<h2>'+days[Math.floor(n/2)]+' '+shortDate(shift(anchor,Math.floor(n/2)))+(n%2?' soir':' midi')+'</h2>'+(a==null?'':'<p><b>'+title(a)+'</b></p><label><input type=checkbox '+(s.eaten?.[n]===a?'checked':'')+' onchange="markEaten('+n+',this.checked)"> Repas mangé</label><h3>Remplacer par</h3>')+'<div class=mealTabs id=mealTabs></div><input id=search placeholder="Rechercher un plat" oninput="mealOptions('+n+',this.value)"><div id=choices></div>'+(a==null?'':btn('Voir la recette','detail('+a+')')+btn('Retirer','setMeal('+n+')')))
+const a=s.plan[n],ok=a!=null&&!!data[a]
+pop('<h2>'+days[Math.floor(n/2)]+' '+shortDate(shift(anchor,Math.floor(n/2)))+(n%2?' soir':' midi')+'</h2>'+(!ok?'':'<p><b>'+title(a)+'</b></p><label><input type=checkbox '+(s.eaten?.[n]===a?'checked':'')+' onchange="markEaten('+n+',this.checked)"> Repas mangé</label><h3>Remplacer par</h3>')+'<div class=mealTabs id=mealTabs></div><input id=search placeholder="Rechercher un plat" oninput="mealOptions('+n+',this.value)"><div id=choices></div>'+(!ok?'':btn('Voir la recette','detail('+a+')')+btn('Retirer','setMeal('+n+')')))
 mealOptions(n,'')
 }
 if(!s.cooked){s.cooked={};for(const id of Object.values(s.eaten||{}))s.cooked[id]=(s.cooked[id]||0)+1}
@@ -1052,7 +1027,7 @@ return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=em
 function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value;modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value));go(3)}
 function ordered(){return list().map((_,k)=>k).sort((a,b)=>Number(!!list()[a][1])-Number(!!list()[b][1])||Number(!!list()[b][2])-Number(!!list()[a][2]))}
 function addItem(t){if(!queueItem(t)&&key(t))note('Déjà dans la liste');render();view.querySelector('form input').focus()}
-function ingredients(i){return data[i][7]||data[i][4].split(',').map(t=>t.trim()).filter(Boolean)}
+function ingredients(i){return data[i]?(data[i][7]||data[i][4].split(',').map(t=>t.trim()).filter(Boolean)):[]}
 let matchTimer
 function celebrate(i){
 clearTimeout(matchTimer)
@@ -1065,25 +1040,9 @@ const heartBtn=profiles.querySelector('.heart')
 if(heartBtn){heartBtn.classList.remove('pop');void heartBtn.offsetWidth;heartBtn.classList.add('pop')}
 matchTimer=setTimeout(()=>matchFx.innerHTML='',1700)
 }
-const presets=[
-['1 2 125g 5g',20,'Four','1. Préchauffe le four à 220 °C (chaleur tournante si possible) et déroule la pâte à pizza sur une plaque recouverte de papier cuisson.\n2. Coupe les tomates en rondelles fines (ou écrase-les en sauce rapide avec un filet d’huile d’olive, du sel et du poivre) puis répartis-les uniformément en laissant 1,5 cm de bord libre.\n3. Égoutte bien la mozzarella, déchire-la en morceaux et répartis-la sur la pizza.\n4. Enfourne 15 à 18 min jusqu’à ce que la croûte soit bien dorée et la mozzarella fondue et légèrement gratinée.\n5. Sors du four, ajoute les feuilles de basilic frais au dernier moment et sers aussitôt.'],
-['200g 60g 30g',10,'Plaques','1. Porte un grand volume d’eau bien salée à ébullition dans une casserole.\n2. Plonge les pâtes et cuis-les 9 à 10 min (selon le paquet) pour qu’elles restent al dente.\n3. Avant d’égoutter, prélève une demi-louche d’eau de cuisson riche en amidon.\n4. Égoutte les pâtes, remets-les hors du feu dans la casserole avec le pesto et 2 à 3 cuillères d’eau de cuisson, puis mélange vivement pour bien enrober.\n5. Sers bien chaud avec le parmesan râpé et un tour de poivre.'],
-['2 2 40g 50g',12,'Plaques','1. Coupe les pains burger en deux et fais-les dorer 2 min côté mie dans une poêle chaude à sec (ou au grille-pain), puis réserve.\n2. Dans la même poêle bien chaude avec un filet d’huile, saisis les steaks 3 min par face pour une cuisson à point (sale et poivre en cours de cuisson).\n3. Dépose les tranches de cheddar sur les steaks, couvre 1 min hors du feu pour faire fondre le fromage.\n4. Tartine les pains de la sauce de ton choix, ajoute la salade lavée et essorée, puis le steak au cheddar.\n5. Referme les burgers et déguste tout de suite tant que c’est bien chaud.'],
-['4 250g 2 1',12,'Plaques','1. Coupe le poulet en petites lanières ou en dés, sale, poivre et ajoute des épices si tu en as (paprika, cumin ou curry).\n2. Fais chauffer un filet d’huile dans une poêle à feu moyen-vif et cuis le poulet 8 min en remuant régulièrement jusqu’à ce qu’il soit bien doré et cuit à cœur.\n3. Pendant ce temps, coupe les tomates en petits dés et l’avocat en lamelles (ajoute un filet de citron si possible).\n4. Réchauffe les tortillas 30 secondes à la poêle sèche ou 20 secondes au micro-ondes pour qu’elles restent souples.\n5. Garnis chaque tortilla de poulet chaud, tomates et avocat, plie et sers immédiatement.'],
-['150g 200ml 2 5g',12,'Plaques','1. Dans un saladier, mélange la farine, la levure chimique et une pincée de sel (et 1 cuillère de sucre si tu les veux sucrés).\n2. Creuse un puits, ajoute les œufs puis verse le lait petit à petit en fouettant jusqu’à obtenir une pâte lisse et un peu épaisse.\n3. Laisse reposer la pâte 5 min pendant que tu chauffes une poêle antiadhésive légèrement huilée à feu moyen.\n4. Verse une petite louche de pâte et cuis 2 min : retourne le pancake dès que des petites bulles se forment en surface, puis cuis encore 1 min de l’autre côté.\n5. Empile les pancakes au fur et à mesure et sers chaud avec ta garniture préférée.'],
-['180g 2 700ml 20ml',10,'Plaques','1. Porte une petite casserole d’eau à ébullition, plonge les œufs délicatement et cuis-les exactement 6 min pour un jaune bien coulant (œufs mollets).\n2. Passe aussitôt les œufs sous l’eau très froide pour stopper la cuisson, puis écale-les doucement.\n3. Dans une autre casserole, fais chauffer le bouillon avec la sauce soja jusqu’à frémissement.\n4. Plonge les nouilles dans le bouillon chaud et cuis-les 3 à 4 min selon le paquet.\n5. Verse les nouilles et le bouillon dans deux grands bols, ajoute les œufs coupés en deux sur le dessus et sers brûlant.'],
-['150g 250ml 5g 120g',25,'Plaques','1. Rince abondamment les lentilles corail sous l’eau froide dans une passoire jusqu’à ce que l’eau soit claire.\n2. Dans une casserole, fais chauffer le curry 1 min dans un filet d’huile à feu doux pour libérer les arômes.\n3. Ajoute les lentilles, le lait de coco et 250 ml d’eau, sale légèrement puis laisse mijoter 18 à 20 min à feu doux en remuant de temps en temps jusqu’à obtenir une texture crémeuse.\n4. En parallèle, fais cuire le riz 12 min dans de l’eau bouillante salée puis égoutte-le.\n5. Goûte, ajuste le sel et sers le dahl bien chaud avec le riz.'],
-['500g 150ml 1 150ml',55,'Four','1. Préchauffe le four à 180 °C. Épluche les pommes de terre et coupe-les en rondelles fines et régulières (environ 3 mm) sans les rincer après découpe pour garder l’amidon.\n2. Coupe la gousse d’ail en deux et frotte-la sur tout l’intérieur d’un plat à gratin (puis beurre-le légèrement si tu as du beurre).\n3. Dispose les rondelles de pommes de terre en couches régulières dans le plat en salant et poivrant entre chaque couche.\n4. Mélange le lait et la crème, verse sur les pommes de terre pour presque les recouvrir.\n5. Enfourne 50 à 55 min : le gratin est prêt quand la pointe d’un couteau s’enfonce sans résistance et que le dessus est bien doré.'],
-['500g 3g 2 400g',65,'Four','1. Préchauffe le four à 190 °C. Coupe les pommes de terre en morceaux de taille moyenne (avec la peau si elles sont bien lavées).\n2. Dispose les morceaux de poulet et les pommes de terre dans un grand plat allant au four avec les gousses d’ail en chemise (non épluchées) et le thym.\n3. Arrose d’un bon filet d’huile d’olive, sale, poivre et mélange bien pour tout enrober.\n4. Enfourne 55 à 65 min en retournant les pommes de terre à mi-cuisson : le poulet doit être bien doré et le jus qui s’en écoule bien clair.\n5. Laisse reposer 5 min hors du four avant de servir.'],
-['160g 250g 40g 600ml',25,'Plaques','1. Prépare 600 ml de bouillon bien chaud dans une casserole à côté et garde-le à feu très doux. Nettoie et émince les champignons.\n2. Dans une grande poêle ou casserole, fais dorer les champignons 5 min dans un filet d’huile, sale légèrement et réserve-en quelques-uns pour le dessus.\n3. Ajoute le riz dans la poêle et fais-le nacrer 2 min à feu moyen en remuant jusqu’à ce que les grains deviennent légèrement translucides.\n4. Verse le bouillon chaud louche par louche pendant environ 18 min en remuant régulièrement : attends que le liquide soit presque absorbé avant d’ajouter la louche suivante.\n5. Hors du feu, incorpore le parmesan râpé, mélange pour rendre le risotto bien crémeux et sers tout de suite.'],
-['16 160g 100g 20ml',15,'Plaques','1. Hache finement le chou et mélange-le dans un bol avec le porc haché, la moitié de la sauce soja, du sel et du poivre.\n2. Dépose une petite cuillère de farce au centre de chaque disque de pâte, humidifie le bord avec un peu d’eau au doigt et referme en pinçant bien.\n3. Fais chauffer un filet d’huile dans une poêle à feu moyen-vif, range les gyozas dedans et fais-les dorer 3 min sans les bouger jusqu’à ce que le dessous soit croustillant.\n4. Verse un petit fond d’eau (environ 4 cuillères à soupe), couvre aussitôt et laisse cuire à la vapeur 6 min jusqu’à évaporation complète.\n5. Retire le couvercle 1 min pour redonner du croustillant et sers avec le reste de sauce soja.'],
-['1 2 120g 50g',0,'','1. Lave soigneusement le concombre et les tomates, puis coupe-les en gros dés réguliers dans un saladier.\n2. Coupe la feta en cubes (ou émiette-la grossièrement selon ta préférence) et ajoute-la avec les olives.\n3. Assaisonne avec un filet d’huile d’olive, un peu de vinaigre ou de citron, du sel, du poivre et une pincée d’origan si tu en as.\n4. Mélange délicatement pour ne pas écraser la feta et sers bien frais.'],
-['6 250g 400g 250ml',55,'Four, Plaques','1. Préchauffe le four à 180 °C. Dans une poêle, fais revenir le bœuf haché 5 min à feu vif en l’émiettant bien.\n2. Ajoute les tomates concassées, sale, poivre et laisse mijoter 10 min à feu moyen pour épaissir légèrement la sauce.\n3. Dans un plat à gratin, étale un peu de sauce au fond, puis alterne feuilles de lasagnes, sauce bolognaise et béchamel jusqu’à épuisement des ingrédients.\n4. Termine impérativement par une belle couche de béchamel (et un peu de fromage râpé si tu en as) pour éviter que les pâtes du dessus ne sèchent.\n5. Enfourne 35 à 40 min jusqu’à ce que le dessus soit doré et que la lame d’un couteau traverse les couches sans effort.'],
-['1 2 5g 120g 200ml',20,'Plaques','1. Lave et coupe tous les légumes en dés de taille régulière pour qu’ils cuisent à la même vitesse.\n2. Fais revenir les légumes 5 min dans une poêle ou casserole avec un filet d’huile et le curry en poudre en remuant bien.\n3. Verse le lait de coco, sale, poivre et laisse mijoter 15 min à feu doux à couvert jusqu’à ce que les légumes soient tendres.\n4. Pendant ce temps, cuis le riz 12 min dans de l’eau bouillante salée puis égoutte-le.\n5. Goûte la sauce, ajuste l’assaisonnement et sers le curry bien chaud sur le riz.']]
 function meta(i){
 let d=data[i];if(d?.[8])return d[8]
-let [amounts,cook,tools,steps]=(!d?.[7]&&presets[i])||['',0,'','']
-return {people:2,cook,tools:tools?tools.split(', '):[],steps,estimated:!!steps,parts:(d?ingredients(i):['']).map((name,k)=>{let a=amounts.split(' ')[k]||'';return [name,parseFloat(a)||'',a.replace(/[0-9]/g,'')]})}
+return {people:2,cook:0,tools:[],steps:'',estimated:false,parts:(d?ingredients(i):['']).map(name=>[name,'',''])}
 }
 const cookState={ingDone:new Set(),stepDone:new Set(),timers:new Map(),wakeLock:null}
 function cleanupCook(){
@@ -1194,10 +1153,12 @@ return '<li><label class="ingCheck'+(done?' done':'')+'"><input type=checkbox '+
 }
 function changeSize(i,step){serving(i,Math.max(1,Math.min(99,+document.getElementById('portion').dataset.n+step)))}
 function detail(i){
+if(!data[i])return
 cleanupCook()
 let d=data[i],m=meta(i)
 let pic=d[5]?'<img alt="" src="'+esc(photoUrl(d[5],900,700))+'" onerror="this.remove()">':''
 let risks=[['gluten',/pate|farine|pain|tortilla|nouille|lasagne/],['lait',/lait(?! de coco)|creme|mozzarella|cheddar|parmesan|feta|bechamel/],['œufs',/oeuf/],['soja',/soja/],['arachides',/arachide|cacahuete/],['fruits à coque',/pesto|amande|noix/]].filter(a=>a[1].test(norm(d[4]))).map(a=>a[0])
+const allergyTxt=Array.isArray(m.allergens)?(m.allergens.join(', ')||'Aucun allergène majeur'):([m.allergy,...risks].filter(Boolean).join(', ')||'Non renseignés')
 const prepMin=Math.max(0,(d[3]||0)-(m.cook||0)),cookMin=m.cook||0,totalMin=d[3]||prepMin+cookMin
 const priceVal=m.pricePer?'~'+Number(m.pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/p':(m.price?esc(m.price)+'\u00a0€':'')
 const stats=[
@@ -1216,8 +1177,8 @@ const stepsHtml=steps.length
 ?'<div class=cookBar><span class=progressTxt id=stepProgress>0 / '+steps.length+' étape'+(steps.length>1?'s':'')+'</span>'+('wakeLock' in navigator?'<button type=button onclick="toggleWakeLock(this)">🔆 Garder l’écran allumé</button>':'')+'</div><ol class=steps>'+steps.map((st,k)=>'<li class=stepCard><div class=stepHead><span class=stepNum>Étape '+st.n+'</span>'+(st.timer?'<button type=button class=stepTimer onclick="toggleTimer('+k+','+st.timer+',this)">⏱️ '+st.timer+'\u00a0min</button>':'')+'<button type=button class=stepCheck aria-label="Valider l’étape '+st.n+'" aria-pressed="false" onclick="toggleStep('+k+','+steps.length+',this)">✓</button></div><p class=stepBody>'+esc(st.text)+'</p></li>').join('')+'</ol>'
 :'<p class=empty>Aucune étape renseignée pour cette recette.</p>'
 const marmitonUrl='https://www.marmiton.org/recettes/recherche.aspx?aqt='+encodeURIComponent(d[0])
-pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div>'+statsHtml+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+toolsHtml+tipHtml+'<details><summary>Allergènes possibles</summary><p>'+esc([m.allergy,...risks].filter(Boolean).join(', ')||'Non renseignés')+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><h3>Préparation</h3>'+stepsHtml+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<a class=extLink target=_blank rel="noopener noreferrer" href="'+marmitonUrl+'">🔎 Voir des variantes sur Marmiton ↗</a><div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
-serving(i,m.people)
+pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div>'+statsHtml+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+toolsHtml+tipHtml+'<details><summary>Allergènes possibles</summary><p>'+esc(allergyTxt)+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><h3>Préparation</h3>'+stepsHtml+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<a class=extLink target=_blank rel="noopener noreferrer" href="'+marmitonUrl+'">🔎 Voir des variantes sur Marmiton ↗</a><div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
+serving(i,m.people===1?2:m.people)
 }
 let bookAll=false
 function cookbook(){
@@ -1234,7 +1195,7 @@ for(let c of a){let next=[row[0]+1];for(let j=1;j<=w.length;j++)next.push(Math.m
 return row[w.length]<=1}))
 }
 function filterBook(q){
-const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||(d[8]?.own)||(!d[8]?.catalog&&i>=14)||s.v[s.u].some(([j,b])=>j===i&&b))
+const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||!!d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
 const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q))
 document.getElementById('results').innerHTML=hits.map(([d,i])=>btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')).join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
@@ -1316,7 +1277,8 @@ if(/tteokbokki|kimchi|riz/.test(t))return '🍚'
 return r.culinary_style==='healthy'?'🥗':r.culinary_style==='bouffe_de_gros'?'🔥':r.culinary_style==='plus_recherche'?'✨':'⚡'
 }
 async function loadCatalogFromSupabase(){
-const sb=await ensureSupabase();if(!sb)return
+const sb=await ensureSupabase()
+if(!sb){catalogLoading=false;render();return}
 try{
 const [recRes,costRes,ingRes,stepRes,eqRes,imgRes]=await Promise.all([
 sb.from('recipes').select('*').order('id',{ascending:true}),
@@ -1324,9 +1286,9 @@ sb.from('v_recipe_student_cost').select('*'),
 sb.from('recipe_ingredients').select('recipe_id,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('sort_order',{ascending:true}),
 sb.from('recipe_steps').select('recipe_id,step_number,instruction_text,timer_minutes').order('step_number',{ascending:true}),
 sb.from('recipe_equipment').select('recipe_id,student_alternative,equipment(name_fr)'),
-sb.from('recipe_images').select('recipe_id,image_url_full,attribution_text')
+sb.from('recipe_images').select('recipe_id,image_url_full,image_url_thumb,attribution_text')
 ])
-const rows=recRes.data||[];if(!rows.length)return
+const rows=recRes.data||[];if(!rows.length){catalogLoading=false;render();return}
 const costBy=new Map((costRes.data||[]).map(c=>[c.recipe_id,c]))
 const imgBy=new Map((imgRes.data||[]).map(im=>[im.recipe_id,im]))
 const ingBy=new Map(),stepBy=new Map(),eqBy=new Map()
@@ -1334,6 +1296,7 @@ for(const x of ingRes.data||[]){if(!ingBy.has(x.recipe_id))ingBy.set(x.recipe_id
 for(const x of stepRes.data||[]){if(!stepBy.has(x.recipe_id))stepBy.set(x.recipe_id,[]);stepBy.get(x.recipe_id).push(x)}
 for(const x of eqRes.data||[]){if(!eqBy.has(x.recipe_id))eqBy.set(x.recipe_id,[]);eqBy.get(x.recipe_id).push(x)}
 cloud.applying=true
+const nextCatalog=[]
 for(const r of rows){
 const ings=ingBy.get(r.id)||[],steps=stepBy.get(r.id)||[],eqs=eqBy.get(r.id)||[],cost=costBy.get(r.id),im=imgBy.get(r.id)
 const parts=ings.map(x=>{const nm=x.ingredients?.name_fr||'';return [x.preparation_note?nm+' ('+x.preparation_note+')':nm,x.display_qty??'',x.display_unit||'']}).filter(a=>a[0])
@@ -1341,23 +1304,26 @@ const names=ings.map(x=>x.ingredients?.name_fr||'').filter(Boolean)
 const stepsText=steps.map(st=>st.step_number+'. '+st.instruction_text).join('\n')
 const stepList=steps.map(st=>({n:st.step_number,text:st.instruction_text,timer:st.timer_minutes||0}))
 const tools=[...new Set(eqs.map(e=>e.equipment?.name_fr).filter(Boolean))]
-const plansB=eqs.filter(e=>e.student_alternative).map(e=>(e.equipment?.name_fr||'Matériel')+' → '+e.student_alternative)
+const plansB=[...(Array.isArray(r.equipment_plan_b)?r.equipment_plan_b:[]),...eqs.filter(e=>e.student_alternative).map(e=>(e.equipment?.name_fr||'Matériel')+' → '+e.student_alternative)]
+const allergens=Array.isArray(r.allergens)?r.allergens:null
+const pricePer=r.budget_per_person_eur??cost?.per_serving_mdd_eur??''
 const m={
-parts,people:r.servings||2,cook:r.cook_time_min||0,tools,plansB,
+parts,people:r.servings||1,cook:r.cook_time_min||0,tools,plansB,
 tip:r.chef_tip_student||'',country:r.country_origin||'',
 style:STYLE_TO_CAT[r.culinary_style]||'flemme',tier:r.equipment_tier||'',
 diff:r.difficulty_level||2,dietary:Array.isArray(r.dietary_flags)?r.dietary_flags:[],
-price:cost?.total_mdd_eur||'',pricePer:cost?.per_serving_mdd_eur||'',
+allergens,allergy:allergens?allergens.join(', '):'',
+price:cost?.total_mdd_eur||pricePer||'',pricePer,
 credit:im?.attribution_text||'',steps:stepsText,stepList,catalog:true,recipeId:r.id
 }
-const tuple=[r.title,emojiForRecipe(r),null,(r.prep_time_min||0)+(r.cook_time_min||0),names.join(','),im?.image_url_full||'',stepsText,names,m]
-const existing=dishIdxByKey(key(r.title))
-if(existing>=0){if(!data[existing][8]?.own)data[existing]=tuple}
-else data.push(tuple)
+nextCatalog.push([r.title,r.emoji||emojiForRecipe(r),null,(r.prep_time_min||0)+(r.cook_time_min||0),names.join(','),im?.image_url_thumb||im?.image_url_full||'',stepsText,names,m])
 }
+const ownOnly=data.filter(d=>d?.[8]?.own)
+data.splice(0,data.length,...nextCatalog,...ownOnly)
+catalogLoading=false
 cloud.applying=false
 render()
-}catch{cloud.applying=false}
+}catch{catalogLoading=false;cloud.applying=false;render()}
 }
 async function initCloud(){
 renderAuthGate()
@@ -1639,7 +1605,7 @@ if(force||!cloud.snap.pantry.has(ik))panUp.push({space_id:sp,item_key:ik,name,up
 if(panUp.length){const {error}=await sb.from('pantry_items').upsert(panUp);if(!error){cloud.snap.pantry=curPan;wrote=true}}
 else cloud.snap.pantry=curPan
 
-const ownRecs=data.map((d,i)=>[d,i]).filter(([d,i])=>d[8]?.own||(!d[8]?.catalog&&i>=14))
+const ownRecs=data.map((d,i)=>[d,i]).filter(([d])=>!!d[8]?.own)
 if(ownRecs.length){
 const {error}=await sb.from('user_recipes').upsert(ownRecs.map(([d])=>({
 id:sp+'_'+key(d[0]),
