@@ -4,9 +4,6 @@ name: Photos
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/alleger-photos]
-    paths: [scripts/photos.mjs, .github/workflows/photos.yml]
 
 permissions:
   contents: write
