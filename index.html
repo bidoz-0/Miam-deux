@@ -491,16 +491,31 @@ if(Array.isArray(m?.dietary)){if(m.dietary.includes('vegetarien')||m.dietary.inc
 else if(!MEAT_RE.test(full))out.add('vege')
 return [...out]
 }
+const deckNoise=new Map()
+function deckNoiseFor(i){
+const k=data[i]?key(data[i][0]):String(i)
+if(!deckNoise.has(k))deckNoise.set(k,Math.random()*100)
+return deckNoise.get(k)
+}
+function partnerVotes(){
+const other=s.v[1-s.u]||[],map=new Map()
+for(const a of other)map.set(a[0],a[1]?(a[2]?'super':'like'):'pass')
+return map
+}
 function partnerSupers(){
 const other=s.v[1-s.u]||[]
 return new Set(other.filter(a=>a[1]&&a[2]).map(a=>a[0]))
 }
 function isSuper(i){return s.v.some(v=>v.some(a=>a[0]===i&&a[1]&&a[2]))}
 function deckIndices(cat=s.cat){
-const v=s.v[s.u]||[],boost=partnerSupers()
+const v=s.v[s.u]||[],pv=partnerVotes()
+const score=i=>{
+const w=pv.get(i)
+return deckNoiseFor(i)+(w==='super'?140:w==='like'?65:w==='pass'?-35:0)
+}
 return data.map((_,i)=>i)
 .filter(i=>!v.some(a=>a[0]===i)&&(cat==='all'||dishCats(i).includes(cat)))
-.sort((a,b)=>Number(boost.has(b))-Number(boost.has(a))||a-b)
+.sort((a,b)=>score(b)-score(a))
 }
 function stripAmount(t){
 const parts=String(t).split(' · ')
@@ -539,7 +554,7 @@ systemTheme.addEventListener?.('change',applyTheme)
 s.friendCode??=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('')
 const SB_URL='https://pappukfoyvcpgnccvnxg.supabase.co'
 const SB_KEY='sb_publishable_Y3958G22zliBt33o5VjeZg_m8gL-705'
-const cloud={sb:null,user:null,profile:null,partner:null,duo:null,channel:null,applying:false,pushTimer:null,pullTimer:null,loaded:false,snap:{swipes:new Map(),plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set()}}
+const cloud={sb:null,user:null,profile:null,partner:null,duo:null,channel:null,applying:false,dirty:false,pushing:false,ignorePullUntil:0,signedInUid:null,pushTimer:null,pullTimer:null,loaded:false,snap:{profile:'',swipes:new Map(),plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set()}}
 function activeFriendCode(){return (cloud.profile?.friend_code||s.friendCode||'').toUpperCase()}
 async function copyCode(el){
 const code=activeFriendCode()
@@ -573,7 +588,12 @@ return
 pop('<h1>Mon duo</h1><article><h2>Synchroniser à deux</h2><p class=empty>Crée un compte gratuit ou connecte-toi pour obtenir un vrai code ami et synchroniser vos deux téléphones en direct.</p>'+btn('Connexion / Inscription','modal.close();openAuthGate(\'login\')','primary')+'</article><article class=invite><small>Mode essai local · Code démo</small><div class=row><strong>'+pretty+'</strong><button onclick="copyCode(this)">Copier</button></div><form onsubmit="event.preventDefault();previewInvite(this)"><label for=friend>Tester un duo simulé</label><div class=row><input required id=friend maxlength=10 autocomplete=off placeholder="ABCD-2345"><button>Simuler</button></div><output aria-live=polite>Démo locale · Non synchronisé entre téléphones.</output></form></article>')
 }
 const gear=['Four','Plaques','Airfryer','Cuiseur à riz','Micro-ondes','Mixeur','Robot','Cocotte']
-function gearFields(active){return '<div class=gear>'+gear.map(t=>'<label><input type=checkbox name=gear value="'+t+'" '+(active?.includes(t)?'checked':'')+'> '+t+'</label>').join('')+'</div>'}
+function toggleMyGear(cb){
+const set=new Set(Array.isArray(s.gear)?s.gear:[])
+if(cb.checked)set.add(cb.value);else set.delete(cb.value)
+s.gear=[...set];persist()
+}
+function gearFields(active,live=false){return '<div class=gear>'+gear.map(t=>'<label><input type=checkbox name=gear value="'+t+'" '+(active?.includes(t)?'checked':'')+(live?' onchange="toggleMyGear(this)"':'')+'> '+t+'</label>').join('')+'</div>'}
 async function shareDuo(el){
 const code=activeFriendCode()
 if(navigator.share)try{await navigator.share({text:'Mon code Miam à deux · '+code.slice(0,4)+'-'+code.slice(4)});return}catch(e){if(e.name==='AbortError')return}
@@ -592,7 +612,7 @@ const adminBox=s.admin?'<article><div class=row><h2>Mode test (djimti)</h2><span
 return adminBox+'<article><div class=row><h2>Compte &amp; synchro</h2><span class=syncBadge><i></i>Local</span></div><p class=empty>Connecte-toi (email + mot de passe) pour synchroniser tes matchs, menus et listes entre plusieurs téléphones.</p><form class=editor id=authForm novalidate onsubmit="event.preventDefault();cloudAuth(this,\'login\')">'+field('Email','',0,'type=text inputmode=email autocapitalize=none autocorrect=off spellcheck=false name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete=current-password placeholder="6 caractères minimum"')+'<div class=authRow><button type=submit class=primary>Se connecter</button><button type=button onclick="cloudAuth(document.getElementById(\'authForm\'),\'signup\')">Créer un compte</button></div><p class=authMsg id=authMsg aria-live=polite></p></form></article>'
 }
 function preferences(){
-view.innerHTML=accountCard()+'<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+field('Allergènes',s.allergies||'')+'<h3>Mes équipements</h3>'+gearFields(s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
+view.innerHTML=accountCard()+'<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+field('Allergènes',s.allergies||'')+'<h3>Mes équipements</h3>'+gearFields(s.gear,true)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
 }
 function saveProfile(f){
 if(!f[0].value.trim())return
@@ -802,7 +822,7 @@ document.getElementById('search').value=''
 mealOptions(n,'')
 }
 function rankedMeals(n){
-let liked=new Set(),rejected=new Set(),boost=partnerSupers()
+let liked=new Set(),rejected=new Set(),pv=partnerVotes()
 for(let votes of s.v)for(let [i,b] of votes)(b?liked:rejected).add(i)
 let mutual=new Set(matches());let planned=Object.entries(s.plan).filter(([k,i])=>+k!==n&&s.eaten?.[k]!==i).map(([,i])=>i)
 let eaten=Object.entries(s.eaten||{}).filter(([k,i])=>s.plan[k]===i).map(([,i])=>i)
@@ -811,9 +831,9 @@ let favorites=new Set([...liked].flatMap(keys)), recent=new Set(eaten.flatMap(ke
 return data.flatMap((d,i)=>{
 if(i===s.plan[n]||planned.includes(i)||mutual.has(i)||rejected.has(i))return []
 let items=keys(i),common=items.filter(t=>favorites.has(t)),repeat=items.filter(t=>recent.has(t)).length
-let cooked=s.cooked[i]>0,solo=liked.has(i),sup=boost.has(i)
-let score=(sup?12:0)+(cooked||solo?15:0)+Math.min(3,common.length)-Math.min(4,repeat*2)-Math.min(2,items.filter(t=>week.has(t)).length)-(eaten.includes(i)?3:0)
-let why=[sup?'Grosse envie de ton duo ★':'',cooked?(eaten.includes(i)?'Déjà cuisiné cette semaine':'Déjà cuisiné'):'',solo&&!sup?'Liké par un seul de vous':''].filter(Boolean).join(' · ')||(common.length?'Dans vos likes · '+common[0]:'Pour varier')
+let cooked=s.cooked[i]>0,solo=liked.has(i),w=pv.get(i),sup=w==='super',pLike=w==='like'
+let score=(sup?18:pLike?8:0)+(cooked||solo?14:0)+Math.min(3,common.length)-Math.min(4,repeat*2)-Math.min(2,items.filter(t=>week.has(t)).length)-(eaten.includes(i)?3:0)+(deckNoiseFor(i)/25)
+let why=[sup?'Grosse envie de ton duo ★':'',pLike?'Liké par ton duo ♥':'',cooked?(eaten.includes(i)?'Déjà cuisiné cette semaine':'Déjà cuisiné'):'',solo&&!sup&&!pLike?'Liké par un seul de vous':''].filter(Boolean).join(' · ')||(common.length?'Dans vos likes · '+common[0]:'Pour varier')
 return [{i,score,why}]
 }).sort((a,b)=>b.score-a.score)
 }
@@ -1000,13 +1020,14 @@ function dishKey(i){return data[i]?key(data[i][0]):''}
 function dishIdxByKey(dk){return data.findIndex(d=>key(d[0])===dk)}
 function scheduleCloudPush(){
 if(!cloud.user||!cloud.loaded||cloud.applying)return
+cloud.dirty=true
 clearTimeout(cloud.pushTimer)
-cloud.pushTimer=setTimeout(()=>pushCloudSnapshot(),380)
+cloud.pushTimer=setTimeout(()=>pushCloudSnapshot(),320)
 }
 function scheduleCloudPull(){
-if(!cloud.user)return
+if(!cloud.user||cloud.dirty||cloud.pushing||Date.now()<cloud.ignorePullUntil)return
 clearTimeout(cloud.pullTimer)
-cloud.pullTimer=setTimeout(()=>pullCloudState(false),260)
+cloud.pullTimer=setTimeout(()=>pullCloudState(false,false),300)
 }
 async function ensureSupabase(){
 if(cloud.sb)return cloud.sb
@@ -1082,39 +1103,58 @@ const sb=await ensureSupabase()
 if(!sb){cloud.checkedSession=true;return}
 await loadCatalogFromSupabase()
 sb.auth.onAuthStateChange((_ev,session)=>{
-const prevId=cloud.user?.id
-cloud.user=session?.user||null
-if(cloud.user&&cloud.user.id!==prevId){s.guest=false;renderAuthGate();onCloudSignedIn()}
-else if(!cloud.user&&prevId){onCloudSignedOut();renderAuthGate()}
+const nextUser=session?.user||null
+if(nextUser&&nextUser.id!==cloud.signedInUid){
+cloud.user=nextUser;cloud.signedInUid=nextUser.id
+s.guest=false;renderAuthGate();onCloudSignedIn()
+}else if(!nextUser&&cloud.signedInUid){
+cloud.user=null;cloud.signedInUid=null
+onCloudSignedOut();renderAuthGate()
+}
 })
 const {data:res}=await sb.auth.getSession()
 cloud.checkedSession=true
-if(res?.session?.user){cloud.user=res.session.user;s.guest=false;renderAuthGate();await onCloudSignedIn()}
-else{renderAuthGate()}
+if(res?.session?.user){
+if(res.session.user.id!==cloud.signedInUid){
+cloud.user=res.session.user;cloud.signedInUid=res.session.user.id
+s.guest=false;renderAuthGate();await onCloudSignedIn()
+}
+}else{renderAuthGate()}
 }
 async function onCloudSignedIn(){
-cloud.loaded=false
+cloud.loaded=false;cloud.dirty=false;cloud.pushing=false
 await pullCloudState(false,true)
 subscribeCloud()
 }
 function onCloudSignedOut(){
 if(cloud.channel&&cloud.sb){cloud.sb.removeChannel(cloud.channel);cloud.channel=null}
-cloud.profile=null;cloud.partner=null;cloud.duo=null;cloud.loaded=false
-cloud.snap={swipes:new Map(),plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set()}
+cloud.profile=null;cloud.partner=null;cloud.duo=null;cloud.loaded=false;cloud.dirty=false;cloud.pushing=false
+cloud.snap={profile:'',swipes:new Map(),plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set()}
 render()
 }
 function subscribeCloud(){
 if(!cloud.sb||!cloud.user)return
 if(cloud.channel){cloud.sb.removeChannel(cloud.channel);cloud.channel=null}
-const ch=cloud.sb.channel('miam-live-'+cloud.user.id)
+const me=cloud.user.id
+const ch=cloud.sb.channel('miam-live-'+me)
 for(const tbl of ['duos','profiles','swipes','meal_plans','shopping_lists','shopping_items','pantry_items','user_recipes']){
-ch.on('postgres_changes',{event:'*',schema:'public',table:tbl},()=>scheduleCloudPull())
+ch.on('postgres_changes',{event:'*',schema:'public',table:tbl},(payload)=>{
+const row=payload.new||payload.old||{}
+if(tbl==='profiles'&&row.id===me)return
+if(tbl==='swipes'&&row.user_id===me)return
+if(Date.now()<cloud.ignorePullUntil)return
+scheduleCloudPull()
+})
 }
 ch.subscribe()
 cloud.channel=ch
 }
+function profileSignature(){
+return JSON.stringify([s.profileName||'Moi',s.avatar||null,s.favorite||'',s.allergies||'',Array.isArray(s.gear)?s.gear:[],s.theme||'auto',s.palette||0])
+}
 async function pullCloudState(manual=false,initial=false){
 if(!cloud.sb||!cloud.user)return
+if(!initial&&!manual&&(cloud.dirty||cloud.pushing))return
 const sb=cloud.sb,me=cloud.user.id
 const prevMatches=new Set(matches())
 try{
@@ -1143,16 +1183,20 @@ sb.from('shopping_items').select('*').eq('space_id',sp),
 sb.from('pantry_items').select('*').eq('space_id',sp).order('updated_at',{ascending:false})
 ])
 
+if(!initial&&!manual&&(cloud.dirty||cloud.pushing))return
+
 cloud.applying=true
 if(prof){
 s.friendCode=prof.friend_code||s.friendCode
-if(initial||!s.profileName)s.profileName=prof.display_name||s.profileName
+if(initial||manual){
+if(prof.display_name)s.profileName=prof.display_name
 if(prof.avatar_url!=null)s.avatar=prof.avatar_url
 if(prof.favorite_dish!=null)s.favorite=prof.favorite_dish
 if(prof.allergies!=null)s.allergies=prof.allergies
 if(Array.isArray(prof.gear))s.gear=prof.gear
 if(prof.theme)s.theme=prof.theme
 if(typeof prof.palette==='number')s.palette=prof.palette
+}
 }
 
 for(const r of recRes.data||[]){
@@ -1177,13 +1221,17 @@ return
 }
 
 s.u=0
-s.v=[[],[]]
-const snapSw=new Map()
+const snapSw=new Map(cloud.snap.swipes)
+if(initial||manual){
+s.v[0]=[]
+snapSw.clear()
 for(const r of mySwipes){
 const idx=dishIdxByKey(r.dish_key);if(idx<0)continue
 s.v[0].push(r.super_like?[idx,!!r.liked,true]:[idx,!!r.liked])
 snapSw.set(r.dish_key,(r.liked?'1':'0')+(r.super_like?'1':'0'))
 }
+}
+s.v[1]=[]
 for(const r of partnerSwipes){
 const idx=dishIdxByKey(r.dish_key);if(idx<0)continue
 s.v[1].push(r.super_like?[idx,!!r.liked,true]:[idx,!!r.liked])
@@ -1197,8 +1245,10 @@ w.plan[r.slot]=idx
 if(r.eaten)w.eaten[r.slot]=idx
 snapPlans.set(r.week_start+'|'+r.slot,r.dish_key+'|'+(r.eaten?1:0))
 }
+if(initial||manual||Object.keys(nextWeeks).length){
 s.weeks=Object.keys(nextWeeks).length?nextWeeks:{[stampDate(anchor)]:{plan:{},eaten:{}}}
 loadWeek()
+}
 
 const itemsByList=new Map(),snapItems=new Map(),snapLists=new Map()
 for(const it of itemRes.data||[]){
@@ -1220,10 +1270,15 @@ s.l=keepIdx>=0?keepIdx:Math.min(s.l,s.lists.length-1)
 
 const snapPan=new Set()
 s.pantry=(panRes.data||[]).map(p=>{snapPan.add(p.item_key);return p.name})
-cloud.snap={swipes:snapSw,plans:snapPlans,lists:snapLists,items:snapItems,pantry:snapPan}
+cloud.snap={profile:profileSignature(),swipes:snapSw,plans:snapPlans,lists:snapLists,items:snapItems,pantry:snapPan}
 cloud.loaded=true
 cloud.applying=false
-render()
+const editingField=document.activeElement?.matches?.('input,textarea,select')
+if(initial||manual||(page!==5&&!editingField)){render()}
+else{
+let count=matches().length
+profiles.innerHTML='<button class=heart aria-label="Nos matchs ('+count+')" onclick="showMatches()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21 3.6 12.6C-2 6.6 6 0 12 6.5 18 0 26 6.6 20.4 12.6Z"/></svg>'+(count?'<small>'+count+'</small>':'')+'</button><button class=duo aria-label="Mon duo" onclick="duoSettings()"><span>'+avatar()+'</span><span>'+partnerAvatar()+'</span>'+(cloud.user&&cloud.duo?'<i class=liveDot aria-hidden=true></i>':'')+'</button>'
+}
 if(!initial&&cloud.partner){
 for(const idx of matches())if(!prevMatches.has(idx)){celebrate(idx);break}
 }
@@ -1235,9 +1290,14 @@ if(manual)note('Synchro impossible pour le moment')
 }
 async function pushCloudSnapshot(force=false){
 if(!cloud.sb||!cloud.user||cloud.applying)return
+if(cloud.pushing){cloud.dirty=true;return}
+cloud.pushing=true
+cloud.dirty=false
 ensureIds()
 const sb=cloud.sb,me=cloud.user.id,sp=spaceId()
 try{
+const profSig=profileSignature()
+if(force||profSig!==cloud.snap.profile){
 await sb.from('profiles').update({
 display_name:s.profileName||'Moi',
 avatar_url:s.avatar||null,
@@ -1248,6 +1308,8 @@ theme:s.theme||'auto',
 palette:s.palette||0,
 updated_at:new Date().toISOString()
 }).eq('id',me)
+cloud.snap.profile=profSig
+}
 
 const curSw=new Map(),swUp=[]
 for(const a of s.v[0]||[]){
@@ -1325,6 +1387,11 @@ updated_at:new Date().toISOString()
 })))
 }
 }catch{}
+finally{
+cloud.pushing=false
+cloud.ignorePullUntil=Date.now()+1500
+if(cloud.dirty)scheduleCloudPush()
+}
 }
 async function cloudAuth(form,mode){
 const out=form.querySelector('.authMsg')||document.getElementById('authMsg')
@@ -1395,7 +1462,9 @@ out.textContent='Connexion du duo…'
 const {error}=await cloud.sb.rpc('join_duo_by_code',{p_code:code})
 if(error){out.textContent=error.message;return}
 modal.close()
-await pullCloudState(false,false)
+clearTimeout(cloud.pushTimer)
+if(cloud.dirty)await pushCloudSnapshot(false)
+await pullCloudState(false,true)
 note('Duo relié en direct ♥')
 }
 async function leaveCloudDuo(){
@@ -1403,7 +1472,9 @@ if(!cloud.sb||!cloud.duo)return
 if(!confirm('Quitter ce duo ? Tes swipes et ton profil sont conservés.'))return
 await cloud.sb.from('duos').delete().eq('id',cloud.duo.id)
 modal.close()
-await pullCloudState(false,false)
+clearTimeout(cloud.pushTimer)
+if(cloud.dirty)await pushCloudSnapshot(false)
+await pullCloudState(false,true)
 note('Duo quitté')
 }
 render()
