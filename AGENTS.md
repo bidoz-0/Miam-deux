@@ -6,6 +6,8 @@ Fichier lu par Claude Code (via `CLAUDE.md`), ChatGPT/Codex et Antigravity (via 
 
 Prototype mobile en français : swipe de plats en couple, planning hebdo, carnet de recettes, liste de courses. Tout tient dans `index.html` (HTML + CSS + JS, sans build ni dépendance). Ouvrir le fichier dans un navigateur suffit.
 
+En ligne : https://bidoz-0.github.io/Miam-deux/ (GitHub Pages, publié depuis `main` environ une minute après chaque fusion ; l'appli se recharge seule quand une nouvelle version sort).
+
 ## Vérifier un changement
 
 ```bash
