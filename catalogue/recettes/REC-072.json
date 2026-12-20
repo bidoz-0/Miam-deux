@@ -2,14 +2,14 @@
   "id": "REC-072",
   "slug": "salade-tiede-de-pois-chiches-thon-au-naturel-tomates-et-oign",
   "title": "Salade thon & pois chiches",
-  "subtitle": null,
+  "subtitle": "Sept minutes, un saladier et aucun feu à allumer.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
-  "prep_time_min": 6,
+  "servings": 2,
+  "prep_time_min": 7,
   "cook_time_min": 0,
-  "active_time_min": 6,
+  "active_time_min": 7,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -26,73 +26,91 @@
     "express",
     "sans_porc"
   ],
-  "chef_tip_student": "Cette salade de placard fournit une belle dose de protéines sans allumer une seule plaque et se conserve 24 h en boîte hermétique pour déjeuner sur le campus.",
+  "chef_tip_student": "Rince l’oignon émincé pour adoucir son goût.",
   "emoji": "🥗",
   "allergens": [
     "Poisson"
   ],
   "budget_per_person_eur": 1.65,
-  "equipment_plan_b": [
-    "Envie de tiède -> Réchauffe les pois chiches égouttés 45 s au micro-ondes à 800 W avec une pointe de cumin avant de les ajouter"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_pois_chiches_en_boite",
       "group_name": "Principal",
-      "quantity_base": 0.15,
-      "display_qty": 150,
+      "quantity_base": 0.3,
+      "display_qty": 300,
       "display_unit": "g",
-      "preparation_note": "rincés et égouttés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_thon_au_naturel_en_boite",
       "group_name": "Principal",
-      "quantity_base": 0.09,
-      "display_qty": 90,
+      "quantity_base": 0.16,
+      "display_qty": 160,
       "display_unit": "g",
-      "preparation_note": "poids net égoutté",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_tomate_mure",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
-      "display_unit": "g",
-      "preparation_note": "en dés",
+      "quantity_base": 0.24,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_oignon_rouge",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
-      "display_unit": "g",
-      "preparation_note": "finement émincé",
+      "quantity_base": 0.05,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_persil_plat_ou_coriandre",
+      "ingredient_id": "ing_persil_plat_surgele_ou_frais",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
+      "quantity_base": 0.01,
+      "display_qty": 10,
       "display_unit": "g",
-      "preparation_note": "ciselé",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_huile_d_olive_jus_de_citron_cumin",
+      "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "ml",
-      "preparation_note": "15 ml huile + 10 ml citron + 1/2 c. à café cumin",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cumin_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -100,27 +118,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Rince et égoutte bien les 150 g de pois chiches ainsi que les 90 g de thon au naturel. Passe éventuellement les pois chiches 45 s au micro-ondes (800 W) pour une version tiède.",
-      "timer_minutes": 2
+      "instruction_text": "Rince les pois chiches et égoutte le thon. Coupe la tomate en dés et émince l’oignon.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Coupe la tomate (120 g) en dés et émince très finement les 20 g d'oignon rouge.",
-      "timer_minutes": 2
+      "instruction_text": "Fouette le citron, le cumin et l’huile dans un saladier.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Au fond du saladier, fouette les 15 ml d'huile d'olive, les 10 ml de jus de citron, le cumin, du sel et du poivre noir.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les pois chiches, les dés de tomates, l'oignon rouge et le persil ciselé, puis mélange pour bien enrober.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Émiette délicatement le thon au naturel en gros morceaux par-dessus (sans trop remuer pour éviter la purée) et déguste.",
+      "instruction_text": "Ajoute les pois chiches, les légumes et le thon en morceaux. Termine par le persil ciselé.",
       "timer_minutes": null
     }
   ],

@@ -2,7 +2,7 @@
   "id": "REC-184",
   "slug": "riz-cantonais",
   "title": "Riz cantonais",
-  "subtitle": null,
+  "subtitle": "Des grains de riz dorés avec du jambon, des œufs et des petits pois.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Asie",
   "country_origin": "Chine",
@@ -27,7 +27,8 @@
   "emoji": "🍚",
   "allergens": [
     "Œufs",
-    "Soja"
+    "Soja",
+    "Gluten"
   ],
   "budget_per_person_eur": 1.7,
   "equipment_plan_b": [

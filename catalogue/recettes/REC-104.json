@@ -2,7 +2,7 @@
   "id": "REC-104",
   "slug": "soupe-a-l-oignon",
   "title": "Soupe à l'oignon",
-  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "subtitle": "Des oignons bien dorés et une tartine de fromage gratinée.\nAdapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -27,7 +27,9 @@
   "emoji": "🧅",
   "allergens": [
     "Gluten",
-    "Lait"
+    "Lait",
+    "Céleri",
+    "Sulfites"
   ],
   "budget_per_person_eur": 1.65,
   "equipment_plan_b": [

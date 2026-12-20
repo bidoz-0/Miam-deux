@@ -2,7 +2,7 @@
   "id": "REC-128",
   "slug": "boeuf-carottes",
   "title": "Bœuf carottes",
-  "subtitle": null,
+  "subtitle": "Une cocotte de bœuf fondant, encore meilleure réchauffée.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -25,7 +25,9 @@
   ],
   "chef_tip_student": "Les carottes deviennent sucrées et fondantes en mijotant longuement : coupe-les épaisses (2 cm) pour qu’elles ne finissent pas en purée.",
   "emoji": "🥕",
-  "allergens": [],
+  "allergens": [
+    "Céleri"
+  ],
   "budget_per_person_eur": 4.4,
   "equipment_plan_b": [
     "Encore meilleur le lendemain, réchauffé à feu doux"

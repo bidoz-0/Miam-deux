@@ -2,7 +2,7 @@
   "id": "REC-161",
   "slug": "paella-au-poulet",
   "title": "Paella au poulet",
-  "subtitle": null,
+  "subtitle": "Du riz qui cuit dans le jus du poulet et du chorizo.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "Espagne",
@@ -24,7 +24,9 @@
   ],
   "chef_tip_student": "Ne remue plus le riz pendant les 10 dernières minutes : une fine croûte dorée (le socarrat) va se former au fond !",
   "emoji": "🥘",
-  "allergens": [],
+  "allergens": [
+    "Céleri"
+  ],
   "budget_per_person_eur": 3.4,
   "equipment_plan_b": [
     "Utilise une grande poêle antiadhésive à la place du plat à paella"

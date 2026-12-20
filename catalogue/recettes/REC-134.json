@@ -2,7 +2,7 @@
   "id": "REC-134",
   "slug": "saucisse-aux-lentilles",
   "title": "Saucisse aux lentilles",
-  "subtitle": null,
+  "subtitle": "Un plat de bistrot express avec des lentilles en conserve.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -26,7 +26,9 @@
   ],
   "chef_tip_student": "Les lentilles vertes en bocal ou boîte font passer cette recette de 50 min à 15 min tout en restant hyper nourrissantes.",
   "emoji": "🍲",
-  "allergens": [],
+  "allergens": [
+    "Moutarde"
+  ],
   "budget_per_person_eur": 2.5,
   "equipment_plan_b": [
     "Fonctionne aussi avec des saucisses de Toulouse ou fumées de volaille"

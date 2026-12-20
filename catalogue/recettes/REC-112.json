@@ -2,7 +2,7 @@
   "id": "REC-112",
   "slug": "coq-au-vin",
   "title": "Coq au vin",
-  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "subtitle": "Du poulet mijoté dans une sauce au vin et aux champignons.\nAdapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -23,7 +23,9 @@
   "chef_tip_student": "Remplace le coq (introuvable et long à cuire) par des cuisses de poulet : ultra-tendres en moins d’une heure avec exactement le même goût.",
   "emoji": "🍗",
   "allergens": [
-    "Gluten"
+    "Gluten",
+    "Lait",
+    "Sulfites"
   ],
   "budget_per_person_eur": 3.9,
   "equipment_plan_b": [

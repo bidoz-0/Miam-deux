@@ -2,14 +2,14 @@
   "id": "REC-024",
   "slug": "tortilla-express-aux-chips-de-pommes-de-terre-et-oignon",
   "title": "Tortilla aux chips",
-  "subtitle": null,
+  "subtitle": "Le fond du paquet de chips finit en omelette épaisse à partager.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "Espagne",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 5,
-  "cook_time_min": 8,
-  "active_time_min": 8,
+  "cook_time_min": 12,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -25,22 +25,20 @@
     "petit_budget",
     "express"
   ],
-  "chef_tip_student": "Laisse impérativement les chips tremper 3 minutes dans l'œuf battu : elles se réhydratent et imitent la texture de vraies pommes de terre confites.",
+  "chef_tip_student": "Les chips sont déjà salées. C’est aussi une façon de finir les miettes du paquet.",
   "emoji": "🥘",
   "allergens": [
     "Œufs"
   ],
   "budget_per_person_eur": 1.25,
-  "equipment_plan_b": [
-    "Sans oignon frais -> Utilise 1 c. à soupe d'oignons frits ou d'oignon surgelé émincé"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_ufs_frais",
       "group_name": "Principal",
-      "quantity_base": 3,
-      "display_qty": 3,
-      "display_unit": "pièces",
+      "quantity_base": 5,
+      "display_qty": 5,
+      "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -48,29 +46,29 @@
     {
       "ingredient_id": "ing_chips_de_pommes_de_terre_nature_epaisses",
       "group_name": "Principal",
-      "quantity_base": 0.055,
-      "display_qty": 55,
+      "quantity_base": 0.09,
+      "display_qty": 90,
       "display_unit": "g",
-      "preparation_note": "légèrement écrasées",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
-      "display_unit": "g",
-      "preparation_note": "1/2 oignon émincé finement",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -79,7 +77,7 @@
       "ingredient_id": "ing_poivre_noir",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
+      "display_qty": 2,
       "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
@@ -89,43 +87,28 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta petite poêle à feu moyen (145 °C) et fais fondre les 40 g d'oignon émincé pendant 3 min jusqu'à ce qu'il soit tendre et blond.",
-      "timer_minutes": 3
+      "instruction_text": "Fais fondre l’oignon émincé 5 min dans l’huile. Bats les œufs avec le poivre.",
+      "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Pendant ce temps, bats les 3 œufs avec du poivre (ne sale pas, les chips le sont déjà). Ajoute les 55 g de chips grossièrement cassées et les oignons tiédis, puis laisse imbiber 3 min.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse tout le mélange dans la poêle huilée à feu moyen-doux (130 °C) et cuis 3 min en décollant délicatement les bords à la spatule jusqu'à ce que le dessous soit bien doré.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Pose une assiette plate sur la poêle, retourne l'ensemble d'un geste franc, puis fais glisser la tortilla côté cru dans la poêle pour 2 min supplémentaires.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Vérifie que le centre reste légèrement souple sous la pression du doigt, glisse sur ton assiette et coupe en parts comme une vraie tortilla espagnole.",
+      "instruction_text": "Écrase grossièrement les chips et mélange-les aux œufs puis à l’oignon. Laisse imbiber une minute.",
       "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse dans la poêle. Couvre et cuis 6 à 8 min à feu doux jusqu’à ce que le centre soit pris.",
+      "timer_minutes": 6
     }
   ],
   "equipements": [
     {
-      "equipment_id": "eq_petite_poele_antiadhesive_18_20_cm",
+      "equipment_id": "eq_poele_avec_couvercle",
       "is_required": true,
       "student_alternative": null
     },
     {
       "equipment_id": "eq_saladier",
-      "is_required": true,
-      "student_alternative": null
-    },
-    {
-      "equipment_id": "eq_assiette_plate",
       "is_required": true,
       "student_alternative": null
     }

@@ -2,7 +2,7 @@
   "id": "REC-109",
   "slug": "couscous-poulet",
   "title": "Couscous au poulet",
-  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "subtitle": "Un bouillon épicé pour arroser la semoule et les légumes.\nAdapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
   "culinary_style": "plus_recherche",
   "region_macro": "Afrique",
   "country_origin": "Maroc",
@@ -25,7 +25,8 @@
   "chef_tip_student": "Couvre simplement la semoule d’un même volume d’eau bouillante salée + 1 c. à soupe d’huile d’olive et égrène à la fourchette après 5 min : inratable sans couscoussier.",
   "emoji": "🍲",
   "allergens": [
-    "Gluten"
+    "Gluten",
+    "Céleri"
   ],
   "budget_per_person_eur": 3.4,
   "equipment_plan_b": [

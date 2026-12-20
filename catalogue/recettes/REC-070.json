@@ -2,14 +2,14 @@
   "id": "REC-070",
   "slug": "fajitas-equilibrees-au-poulet-poivrons-croquants-et-sauce-ya",
   "title": "Fajitas au poulet",
-  "subtitle": null,
+  "subtitle": "Une poêlée fumante à poser au milieu de la table.",
   "culinary_style": "healthy",
-  "region_macro": "Europe",
+  "region_macro": "Amérique",
   "country_origin": "Mexique",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 7,
-  "cook_time_min": 9,
-  "active_time_min": 11,
+  "cook_time_min": 13,
+  "active_time_min": 17,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,84 +23,102 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Saisis les poivrons et le poulet à feu très vif sans couvrir : ils grillent avec de jolies traces caramélisées au lieu de bouillir dans leur jus.",
+  "chef_tip_student": "Pose tout sur la table pour que chacun garnisse ses fajitas.",
   "emoji": "🌮",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 2.45,
-  "equipment_plan_b": [
-    "Sans poivrons frais -> Utilise 120 g de trio de poivrons surgelés MDD directement dans la poêle chaude"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_tortillas_de_ble_completes_ou_nature",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
-      "display_unit": "g",
-      "preparation_note": "2 petites tortillas",
+      "quantity_base": 0.22,
+      "display_qty": 4,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.13,
-      "display_qty": 130,
+      "quantity_base": 0.26,
+      "display_qty": 260,
       "display_unit": "g",
-      "preparation_note": "en fines lanières",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_poivron_rouge_ou_vert",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
-      "preparation_note": "en fines lanières",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
-      "display_unit": "g",
-      "preparation_note": "en fines lamelles",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_yaourt_nature",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_cumin_paprika_piment_doux",
+      "ingredient_id": "ing_cumin_moulu",
       "group_name": "Principal",
       "quantity_base": 0.003,
-      "display_qty": 3,
-      "display_unit": "g",
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_jus_de_citron_huile_d_olive",
+      "ingredient_id": "ing_paprika_doux",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
-      "display_unit": "ml",
-      "preparation_note": "10 ml citron + 10 ml huile",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -108,27 +126,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Coupe le filet de poulet (130 g), le poivron (120 g) et l'oignon (50 g) en fines lanières de même taille. Mélange le yaourt nature (50 g) avec 5 ml de jus de citron, sel et poivre.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta grande poêle à feu vif (190 °C). Saisis les lanières de poivron et d'oignon 4 min en remuant peu pour qu'elles colorent légèrement tout en restant croquantes.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les lanières de poulet, le cumin, le paprika, le piment, du sel et du poivre. Fais sauter 5 min à feu vif jusqu'à ce que le poulet soit doré et parfaitement cuit à cœur.",
+      "instruction_text": "Émince le poivron et l’oignon. Fais-les dorer 5 min dans l’huile.",
       "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Arrose la poêlée hors du feu avec les 5 ml de jus de citron restants. Tiédis les 2 tortillas 20 s au micro-ondes.",
-      "timer_minutes": 1
+      "instruction_text": "Ajoute le poulet en fines lamelles avec le cumin et le paprika. Remue 8 min à feu moyen-vif. Vérifie que le poulet est cuit à cœur (74 °C).",
+      "timer_minutes": 8
     },
     {
       "section_title": null,
-      "instruction_text": "Tartine chaque tortilla de sauce yaourt citronné, garnis de la poêlée brûlante de poulet et poivrons, roule et déguste aussitôt.",
+      "instruction_text": "Mélange le yaourt et le jus de citron. Réchauffe les tortillas selon le paquet puis garnis-les de poulet, légumes et sauce.",
       "timer_minutes": null
     }
   ],

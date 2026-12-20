@@ -2,14 +2,14 @@
   "id": "REC-078",
   "slug": "bibimbap-coreen-au-boeuf-marine-legumes-sautes-et-oeuf-au-pl",
   "title": "Bibimbap au bœuf",
-  "subtitle": null,
+  "subtitle": "Du riz, des légumes et du bœuf à mélanger avec un œuf au plat.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Corée du Sud",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 10,
-  "cook_time_min": 15,
-  "active_time_min": 16,
+  "cook_time_min": 20,
+  "active_time_min": 20,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -23,20 +23,59 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Saisis chaque légume séparément 2 minutes dans la même poêle sans la laver : tu gardes de belles couleurs nettes dans le bol et une seule poêle à laver.",
+  "chef_tip_student": "Sers la sauce pimentée à part pour doser chacun dans son bol.",
   "emoji": "🍚",
   "allergens": [
     "Œufs",
     "Soja",
-    "Sésame"
+    "Sésame",
+    "Gluten"
   ],
   "budget_per_person_eur": 3.35,
-  "equipment_plan_b": [
-    "Sans pâte gochujang -> Mélange 10 g de concentré de tomate + 10 ml de sauce soja + 5 g de miel + 1 bonne pincée de piment"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_riz_rond_ou_thai_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 160,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.22,
+      "display_qty": 220,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_courgette",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pousses_d_epinards_frais",
       "group_name": "Principal",
       "quantity_base": 0.08,
       "display_qty": 80,
@@ -46,51 +85,61 @@
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
-      "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
-      "display_unit": "g",
-      "preparation_note": null,
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_carotte_courgette_epinards_frais",
-      "group_name": "Principal",
-      "quantity_base": 0.16,
-      "display_qty": 160,
-      "display_unit": "g",
-      "preparation_note": "60 g carotte râpée + 60 g courgette + 40 g épinards",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
       "ingredient_id": "ing_uf_frais",
       "group_name": "Principal",
-      "quantity_base": 1,
-      "display_qty": 1,
+      "quantity_base": 2,
+      "display_qty": 2,
       "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_sauce_soja_miel_ail_huile_de_sesame",
+      "ingredient_id": "ing_sauce_soja_salee",
       "group_name": "Principal",
       "quantity_base": 0.03,
-      "display_qty": 30,
-      "display_unit": "ml",
-      "preparation_note": "15 ml soja + 8 g miel + 5 ml sésame",
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_miel_liquide",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_sesame",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_pate_pimentee_gochujang_ou_sriracha",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "g",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -98,9 +147,9 @@
     {
       "ingredient_id": "ing_graines_de_sesame",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
-      "display_unit": "g",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -109,27 +158,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Rince et cuis les 80 g de riz dans 150 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min. Pendant ce temps, taille la carotte et la courgette en fins bâtonnets.",
-      "timer_minutes": 11
+      "instruction_text": "Fais cuire le riz selon le paquet. Égoutte-le et couvre-le pour le garder chaud.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Mélange les 110 g de bœuf haché avec 10 ml de sauce soja, les 8 g de miel, 1/2 gousse d'ail hachée et du poivre.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dans ta poêle avec 1 cuillère à café d'huile à feu vif (180 °C), fais sauter rapidement la carotte 2 min, réserve ; puis la courgette 2 min, réserve ; puis tombe les épinards 1 min avec 5 ml de sauce soja et réserve.",
+      "instruction_text": "Poêle carotte râpée, courgette émincée et épinards dans la moitié de l’huile pendant 5 min. Réserve.",
       "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Saisis le bœuf mariné dans la même poêle 3 à 4 min à feu vif jusqu'à ce qu'il soit bien caramélisé, puis réserve. Essuie vite la poêle et cuis l'œuf au plat 2 min 30 à feu doux (130 °C) pour un jaune bien coulant.",
-      "timer_minutes": 4
+      "instruction_text": "Dore le bœuf émietté avec l’ail haché 7 min jusqu’à cuisson complète. Ajoute miel et sauce soja puis réserve.",
+      "timer_minutes": 7
     },
     {
       "section_title": null,
-      "instruction_text": "Dépose le riz brûlant au fond d'un grand bol, range en quartiers le bœuf, les carottes, les courgettes et les épinards, pose l'œuf au centre, ajoute la sauce pimentée, l'huile et les graines de sésame. Mélange tout à table avant de manger.",
+      "instruction_text": "Cuis les œufs au plat dans le reste d’huile jusqu’à ce que le blanc soit pris. Dispose le tout sur le riz avec sésame et pâte pimentée.",
       "timer_minutes": null
     }
   ],

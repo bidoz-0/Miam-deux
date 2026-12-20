@@ -2,14 +2,14 @@
   "id": "REC-019",
   "slug": "bruschetta-tomate-fraiche-ail-frotte-et-mozzarella-fondante",
   "title": "Bruschetta tomate & mozza",
-  "subtitle": null,
+  "subtitle": "Du pain frotté à l’ail avec de la mozza fondue à la poêle.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "Italie",
-  "servings": 1,
-  "prep_time_min": 6,
-  "cook_time_min": 5,
-  "active_time_min": 8,
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 6,
+  "active_time_min": 11,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,45 +23,42 @@
     "vegetarien",
     "express"
   ],
-  "chef_tip_student": "Frotte la gousse d'ail crue directement sur la croûte chaude du pain grillé : la surface rugueuse râpe l'ail naturellement et parfume sans agressivité.",
+  "chef_tip_student": "Égoutte les tomates coupées avant de garnir pour garder du croustillant.",
   "emoji": "🥖",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 1.65,
-  "equipment_plan_b": [
-    "Four -> Mode gril 220 °C pendant 4 min",
-    "Airfryer -> 190 °C pendant 4 min"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_pain_de_campagne_ou_ciabatta",
       "group_name": "Principal",
-      "quantity_base": 0.09,
-      "display_qty": 90,
+      "quantity_base": 0.18,
+      "display_qty": 180,
       "display_unit": "g",
-      "preparation_note": "2 tranches épaisses",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_tomate_mure",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
-      "display_unit": "g",
-      "preparation_note": "1 tomate moyenne en petits dés",
+      "quantity_base": 0.24,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_mozzarella_boule",
       "group_name": "Principal",
-      "quantity_base": 0.065,
-      "display_qty": 65,
-      "display_unit": "g",
-      "preparation_note": "égouttée et tranchée",
+      "quantity_base": 0.125,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -71,26 +68,26 @@
       "quantity_base": 1,
       "display_qty": 1,
       "display_unit": "gousse",
-      "preparation_note": "coupée en deux",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_huile_d_olive_vierge_extra",
-      "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_origan_seche_ou_basilic",
+      "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.001,
+      "quantity_base": 0.015,
       "display_qty": 1,
-      "display_unit": "g",
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_origan_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -99,28 +96,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Coupe la tomate (120 g) en petits dés en retirant l'excès de jus. Mélange-les dans un bol avec 10 ml d'huile d'olive, l'origan, une pincée de sel et du poivre.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Fais griller les 2 tranches de pain à sec dans ta poêle à feu moyen-vif (170 °C) pendant 1 min par face jusqu'à ce qu'elles soient bien dorées et fermes.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Sors le pain chaud, frotte immédiatement la face coupée de la gousse d'ail dessus, puis arrose avec les 5 ml d'huile d'olive restants.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dépose les tranches de mozzarella (65 g) sur le pain, remets dans la poêle à feu doux (120 °C) et couvre 2 min jusqu'à ce que le fromage fonde et devienne souple.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Recouvre aussitôt des dés de tomates assaisonnés frais pour le contraste chaud-froid et déguste sans attendre.",
+      "instruction_text": "Coupe les tomates et la mozzarella égouttée en dés.",
       "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dore le pain à la poêle avec l’huile puis frotte la face grillée avec l’ail coupé en deux.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute tomate, origan et mozzarella. Couvre à feu doux 3 min pour faire fondre le fromage.",
+      "timer_minutes": 3
     }
   ],
   "equipements": [

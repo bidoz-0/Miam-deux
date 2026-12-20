@@ -1,0 +1,196 @@
+{
+  "id": "REC-186",
+  "slug": "poisson-croustillant-au-beurre-citronne",
+  "title": "Poisson croustillant au beurre citronné",
+  "subtitle": "Une croûte fine au paprika, du beurre mousseux et du citron pressé au dernier moment.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 17,
+  "active_time_min": 18,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc"
+  ],
+  "chef_tip_student": "Le colin surgelé convient très bien. Fais-le décongeler au frigo la veille et farine-le juste avant la cuisson.",
+  "emoji": "🐟",
+  "allergens": [
+    "Poisson",
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.3,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_colin_d_alaska_surgele",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 300,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_citron_jaune_non_traite",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Assaisonnement",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail_en_poudre",
+      "group_name": "Assaisonnement",
+      "quantity_base": 0.0015,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Assaisonnement",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Assaisonnement",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_basmati_sec",
+      "group_name": "Avec Riz et haricots verts",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_haricots_verts_surgeles",
+      "group_name": "Avec Riz et haricots verts",
+      "quantity_base": 0.2,
+      "display_qty": 200,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Avec Pommes de terre",
+      "quantity_base": 0.45,
+      "display_qty": 450,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": true,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": "Avec Riz et haricots verts",
+      "instruction_text": "Fais cuire le riz à l’eau selon le paquet. Ajoute les haricots surgelés dans la même casserole pour le temps indiqué sur leur sachet, puis égoutte le tout.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": "Avec Pommes de terre",
+      "instruction_text": "Coupe les pommes de terre en petits dés. Plonge-les dans l’eau froide, porte à ébullition et compte 12 à 15 min. Égoutte quand la pointe du couteau entre facilement.",
+      "timer_minutes": 12
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Éponge les filets décongelés au réfrigérateur. Mélange farine, paprika, ail en poudre, sel et poivre dans une assiette. Passe les deux faces dans le mélange puis secoue l’excédent.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais mousser la moitié du beurre à feu moyen. Pose le poisson dans la poêle et laisse dorer environ 3 min sans le déplacer.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Retourne délicatement les filets. Ajoute le reste du beurre et arrose-les à la cuillère 2 à 4 min selon l’épaisseur. La chair doit se détacher en lamelles et atteindre 63 °C à cœur.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le feu, dépose le poisson dans les assiettes et presse le citron dans le beurre chaud. Remue, goûte et verse autour des filets pour garder la croûte croustillante.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_assiette_plate",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

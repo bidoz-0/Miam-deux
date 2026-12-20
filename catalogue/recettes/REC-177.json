@@ -2,14 +2,14 @@
   "id": "REC-177",
   "slug": "enchiladas-au-poulet",
   "title": "Enchiladas au poulet",
-  "subtitle": null,
+  "subtitle": "Des tortillas roulées et gratinées sous une couche de cheddar.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Amérique",
   "country_origin": "Mexique",
   "servings": 2,
-  "prep_time_min": 15,
-  "cook_time_min": 20,
-  "active_time_min": 15,
+  "prep_time_min": 8,
+  "cook_time_min": 24,
+  "active_time_min": 18,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,23 +23,21 @@
     "sans_porc",
     "riche_en_proteines"
   ],
-  "chef_tip_student": "Une fine couche de sauce tomate au fond du plat empêche les tortillas roulées d’attacher en cuisant.",
+  "chef_tip_student": "Un reste de poulet rôti effiloché évite de cuire la viande.",
   "emoji": "🌯",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 3.1,
-  "equipment_plan_b": [
-    "Fonctionne très bien avec un reste de poulet rôti effiloché"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_tortillas_de_ble_moyennes",
       "group_name": "Principal",
-      "quantity_base": 4,
+      "quantity_base": 0.18,
       "display_qty": 4,
-      "display_unit": "tortillas",
+      "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -50,7 +48,7 @@
       "quantity_base": 0.28,
       "display_qty": 280,
       "display_unit": "g",
-      "preparation_note": "en petits dés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -60,7 +58,7 @@
       "quantity_base": 0.12,
       "display_qty": 120,
       "display_unit": "g",
-      "preparation_note": "égouttés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -75,10 +73,20 @@
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_epices_mexicaines_ou_cumin_paprika",
+      "ingredient_id": "ing_cumin_moulu",
       "group_name": "Principal",
-      "quantity_base": 0.008,
-      "display_qty": 2,
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
       "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
@@ -108,23 +116,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe le four à 190 °C. Fais sauter 280 g de dés de poulet 6 min avec 1 c. à soupe d’huile et 1 c. à café d’épices mexicaines.",
-      "timer_minutes": 6
+      "instruction_text": "Préchauffe le four à 190 °C. Coupe le poulet en petits dés.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Mélange 250 g de coulis de tomate avec 1 c. à café d’épices et du sel. Étale 2 c. à soupe au fond d’un plat.",
-      "timer_minutes": 2
+      "instruction_text": "Dore les dés dans l’huile 8 min avec le cumin et le paprika. Vérifie que le poulet est cuit à cœur (74 °C). Ajoute les haricots égouttés et la moitié du coulis.",
+      "timer_minutes": 8
     },
     {
       "section_title": null,
-      "instruction_text": "Garnis les 4 tortillas avec poulet, 120 g de haricots rouges et un tiers du cheddar. Roule et pose couture dessous.",
-      "timer_minutes": 4
+      "instruction_text": "Garnis les tortillas puis roule-les et aligne-les dans un plat. Nappe du reste de coulis et parsème de cheddar.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Nappe du reste de sauce tomate, couvre du reste de cheddar et enfourne 18 min à 190 °C.",
-      "timer_minutes": 18
+      "instruction_text": "Gratine environ 15 min, jusqu’à ce que le fromage bouillonne.",
+      "timer_minutes": 15
     }
   ],
   "equipements": [

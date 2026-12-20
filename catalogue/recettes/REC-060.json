@@ -2,14 +2,14 @@
   "id": "REC-060",
   "slug": "curry-de-pois-chiches-et-tofu-dore-au-lait-de-coco",
   "title": "Curry pois chiches & tofu",
-  "subtitle": null,
+  "subtitle": "Des dés de tofu grillés dans une sauce coco aux pois chiches.",
   "culinary_style": "healthy",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Inde",
-  "servings": 1,
-  "prep_time_min": 6,
-  "cook_time_min": 14,
-  "active_time_min": 12,
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 17,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -25,51 +25,49 @@
     "sans_gluten",
     "riche_en_proteines"
   ],
-  "chef_tip_student": "Presse bien le bloc de tofu 1 minute entre deux feuilles d'essuie-tout avant de le couper : il dore deux fois plus vite et absorbe mieux la sauce curry.",
+  "chef_tip_student": "Remets le tofu au dernier moment pour préserver les bords croustillants.",
   "emoji": "🍛",
   "allergens": [
     "Soja"
   ],
   "budget_per_person_eur": 2.15,
-  "equipment_plan_b": [
-    "Budget plus serré -> Remplace les 100 ml de lait de coco par 120 g de tomates concassées pour économiser environ 0,40 €"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_pois_chiches_cuits_en_boite",
       "group_name": "Principal",
-      "quantity_base": 0.14,
-      "display_qty": 140,
+      "quantity_base": 0.28,
+      "display_qty": 280,
       "display_unit": "g",
-      "preparation_note": "rincés et égouttés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_tofu_ferme_nature",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
-      "preparation_note": "épongé et coupé en cubes",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_carotte",
       "group_name": "Principal",
-      "quantity_base": 0.09,
-      "display_qty": 90,
-      "display_unit": "g",
-      "preparation_note": "en fines rondelles",
+      "quantity_base": 0.2,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_lait_de_coco_en_brique",
       "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
@@ -78,19 +76,29 @@
     {
       "ingredient_id": "ing_curry_doux_en_poudre",
       "group_name": "Principal",
-      "quantity_base": 0.004,
-      "display_qty": 4,
-      "display_unit": "g",
-      "preparation_note": "1 grosse c. à café",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_huile_de_colza_ou_tournesol",
+      "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -99,28 +107,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Éponge le tofu (120 g) dans du papier absorbant et coupe-le en cubes de 1,5 cm. Tranche les 90 g de carotte en rondelles très fines.",
+      "instruction_text": "Éponge le tofu, coupe-le en dés et fais-le dorer dans l’huile 6 min. Réserve.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais revenir les carottes râpées et le curry dans la même poêle 3 min.",
       "timer_minutes": 3
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe les 10 ml d'huile dans ta poêle à feu moyen-vif (170 °C) et fais dorer les cubes de tofu 4 min en les retournant pour obtenir une belle croûte blonde sur plusieurs faces.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les rondelles de carotte, le curry en poudre et 40 ml d'eau. Couvre et laisse cuire 4 min à feu moyen (130 °C) jusqu'à ce que la carotte soit presque tendre.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Incorpore les 140 g de pois chiches égouttés et les 100 ml de lait de coco. Sale, poivre et laisse mijoter 5 min à découvert sur feu doux jusqu'à ce que la sauce nappe bien la cuillère.",
-      "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Goûte et rectifie en sel ou jus de citron, puis sers chaud tel quel ou accompagné de 50 g de riz basmati.",
-      "timer_minutes": null
+      "instruction_text": "Verse le lait de coco, les pois chiches rincés et le sel. Laisse mijoter 8 min puis ajoute le tofu.",
+      "timer_minutes": 8
     }
   ],
   "equipements": [

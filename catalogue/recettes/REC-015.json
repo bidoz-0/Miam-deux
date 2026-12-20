@@ -2,14 +2,14 @@
   "id": "REC-015",
   "slug": "sardines-ecrasees-au-citron-et-fromage-frais-sur-pain-grille",
   "title": "Tartines aux sardines",
-  "subtitle": null,
+  "subtitle": "Des rillettes minute au fromage frais et au citron.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 5,
-  "cook_time_min": 2,
-  "active_time_min": 6,
+  "cook_time_min": 3,
+  "active_time_min": 8,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -25,7 +25,7 @@
     "express",
     "sans_porc"
   ],
-  "chef_tip_student": "Garde les arêtes centrales tendres des sardines en boîte : elles s'écrasent totalement à la fourchette et apportent un bonus gratuit de calcium.",
+  "chef_tip_student": "Garde quelques morceaux de sardine pour donner du relief aux rillettes.",
   "emoji": "🐟",
   "allergens": [
     "Poisson",
@@ -33,25 +33,23 @@
     "Gluten"
   ],
   "budget_per_person_eur": 1.35,
-  "equipment_plan_b": [
-    "Sans grille-pain ni plaque -> Utilise des tartines craquantes ou du pain de mie complet nature"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_sardines_a_l_huile_en_boite",
       "group_name": "Principal",
-      "quantity_base": 0.09,
-      "display_qty": 90,
+      "quantity_base": 0.18,
+      "display_qty": 180,
       "display_unit": "g",
-      "preparation_note": "1 boîte égouttée",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_fromage_frais_type_saint_moret_ou_mdd",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
+      "quantity_base": 0.08,
+      "display_qty": 80,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -60,30 +58,30 @@
     {
       "ingredient_id": "ing_pain_complet_ou_baguette",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.16,
+      "display_qty": 160,
       "display_unit": "g",
-      "preparation_note": "2 belles tranches",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_jus_de_citron",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_echalote_ou_oignon_rouge",
+      "ingredient_id": "ing_echalote",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "finement ciselé",
+      "quantity_base": 0.03,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -91,7 +89,7 @@
       "ingredient_id": "ing_poivre_noir",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
+      "display_qty": 2,
       "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
@@ -101,27 +99,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Égoutte les sardines en gardant 1 cuillère à café de leur huile si tu aimes une texture plus souple. Cisèle très finement les 15 g d'échalote.",
-      "timer_minutes": 2
+      "instruction_text": "Égoutte les sardines puis écrase-les à la fourchette avec le fromage frais.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Fais griller les 80 g de pain au grille-pain (ou à la poêle sèche 1 min par face à feu moyen, 160 °C) jusqu'à ce qu'ils soient croustillants.",
-      "timer_minutes": 2
+      "instruction_text": "Cisèle l’échalote et ajoute-la avec le jus de citron et le poivre.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dépose les sardines dans un bol et écrase-les finement à la fourchette avec les 40 g de fromage frais jusqu'à obtenir des rillettes homogènes.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Incorpore l'échalote ciselée, les 10 ml de jus de citron et le poivre noir. Goûte avant de saler, les sardines étant déjà assaisonnées.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Tartine généreusement les rillettes sur le pain encore tiède et sers avec quelques feuilles de salade ou un quartier de citron.",
+      "instruction_text": "Dore le pain à sec puis tartine généreusement.",
       "timer_minutes": null
     }
   ],

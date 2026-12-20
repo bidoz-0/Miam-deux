@@ -1,0 +1,112 @@
+{
+  "id": "REC-196",
+  "slug": "gnocchis-tomate-et-mozzarella",
+  "title": "Gnocchis tomate et mozzarella",
+  "subtitle": "Comme un gratin filant, directement dans la poêle.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 3,
+  "cook_time_min": 12,
+  "active_time_min": 13,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Si les gnocchis accrochent, ajoute un trait d’eau avant la tomate.",
+  "emoji": "🍅",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.2,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_gnocchis_a_poeler",
+      "group_name": "Principal",
+      "quantity_base": 0.4,
+      "display_qty": 400,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mozzarella_boule",
+      "group_name": "Principal",
+      "quantity_base": 0.125,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_herbes_de_provence",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Dore les gnocchis dans l’huile à feu moyen pendant 5 min en les retournant.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le coulis et les herbes. Laisse mijoter 4 min, les gnocchis doivent être tendres.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Déchire la mozzarella égouttée par-dessus. Couvre à feu doux 3 min pour la faire fondre.",
+      "timer_minutes": 3
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

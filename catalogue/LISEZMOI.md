@@ -38,3 +38,11 @@ Avec une IA, il suffit de demander : « Ajoute la recette … au catalogue en su
 - **Supprimer une recette** : retirer son fichier ne la supprime pas de Supabase (pour ne pas casser les votes et menus déjà enregistrés). La vérification le signale ; la suppression se fait à la main dans Supabase.
 - **Prix** : le coût total affiché est calculé dans Supabase à partir des prix des ingrédients, qui ne sont pas encore dans ce dossier. Un nouvel ingrédient n’a donc pas de prix : renseigne `budget_per_person_eur` dans la recette pour que l’appli affiche un budget juste.
 - **Vérifier en local** (facultatif) : `node scripts/catalogue.mjs verifier`, puis `node scripts/catalogue.mjs plan` pour voir ce qui changera dans Supabase.
+
+## Rédiger une fiche pour le livre étudiant
+
+- Écris pour deux personnes, indique un budget estimé par personne et résume le plat en une phrase dans `subtitle`. Les éventuels crédits de la recette restent sur la ligne suivante.
+- Prévois une ligne par ingrédient avec sa propre dose, y compris pour chaque épice. Mets les gestes de découpe dans les étapes. Utilise `group_name` pour séparer par exemple l’assaisonnement du reste.
+- Indique quand utiliser chaque ingrédient et comment reconnaître la fin de la cuisson. Les quantités de la liste suivent le nombre de personnes. Dans les étapes, préfère « la moitié du beurre » à un poids fixe.
+- Pour proposer plusieurs accompagnements, donne le même intitulé commençant par `Avec ` au groupe d’ingrédients et au champ `section_title` de l’étape correspondante. Le premier groupe est sélectionné par défaut. Les étapes communes restent sans titre. Voir `REC-186.json`. Le choix vaut pour cette recette sur cet appareil, y compris dans les courses de la semaine.
+- Vérifie les ingrédients des produits composés et les allergènes possibles. Lance aussi `npm test` pour tester les fiches et les courses à partir des fichiers du dépôt.

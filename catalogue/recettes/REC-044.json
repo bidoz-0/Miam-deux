@@ -2,14 +2,14 @@
   "id": "REC-044",
   "slug": "camembert-roti-a-l-ail-miel-et-thym-avec-mouillettes-de-pain",
   "title": "Camembert rôti au miel",
-  "subtitle": null,
+  "subtitle": "Un camembert à partager avec des mouillettes de pain chaud.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 5,
-  "cook_time_min": 16,
-  "active_time_min": 11,
+  "cook_time_min": 17,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -22,34 +22,32 @@
   "dietary_flags": [
     "vegetarien"
   ],
-  "chef_tip_student": "Retire impérativement le papier plastique autour du camembert et remets-le dans sa boîte en bois nue (ou dans un petit ramequin) pour qu'il ne s'étale pas sur la plaque.",
+  "chef_tip_student": "Choisis un plat ajusté pour contenir le fromage.",
   "emoji": "🧀",
   "allergens": [
     "Lait",
     "Gluten"
   ],
   "budget_per_person_eur": 2.35,
-  "equipment_plan_b": [
-    "Sans four -> Mets le camembert sans plastique dans un bol avec l'ail et le miel, chauffe 1 min 30 au micro-ondes à 700 W par tranches de 30 s"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_camembert_au_lait_pasteurise_ou_cru",
       "group_name": "Principal",
-      "quantity_base": 0.125,
-      "display_qty": 125,
+      "quantity_base": 0.25,
+      "display_qty": 250,
       "display_unit": "g",
-      "preparation_note": "1/2 camembert ou 1 mini entier",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_baguette_ou_pain_de_campagne",
       "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
-      "preparation_note": "en mouillettes",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -59,7 +57,7 @@
       "quantity_base": 1,
       "display_qty": 1,
       "display_unit": "gousse",
-      "preparation_note": "en fines lamelles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -67,18 +65,18 @@
       "ingredient_id": "ing_miel_liquide",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "1 c. à soupe",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_thym_ou_romarin_seche",
+      "ingredient_id": "ing_thym_seche",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
-      "display_unit": "g",
+      "display_qty": 2,
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -86,10 +84,10 @@
     {
       "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
-      "preparation_note": "pour le pain",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -97,28 +95,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe ton four à 195 °C (ou l'airfryer à 185 °C). Déballe le fromage (125 g) et place-le dans un petit ramequin adapté ou sa demi-boîte en bois chemisée de papier cuisson.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Quadrille la croûte supérieure au couteau sur 5 mm de profondeur. Glisse les fines lamelles d'ail dans les entailles, ajoute le thym, un tour de poivre et verse les 15 g de miel.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Coupe les 100 g de pain en bâtonnets (mouillettes) et badigeonne-les des 10 ml d'huile d'olive.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Enfourne le camembert 15 min à 195 °C (12 min à l'airfryer à 185 °C) en ajoutant les mouillettes de pain sur la plaque pendant les 6 dernières minutes.",
-      "timer_minutes": 15
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Vérifie que le cœur du fromage est totalement coulant en pressant légèrement le centre, puis trempe aussitôt tes mouillettes croustillantes.",
+      "instruction_text": "Préchauffe le four à 180 °C. Retire tout l’emballage et pose le camembert dans un petit plat allant au four.",
       "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Quadrille la croûte, glisse l’ail en lamelles dans les entailles. Ajoute thym et miel.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 15 à 18 min. Ajoute le pain en bâtonnets huilés sur une plaque pour les 5 dernières minutes. Trempe dans le fromage fondu.",
+      "timer_minutes": 16
     }
   ],
   "equipements": [

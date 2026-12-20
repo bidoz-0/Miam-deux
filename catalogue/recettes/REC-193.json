@@ -1,0 +1,121 @@
+{
+  "id": "REC-193",
+  "slug": "pommes-de-terre-sautees-et-oeufs-au-plat",
+  "title": "Pommes de terre sautées et œufs au plat",
+  "subtitle": "Des patates qui croustillent sur les bords, un jaune coulant au milieu.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 22,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Des patates déjà cuites ? Passe directement à la poêle sans couvercle.",
+  "emoji": "🍳",
+  "allergens": [
+    "Œufs"
+  ],
+  "budget_per_person_eur": 1.25,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 500,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 4,
+      "display_qty": 4,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Coupe les pommes de terre lavées en petits dés. Saisis-les dans l’huile, sale, couvre et cuis 12 min à feu moyen en remuant régulièrement.",
+      "timer_minutes": 12
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute l’oignon émincé puis découvre 6 min pour faire croustiller. Vérifie que le centre est tendre et ajoute le paprika.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Creuse un nid par œuf, casse les œufs dedans et couvre environ 4 min, jusqu’à ce que les blancs soient pris.",
+      "timer_minutes": 4
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

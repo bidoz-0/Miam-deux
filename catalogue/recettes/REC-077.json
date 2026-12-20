@@ -2,14 +2,14 @@
   "id": "REC-077",
   "slug": "pad-thai-express-aux-crevettes-nouilles-de-riz-et-cacahuetes",
   "title": "Pad thaï aux crevettes",
-  "subtitle": null,
+  "subtitle": "Des nouilles de riz avec des crevettes, du citron vert et des cacahuètes.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Thaïlande",
-  "servings": 1,
-  "prep_time_min": 10,
-  "cook_time_min": 8,
-  "active_time_min": 13,
+  "servings": 2,
+  "prep_time_min": 9,
+  "cook_time_min": 12,
+  "active_time_min": 19,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -21,28 +21,26 @@
   "is_pantry_rescue": false,
   "dietary_flags": [
     "riche_en_proteines",
-    "sans_gluten",
     "sans_porc"
   ],
-  "chef_tip_student": "Fais réhydrater les nouilles de riz dans l'eau très chaude (pas bouillante) et sors-les encore un peu fermes : elles finissent de cuire dans la sauce au wok sans jamais faire de bloc collant.",
+  "chef_tip_student": "Prépare tout avant de chauffer le wok, la cuisson est rapide.",
   "emoji": "🍤",
   "allergens": [
     "Crustacés",
     "Œufs",
     "Arachides",
     "Soja",
-    "Poisson"
+    "Poisson",
+    "Gluten"
   ],
   "budget_per_person_eur": 3.25,
-  "equipment_plan_b": [
-    "Sans sauce poisson (nuoc-mâm) -> Remplace par 15 ml de sauce soja + 10 ml de jus de citron vert"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_nouilles_de_riz_plates_seches_3_5_mm",
       "group_name": "Principal",
-      "quantity_base": 0.085,
-      "display_qty": 85,
+      "quantity_base": 0.17,
+      "display_qty": 170,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -51,8 +49,8 @@
     {
       "ingredient_id": "ing_crevettes_decortiquees_surgelees_decongelees",
       "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -61,7 +59,17 @@
     {
       "ingredient_id": "ing_uf_frais",
       "group_name": "Principal",
-      "quantity_base": 1,
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
       "display_qty": 1,
       "display_unit": "pièce",
       "preparation_note": null,
@@ -69,32 +77,62 @@
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_carotte_pousses_de_soja_ou_ciboule",
+      "ingredient_id": "ing_ciboule_ou_oignon_nouveau",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
-      "display_unit": "g",
-      "preparation_note": "carotte en fins bâtonnets",
+      "quantity_base": 0.05,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_cacahuetes_grillees_concassees",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
+      "quantity_base": 0.04,
+      "display_qty": 40,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_sauce_soja_nuoc_mam_sucre_roux_jus_de_citron_vert",
+      "ingredient_id": "ing_sauce_soja_salee",
       "group_name": "Principal",
-      "quantity_base": 0.045,
-      "display_qty": 45,
-      "display_unit": "ml",
-      "preparation_note": "15 ml soja + 10 ml nuoc-mâm + 10 g sucre + 15 ml citron vert",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_nuoc_mam",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_roux",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron_vert",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -102,8 +140,8 @@
       "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -112,32 +150,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Plonge les 85 g de nouilles de riz dans un saladier d'eau très chaude (80 °C) pendant 6 min jusqu'à ce qu'elles soient souples mais encore fermes, puis égoutte-les.",
-      "timer_minutes": 6
+      "instruction_text": "Prépare les nouilles selon le paquet puis égoutte. Mélange sauce soja, nuoc-mâm, sucre et citron vert.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dans un bol, dissous les 10 g de sucre roux dans 15 ml de sauce soja, 10 ml de nuoc-mâm, 15 ml de jus de citron vert et 15 ml d'eau. Ajoute une pincée de piment si tu aimes.",
-      "timer_minutes": 2
+      "instruction_text": "Fais sauter la carotte en fins bâtonnets 4 min dans l’huile. Ajoute les crevettes décongelées et cuis selon le paquet jusqu’à ce qu’elles soient opaques.",
+      "timer_minutes": 4
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe 10 ml d'huile dans ton wok à feu très vif (190 °C). Saisis les 100 g de crevettes et les bâtonnets de carotte 2 min jusqu'à ce que les crevettes soient roses et légèrement dorées.",
-      "timer_minutes": 2
+      "instruction_text": "Pousse la garniture sur le côté et brouille les œufs au centre. Quand ils sont pris, ajoute nouilles et sauce.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Pousse tout sur un bord, ajoute 5 ml d'huile dans la zone libre, casse l'œuf et brouille-le 45 s à la spatule jusqu'à ce qu'il soit juste pris.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les nouilles égouttées et la sauce pad thaï. Fais sauter vivement 2 min sur feu vif jusqu'à ce que les nouilles absorbent toute la sauce et deviennent brillantes et souples.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Sers immédiatement parsemé des 20 g de cacahuètes concassées, de ciboule ciselée et d'un quartier de citron vert.",
+      "instruction_text": "Remue à feu vif une minute et parsème de cacahuètes et de ciboule ciselée.",
       "timer_minutes": null
     }
   ],

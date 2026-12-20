@@ -2,13 +2,13 @@
   "id": "REC-041",
   "slug": "lasagnes-individuelles-express-a-la-bolognaise-et-bechamel",
   "title": "Lasagnes bolognaise",
-  "subtitle": null,
+  "subtitle": "Des couches de pâtes et de sauce bolognaise sous la mozzarella.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "Italie",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 10,
-  "cook_time_min": 25,
+  "cook_time_min": 40,
   "active_time_min": 20,
   "diff_technique": 2,
   "diff_parallelism": 2,
@@ -23,63 +23,60 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Casse simplement les plaques de lasagnes sèches pour qu'elles épousent exactement la taille de ton petit plat étudiant, et noie bien les coins de sauce pour éviter les bords durs.",
+  "chef_tip_student": "Couvre bien les coins des pâtes de sauce pour qu’ils ne sèchent pas.",
   "emoji": "🍝",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 3.05,
-  "equipment_plan_b": [
-    "Sans béchamel -> Remplace la béchamel par 70 ml de crème liquide salée-poivrée et muscadée pour gagner 5 min",
-    "Sans four -> Casse les feuilles de lasagnes dans la sauce à la poêle couverte 12 min à feu doux (lasagne one-pot)"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_feuilles_de_lasagnes_seches_sans_precuisson",
       "group_name": "Principal",
-      "quantity_base": 0.065,
-      "display_qty": 65,
+      "quantity_base": 0.13,
+      "display_qty": 130,
       "display_unit": "g",
-      "preparation_note": "3 à 4 feuilles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
       "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
+      "quantity_base": 0.22,
+      "display_qty": 220,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_coulis_ou_pulpe_de_tomate",
+      "ingredient_id": "ing_coulis_de_tomate",
       "group_name": "Principal",
-      "quantity_base": 0.17,
-      "display_qty": 170,
+      "quantity_base": 0.4,
+      "display_qty": 400,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_creme_fraiche_liquide_ou_bechamel",
+      "ingredient_id": "ing_creme_fraiche_liquide",
       "group_name": "Principal",
-      "quantity_base": 0.07,
-      "display_qty": 70,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_emmental_ou_mozzarella_rapee",
+      "ingredient_id": "ing_mozzarella_rapee",
       "group_name": "Principal",
-      "quantity_base": 0.045,
-      "display_qty": 45,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -88,19 +85,19 @@
     {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.035,
-      "display_qty": 35,
-      "display_unit": "g",
-      "preparation_note": "émincé finement",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_herbes_de_provence",
       "group_name": "Principal",
-      "quantity_base": 0.002,
-      "display_qty": 2,
-      "display_unit": "g",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -109,43 +106,28 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe ton four à 195 °C. Dans une poêle à feu vif (180 °C) avec 1 cuillère à café d'huile, fais dorer l'oignon émincé et les 110 g de bœuf haché pendant 4 min en émiettant bien.",
-      "timer_minutes": 5
+      "instruction_text": "Préchauffe le four à 190 °C. Fais revenir l’oignon émincé avec la viande 6 min en l’émiettant.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute les 170 g de coulis de tomate, 40 ml d'eau (indispensable pour cuire les pâtes sèches), les herbes, du sel et du poivre. Laisse frémir 5 min sur feu moyen.",
-      "timer_minutes": 5
+      "instruction_text": "Ajoute coulis et herbes. Laisse frémir 4 min. Dans un plat, alterne sauce, feuilles de lasagnes et crème. Termine par la sauce et la mozzarella.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dans un bol, assaisonne les 70 ml de crème fraîche d'une pincée de sel, de poivre et de muscade. Huile légèrement ton petit plat.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Monte en couches : un fond de bolognaise, une couche de lasagnes cassées à la bonne taille, bolognaise, un filet de crème, et répète 3 fois. Termine par de la crème et les 45 g de fromage râpé.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Enfourne 22 min à 195 °C (couvre d'alu les 10 premières minutes si ton mini-four chauffe très fort par le haut) jusqu'à ce qu'une pointe de couteau glisse facilement dans les pâtes et que le dessus soit gratiné.",
-      "timer_minutes": 22
+      "instruction_text": "Enfourne environ 30 min selon les feuilles utilisées. La lame d’un couteau doit traverser sans résistance.",
+      "timer_minutes": 30
     }
   ],
   "equipements": [
     {
-      "equipment_id": "eq_petit_plat_rectangulaire_15x10_cm",
+      "equipment_id": "eq_plat_passant_au_four",
       "is_required": true,
       "student_alternative": null
     },
     {
       "equipment_id": "eq_poele",
-      "is_required": true,
-      "student_alternative": null
-    },
-    {
-      "equipment_id": "eq_bol",
       "is_required": true,
       "student_alternative": null
     }

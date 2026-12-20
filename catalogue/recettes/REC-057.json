@@ -2,14 +2,14 @@
   "id": "REC-057",
   "slug": "ratatouille-express-a-la-poele-et-oeuf-poche-minute",
   "title": "Ratatouille & œuf poché",
-  "subtitle": null,
+  "subtitle": "Des œufs pochés directement dans les légumes à la tomate.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 8,
-  "cook_time_min": 18,
-  "active_time_min": 15,
+  "cook_time_min": 24,
+  "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -24,62 +24,70 @@
     "sans_gluten",
     "petit_budget"
   ],
-  "chef_tip_student": "Coupe les légumes en dés réguliers de 1,5 cm maximum : ils confisent en 15 minutes au lieu de 45 minutes.",
+  "chef_tip_student": "Ajoute un peu d’eau si les légumes commencent à coller.",
   "emoji": "🍆",
   "allergens": [
     "Œufs"
   ],
   "budget_per_person_eur": 1.95,
-  "equipment_plan_b": [
-    "Budget ou temps ultra-serré -> Utilise 250 g de légumes pour ratatouille surgelés MDD directement dans la poêle pour gagner 8 min de découpe"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_courgette",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
-      "display_unit": "g",
-      "preparation_note": "en dés de 1,5 cm",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_aubergine",
-      "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
-      "display_unit": "g",
-      "preparation_note": "en dés de 1,5 cm",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_tomates_concassees_en_boite",
-      "group_name": "Principal",
-      "quantity_base": 0.15,
-      "display_qty": 150,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_oignon_jaune_1_gousse_d_ail",
+      "ingredient_id": "ing_aubergine",
       "group_name": "Principal",
-      "quantity_base": 0.045,
-      "display_qty": 45,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
-      "preparation_note": "émincés",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomates_concassees_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 300,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_ufs_frais",
       "group_name": "Principal",
-      "quantity_base": 2,
-      "display_qty": 2,
-      "display_unit": "pièces",
+      "quantity_base": 4,
+      "display_qty": 4,
+      "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -87,9 +95,9 @@
     {
       "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -97,9 +105,9 @@
     {
       "ingredient_id": "ing_herbes_de_provence",
       "group_name": "Principal",
-      "quantity_base": 0.002,
-      "display_qty": 2,
-      "display_unit": "g",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -108,28 +116,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Lave et coupe la courgette (120 g) et l'aubergine (100 g) en petits dés de 1,5 cm. Émince l'oignon et hache la gousse d'ail.",
+      "instruction_text": "Fais revenir l’oignon émincé et l’aubergine en petits dés dans l’huile 8 min.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute l’ail haché, la courgette en dés, les tomates et les herbes. Couvre 10 min, jusqu’à ce que les légumes soient tendres.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Creuse des puits dans la sauce et glisse les œufs dedans. Couvre doucement 5 à 6 min pour que les blancs prennent.",
       "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Chauffe les 15 ml d'huile d'olive dans ta poêle à feu moyen-vif (170 °C). Saisis d'abord les dés d'aubergine et d'oignon 5 min en remuant jusqu'à ce qu'ils dorent et s'assouplissent.",
-      "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les dés de courgette, l'ail et les herbes de Provence, puis poursuis 4 min à feu moyen (150 °C) jusqu'à ce que la courgette colore légèrement.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse les 150 g de tomates concassées, sale et poivre. Couvre et laisse mijoter 6 min à feu doux (100 °C) jusqu'à ce que tous les légumes soient tendres à la pointe du couteau.",
-      "timer_minutes": 6
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Creuse deux empreintes dans la ratatouille, casse les 2 œufs dedans, couvre et laisse pocher 4 min à feu doux jusqu'à blancs pris et jaunes coulants.",
-      "timer_minutes": 4
     }
   ],
   "equipements": [

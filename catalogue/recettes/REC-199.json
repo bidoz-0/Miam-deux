@@ -1,0 +1,129 @@
+{
+  "id": "REC-199",
+  "slug": "nouilles-au-beurre-de-cacahuete",
+  "title": "Nouilles au beurre de cacahuète",
+  "subtitle": "Une sauce satay express, des rubans de carotte et du croquant.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 6,
+  "active_time_min": 11,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Ajoute la sauce hors du feu pour qu’elle reste bien lisse.",
+  "emoji": "🥜",
+  "allergens": [
+    "Arachides",
+    "Gluten",
+    "Œufs",
+    "Soja"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_nouilles_chinoises_aux_oeufs_seches",
+      "group_name": "Principal",
+      "quantity_base": 0.18,
+      "display_qty": 180,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_de_cacahuete",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron_vert",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cacahuetes_grillees_non_salees",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Pèle la carotte puis continue avec l’économe pour obtenir des rubans.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais cuire les nouilles selon le paquet. Ajoute les rubans la dernière minute. Garde une tasse d’eau puis égoutte.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange beurre de cacahuète, sauce soja et citron vert. Verse un peu d’eau chaude en fouettant pour obtenir une crème. Enrobe les nouilles et parsème de cacahuètes concassées.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

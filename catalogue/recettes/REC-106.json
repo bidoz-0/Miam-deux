@@ -2,7 +2,7 @@
   "id": "REC-106",
   "slug": "moules-marinieres",
   "title": "Moules marinières",
-  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "subtitle": "Un bouillon au vin blanc et à l’échalote à saucer avec du pain.\nAdapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -29,7 +29,8 @@
   "emoji": "🦪",
   "allergens": [
     "Mollusques",
-    "Lait"
+    "Lait",
+    "Sulfites"
   ],
   "budget_per_person_eur": 4.5,
   "equipment_plan_b": [

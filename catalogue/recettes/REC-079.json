@@ -2,14 +2,14 @@
   "id": "REC-079",
   "slug": "butter-chicken-onctueux-aux-epices-douces-et-riz-basmati",
   "title": "Butter chicken",
-  "subtitle": null,
+  "subtitle": "Du poulet doré, une sauce tomate crémeuse et du riz pour ne rien en perdre.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Inde",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 10,
-  "cook_time_min": 18,
-  "active_time_min": 17,
+  "cook_time_min": 20,
+  "active_time_min": 20,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -24,31 +24,29 @@
     "sans_gluten",
     "sans_porc"
   ],
-  "chef_tip_student": "Fais saisir le poulet très chaud pour le caraméliser avant de baisser le feu pour la sauce tomate-beurre-crème : tu obtiens ce petit goût grillé typique du four tandoor.",
+  "chef_tip_student": "Pas de garam masala ? Remplace-le par autant de curry doux avec une pincée de cannelle.",
   "emoji": "🍛",
   "allergens": [
     "Lait"
   ],
   "budget_per_person_eur": 2.95,
-  "equipment_plan_b": [
-    "Sans garam masala -> Remplace par 1/2 c. à café de curry doux + 1/2 c. à café de cumin + 1 pincée de cannelle"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.14,
-      "display_qty": 140,
+      "quantity_base": 0.3,
+      "display_qty": 300,
       "display_unit": "g",
-      "preparation_note": "en cubes de 2 cm",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_riz_basmati_sec",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -57,8 +55,8 @@
     {
       "ingredient_id": "ing_coulis_de_tomate",
       "group_name": "Principal",
-      "quantity_base": 0.13,
-      "display_qty": 130,
+      "quantity_base": 0.25,
+      "display_qty": 250,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -67,9 +65,19 @@
     {
       "ingredient_id": "ing_creme_fraiche_liquide_30_mg",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -77,29 +85,69 @@
     {
       "ingredient_id": "ing_yaourt_grec_ou_nature",
       "group_name": "Principal",
-      "quantity_base": 0.03,
-      "display_qty": 30,
-      "display_unit": "g",
-      "preparation_note": "pour mariner",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_beurre_demi_sel",
-      "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.06,
+      "display_qty": 60,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_garam_masala_paprika_ail_gingembre",
-      "group_name": "Principal",
+      "ingredient_id": "ing_garam_masala",
+      "group_name": "Assaisonnement",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Assaisonnement",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Assaisonnement",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "gousse",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_gingembre_moulu",
+      "group_name": "Assaisonnement",
+      "quantity_base": 0.0015,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
+      "group_name": "Assaisonnement",
       "quantity_base": 0.005,
-      "display_qty": 5,
-      "display_unit": "g",
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Assaisonnement",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -108,38 +156,33 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Enrobe les 140 g de cubes de poulet avec les 30 g de yaourt, la moitié des épices, 1 pincée de sel et 1 cuillère à café de jus de citron. Lance la cuisson des 80 g de riz basmati dans 150 ml d'eau salée (10 min à couvert, feu doux 95 °C).",
-      "timer_minutes": 4
+      "instruction_text": "Coupe le poulet en dés de 2 cm. Mélange-le au yaourt avec le jus de citron, le paprika, le sel et la moitié du garam masala.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Fais fondre 8 g de beurre dans ta sauteuse à feu vif (180 °C) et saisis les cubes de poulet 4 à 5 min sans trop remuer au début jusqu'à obtenir de belles taches dorées. Réserve le poulet.",
+      "instruction_text": "Lance le riz selon le paquet. Pendant ce temps, épluche et hache l’ail.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre la moitié du beurre dans une grande poêle à feu moyen-vif. Dore le poulet 5 min en le retournant. Réserve-le dans une assiette, il finira de cuire dans la sauce.",
       "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Baisse à feu moyen (140 °C), ajoute les 7 g de beurre restants, 1/2 gousse d'ail hachée, le reste des épices et fais revenir 1 min jusqu'à parfum intense.",
-      "timer_minutes": 2
+      "instruction_text": "Baisse le feu. Fais revenir l’ail, le gingembre et le reste du garam masala dans le beurre restant pendant 30 secondes. Verse le coulis, gratte les sucs et laisse épaissir 6 min à petits bouillons.",
+      "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Verse les 130 g de coulis de tomate, 30 ml d'eau et 1 pincée de sucre. Laisse mijoter 7 min à feu doux (100 °C) jusqu'à ce que la sauce réduise et devienne rouge orangé velouté.",
-      "timer_minutes": 7
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Incorpore les 50 ml de crème fraîche et remets le poulet avec son jus. Laisse frémir doucement 3 min pour que la sauce nappe bien la viande sans bouillir fort.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Sers le butter chicken brûlant à côté du riz basmati fumant, avec un filet de crème ou quelques feuilles de coriandre si tu en as.",
-      "timer_minutes": null
+      "instruction_text": "Remets le poulet et son jus dans la sauce. Laisse mijoter 5 min ou plus si nécessaire. Vérifie que le poulet est cuit à cœur (74 °C). Incorpore la crème à feu doux puis sers avec le riz égoutté.",
+      "timer_minutes": 5
     }
   ],
   "equipements": [
     {
-      "equipment_id": "eq_poele_profonde_ou_sauteuse",
+      "equipment_id": "eq_poele_large",
       "is_required": true,
       "student_alternative": null
     },

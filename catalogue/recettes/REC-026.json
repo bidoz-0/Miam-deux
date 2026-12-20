@@ -2,14 +2,14 @@
   "id": "REC-026",
   "slug": "spaghetti-alla-carbonara-facon-etudiante-ultra-cremeuse",
   "title": "Spaghetti carbonara",
-  "subtitle": null,
+  "subtitle": "La version du placard aux lardons, sans crème.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "Italie",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 5,
   "cook_time_min": 12,
-  "active_time_min": 10,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -22,7 +22,7 @@
   "dietary_flags": [
     "petit_budget"
   ],
-  "chef_tip_student": "Mélange toujours l'œuf et le fromage aux pâtes HORS du feu avec un trait d'eau de cuisson tiède : tu obtiens une sauce nappante sans jamais brouiller l'œuf.",
+  "chef_tip_student": "Pour les personnes fragiles, utilise des œufs pasteurisés. La chaleur résiduelle ne garantit pas une cuisson complète.",
   "emoji": "🥓",
   "allergens": [
     "Gluten",
@@ -30,15 +30,13 @@
     "Lait"
   ],
   "budget_per_person_eur": 1.85,
-  "equipment_plan_b": [
-    "1 seule plaque -> Dore les lardons dans la poêle, réserve-les, cuis les pâtes puis rassemble hors du feu"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_spaghetti_secs",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -47,28 +45,28 @@
     {
       "ingredient_id": "ing_lardons_fumes",
       "group_name": "Principal",
-      "quantity_base": 0.09,
-      "display_qty": 90,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_uf_entier_1_jaune",
+      "ingredient_id": "ing_ufs_frais",
       "group_name": "Principal",
       "quantity_base": 2,
       "display_qty": 2,
-      "display_unit": "pièces",
-      "preparation_note": "garde le blanc pour une omelette",
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_parmesan_ou_pecorino_rape",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
+      "quantity_base": 0.07,
+      "display_qty": 70,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -77,10 +75,10 @@
     {
       "ingredient_id": "ing_poivre_noir_concasse",
       "group_name": "Principal",
-      "quantity_base": 0.002,
-      "display_qty": 2,
-      "display_unit": "g",
-      "preparation_note": "généreux",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -88,28 +86,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Porte 1,2 L d'eau modérément salée à ébullition (feu fort, 100 °C). Dans un bol, mélange 1 œuf entier, 1 jaune, les 40 g de parmesan et beaucoup de poivre noir jusqu'à obtenir une pâte épaisse.",
-      "timer_minutes": 3
+      "instruction_text": "Cuis les spaghetti selon le paquet. Réserve une tasse d’eau de cuisson.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Plonge les 120 g de spaghetti dans l'eau bouillante et cuis-les 9 min à feu moyen-vif jusqu'à une cuisson al dente.",
-      "timer_minutes": 9
+      "instruction_text": "Fais dorer les lardons à sec 6 min. Dans un bol, bats les œufs, le poivre et le fromage.",
+      "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Pendant ce temps, mets les 90 g de lardons à froid dans ta poêle (sans huile) et fais-les rissoler 5 min à feu moyen (160 °C) jusqu'à ce qu'ils soient bien dorés et croustillants. Coupe le feu.",
-      "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Prélève 60 ml d'eau de cuisson des pâtes, ajoute 2 cuillères à soupe dans ton bol œuf-fromage pour le détendre, puis égoutte les pâtes et verse-les dans la poêle chaude avec les lardons hors du feu.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse la crème d'œuf et parmesan sur les pâtes hors du feu et mélange énergiquement 45 s en ajoutant un filet d'eau de cuisson si besoin jusqu'à obtenir une sauce brillante et soyeuse.",
-      "timer_minutes": 1
+      "instruction_text": "Égoutte les pâtes et mélange-les avec les lardons. Hors du feu, verse les œufs en remuant vivement. Ajoute un peu d’eau de cuisson pour une sauce brillante.",
+      "timer_minutes": null
     }
   ],
   "equipements": [

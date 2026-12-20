@@ -2,14 +2,14 @@
   "id": "REC-020",
   "slug": "riz-cremeux-facon-risotto-minute-au-bouillon-et-parmesan",
   "title": "Riz crémeux au parmesan",
-  "subtitle": null,
+  "subtitle": "Un riz tout doux au beurre et au parmesan à manger à la cuillère.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "Italie",
-  "servings": 1,
-  "prep_time_min": 3,
-  "cook_time_min": 14,
-  "active_time_min": 9,
+  "servings": 2,
+  "prep_time_min": 4,
+  "cook_time_min": 22,
+  "active_time_min": 14,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -21,41 +21,49 @@
   "is_pantry_rescue": true,
   "dietary_flags": [
     "vegetarien",
-    "sans_gluten",
     "petit_budget"
   ],
-  "chef_tip_student": "Ne rince surtout pas le riz rond avant cuisson : son amidon de surface est ce qui rend la sauce naturellement veloutée sans crème.",
+  "chef_tip_student": "Arrête quand le riz coule encore doucement dans la casserole, il épaissit en reposant.",
   "emoji": "🍚",
   "allergens": [
-    "Lait"
+    "Lait",
+    "Céleri"
   ],
   "budget_per_person_eur": 1.1,
-  "equipment_plan_b": [
-    "Sans riz rond -> Fonctionne aussi avec 80 g de riz long non rincé pour conserver l'amidon"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_riz_rond_blanc",
       "group_name": "Principal",
-      "quantity_base": 0.085,
-      "display_qty": 85,
+      "quantity_base": 0.17,
+      "display_qty": 170,
       "display_unit": "g",
-      "preparation_note": "non rincé",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_cube_de_bouillon_de_legumes_ou_volaille",
+      "ingredient_id": "ing_cube_de_bouillon_de_legumes",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
-      "display_unit": "g",
-      "preparation_note": "1/2 cube",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "cube",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
       "group_name": "Principal",
       "quantity_base": 0.03,
       "display_qty": 30,
@@ -65,22 +73,12 @@
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_beurre_demi_sel",
+      "ingredient_id": "ing_echalote",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
+      "quantity_base": 0.03,
+      "display_qty": 1,
+      "display_unit": "pièce",
       "preparation_note": null,
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_echalote_ou_oignon",
-      "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "g",
-      "preparation_note": "finement haché",
       "is_optional": false,
       "substitutions": []
     },
@@ -88,7 +86,7 @@
       "ingredient_id": "ing_poivre_noir",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
+      "display_qty": 2,
       "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
@@ -98,28 +96,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Dissous le demi-cube de bouillon dans 300 ml d'eau très chaude (bouilloire ou micro-ondes). Hache finement les 25 g d'échalote.",
-      "timer_minutes": 2
+      "instruction_text": "Fais revenir l’échalote hachée dans la moitié du beurre 3 min. Remue le riz cru dedans une minute.",
+      "timer_minutes": 3
     },
     {
       "section_title": null,
-      "instruction_text": "Fais fondre 5 g de beurre dans ta casserole à feu moyen (140 °C), fais revenir l'échalote 1 min, puis ajoute les 85 g de riz rond et remue 1 min jusqu'à ce que les grains deviennent légèrement nacrés.",
-      "timer_minutes": 2
+      "instruction_text": "Prépare le bouillon selon le paquet. Ajoute-le chaud louche par louche, en remuant environ 18 min. Attends que chaque louche soit absorbée avant la suivante.",
+      "timer_minutes": 18
     },
     {
       "section_title": null,
-      "instruction_text": "Verse les deux tiers du bouillon chaud (200 ml), baisse à feu moyen-doux (frémissement régulier à 95 °C) et cuis 6 min en remuant toutes les 2 min.",
-      "timer_minutes": 6
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les 100 ml de bouillon restants et poursuis 5 à 6 min en remuant plus souvent : le riz doit être tendre avec une très légère résistance au cœur et entouré d'un jus crémeux.",
-      "timer_minutes": 6
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Coupe le feu, ajoute les 10 g de beurre froid restants, les 30 g de parmesan râpé et le poivre. Mélange vigoureusement 30 s pour lier et sers immédiatement.",
-      "timer_minutes": 1
+      "instruction_text": "Quand le riz est tendre, coupe le feu. Incorpore beurre restant, parmesan et poivre.",
+      "timer_minutes": null
     }
   ],
   "equipements": [

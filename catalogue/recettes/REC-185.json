@@ -2,14 +2,14 @@
   "id": "REC-185",
   "slug": "bo-bun-express",
   "title": "Bo bun express",
-  "subtitle": null,
+  "subtitle": "Des nems chauds, des herbes fraîches et une sauce acidulée.",
   "culinary_style": "healthy",
   "region_macro": "Asie",
   "country_origin": "Vietnam",
   "servings": 2,
-  "prep_time_min": 15,
-  "cook_time_min": 10,
-  "active_time_min": 15,
+  "prep_time_min": 12,
+  "cook_time_min": 12,
+  "active_time_min": 22,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -23,17 +23,16 @@
     "sans_porc",
     "riche_en_proteines"
   ],
-  "chef_tip_student": "Une bonne poignée d’herbes fraîches (menthe + coriandre) et des cacahuètes concassées font toute la magie du bol.",
+  "chef_tip_student": "Pour gagner du temps, prépare la sauce pendant que les nems dorent.",
   "emoji": "🥗",
   "allergens": [
     "Arachides",
     "Soja",
-    "Gluten"
+    "Gluten",
+    "Poisson"
   ],
   "budget_per_person_eur": 4.3,
-  "equipment_plan_b": [
-    "Sans nems -> Remplace par du bœuf supplémentaire sauté à l’ail et sauce soja"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_vermicelles_de_riz_secs",
@@ -51,7 +50,7 @@
       "quantity_base": 0.22,
       "display_qty": 220,
       "display_unit": "g",
-      "preparation_note": "en fines lamelles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -60,28 +59,28 @@
       "group_name": "Principal",
       "quantity_base": 4,
       "display_qty": 4,
-      "display_unit": "nems",
-      "preparation_note": "croustillants",
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_carotte",
       "group_name": "Principal",
-      "quantity_base": 0.12,
+      "quantity_base": 0.1,
       "display_qty": 1,
       "display_unit": "pièce",
-      "preparation_note": "râpée",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_concombre",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 0.3,
+      "quantity_base": 0.16,
+      "display_qty": 0.5,
       "display_unit": "pièce",
-      "preparation_note": "en bâtonnets",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -126,10 +125,50 @@
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_sauce_soja_nuoc_mam_sucre_roux_jus_de_citron_vert",
+      "ingredient_id": "ing_sauce_soja_salee",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 3,
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_nuoc_mam",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_roux",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron_vert",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
       "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
@@ -139,23 +178,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Réchauffe 4 nems 8 min au four ou airfryer pour qu’ils soient bien croustillants. Coupe-les en deux.",
-      "timer_minutes": 8
+      "instruction_text": "Réchauffe les nems au four selon le paquet. Cuis les vermicelles comme indiqué sur le sachet, rince à froid et égoutte.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Plonge 140 g de vermicelles de riz 4 min dans l’eau bouillante, égoutte et rince à l’eau froide.",
-      "timer_minutes": 4
+      "instruction_text": "Mélange sauce soja, nuoc-mâm, sucre et jus de citron vert avec autant d’eau que de jus. Râpe la carotte et coupe le concombre en bâtonnets.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Répartis dans 2 grands bols : salade, vermicelles, carotte râpée, concombre et herbes fraîches.",
-      "timer_minutes": 4
+      "instruction_text": "Émince la bavette en fines lanières et saisis-les dans l’huile à feu vif jusqu’à la cuisson souhaitée.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Saisis 220 g de bœuf en lamelles 2 min à feu vif dans un trait d’huile. Dépose sur les bols avec les nems, arrose de sauce et parsème de cacahuètes.",
-      "timer_minutes": 3
+      "instruction_text": "Répartis salade, vermicelles et crudités dans les bols. Ajoute bœuf, nems coupés, menthe, coriandre et cacahuètes. Arrose de sauce.",
+      "timer_minutes": null
     }
   ],
   "equipements": [
@@ -170,7 +209,7 @@
       "student_alternative": null
     },
     {
-      "equipment_id": "eq_airfryer_ou_four",
+      "equipment_id": "eq_four_ou_airfryer",
       "is_required": true,
       "student_alternative": null
     },

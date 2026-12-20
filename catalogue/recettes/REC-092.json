@@ -2,14 +2,14 @@
   "id": "REC-092",
   "slug": "crevettes-sautees-a-l-ail-gingembre-miel-et-citron-vert-sur-",
   "title": "Crevettes ail & gingembre",
-  "subtitle": null,
+  "subtitle": "Des crevettes laquées au miel et au soja avec une pointe de citron vert.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
-  "prep_time_min": 6,
-  "cook_time_min": 11,
-  "active_time_min": 10,
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 14,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -21,48 +21,56 @@
   "is_pantry_rescue": false,
   "dietary_flags": [
     "riche_en_proteines",
-    "sans_gluten",
     "express",
     "sans_porc"
   ],
-  "chef_tip_student": "Éponge toujours les crevettes décongelées sur de l'essuie-tout avant de les jeter dans la poêle brûlante : elles caramélisent en 2 minutes au lieu de bouillir.",
+  "chef_tip_student": "Si les crevettes sont déjà cuites, réchauffe-les seulement dans la sauce.",
   "emoji": "🍤",
   "allergens": [
     "Crustacés",
-    "Soja"
+    "Soja",
+    "Gluten"
   ],
   "budget_per_person_eur": 2.65,
-  "equipment_plan_b": [
-    "1 seule plaque -> Cuis le riz thaï en premier, garde-le couvert (il reste brûlant 15 min), puis saisis les crevettes en 4 min chrono"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_crevettes_decortiquees_surgelees_decongelees",
       "group_name": "Principal",
-      "quantity_base": 0.14,
-      "display_qty": 140,
-      "display_unit": "g",
-      "preparation_note": "bien épongées",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_riz_thai_sec",
-      "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.28,
+      "display_qty": 280,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_ail_gingembre_frais_ou_moulu",
+      "ingredient_id": "ing_riz_thai_sec",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
-      "preparation_note": "2 gousses d'ail + 1 c. à café gingembre",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "gousse",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_gingembre_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -70,9 +78,9 @@
       "ingredient_id": "ing_miel_liquide",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "1 c. à soupe",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -80,28 +88,28 @@
       "ingredient_id": "ing_sauce_soja_salee",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
-      "preparation_note": "1 c. à soupe",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_citron_vert",
       "group_name": "Principal",
-      "quantity_base": 0.03,
-      "display_qty": 30,
-      "display_unit": "g",
-      "preparation_note": "zeste + 15 ml jus",
+      "quantity_base": 0.08,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_beurre_ou_huile_neutre",
+      "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "g",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -110,27 +118,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Rince et cuis les 80 g de riz thaï dans 150 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min. Pendant ce temps, hache finement l'ail et mélange miel, sauce soja et jus de citron vert dans un verre.",
-      "timer_minutes": 10
+      "instruction_text": "Fais cuire le riz selon le paquet. Égoutte-le et couvre-le pour le garder chaud.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Sèche soigneusement les 140 g de crevettes décongelées dans du papier absorbant.",
-      "timer_minutes": 1
+      "instruction_text": "Mélange le miel, la sauce soja et le jus du citron vert. Éponge les crevettes décongelées.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe les 10 g de beurre (ou huile) dans ta poêle à feu vif (185 °C) et saisis les crevettes en une seule couche pendant 1 min par face jusqu'à coloration rose doré.",
-      "timer_minutes": 2
+      "instruction_text": "À feu moyen, chauffe l’huile avec l’ail haché et le gingembre 30 secondes. Ajoute les crevettes et cuis selon le paquet jusqu’à ce qu’elles soient opaques.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Baisse à feu moyen (145 °C), ajoute l'ail haché et le gingembre 30 s, puis verse le mélange miel-soja-citron vert. Laisse bouillonner 1 min 30 jusqu'à ce que la sauce se transforme en glaçage brillant.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse les crevettes et tout leur caramel salé-acidulé sur le riz thaï chaud, râpe un peu de zeste de citron vert dessus et sers immédiatement.",
+      "instruction_text": "Verse la sauce, remue une minute pour enrober et sers sur le riz.",
       "timer_minutes": null
     }
   ],

@@ -2,7 +2,7 @@
   "id": "REC-101",
   "slug": "boeuf-bourguignon",
   "title": "Bœuf bourguignon",
-  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "subtitle": "Un grand classique à laisser mijoter pendant un après-midi tranquille.\nAdapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -19,12 +19,15 @@
   "equipment_tier": "T2",
   "is_batch_friendly": true,
   "is_pantry_rescue": false,
-  "dietary_flags": [
-    "sans_gluten"
-  ],
+  "dietary_flags": [],
   "chef_tip_student": "Encore meilleur réchauffé le lendemain : la sauce épaissit et la viande devient ultra-fondante. Pense à bien essuyer la viande avant de la saisir pour qu’elle dore au lieu de bouillir.",
   "emoji": "🍲",
-  "allergens": [],
+  "allergens": [
+    "Lait",
+    "Gluten",
+    "Céleri",
+    "Sulfites"
+  ],
   "budget_per_person_eur": 4.9,
   "equipment_plan_b": [
     "Sans cocotte -> Utilise une grande casserole épaisse avec un couvercle bien ajusté à feu très doux"

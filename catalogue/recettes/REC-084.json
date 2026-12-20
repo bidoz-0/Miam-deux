@@ -2,14 +2,14 @@
   "id": "REC-084",
   "slug": "poulet-teriyaki-laque-au-sesame-sur-bol-de-riz-japonais",
   "title": "Poulet teriyaki",
-  "subtitle": null,
+  "subtitle": "Des morceaux de poulet brillants de sauce au miel et au gingembre.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Japon",
-  "servings": 1,
-  "prep_time_min": 6,
-  "cook_time_min": 14,
-  "active_time_min": 12,
+  "servings": 2,
+  "prep_time_min": 7,
+  "cook_time_min": 17,
+  "active_time_min": 17,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,7 +23,7 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Fais cuire le poulet presque entièrement avant d'ajouter la sauce teriyaki : le sucre caramélise vite et laque la viande en 90 secondes sans jamais brûler.",
+  "chef_tip_student": "Une cuillerée d’eau détend la sauce si elle colle.",
   "emoji": "🍗",
   "allergens": [
     "Soja",
@@ -31,25 +31,23 @@
     "Gluten"
   ],
   "budget_per_person_eur": 2.45,
-  "equipment_plan_b": [
-    "Sans filet de poulet -> Encore plus juteux avec 1 haut de cuisse de poulet désossé (beaucoup moins cher au kilo)"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_filet_ou_haut_de_cuisse_de_poulet_desosse",
       "group_name": "Principal",
-      "quantity_base": 0.14,
-      "display_qty": 140,
+      "quantity_base": 0.28,
+      "display_qty": 280,
       "display_unit": "g",
-      "preparation_note": "en morceaux de 2 cm",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_riz_rond_blanc_sec",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -58,8 +56,8 @@
     {
       "ingredient_id": "ing_brocolis_surgeles_ou_frais",
       "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -68,39 +66,69 @@
     {
       "ingredient_id": "ing_sauce_soja_salee",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
-      "display_unit": "ml",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_miel_liquide_ou_sucre_brun",
+      "ingredient_id": "ing_miel_liquide",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "1 c. à soupe",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_vinaigre_de_cidre_ou_riz_gingembre",
-      "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_graines_de_sesame_ciboule",
+      "ingredient_id": "ing_vinaigre_de_riz",
       "group_name": "Principal",
       "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "g",
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_gingembre_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.0015,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_graines_de_sesame",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ciboule_ou_oignon_nouveau",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -109,27 +137,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Rince et cuis les 80 g de riz rond dans 150 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min. Pendant les 4 dernières minutes, pose les 100 g de brocolis sur le riz pour les cuire à la vapeur sans casserole supplémentaire.",
-      "timer_minutes": 11
+      "instruction_text": "Cuis le riz selon le paquet. Fais cuire le brocoli en fleurettes dans la poêle avec un fond d’eau jusqu’à tendreté et réserve.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dans un petit bol, mélange les 20 ml de sauce soja, les 15 g de miel, les 10 ml de vinaigre, 1/2 cuillère à café de gingembre moulu et 20 ml d'eau.",
-      "timer_minutes": 1
+      "instruction_text": "Mélange sauce soja, miel, vinaigre et gingembre. Coupe le poulet en petits morceaux.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe 1 cuillère à café d'huile dans ta poêle à feu vif (180 °C) et fais dorer les 140 g de morceaux de poulet pendant 5 min en les retournant jusqu'à belle couleur dorée.",
-      "timer_minutes": 5
+      "instruction_text": "Fais dorer le poulet dans l’huile environ 8 min. Vérifie que le poulet est cuit à cœur (74 °C). Verse la sauce et laisse épaissir 2 min en remuant.",
+      "timer_minutes": 8
     },
     {
       "section_title": null,
-      "instruction_text": "Baisse à feu moyen (145 °C), verse la sauce teriyaki dans la poêle et laisse réduire 2 min en enrobant le poulet jusqu'à ce que la sauce devienne sirupeuse, sombre et brillante.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dresse le riz et les brocolis vapeur dans un bol profond, dépose le poulet laqué avec tout son glaçage dessus et parsème de graines de sésame et ciboule.",
+      "instruction_text": "Sers avec le riz égoutté et le brocoli. Ajoute le sésame et la ciboule émincée.",
       "timer_minutes": null
     }
   ],

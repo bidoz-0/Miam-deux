@@ -1,0 +1,132 @@
+{
+  "id": "REC-214",
+  "slug": "haricots-verts-pommes-de-terre-et-oeufs",
+  "title": "Haricots verts, pommes de terre et œufs",
+  "subtitle": "La salade tiède du soir qui fait aussi le déjeuner du lendemain.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 6,
+  "cook_time_min": 18,
+  "active_time_min": 16,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Assaisonne les pommes de terre encore chaudes pour qu’elles absorbent la vinaigrette.",
+  "emoji": "🥗",
+  "allergens": [
+    "Œufs",
+    "Moutarde"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_haricots_verts_surgeles",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 200,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.35,
+      "display_qty": 350,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 4,
+      "display_qty": 4,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vinaigre_de_vin",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Coupe les pommes de terre en cubes. Couvre d’eau et porte à ébullition. Compte environ 15 min.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans une petite casserole à part, cuis les œufs 10 min à l’eau bouillante. Ajoute les haricots aux pommes de terre pour le temps indiqué sur le sachet.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Égoutte. Refroidis les œufs à l’eau froide, écale-les et coupe-les en quartiers. Mélange moutarde, vinaigre et huile. Verse sur les légumes tièdes, ajoute les œufs.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

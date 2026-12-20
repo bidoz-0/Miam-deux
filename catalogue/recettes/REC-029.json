@@ -2,14 +2,14 @@
   "id": "REC-029",
   "slug": "smash-burger-maison-double-cheddar-et-sauce-burger",
   "title": "Smash burger cheddar",
-  "subtitle": null,
+  "subtitle": "Deux steaks fins aux bords grillés, du cheddar et une sauce maison.",
   "culinary_style": "bouffe_de_gros",
-  "region_macro": "Europe",
+  "region_macro": "Amérique",
   "country_origin": "États-Unis",
-  "servings": 1,
-  "prep_time_min": 7,
-  "cook_time_min": 7,
-  "active_time_min": 10,
+  "servings": 2,
+  "prep_time_min": 6,
+  "cook_time_min": 10,
+  "active_time_min": 16,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -23,87 +23,104 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Choisis impérativement du bœuf haché à 15 % MG (jamais 5 %) et écrase la boule de viande pendant 10 secondes dès qu'elle touche la poêle brûlante pour créer la dentelle caramélisée.",
+  "chef_tip_student": "Écrase la viande dès qu’elle touche la poêle, puis laisse la croûte se former.",
   "emoji": "🍔",
   "allergens": [
     "Gluten",
     "Lait",
     "Œufs",
-    "Moutarde",
-    "Sésame"
+    "Moutarde"
   ],
   "budget_per_person_eur": 3.15,
-  "equipment_plan_b": [
-    "Sans papier cuisson -> Huile légèrement le dessous d'une petite casserole propre pour écraser la viande sans qu'elle colle"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
       "group_name": "Principal",
-      "quantity_base": 0.14,
-      "display_qty": 140,
+      "quantity_base": 0.28,
+      "display_qty": 280,
       "display_unit": "g",
-      "preparation_note": "en 2 boules de 70 g",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_pain_burger_brioche",
       "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
-      "display_unit": "g",
-      "preparation_note": "1 pain coupé en deux",
+      "quantity_base": 0.15,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_cheddar_en_tranches",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
-      "display_unit": "g",
-      "preparation_note": "2 tranches",
+      "quantity_base": 0.08,
+      "display_qty": 4,
+      "display_unit": "tranche",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "g",
-      "preparation_note": "tranché ultra-fin",
+      "quantity_base": 0.055,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_cornichons_aigre_doux",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
+      "quantity_base": 0.04,
+      "display_qty": 40,
       "display_unit": "g",
-      "preparation_note": "en rondelles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_mayonnaise_ketchup",
+      "ingredient_id": "ing_mayonnaise",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "g",
-      "preparation_note": "15 g mayo + 10 g ketchup",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ketchup",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_beurre",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
+      "quantity_base": 0.01,
+      "display_qty": 10,
       "display_unit": "g",
-      "preparation_note": "pour le pain",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -111,27 +128,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Mélange les 15 g de mayonnaise, les 10 g de ketchup et une pointe de jus de cornichon pour faire ta sauce burger. Façonne sans tasser 2 boules de 70 g de bœuf haché.",
+      "instruction_text": "Mélange mayonnaise et ketchup. Coupe l’oignon et les cornichons en rondelles. Ouvre les pains et dore-les dans le beurre.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Forme deux petites boules de viande par burger. Sur la poêle très chaude, aplatis-les finement avec une spatule. Poivre.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saisis environ 2 min sans bouger, retourne et pose le cheddar. Poursuis jusqu’à 71 °C au centre.",
       "timer_minutes": 2
     },
     {
       "section_title": null,
-      "instruction_text": "Fais fondre les 5 g de beurre dans la poêle à feu moyen (150 °C) et toaste les faces intérieures du pain burger 1 min 30 jusqu'à belle couleur dorée. Réserve et tartine les deux faces de sauce.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Monte la poêle à feu très vif (210 °C) jusqu'à légère fumée. Dépose les 2 boules de viande, pose un carré de papier cuisson dessus et écrase-les à plat très fort pendant 10 s jusqu'à 4 mm d'épaisseur. Sale et poivre.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Laisse griller 1 min 30 sans bouger jusqu'à ce que les bords soient bruns et croustillants. Décolle en raclant bien les sucs, retourne, pose 1 tranche de cheddar sur chaque steak et laisse fondre 45 s.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Empile les 2 steaks au cheddar sur la base du pain, ajoute les rondelles de cornichons et l'oignon fin, referme avec le chapeau et sers immédiatement.",
+      "instruction_text": "Tartine les pains de sauce. Empile steaks, oignon et cornichons puis referme.",
       "timer_minutes": null
     }
   ],
@@ -143,11 +155,6 @@
     },
     {
       "equipment_id": "eq_spatule_plate_rigide",
-      "is_required": true,
-      "student_alternative": null
-    },
-    {
-      "equipment_id": "eq_papier_cuisson",
       "is_required": true,
       "student_alternative": null
     }

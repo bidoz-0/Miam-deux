@@ -2,14 +2,14 @@
   "id": "REC-039",
   "slug": "pizza-sur-pate-tortilla-ultra-croustillante-chevre-miel-et-l",
   "title": "Pizza tortilla chèvre-miel",
-  "subtitle": null,
+  "subtitle": "Une pizza fine et croustillante sans pâte à pétrir.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
-  "prep_time_min": 5,
-  "cook_time_min": 9,
-  "active_time_min": 9,
+  "servings": 2,
+  "prep_time_min": 4,
+  "cook_time_min": 14,
+  "active_time_min": 14,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -22,52 +22,50 @@
   "dietary_flags": [
     "express"
   ],
-  "chef_tip_student": "Fais toujours pré-dorer les lardons 3 minutes à la poêle avant de les poser sur la tortilla : en 8 minutes au four, ils ne cuiraient pas assez.",
+  "chef_tip_student": "Surveille les bords, une tortilla colore vite.",
   "emoji": "🍕",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 2.15,
-  "equipment_plan_b": [
-    "Sans four -> Pose la tortilla garnie dans une grande poêle couverte à feu moyen-doux (140 °C) pendant 6 min jusqu'à fondre le fromage"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_grande_tortilla_de_ble",
       "group_name": "Principal",
-      "quantity_base": 0.065,
-      "display_qty": 65,
-      "display_unit": "g",
-      "preparation_note": "1 galette",
+      "quantity_base": 0.13,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_creme_fraiche_epaisse",
       "group_name": "Principal",
-      "quantity_base": 0.045,
-      "display_qty": 45,
+      "quantity_base": 0.06,
+      "display_qty": 60,
       "display_unit": "g",
-      "preparation_note": "2 grosses c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_buche_de_fromage_de_chevre",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "g",
-      "preparation_note": "4 rondelles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_mozzarella_rapee",
       "group_name": "Principal",
-      "quantity_base": 0.035,
-      "display_qty": 35,
+      "quantity_base": 0.06,
+      "display_qty": 60,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -76,8 +74,8 @@
     {
       "ingredient_id": "ing_lardons_fumes",
       "group_name": "Principal",
-      "quantity_base": 0.055,
-      "display_qty": 55,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -87,18 +85,18 @@
       "ingredient_id": "ing_miel_liquide",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "1 c. à soupe",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_origan_ou_thym_seche",
+      "ingredient_id": "ing_origan_seche",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
-      "display_unit": "g",
+      "display_qty": 2,
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -107,28 +105,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe ton four à 210 °C (ou airfryer à 195 °C). Fais dorer les 55 g de lardons à sec dans une petite poêle à feu moyen-vif (165 °C) pendant 3 min, puis égoutte l'excès de gras.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Pose la tortilla sur du papier cuisson, étale les 45 g de crème fraîche en laissant 1 cm de bord libre, puis poivre légèrement.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Répartis les 35 g de mozzarella râpée, les lardons dorés et les 4 rondelles de chèvre. Saupoudre d'origan.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Enfourne 7 min à 210 °C (ou 5 min à l'airfryer à 195 °C) jusqu'à ce que les bords de la tortilla soient brunis et croustillants et le chèvre doré sur le dessus.",
-      "timer_minutes": 7
-    },
-    {
-      "section_title": null,
-      "instruction_text": "À la sortie du four, verse aussitôt les 15 g de miel en filet sur le chèvre brûlant, coupe en 4 parts et mange chaud.",
+      "instruction_text": "Préchauffe le four à 200 °C. Dore les lardons à la poêle 5 min et égoutte.",
       "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Tartine les tortillas de crème. Répartis lardons, chèvre en rondelles, mozzarella et origan.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne environ 8 min sur une plaque, jusqu’à ce que les bords dorent. Ajoute le miel à la sortie.",
+      "timer_minutes": 8
     }
   ],
   "equipements": [

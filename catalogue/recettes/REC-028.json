@@ -2,14 +2,14 @@
   "id": "REC-028",
   "slug": "tartiflette-individuelle-au-reblochon-et-lardons-fumes",
   "title": "Tartiflette express",
-  "subtitle": null,
+  "subtitle": "Du reblochon qui coule entre les rondelles de pommes de terre.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
-  "prep_time_min": 10,
-  "cook_time_min": 25,
-  "active_time_min": 20,
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 30,
+  "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -22,42 +22,39 @@
   "dietary_flags": [
     "sans_gluten"
   ],
-  "chef_tip_student": "Pose le reblochon croûte vers le haut : en fondant au four, la croûte forme un chapeau gratiné croustillant pendant que la pâte coule dans les pommes de terre.",
+  "chef_tip_student": "Avec des pommes de terre déjà cuites, passe directement aux lardons.",
   "emoji": "🫕",
   "allergens": [
     "Lait"
   ],
   "budget_per_person_eur": 3.45,
-  "equipment_plan_b": [
-    "Sans four -> Pose le reblochon sur les pommes de terre dans la poêle, couvre et cuis 8 min à feu très doux",
-    "Airfryer -> 185 °C pendant 12 min"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_pommes_de_terre_a_chair_ferme",
       "group_name": "Principal",
-      "quantity_base": 0.26,
-      "display_qty": 260,
+      "quantity_base": 0.5,
+      "display_qty": 500,
       "display_unit": "g",
-      "preparation_note": "pelées et en rondelles de 4 mm",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_reblochon_ou_fromage_a_tartiflette",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.22,
+      "display_qty": 220,
       "display_unit": "g",
-      "preparation_note": "1/4 de reblochon",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_lardons_fumes",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -66,30 +63,20 @@
     {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
-      "display_unit": "g",
-      "preparation_note": "1 petit oignon émincé",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_creme_fraiche_liquide",
       "group_name": "Principal",
-      "quantity_base": 0.03,
-      "display_qty": 30,
+      "quantity_base": 0.06,
+      "display_qty": 60,
       "display_unit": "ml",
-      "preparation_note": "2 c. à soupe",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_vin_blanc_sec_ou_eau",
-      "group_name": "Principal",
-      "quantity_base": 0.03,
-      "display_qty": 30,
-      "display_unit": "ml",
-      "preparation_note": "facultatif",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -97,43 +84,33 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe le four à 200 °C. Coupe les 260 g de pommes de terre en rondelles fines et pré-cuis-les 6 min au micro-ondes dans un bol couvert avec 2 cuillères d'eau (ou 10 min à l'eau bouillante) jusqu'à ce qu'elles soient presque tendres.",
+      "instruction_text": "Préchauffe le four à 200 °C. Coupe les pommes de terre en fines rondelles et cuis-les 12 min dans l’eau bouillante jusqu’à tendreté.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, fais revenir les lardons avec l’oignon émincé 6 min.",
       "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Dans ta poêle à feu moyen (155 °C), fais revenir les 80 g de lardons et les 60 g d'oignon émincé pendant 5 min jusqu'à coloration dorée.",
-      "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les pommes de terre égouttées, verse les 30 ml de vin blanc (ou d'eau) pour déglacer les sucs, laisse évaporer 2 min, poivre généreusement et ajoute les 30 ml de crème fraîche.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Transvase tout dans un plat à gratin individuel. Tranche les 120 g de reblochon en deux dans l'épaisseur et pose-les dessus, croûte tournée vers le haut.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Enfourne 15 min à 200 °C jusqu'à ce que le fromage soit totalement fondu, bouillonnant et bien doré en surface. Laisse reposer 2 min avant de plonger ta fourchette.",
+      "instruction_text": "Dans un plat, mélange pommes de terre égouttées, lardons, oignon et crème. Pose le reblochon tranché dessus et gratine 15 min.",
       "timer_minutes": 15
     }
   ],
   "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
     {
       "equipment_id": "eq_poele",
       "is_required": true,
       "student_alternative": null
     },
     {
-      "equipment_id": "eq_petit_plat_a_gratin",
-      "is_required": true,
-      "student_alternative": null
-    },
-    {
-      "equipment_id": "eq_couteau",
+      "equipment_id": "eq_plat_passant_au_four",
       "is_required": true,
       "student_alternative": null
     }

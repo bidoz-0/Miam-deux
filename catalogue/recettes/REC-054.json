@@ -2,14 +2,14 @@
   "id": "REC-054",
   "slug": "poke-bowl-etudiant-au-saumon-riz-vinaigre-avocat-et-concombr",
   "title": "Poke bowl au saumon",
-  "subtitle": null,
+  "subtitle": "Des cubes de saumon poêlés sur du riz vinaigré avec de l’avocat.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
   "country_origin": "Hawaï",
-  "servings": 1,
-  "prep_time_min": 10,
-  "cook_time_min": 12,
-  "active_time_min": 15,
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 15,
+  "active_time_min": 18,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -21,87 +21,115 @@
   "is_pantry_rescue": false,
   "dietary_flags": [
     "riche_en_proteines",
-    "sans_gluten",
     "sans_porc"
   ],
-  "chef_tip_student": "Cuis le pavé de saumon surgelé en cubes poêlés avec un filet de sauce soja-miel : c'est moins cher que le saumon sashimi et 100 % sûr côté fraîcheur.",
+  "chef_tip_student": "Remplace l’avocat par du concombre supplémentaire si les avocats sont trop chers.",
   "emoji": "🐟",
   "allergens": [
     "Poisson",
     "Soja",
-    "Sésame"
+    "Sésame",
+    "Gluten"
   ],
   "budget_per_person_eur": 3.45,
-  "equipment_plan_b": [
-    "Sans poisson frais -> Utilise un pavé de saumon rose surgelé MDD cuit 4 min à la poêle ou 80 g de truite fumée crue pour un bol T0"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_riz_rond_ou_thai_sec",
       "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_pave_de_saumon_surgele_decongele",
+      "ingredient_id": "ing_pave_de_saumon_frais_ou_surgele_decongele",
       "group_name": "Principal",
-      "quantity_base": 0.125,
-      "display_qty": 125,
+      "quantity_base": 0.25,
+      "display_qty": 250,
       "display_unit": "g",
-      "preparation_note": "en cubes de 2 cm",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_avocat_mur",
       "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
-      "display_unit": "g",
-      "preparation_note": "1/2 avocat en tranches",
+      "quantity_base": 0.16,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_concombre",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
-      "display_unit": "g",
-      "preparation_note": "en demi-rondelles",
+      "quantity_base": 0.16,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_carotte_ou_chou_rouge",
+      "ingredient_id": "ing_carotte",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
-      "display_unit": "g",
-      "preparation_note": "râpé",
+      "quantity_base": 0.1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_vinaigre_de_riz_ou_cidre_sucre",
-      "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
-      "preparation_note": "pour assaisonner le riz",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_sauce_soja_graines_de_sesame",
+      "ingredient_id": "ing_vinaigre_de_riz",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_graines_de_sesame",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -110,27 +138,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Rince les 75 g de riz, puis cuis-le dans 140 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min jusqu'à absorption totale. Assaisonne le riz chaud avec les 15 ml de vinaigre et 1 pincée de sucre, puis laisse tiédir.",
-      "timer_minutes": 12
+      "instruction_text": "Cuis le riz selon le paquet. Mélange vinaigre et sucre puis verse dans le riz chaud.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Pendant ce temps, taille les 80 g de concombre en rondelles, les 75 g d'avocat en lamelles et râpe les 50 g de carotte.",
-      "timer_minutes": 4
+      "instruction_text": "Coupe l’avocat et le concombre en tranches et râpe la carotte.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Coupe le pavé de saumon décongelé (125 g) en cubes. Fais-les saisir 3 min à feu moyen-vif (170 °C) dans une poêle avec 1 cuillère à café d'huile, puis ajoute 10 ml de sauce soja et laque 1 min jusqu'à cœur nacré et bords caramélisés.",
-      "timer_minutes": 4
+      "instruction_text": "Dore le saumon décongelé en cubes dans l’huile 6 à 8 min en le retournant, jusqu’à 63 °C à cœur.",
+      "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Dépose le riz vinaigré tiède au fond d'un grand bol creux. Range par zones distinctes le concombre, la carotte râpée, les tranches d'avocat et les cubes de saumon laqué.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Arrose des 5 ml de sauce soja restants, parsème de graines de sésame et déguste aussitôt.",
+      "instruction_text": "Répartis riz, légumes et poisson cuit dans les bols. Arrose de sauce soja et parsème de sésame.",
       "timer_minutes": null
     }
   ],

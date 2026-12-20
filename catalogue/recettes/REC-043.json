@@ -2,14 +2,14 @@
   "id": "REC-043",
   "slug": "hachis-parmentier-individuel-au-boeuf-et-croute-d-emmental",
   "title": "Hachis parmentier",
-  "subtitle": null,
+  "subtitle": "Une purée dorée qui cache un cœur de bœuf à la tomate.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
-  "prep_time_min": 10,
-  "cook_time_min": 25,
-  "active_time_min": 20,
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 30,
+  "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -24,22 +24,19 @@
     "sans_gluten",
     "sans_porc"
   ],
-  "chef_tip_student": "Raye le dessus de la purée avec les dents d'une fourchette avant d'ajouter l'emmental : les crêtes dorent beaucoup plus vite et créent un gratin croustillant.",
+  "chef_tip_student": "Trace des sillons à la fourchette dans la purée pour faire croustiller les pointes.",
   "emoji": "🥔",
   "allergens": [
     "Lait"
   ],
   "budget_per_person_eur": 2.75,
-  "equipment_plan_b": [
-    "Sans four -> Dresse la purée chaude sur la viande dans une assiette creuse et saupoudre d'emmental + 45 s au micro-ondes",
-    "Airfryer -> 195 °C pendant 8 min"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -48,18 +45,18 @@
     {
       "ingredient_id": "ing_pommes_de_terre_a_puree",
       "group_name": "Principal",
-      "quantity_base": 0.25,
-      "display_qty": 250,
+      "quantity_base": 0.5,
+      "display_qty": 500,
       "display_unit": "g",
-      "preparation_note": "pelées et en cubes",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_lait_demi_ecreme",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
@@ -68,8 +65,8 @@
     {
       "ingredient_id": "ing_beurre_demi_sel",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.03,
+      "display_qty": 30,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -78,8 +75,8 @@
     {
       "ingredient_id": "ing_emmental_rape",
       "group_name": "Principal",
-      "quantity_base": 0.035,
-      "display_qty": 35,
+      "quantity_base": 0.07,
+      "display_qty": 70,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -88,20 +85,20 @@
     {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
-      "display_unit": "g",
-      "preparation_note": "haché finement",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_concentre_de_tomate",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "g",
-      "preparation_note": "1 c. à café",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -109,28 +106,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe ton four à 210 °C. Cuis les 250 g de cubes de pommes de terre 15 min dans une casserole d'eau bouillante salée (100 °C) jusqu'à ce qu'elles s'écrasent facilement.",
+      "instruction_text": "Préchauffe le four à 210 °C. Cuis les pommes de terre pelées en dés 15 min à l’eau bouillante.",
       "timer_minutes": 15
     },
     {
       "section_title": null,
-      "instruction_text": "Pendant ce temps, fais revenir l'oignon haché et les 120 g de bœuf haché dans une poêle avec 1 cuillère à café d'huile à feu vif (180 °C) pendant 4 min. Ajoute le concentré de tomate, 30 ml d'eau, sel et poivre, et laisse réduire 1 min.",
-      "timer_minutes": 5
+      "instruction_text": "Fais revenir le bœuf avec l’oignon haché 8 min. Ajoute le concentré et un trait d’eau. Remue jusqu’à cuisson complète.",
+      "timer_minutes": 8
     },
     {
       "section_title": null,
-      "instruction_text": "Égoutte les pommes de terre, écrase-les à la fourchette avec les 15 g de beurre et les 50 ml de lait tiédi, puis rectifie en sel, poivre et muscade.",
-      "timer_minutes": 2
+      "instruction_text": "Égoutte et écrase les pommes de terre avec le beurre et le lait chaud. Étale sur la viande dans un plat, puis parsème d’emmental.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Étale la viande bien tassée au fond de ton plat individuel, recouvre avec la purée, strie le dessus à la fourchette et parsème les 35 g d'emmental râpé.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Enfourne 10 min à 210 °C (mode gril les 2 dernières minutes) jusqu'à croûte dorée et bouillonnante sur les bords.",
-      "timer_minutes": 10
+      "instruction_text": "Gratine environ 12 min jusqu’à obtenir une croûte dorée.",
+      "timer_minutes": 12
     }
   ],
   "equipements": [

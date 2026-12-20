@@ -2,14 +2,14 @@
   "id": "REC-098",
   "slug": "crumble-sale-de-courgettes-chevre-frais-et-noisettes-concass",
   "title": "Crumble courgettes & chèvre",
-  "subtitle": null,
+  "subtitle": "Des miettes de parmesan et de noisettes sur des courgettes au chèvre.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 10,
-  "cook_time_min": 22,
-  "active_time_min": 19,
+  "cook_time_min": 28,
+  "active_time_min": 20,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -22,7 +22,7 @@
   "dietary_flags": [
     "vegetarien"
   ],
-  "chef_tip_student": "Fais bien suer les courgettes à la poêle avant de les mettre au plat : si elles rendent leur eau au four, le crumble ramollit par dessous.",
+  "chef_tip_student": "Laisse évaporer l’eau des courgettes à la poêle pour garder un crumble sec.",
   "emoji": "🥧",
   "allergens": [
     "Gluten",
@@ -30,56 +30,53 @@
     "Fruits à coque"
   ],
   "budget_per_person_eur": 2.25,
-  "equipment_plan_b": [
-    "Airfryer -> 185 °C pendant 12 min jusqu'à pâte sablée dorée",
-    "Sans four -> Fais dorer la pâte à crumble 5 min à sec à la poêle et saupoudre-la sur les courgettes au chèvre chaudes"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_courgette",
       "group_name": "Principal",
-      "quantity_base": 0.22,
-      "display_qty": 220,
-      "display_unit": "g",
-      "preparation_note": "en petits dés",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_fromage_de_chevre_frais_ou_buche",
-      "group_name": "Principal",
-      "quantity_base": 0.055,
-      "display_qty": 55,
-      "display_unit": "g",
-      "preparation_note": "en morceaux",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_farine_de_ble_t55",
-      "group_name": "Principal",
-      "quantity_base": 0.035,
-      "display_qty": 35,
+      "quantity_base": 0.45,
+      "display_qty": 450,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_beurre_demi_sel_froid",
+      "ingredient_id": "ing_buche_de_fromage_de_chevre",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
+      "quantity_base": 0.11,
+      "display_qty": 110,
       "display_unit": "g",
-      "preparation_note": "en petits dés",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.07,
+      "display_qty": 70,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_parmesan_rape",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.03,
+      "display_qty": 30,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -88,19 +85,39 @@
     {
       "ingredient_id": "ing_noisettes_ou_amandes_concassees",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.03,
+      "display_qty": 30,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_huile_d_olive_ail_thym",
+      "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -109,28 +126,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe ton four à 195 °C. Coupe les 220 g de courgette en petits dés et fais-les sauter 6 min dans ta poêle avec 10 ml d'huile d'olive, 1/2 gousse d'ail, du thym, sel et poivre à feu vif (175 °C) jusqu'à ce qu'elles colorent sans eau au fond.",
-      "timer_minutes": 6
+      "instruction_text": "Préchauffe le four à 200 °C. Dore les courgettes en dés dans l’huile avec l’ail haché et le thym 8 min.",
+      "timer_minutes": 8
     },
     {
       "section_title": null,
-      "instruction_text": "Pendant ce temps, sable du bout des doigts dans un bol les 35 g de farine, les 20 g de beurre froid en dés, les 15 g de parmesan râpé et les 15 g de noisettes concassées jusqu'à obtenir de grosses miettes irrégulières.",
-      "timer_minutes": 3
+      "instruction_text": "Du bout des doigts, mélange farine, beurre froid en dés, parmesan et noisettes concassées jusqu’à obtenir de grosses miettes.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Verse les courgettes dorées au fond de ton petit plat à gratin, répartis les 55 g de morceaux de fromage de chèvre dessus, puis recouvre uniformément de pâte à crumble sans la tasser.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Enfourne 16 min à 195 °C (ou 12 min à l'airfryer à 185 °C) jusqu'à ce que le dessus soit bien doré et croustillant.",
-      "timer_minutes": 16
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Laisse reposer 2 min hors du four pour que le sablé durcisse parfaitement et sers avec une petite poignée de salade verte.",
-      "timer_minutes": 2
+      "instruction_text": "Répartis les courgettes dans un plat, ajoute le chèvre en morceaux puis les miettes. Enfourne 20 min jusqu’à ce que le dessus dore.",
+      "timer_minutes": 20
     }
   ],
   "equipements": [
@@ -140,7 +147,7 @@
       "student_alternative": null
     },
     {
-      "equipment_id": "eq_petit_plat_a_gratin_individuel",
+      "equipment_id": "eq_plat_passant_au_four",
       "is_required": true,
       "student_alternative": null
     },

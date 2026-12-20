@@ -2,14 +2,14 @@
   "id": "REC-100",
   "slug": "tajine-express-de-cuisse-de-poulet-au-citron-confit-olives-v",
   "title": "Tajine de poulet",
-  "subtitle": null,
+  "subtitle": "Du poulet mijoté au citron et aux olives, à servir avec de la semoule.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Afrique",
   "country_origin": "Maroc",
-  "servings": 1,
-  "prep_time_min": 7,
-  "cook_time_min": 25,
-  "active_time_min": 17,
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 38,
+  "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -24,73 +24,101 @@
     "petit_budget",
     "sans_porc"
   ],
-  "chef_tip_student": "La cuisse de poulet (environ 3,99 €/kg en MDD premier prix) reste bien plus juteuse que le blanc en cuisson mijotée et divise le coût de la viande par deux.",
+  "chef_tip_student": "Inutile de sortir un plat à tajine, une sauteuse avec couvercle suffit.",
   "emoji": "🍋",
   "allergens": [
     "Gluten"
   ],
   "budget_per_person_eur": 1.95,
-  "equipment_plan_b": [
-    "Sans citron confit -> Remplace par le zeste en fines lamelles + le jus d'un demi-citron jaune frais + 1 pincée de sel"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_cuisse_de_poulet_entiere_ou_haut_de_cuisse",
       "group_name": "Principal",
-      "quantity_base": 0.22,
-      "display_qty": 220,
-      "display_unit": "g",
-      "preparation_note": "avec os et peau",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_semoule_de_couscous_moyenne",
-      "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
+      "quantity_base": 0.5,
+      "display_qty": 500,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_oignon_jaune_1_gousse_d_ail",
+      "ingredient_id": "ing_semoule_de_couscous_moyenne",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
-      "preparation_note": "émincés",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_olives_vertes_denoyautees",
       "group_name": "Principal",
-      "quantity_base": 0.035,
-      "display_qty": 35,
+      "quantity_base": 0.07,
+      "display_qty": 70,
       "display_unit": "g",
-      "preparation_note": "rincées",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_citron_jaune_ou_1_2_citron_confit",
+      "ingredient_id": "ing_citron_jaune_non_traite",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
-      "display_unit": "g",
-      "preparation_note": "écorce en fines lanières + jus",
+      "quantity_base": 0.06,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_curcuma_gingembre_cumin",
+      "ingredient_id": "ing_curcuma_moulu",
       "group_name": "Principal",
-      "quantity_base": 0.004,
-      "display_qty": 4,
-      "display_unit": "g",
-      "preparation_note": "1/2 c. à café de chaque",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_gingembre_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.0015,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cumin_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -98,9 +126,9 @@
       "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
-      "preparation_note": "10 ml tajine + 5 ml semoule",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -108,28 +136,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Chauffe 10 ml d'huile d'olive dans ta sauteuse à feu moyen-vif (170 °C) et fais bien dorer la cuisse de poulet salée et poivrée 5 min en commençant côté peau jusqu'à peau dorée et croustillante.",
+      "instruction_text": "Dore le poulet sur les deux faces dans l’huile 6 min. Ajoute l’oignon émincé, l’ail haché, le curcuma, le gingembre et le cumin. Remue une minute.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute un fond d’eau et le citron en fines rondelles. Couvre et laisse mijoter 30 à 35 min, en ajoutant les olives rincées 5 min avant la fin. Vérifie 74 °C à cœur loin de l’os.",
+      "timer_minutes": 30
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Couvre la semoule de son volume d’eau bouillante. Laisse gonfler 5 min puis égraine et sers avec le poulet et son jus.",
       "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Baisse à feu moyen (145 °C), ajoute l'oignon émincé, l'ail haché, le curcuma, le gingembre et le cumin, puis fais revenir 3 min en remuant pour bien enrober la viande d'épices.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse 180 ml d'eau chaude, ajoute les 35 g d'olives vertes rincées et les lamelles de citron confit (ou zeste + 15 ml jus de citron). Couvre et laisse mijoter 18 min à feu doux (95 °C) en retournant la cuisse à mi-cuisson jusqu'à ce que la chair se détache facilement de l'os.",
-      "timer_minutes": 18
-    },
-    {
-      "section_title": null,
-      "instruction_text": "À 5 min de la fin, mets les 75 g de semoule dans un bol avec 5 ml d'huile d'olive et une pincée de sel, verse 85 ml d'eau bouillante de la bouilloire, couvre d'une assiette 5 min puis égrène à la fourchette.",
-      "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Découvre la sauteuse les 2 dernières minutes sur feu moyen pour obtenir un jus doré légèrement sirupeux. Dresse la semoule dans une assiette creuse, pose la cuisse de poulet dessus et arrose généreusement de sauce aux olives et citron.",
-      "timer_minutes": null
     }
   ],
   "equipements": [

@@ -2,14 +2,14 @@
   "id": "REC-086",
   "slug": "gnocchis-poeles-aux-champignons-bruns-roquette-et-copeaux-de",
   "title": "Gnocchis aux champignons",
-  "subtitle": null,
+  "subtitle": "Des gnocchis poêlés et une poignée de roquette dans une crème à l’ail.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "Italie",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 5,
-  "cook_time_min": 11,
-  "active_time_min": 9,
+  "cook_time_min": 14,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,74 +23,82 @@
     "vegetarien",
     "express"
   ],
-  "chef_tip_student": "Fais des copeaux de parmesan directement avec un économe sur un morceau entier : l'assiette prend instantanément un look de trattoria.",
+  "chef_tip_student": "Garde la roquette pour la fin, elle doit juste tiédir.",
   "emoji": "🍄",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 2.45,
-  "equipment_plan_b": [
-    "Sans roquette -> Remplace par 40 g de pousses d'épinards frais ajoutées hors du feu"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_gnocchis_a_poeler",
       "group_name": "Principal",
-      "quantity_base": 0.2,
-      "display_qty": 200,
+      "quantity_base": 0.4,
+      "display_qty": 400,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_champignons_de_paris_bruns",
+      "ingredient_id": "ing_champignons_de_paris",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.25,
+      "display_qty": 250,
       "display_unit": "g",
-      "preparation_note": "émincés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_roquette_fraiche",
       "group_name": "Principal",
-      "quantity_base": 0.035,
-      "display_qty": 35,
+      "quantity_base": 0.06,
+      "display_qty": 60,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_parmesan_en_morceau_ou_rape",
+      "ingredient_id": "ing_parmesan_rape",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
+      "quantity_base": 0.05,
+      "display_qty": 50,
       "display_unit": "g",
-      "preparation_note": "en copeaux",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_creme_fraiche_liquide",
       "group_name": "Principal",
-      "quantity_base": 0.035,
-      "display_qty": 35,
+      "quantity_base": 0.08,
+      "display_qty": 80,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_beurre_ail",
+      "ingredient_id": "ing_beurre",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.025,
+      "display_qty": 25,
       "display_unit": "g",
-      "preparation_note": "15 g beurre + 1 gousse d'ail",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "gousse",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -98,28 +106,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Chauffe 5 g de beurre dans ta grande poêle à feu vif (185 °C) et fais dorer les 120 g de champignons bruns émincés sans sel pendant 4 min jusqu'à belle couleur noisette. Réserve.",
-      "timer_minutes": 4
+      "instruction_text": "Dore les champignons émincés 6 min avec la moitié du beurre. Ajoute l’ail haché puis réserve.",
+      "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Dans la même poêle avec les 10 g de beurre restants à feu moyen-vif (165 °C), fais dorer les 200 g de gnocchis pendant 5 min jusqu'à ce qu'ils soient gonflés et croustillants à l'extérieur.",
-      "timer_minutes": 5
+      "instruction_text": "Cuis les gnocchis avec le reste du beurre selon le paquet jusqu’à ce qu’ils soient dorés.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Baisse à feu doux (120 °C), remets les champignons, ajoute la gousse d'ail hachée, les 35 ml de crème fraîche, sel et poivre. Laisse enrober 2 min jusqu'à ce que la crème réduise en film nappant.",
+      "instruction_text": "Remets les champignons avec la crème, laisse frémir 2 min. Termine hors du feu avec la roquette et le parmesan.",
       "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Coupe le feu, ajoute la moitié de la roquette directement dans la poêle chaude pour qu'elle tiédisse légèrement.",
-      "timer_minutes": null
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dresse dans une assiette creuse, ajoute le reste de roquette fraîche pour le croquant poivré et taille les copeaux de parmesan par-dessus.",
-      "timer_minutes": null
     }
   ],
   "equipements": [

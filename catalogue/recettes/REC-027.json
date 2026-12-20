@@ -2,14 +2,14 @@
   "id": "REC-027",
   "slug": "mac-and-cheese-gratine-au-cheddar-et-chapelure-doree",
   "title": "Mac and cheese",
-  "subtitle": null,
+  "subtitle": "Une sauce cheddar et des miettes dorées pour le croquant.",
   "culinary_style": "bouffe_de_gros",
-  "region_macro": "Europe",
+  "region_macro": "Amérique",
   "country_origin": "États-Unis",
-  "servings": 1,
-  "prep_time_min": 6,
+  "servings": 2,
+  "prep_time_min": 5,
   "cook_time_min": 18,
-  "active_time_min": 13,
+  "active_time_min": 15,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -22,7 +22,7 @@
   "dietary_flags": [
     "vegetarien"
   ],
-  "chef_tip_student": "Une demi-cuillère de moutarde dans la sauce béchamel ne donne pas un goût de moutarde : elle décuple la saveur du cheddar.",
+  "chef_tip_student": "Verse un peu de lait si la sauce devient trop épaisse.",
   "emoji": "🧀",
   "allergens": [
     "Gluten",
@@ -30,16 +30,13 @@
     "Moutarde"
   ],
   "budget_per_person_eur": 1.95,
-  "equipment_plan_b": [
-    "Sans four -> Sers crémeux directement à la casserole en parsemant 15 g de chapelure dorée 2 min à sec à la poêle",
-    "Airfryer -> 195 °C pendant 6 min dans un ramequin"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_macaroni_secs",
       "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -48,8 +45,8 @@
     {
       "ingredient_id": "ing_cheddar_rape",
       "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
+      "quantity_base": 0.12,
+      "display_qty": 120,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -58,8 +55,8 @@
     {
       "ingredient_id": "ing_lait_demi_ecreme",
       "group_name": "Principal",
-      "quantity_base": 0.18,
-      "display_qty": 180,
+      "quantity_base": 0.35,
+      "display_qty": 350,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
@@ -68,8 +65,8 @@
     {
       "ingredient_id": "ing_beurre_demi_sel",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.03,
+      "display_qty": 30,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -78,30 +75,30 @@
     {
       "ingredient_id": "ing_farine_de_ble_t55",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "1 c. à soupe",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_chapelure",
-      "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.025,
+      "display_qty": 25,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_moutarde_douce",
+      "ingredient_id": "ing_chapelure",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
+      "quantity_base": 0.025,
+      "display_qty": 25,
       "display_unit": "g",
-      "preparation_note": "1/2 c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -109,28 +106,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe ton four à 210 °C (chaleur tournante ou gril). Cuis les 110 g de macaroni 7 min dans 1 L d'eau bouillante salée (1 min sous le temps du paquet) puis égoutte-les.",
-      "timer_minutes": 8
+      "instruction_text": "Cuis puis égoutte les macaronis. Fais dorer la chapelure dans un peu de beurre à la casserole et réserve.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dans la casserole vide sur feu doux (120 °C), fais fondre les 15 g de beurre, ajoute les 15 g de farine et fouette 1 min pour obtenir un roux blond mousseux sans grumeaux.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse les 180 ml de lait froid petit à petit en fouettant sans arrêt sur feu moyen (130 °C) pendant 3 min jusqu'à ce que la béchamel épaississe et nappe la cuillère.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Coupe le feu, ajoute 60 g de cheddar râpé, la moutarde, une pincée de poivre et mélange jusqu'à sauce lisse. Incorpore les macaroni égouttés.",
+      "instruction_text": "Fais fondre le reste du beurre. Ajoute la farine et fouette 1 min à feu doux.",
       "timer_minutes": 1
     },
     {
       "section_title": null,
-      "instruction_text": "Transvase dans un petit plat à gratin, saupoudre les 15 g de cheddar restants et les 15 g de chapelure, puis enfourne 7 min à 210 °C jusqu'à croûte bien dorée et bords bouillonnants.",
-      "timer_minutes": 7
+      "instruction_text": "Verse le lait petit à petit en fouettant. Laisse épaissir 4 min. Hors du feu, ajoute cheddar et moutarde.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Incorpore les macaronis puis parsème de chapelure grillée.",
+      "timer_minutes": null
     }
   ],
   "equipements": [
@@ -145,7 +137,7 @@
       "student_alternative": null
     },
     {
-      "equipment_id": "eq_petit_plat_a_gratin",
+      "equipment_id": "eq_passoire",
       "is_required": true,
       "student_alternative": null
     }
