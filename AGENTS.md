@@ -51,7 +51,7 @@ Ouvre la page dans Chromium, vérifie que chaque fichier CSS/JS se charge, cliqu
 
 - Textes de l'interface en français, avec la typographie française (’ « » espaces insécables).
 - Pas de framework, pas de build, pas de dépendance externe sans accord.
-- Supabase est prévu pour les comptes et la synchro. Seule la clé `anon` publique peut aller dans le code. Jamais la clé `service_role` ni un `.env`.
+- Supabase gère les comptes et la synchro. Seule la clé publique (`sb_publishable_…`) peut aller dans le code. Jamais la clé secrète ni un `.env`. Les règles d'accès de la base (RLS) sont décrites dans `supabase/SECURITE.md` : ne les affaiblis jamais, et lis ce fichier avant de toucher à une table.
 
 ## Travail à plusieurs agents
 
