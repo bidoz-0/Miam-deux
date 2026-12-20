@@ -141,7 +141,7 @@ serving(i,m.people===1?2:m.people)
 }
 let bookAll=false,bookBin=false
 function cookbook(){
-view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;bookBin=false;cookbook()',!bookAll&&!bookBin?'primary':'')+btn('Catalogue ('+data.length+')','bookAll=true;bookBin=false;cookbook()',bookAll&&!bookBin?'primary':'')+'<button class="binBtn'+(bookBin?' primary':'')+'" aria-label="Corbeille ('+s.bin.length+')" title="Corbeille" onclick="bookBin=true;cookbook()">'+TRASH+(s.bin.length?'<small>'+s.bin.length+'</small>':'')+'</button></div>'+(bookBin?'':'<label class=sortRow>Trier par<select aria-label="Trier les recettes" onchange="s.bookSort=this.value;persist();filterBook(document.getElementById(&quot;search&quot;).value)">'+opts(BOOK_SORTS,s.bookSort)+'</select></label>')+'<div id=results></div>'
+view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;bookBin=false;cookbook()',!bookAll&&!bookBin?'primary':'')+btn('Catalogue ('+data.filter((_,i)=>!likedSet().has(i)).length+')','bookAll=true;bookBin=false;cookbook()',bookAll&&!bookBin?'primary':'')+'<button class="binBtn'+(bookBin?' primary':'')+'" aria-label="Corbeille ('+s.bin.length+')" title="Corbeille" onclick="bookBin=true;cookbook()">'+TRASH+(s.bin.length?'<small>'+s.bin.length+'</small>':'')+'</button></div>'+(bookBin?'':'<label class=sortRow>Trier par<select aria-label="Trier les recettes" onchange="s.bookSort=this.value;persist();filterBook(document.getElementById(&quot;search&quot;).value)">'+opts(BOOK_SORTS,s.bookSort)+'</select></label>')+'<div id=results></div>'
 filterBook('')
 }
 function searchHit(text,q){
@@ -173,13 +173,15 @@ time:(a,b)=>a[0][3]-b[0][3]||a[0][0].localeCompare(b[0][0],'fr'),
 price:(a,b)=>(cost(a[0])===cost(b[0])?0:cost(a[0])<cost(b[0])?-1:1)||a[0][0].localeCompare(b[0][0],'fr')}
 return hits.slice().sort(by[s.bookSort]||by.recent)
 }
+function likedSet(){return new Set(s.v[s.u].filter(a=>a[1]).map(a=>a[0]))}
 function filterBook(q){
 if(bookBin)return binList(q)
-const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||!!d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
+const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll?!likedSet().has(i):!!d[8]?.own||likedSet().has(i))
 const hits=sortBook(mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q)))
 const liked=new Set(s.v[s.u].filter(a=>a[1]).map(a=>a[0]))
 document.getElementById('results').innerHTML=hits.map(([d,i])=>'<div class=bookRow>'+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(bookAll?'<button class="trash heartBtn'+(liked.has(i)?' on':'')+'" aria-pressed="'+liked.has(i)+'" aria-label="'+(liked.has(i)?'Retirer des favoris':'Ajouter aux favoris')+' '+esc(d[0])+'" onclick="'+(liked.has(i)?'askUnfav':'likeDish')+'('+i+')">'+(liked.has(i)?HEART_ON:HEART)+'</button>':'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">'+(d[8]?.own?TRASH:NOFAV)+'</button>')+'</div>').join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
+:bookAll?'<div class=emptyState><b>Tout le catalogue est dans tes favoris</b><p class=empty>Les plats que tu as likés sont dans « Mes favoris ».</p></div>'
 :'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Voir tout le catalogue','bookAll=true;cookbook()','primary')+btn('Découvrir des plats','go(0)')+'</div>')
 }
 function field(name,t,rows=0,attrs=''){
