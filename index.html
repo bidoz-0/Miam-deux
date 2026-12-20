@@ -407,6 +407,11 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 .tinted .gateTabs button.primary{background:var(--accent);color:var(--contrast)}
 .gateBox .primary[type=submit]{width:100%;margin-top:12px;padding:14px;border-radius:16px}
 .gateSkip{display:block;margin:14px auto 0;background:transparent;color:var(--hint);font-size:14px;font-weight:650;padding:10px 16px}
+.cardMeta{font-size:12px;font-weight:650;color:var(--hint);margin-top:6px;line-height:1.3}
+.tipBox{background:var(--wash);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.4;margin:10px 0}
+.tipBox b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
+.bookTabs{display:flex;gap:8px;margin:8px 0 4px}
+.bookTabs button{flex:1;font-size:13px;padding:9px 10px;border-radius:999px}
 </style>
 <main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
@@ -467,9 +472,13 @@ const CAT_MAP={
 'curry de légumes':['healthy']
 }
 const MEAT_RE=/poulet|bœuf|boeuf|porc|steak|viande|lardon|jambon|saumon|thon|cabillaud|crevette|poisson|saucisse|chorizo|bacon|dinde|canard|agneau|veau/i
+function photoUrl(raw,w=760,h=760){
+if(!raw)return ''
+return /^https?:\/\//.test(raw)?raw:'https://images.unsplash.com/photo-'+raw+'?w='+w+'&fit=crop&h='+h
+}
 function dishCats(i){
 const d=data[i];if(!d)return []
-const k=key(d[0]),out=new Set(s.cats[k]?[s.cats[k]]:(CAT_MAP[k]||[]))
+const k=key(d[0]),m=d[8],out=new Set(s.cats[k]?[s.cats[k]]:m?.style?[m.style]:(CAT_MAP[k]||[]))
 const full=(d[0]+' '+d[4]).toLowerCase()
 if(!out.size){
 if(d[3]<=20)out.add('flemme')
@@ -478,7 +487,8 @@ if(/pizza|burger|gratin|lasagne|poutine|tteokbokki|katsudon|raclette|nachos|ched
 if(d[3]>=35||/risotto|gyoza|mafé|mafe|tajine|pad |ceviche|khachapuri|rôti|roti/.test(full))out.add('recherche')
 if(!out.size)out.add('flemme')
 }
-if(!MEAT_RE.test(full))out.add('vege')
+if(Array.isArray(m?.dietary)){if(m.dietary.includes('vegetarien')||m.dietary.includes('vegan'))out.add('vege')}
+else if(!MEAT_RE.test(full))out.add('vege')
 return [...out]
 }
 function partnerSupers(){
@@ -626,7 +636,12 @@ if(page===5)return preferences();if(page===4)return cookbook()
 if(!page){
 const queue=deckIndices(),i=queue[0],d=i==null?null:data[i],nextIdx=queue[1],next=nextIdx==null?null:data[nextIdx],boost=partnerSupers()
 const catBar='<div class=catBar>'+btn('Explorer','openCategories()',s.cat==='all'?'':'secondary')+CATS.map(([id,label,em])=>btn(em+' '+label,'setCat(\''+id+'\')',s.cat===id?'primary':'')).join('')+'</div>'
-const face=(dish,idx)=>{const hi=idx!=null&&boost.has(idx);return '<div id=card role=button tabindex=0 aria-label="Voir la recette"><div class=art><div class=food>'+dish[1]+(dish[5]?'<img draggable=false alt="" onerror="this.remove()" src="https://images.unsplash.com/photo-'+dish[5]+'?w=760&fit=crop&h=760">':'')+'</div><div class=stamp></div></div><div class=caption><div><small'+(hi?' class=superHint':'')+'>'+(hi?'★ GROSSE ENVIE DE TON DUO':'À DÉCOUVRIR')+'</small><h1>'+esc(dish[0])+'</h1></div></div></div>'}
+const face=(dish,idx)=>{
+const hi=idx!=null&&boost.has(idx),m=dish[8]
+const metaBits=[m?.country,m?.pricePer?Number(m.pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'',m?.tier,dish[3]?dish[3]+'\u00a0min':''].filter(Boolean).join(' · ')
+const src=photoUrl(dish[5],760,760)
+return '<div id=card role=button tabindex=0 aria-label="Voir la recette"><div class=art><div class=food>'+dish[1]+(src?'<img draggable=false alt="" onerror="this.remove()" src="'+esc(src)+'">':'')+'</div><div class=stamp></div></div><div class=caption><div><small'+(hi?' class=superHint':'')+'>'+(hi?'★ GROSSE ENVIE DE TON DUO':'À DÉCOUVRIR')+'</small><h1>'+esc(dish[0])+'</h1>'+(metaBits?'<div class=cardMeta>'+esc(metaBits)+'</div>':'')+'</div></div></div>'
+}
 view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(s.cat==='all'?'Tu as vu tous les plats. Ajoute un plat dans Recettes.':'Plus aucun plat à découvrir dans cette catégorie.')+(s.cat!=='all'?'<p>'+btn('Voir toutes les envies','setCat(\'all\')','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
 if(d)bindSwipe(document.querySelector('#card'),i)
 }
@@ -917,13 +932,17 @@ document.getElementById('amounts').innerHTML=amountsFor(i,n).map(t=>'<li>'+esc(t
 function changeSize(i,step){serving(i,Math.max(1,Math.min(99,+document.getElementById('portion').dataset.n+step)))}
 function detail(i){
 let d=data[i],m=meta(i)
-let pic=d[5]?'<img alt="" src="https://images.unsplash.com/photo-'+d[5]+'?w=900&fit=crop&h=700" onerror="this.remove()">':''
+let pic=d[5]?'<img alt="" src="'+esc(photoUrl(d[5],900,700))+'" onerror="this.remove()">':''
 let risks=[['gluten',/pate|farine|pain|tortilla|nouille|lasagne/],['lait',/lait(?! de coco)|creme|mozzarella|cheddar|parmesan|feta|bechamel/],['œufs',/oeuf/],['soja',/soja/],['arachides',/arachide|cacahuete/],['fruits à coque',/pesto|amande|noix/]].filter(a=>a[1].test(norm(d[4]))).map(a=>a[0])
-pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div><p>Préparation '+Math.max(0,d[3]-m.cook)+' min · Cuisson '+m.cook+' min'+(m.price?' · '+esc(m.price)+' €':'')+'</p>'+(m.tools.length?'<p class=tags>'+m.tools.map(x=>'<span class=tag>'+esc(x)+'</span>').join('')+'</p>':'')+'<details><summary>Allergènes possibles</summary><p>'+esc([m.allergy,...risks].filter(Boolean).join(', ')||'Non renseignés')+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><h3>Préparation</h3><p class=pre>'+esc(d[6]||m.steps||'Non renseignée')+'</p>'+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+'<div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
+const priceLine=m.pricePer?'~'+Number(m.pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers. (MDD)':(m.price?esc(m.price)+'\u00a0€':'')
+const studentInfo=[m.country,m.diff?'Difficulté '+m.diff+'/5':'',m.tier?'Matériel '+m.tier:''].filter(Boolean).join(' · ')
+const tipHtml=(m.tip?'<div class=tipBox><b>💡 Astuce étudiante</b>'+esc(m.tip)+'</div>':'')+(m.plansB?.length?'<div class=tipBox><b>🛠️ Plans B studio</b>'+m.plansB.map(p=>'<div>'+esc(p)+'</div>').join('')+'</div>':'')
+pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div><p>Préparation '+Math.max(0,d[3]-m.cook)+' min · Cuisson '+m.cook+' min'+(priceLine?' · '+priceLine:'')+'</p>'+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+(m.tools.length?'<p class=tags>'+m.tools.map(x=>'<span class=tag>'+esc(x)+'</span>').join('')+'</p>':'')+tipHtml+'<details><summary>Allergènes possibles</summary><p>'+esc([m.allergy,...risks].filter(Boolean).join(', ')||'Non renseignés')+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><h3>Préparation</h3><p class=pre>'+esc(d[6]||m.steps||'Non renseignée')+'</p>'+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
 serving(i,m.people)
 }
+let bookAll=false
 function cookbook(){
-view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div id=results></div>'
+view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;cookbook()',bookAll?'':'primary')+btn('Catalogue ('+data.length+')','bookAll=true;cookbook()',bookAll?'primary':'')+'</div><div id=results></div>'
 filterBook('')
 }
 function norm(t){return key(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('œ','oe').replaceAll('æ','ae')}
@@ -936,11 +955,11 @@ for(let c of a){let next=[row[0]+1];for(let j=1;j<=w.length;j++)next.push(Math.m
 return row[w.length]<=1}))
 }
 function filterBook(q){
-const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>i>=14||d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
-const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4],q))
-document.getElementById('results').innerHTML=hits.map(([d,i])=>btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min</small></span>›','detail('+i+')','book')).join('')||(mine.length
+const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||(d[8]?.own)||(!d[8]?.catalog&&i>=14)||s.v[s.u].some(([j,b])=>j===i&&b))
+const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q))
+document.getElementById('results').innerHTML=hits.map(([d,i])=>btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')).join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
-:'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Découvrir des plats','go(0)')+btn('Ajouter une recette','custom()','primary')+'</div>')
+:'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Voir tout le catalogue','bookAll=true;cookbook()','primary')+btn('Découvrir des plats','go(0)')+'</div>')
 }
 function field(name,t,rows=0,attrs=''){
 return '<label>'+name+(rows?'<textarea rows="'+rows+'" '+attrs+'>'+esc(t)+'</textarea>':'<input value="'+esc(t)+'" '+attrs+'>')+'</label>'
@@ -998,10 +1017,70 @@ cloud.sb=mod.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:8}}})
 return cloud.sb
 }catch{return null}
 }
+const STYLE_TO_CAT={bouffe_de_gros:'gros',bouffe_flemme:'flemme',healthy:'healthy',plus_recherche:'recherche'}
+function emojiForRecipe(r){
+const t=norm(r.title)
+if(/burger/.test(t))return '🍔'
+if(/ramen|nouille|udon/.test(t))return '🍜'
+if(/poke|bowl|bol|salade/.test(t))return '🥗'
+if(/quesadilla|taco|burrito/.test(t))return '🌮'
+if(/dahl|curry|mafe/.test(t))return '🍛'
+if(/shakshuka|oeuf|fanqie/.test(t))return '🍳'
+if(/ceviche|saumon|cabillaud/.test(t))return '🐟'
+if(/poutine|frite/.test(t))return '🍟'
+if(/khachapuri|pain|pizza/.test(t))return '🫓'
+if(/katsudon|poulet|kra pao/.test(t))return '🍗'
+if(/tteokbokki|kimchi|riz/.test(t))return '🍚'
+return r.culinary_style==='healthy'?'🥗':r.culinary_style==='bouffe_de_gros'?'🔥':r.culinary_style==='plus_recherche'?'✨':'⚡'
+}
+async function loadCatalogFromSupabase(){
+const sb=await ensureSupabase();if(!sb)return
+try{
+const [recRes,costRes,ingRes,stepRes,eqRes,imgRes]=await Promise.all([
+sb.from('recipes').select('*').order('id',{ascending:true}),
+sb.from('v_recipe_student_cost').select('*'),
+sb.from('recipe_ingredients').select('recipe_id,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('sort_order',{ascending:true}),
+sb.from('recipe_steps').select('recipe_id,step_number,instruction_text,timer_minutes').order('step_number',{ascending:true}),
+sb.from('recipe_equipment').select('recipe_id,student_alternative,equipment(name_fr)'),
+sb.from('recipe_images').select('recipe_id,image_url_full,attribution_text')
+])
+const rows=recRes.data||[];if(!rows.length)return
+const costBy=new Map((costRes.data||[]).map(c=>[c.recipe_id,c]))
+const imgBy=new Map((imgRes.data||[]).map(im=>[im.recipe_id,im]))
+const ingBy=new Map(),stepBy=new Map(),eqBy=new Map()
+for(const x of ingRes.data||[]){if(!ingBy.has(x.recipe_id))ingBy.set(x.recipe_id,[]);ingBy.get(x.recipe_id).push(x)}
+for(const x of stepRes.data||[]){if(!stepBy.has(x.recipe_id))stepBy.set(x.recipe_id,[]);stepBy.get(x.recipe_id).push(x)}
+for(const x of eqRes.data||[]){if(!eqBy.has(x.recipe_id))eqBy.set(x.recipe_id,[]);eqBy.get(x.recipe_id).push(x)}
+cloud.applying=true
+for(const r of rows){
+const ings=ingBy.get(r.id)||[],steps=stepBy.get(r.id)||[],eqs=eqBy.get(r.id)||[],cost=costBy.get(r.id),im=imgBy.get(r.id)
+const parts=ings.map(x=>{const nm=x.ingredients?.name_fr||'';return [x.preparation_note?nm+' ('+x.preparation_note+')':nm,x.display_qty??'',x.display_unit||'']}).filter(a=>a[0])
+const names=ings.map(x=>x.ingredients?.name_fr||'').filter(Boolean)
+const stepsText=steps.map(st=>st.step_number+'. '+st.instruction_text).join('\n')
+const tools=[...new Set(eqs.map(e=>e.equipment?.name_fr).filter(Boolean))]
+const plansB=eqs.filter(e=>e.student_alternative).map(e=>(e.equipment?.name_fr||'Matériel')+' → '+e.student_alternative)
+const m={
+parts,people:r.servings||2,cook:r.cook_time_min||0,tools,plansB,
+tip:r.chef_tip_student||'',country:r.country_origin||'',
+style:STYLE_TO_CAT[r.culinary_style]||'flemme',tier:r.equipment_tier||'',
+diff:r.difficulty_level||2,dietary:Array.isArray(r.dietary_flags)?r.dietary_flags:[],
+price:cost?.total_mdd_eur||'',pricePer:cost?.per_serving_mdd_eur||'',
+credit:im?.attribution_text||'',steps:stepsText,catalog:true,recipeId:r.id
+}
+const tuple=[r.title,emojiForRecipe(r),null,(r.prep_time_min||0)+(r.cook_time_min||0),names.join(','),im?.image_url_full||'',stepsText,names,m]
+const existing=dishIdxByKey(key(r.title))
+if(existing>=0){if(!data[existing][8]?.own)data[existing]=tuple}
+else data.push(tuple)
+}
+cloud.applying=false
+render()
+}catch{cloud.applying=false}
+}
 async function initCloud(){
 renderAuthGate()
 const sb=await ensureSupabase()
 if(!sb){cloud.checkedSession=true;return}
+await loadCatalogFromSupabase()
 sb.auth.onAuthStateChange((_ev,session)=>{
 const prevId=cloud.user?.id
 cloud.user=session?.user||null
@@ -1234,7 +1313,7 @@ if(force||!cloud.snap.pantry.has(ik))panUp.push({space_id:sp,item_key:ik,name,up
 if(panUp.length)await sb.from('pantry_items').upsert(panUp)
 cloud.snap.pantry=curPan
 
-const ownRecs=data.map((d,i)=>[d,i]).filter(([d,i])=>i>=14||d[8]?.own)
+const ownRecs=data.map((d,i)=>[d,i]).filter(([d,i])=>d[8]?.own||(!d[8]?.catalog&&i>=14))
 if(ownRecs.length){
 await sb.from('user_recipes').upsert(ownRecs.map(([d])=>({
 id:sp+'_'+key(d[0]),
@@ -1264,13 +1343,13 @@ const sb=await ensureSupabase()
 if(!sb){if(out)out.textContent='Connexion Internet requise pour se connecter.';return}
 if(out)out.textContent=mode==='signup'?'Création du compte…':'Connexion…'
 if(mode==='signup'){
-const {data:res,error}=await sb.auth.signUp({email,password,options:{data:{display_name:nameInput||s.profileName||'Moi'}}})
-if(error){if(out)out.textContent=error.message;return}
+const {data:res,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{display_name:nameInput||s.profileName||'Moi'}}})
+if(error){if(out)out.textContent=/rate limit/i.test(error.message)?'Trop d’e-mails envoyés par Supabase (limite gratuite). Désactive « Confirm email » dans Supabase Auth → Email.':error.message;return}
 if(res.session){s.guest=false;s.admin=false;renderAuthGate();note('Compte créé et connecté ✓')}
 else if(out){out.textContent='Compte créé ! Vérifie ta boîte mail pour confirmer, puis connecte-toi.'}
 }else{
 const {error}=await sb.auth.signInWithPassword({email,password})
-if(error){if(out)out.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':error.message;return}
+if(error){if(out)out.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':/not confirmed/i.test(error.message)?'Compte pas encore confirmé. Désactive « Confirm email » dans Supabase ou clique sur le lien reçu.':error.message;return}
 s.guest=false;s.admin=false;renderAuthGate();note('Connecté ✓')
 }
 }
