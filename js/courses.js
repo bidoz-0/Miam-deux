@@ -59,17 +59,12 @@ if(x.unit==='kg')return total<1?Math.round(total*1000)+' g':total.toLocaleString
 if(x.unit==='L')return total<1?(Math.round(total*1000)%10===0?Math.round(total*100)+' cl':Math.round(total*1000)+' ml'):total.toLocaleString('fr-FR',{maximumFractionDigits:2})+' L'
 return total.toLocaleString('fr-FR',{maximumFractionDigits:1})
 }
-function portionUnit(v,unit){
-  if(v<=1)return unit
-  if(unit==='rouleau')return 'rouleaux'
-  return /^(pi[eè]ce|gousse|tranche|pinc[eé]e|cube)$/.test(unit)?unit+'s':unit
-}
 function formatQtyUnit(qty,unit){
 const v=Math.round(qty*1000)/1000
 if(unit==='kg')return v<1?Math.round(v*1000)+' g':v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' kg'
 if(unit==='L')return v<1?(Math.round(v*1000)%10===0?Math.round(v*100)+' cl':Math.round(v*1000)+' ml'):v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' L'
 if(!unit)return v.toLocaleString('fr-FR',{maximumFractionDigits:2})
-const uLabel=portionUnit(v,unit)
+const uLabel=v>1&&/^(piece|gousse|tranche|pincee)$/.test(unit)?unit+'s':unit
 return v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' '+uLabel
 }
 function estimateShopPrice(raw){
@@ -116,7 +111,7 @@ function stripAmount(t){
 const parts=String(t).split(' · ')
 return parts[parts.length-1].trim()
 }
-const STAPLE_RE=/^(garam masala|gingembre moulu|sel|poivre|huile|vinaigre|sucre|farine|levure|beurre(?! de cacahu)|ail|thym|laurier|origan|herbes|curry|cumin|paprika|curcuma|piment|epices|bouillon|cube de bouillon|moutarde|sauce soja|miel|graines de sesame|sesame)\b/i
+const STAPLE_RE=/^(sel|poivre|huile|vinaigre|sucre|farine|levure|beurre(?! de cacahu)|ail|thym|laurier|origan|herbes|curry|cumin|paprika|curcuma|piment|epices|bouillon|cube de bouillon|moutarde|sauce soja|miel|graines de sesame|sesame)\b/i
 function isPantryStaple(t){return STAPLE_RE.test(norm(stripAmount(t)))}
 function listMemo(){return s.l===0?(s.memo||''):(s.lists[s.l][2]||'')}
 function setListMemo(val){if(s.l===0)s.memo=val;else s.lists[s.l][2]=val;persist()}
@@ -178,12 +173,11 @@ const byName=new Map()
 for(const i of ids){
 if(!data[i])continue
 const m=meta(i),n=people||(m.people===1?2:m.people)
-for(const [kPart,[rawName,rawQ,rawU]] of m.parts.entries()){
-const name=String(m.shopNames?.[kPart]||rawName||'').trim();if(!name)continue
+for(const [rawName,rawQ,rawU] of m.parts){
+const name=String(rawName||'').trim();if(!name)continue
+const k=key(name)
 const scaledQ=rawQ?rawQ*n/(m.people||1):null
 const next=scaledQ?formatQtyUnit(scaledQ,rawU||'')+' · '+name:name
-// Deux unités incompatibles (par exemple une pièce et des grammes) doivent rester visibles.
-const k=key(name)+'|'+normQtyUnit(1,rawU||'').u
 if(!byName.has(k)){byName.set(k,next);continue}
 const cur=byName.get(k)
 const merged=mergeShopEntry(cur,next)
@@ -191,17 +185,10 @@ if(merged)byName.set(k,merged)
 }
 }
 const regular=[],staples=[]
-const pantryKeys=new Set((s.pantry||[]).map(t=>key(stripAmount(t))))
-for(const raw of byName.values()){
-  const name=stripAmount(raw)
-  const basic=/^(sel|poivre|huile d['’]olive|huile de tournesol|sucre en poudre|farine de ble|beurre(?! de cacahu))\b/.test(norm(name))
-  const inPantry=pantryKeys.has(key(name))
-  if(basic||(isPantryStaple(raw)&&inPantry))staples.push(raw)
-  else regular.push(raw)
-}
+for(const raw of byName.values())(isPantryStaple(raw)?staples:regular).push(raw)
 const targetSel=s.lists.length>1?'<label class=shopTarget>Ajouter dans la liste<select id=shopList>'+opts(s.lists.map((l,idx)=>[idx,l[0]]),s.l)+'</select></label>':''
-const row=(t,checked)=>{const p=estimateShopPrice(t);return '<label class=shopPick><input type=checkbox '+(checked?'checked ':'')+'value="'+esc(t)+'"><span>'+esc(t)+(checked?'':'<span class=stapleTag>à vérifier</span>')+'</span>'+(p?'<small class=itemPrice>'+esc(p.packLabel)+' · ~'+fmtEur(p.eur)+'</small>':'')+'</label>'}
-pop('<h2>À acheter</h2>'+targetSel+regular.map(t=>row(t,true)).join('')+(staples.length?'<div class=stapleTitle>À vérifier au placard (décochés)</div>'+staples.map(t=>row(t,false)).join(''):'')+btn('Ajouter la sélection','transfer()','primary'))
+const row=(t,checked)=>{const p=estimateShopPrice(t);return '<label class=shopPick><input type=checkbox '+(checked?'checked ':'')+'value="'+esc(t)+'"><span>'+esc(t)+(checked?'':'<span class=stapleTag>au placard</span>')+'</span>'+(p?'<small class=itemPrice>'+esc(p.packLabel)+' · ~'+fmtEur(p.eur)+'</small>':'')+'</label>'}
+pop('<h2>À acheter</h2>'+targetSel+regular.map(t=>row(t,true)).join('')+(staples.length?'<div class=stapleTitle>Basiques du placard (pré-décochés)</div>'+staples.map(t=>row(t,false)).join(''):'')+btn('Ajouter la sélection','transfer()','primary'))
 }
 function remember(t){
 if(!key(t))return
@@ -240,7 +227,6 @@ list().push([clean,false,false]);return true
 function repeatItem(k,button){queueItem(s.pantry[k]);render();button.outerHTML='<small role=status>✓ Dans la liste</small>'}
 function category(t){
 let v=norm(stripAmount(t))
-if(/^(garam masala|gingembre moulu|ail en poudre|nuoc-mam|jus de citron|coulis de tomate|tomates concassees)/.test(v))return '🥫 Épicerie'
 for(let [icon,rx] of [
 ['🍗 Viandes et poissons',/poulet|steak|porc|boeuf|jambon|saumon|thon|poisson|cabillaud|crevette|lardon|saucisse|chorizo|bacon|dinde/],
 ['🥛 Frais',/lait(?! de coco)|creme|oeuf|beurre(?! de cacahu)|fromage|mozzarella|feta|parmesan|cheddar|yaourt|skyr|tofu|pate a |pate feuilletee|pate brisee|ravioli|gnocchi|bechamel/],
@@ -259,8 +245,6 @@ const KNOWN_ITEMS=('Farine|🌾;Sucre|🍬;Sel|🧂;Poivre|🧂;Huile d’olive|
 function capital(t){t=String(t).trim();return t.charAt(0).toUpperCase()+t.slice(1)}
 function itemIcon(t){
 const n=norm(stripAmount(t));if(!n)return '🛍️'
-if(/colin|poisson|cabillaud/.test(n))return '🐟'
-if(/garam masala|gingembre moulu|paprika|cumin|curcuma|curry/.test(n))return '🫙'
 let best=null
 for(const [name,e] of KNOWN_ITEMS){
 const k=norm(name)
@@ -345,6 +329,4 @@ return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=em
 function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value;modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value));go(3)}
 function ordered(){return list().map((_,k)=>k).sort((a,b)=>Number(!!list()[a][1])-Number(!!list()[b][1])||Number(!!list()[b][2])-Number(!!list()[a][2]))}
 function addItem(t){if(queueItem(t))note('Ajouté\u00a0!');else if(key(t))note('Déjà dans la liste');render();const i=document.getElementById('shopIn');if(i){shopHold=true;i.focus();shopHold=false}}
-function ingredients(i){
-if(data[i]?.[8]?.sides?.length)return meta(i).parts.map(row=>row[0])
-return data[i]?(data[i][7]||data[i][4].split(',').map(t=>t.trim()).filter(Boolean)):[]}
+function ingredients(i){return data[i]?(data[i][7]||data[i][4].split(',').map(t=>t.trim()).filter(Boolean)):[]}

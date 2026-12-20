@@ -4,7 +4,10 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 const json = path => JSON.parse(readFileSync('catalogue/' + path, 'utf8'))
 
 // Reconstituer les jointures du catalogue sur disque, sans interroger la base.
-export async function livre(page) {
+export async function recettes(page) {
+  // Isoler le catalogue des recettes personnelles créées par le parcours précédent.
+  await page.evaluate(() => localStorage.removeItem('miamEssai'))
+  await page.reload()
   const dishes = readdirSync('catalogue/recettes').filter(f => f.endsWith('.json')).sort().map(f => json('recettes/' + f))
   const index = path => new Map(json(path).map(x => [x.id, x]))
   const ingredients = index('ingredients.json'), equipment = index('equipements.json')
@@ -37,50 +40,46 @@ export async function livre(page) {
     go(4)
   }, tables)
   const button = name => page.getByRole('button', { name, exact: true })
-  const choose = title => page.locator('.readDish').filter({ hasText: title }).first().click()
-  const capture = async name => {
-    if (!process.env.MIAM_CAPTURE) return
+  const choose = async title => {
+    await page.locator('#search').fill(title)
+    await page.locator('#results .book').filter({ hasText: title }).first().click()
+  }
+  assert.equal(await page.evaluate(() => data.filter(d => d[8]?.catalog).length), dishes.length)
+  const tabs = page.locator('.bookTabs button')
+  assert.equal(await tabs.count(), 3)
+  assert.equal(await page.locator('.bookTabs .primary').innerText(), 'Mes favoris')
+  assert.match(await tabs.last().getAttribute('aria-label'), /^Corbeille/)
+  await tabs.filter({ hasText: 'Catalogue' }).click()
+  assert.equal(await page.locator('#results .book').count(), dishes.length)
+  if (process.env.MIAM_CAPTURE) {
     await page.waitForSelector('#splash', { state: 'detached' })
     await page.waitForTimeout(300)
-    await page.screenshot({path:process.env.MIAM_CAPTURE+'/'+name+'.png'})
+    await page.screenshot({ path: process.env.MIAM_CAPTURE + '/catalogue.png' })
   }
-  assert.equal(await page.locator('.readDish').count(), dishes.length)
-  await capture('livre')
   await choose('Butter chicken')
   const amounts = page.locator('#amounts')
   for (const name of ['Garam masala', 'Paprika doux', 'Ail', 'Gingembre moulu', 'Jus de citron']) {
     assert.match(await amounts.innerText(), new RegExp(name, 'i'))
   }
-  await capture('butter')
-  await page.locator('#amounts .ingredientGroup').first().scrollIntoViewIfNeeded()
-  await capture('epices')
   await button('Ajouter aux courses').click()
   for (const name of ['Garam masala', 'Paprika doux', 'Gingembre moulu']) {
-    assert.ok(await page.locator('.shopPick').filter({hasText:name}).locator('input').isChecked(), name)
+    assert.equal(await page.locator('.shopPick').filter({ hasText: name }).count(), 1, name)
   }
   await page.keyboard.press('Escape')
-  await button('15 min maxi').click()
-  assert.equal(await page.locator('.readDish').count(), dishes.filter(d => d.prep_time_min+d.cook_time_min<=15).length)
-  await button('À la une').click()
-  await page.locator('#search').fill('poisson croustillant')
   await choose('Poisson croustillant')
   assert.match(await amounts.innerText(), /Haricots verts/i)
-  assert.doesNotMatch(await amounts.innerText(), /Pomme de terre/i)
-  await page.locator('#sideChoice').selectOption({label:'Pommes de terre'})
-  await capture('poisson')
-  assert.match(await page.locator('.steps').innerText(), /pommes de terre/i)
-  assert.doesNotMatch(await page.locator('.steps').innerText(), /haricots/i)
+  assert.match(await page.locator('.tipBox').first().innerText(), /pommes de terre/i)
+  assert.doesNotMatch(await page.locator('.steps').innerText(), /pommes de terre/i)
   await button('+').click()
-  assert.match(await amounts.innerText(), /675\s*g/)
+  assert.match(await amounts.innerText(), /180\s*g/)
   await button('Ajouter aux courses').click()
-  assert.match(await page.locator('#modal').innerText(), /675\s*g.*Pomme de terre/i)
-  assert.doesNotMatch(await page.locator('#modal').innerText(), /Haricots verts|Riz basmati/i)
-  await page.keyboard.press('Escape')
-  await choose('Poisson croustillant')
-  await page.locator('#sideChoice').selectOption({label:'Sans accompagnement'})
-  assert.doesNotMatch(await amounts.innerText(), /Haricots verts|Riz basmati|Pomme de terre/i)
-  await page.keyboard.press('Escape')
-  // Vérifier aussi les courses de la semaine et la persistance du choix.
+  const checkFish = async () => {
+    const list = await page.locator('#modal').innerText()
+    for (const item of [/colin/i, /haricots verts/i, /riz basmati/i]) assert.match(list, item)
+    assert.doesNotMatch(list, /pomme de terre/i)
+    await page.keyboard.press('Escape')
+  }
+  await checkFish()
   await page.evaluate(() => {
     const fish = data.findIndex(d => d[8]?.recipeId === 'REC-186')
     setMeal(0,fish)
@@ -88,9 +87,7 @@ export async function livre(page) {
   await page.reload()
   await button('Menus').click()
   await button('Courses de la semaine').click()
-  assert.doesNotMatch(await page.locator('#modal').innerText(), /Haricots verts|Riz basmati|Pomme de terre/i)
-  assert.match(await page.locator('#modal').innerText(), /colin/i)
-  await page.keyboard.press('Escape')
+  await checkFish()
   const issues = await page.evaluate(() => {
     const errors = []
     data.forEach((dish, i) => {
@@ -107,5 +104,5 @@ export async function livre(page) {
     return errors
   })
   assert.deepEqual(issues, [])
-  console.log('OK : livre, '+dishes.length+' fiches, épices, accompagnements et quantités')
+  console.log('OK : '+dishes.length+' fiches, épices, accompagnements et quantités')
 }
