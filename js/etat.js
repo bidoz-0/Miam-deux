@@ -28,6 +28,7 @@ s.cats??={}
 s.filters??={}
 s.deleted??=[]
 s.bin??=[]
+s.bookSort??='recent'
 if(s.cat&&s.cat!=='all'&&!s.filters.envie)s.filters.envie=[s.cat]
 s.cat='all'
 s.theme??=s.dark==null?'auto':s.dark?'dark':'light'

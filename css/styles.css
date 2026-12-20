@@ -489,3 +489,6 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 .deck .behind{transform:scale(calc(.95 + var(--p,0) * .05));opacity:calc(.75 + var(--p,0) * .25);transition:transform 260ms var(--ease),opacity 260ms var(--ease)}
 .deck.moving .behind{transition:none}
 .deck.leaving .behind{transform:scale(1);opacity:1}
+
+
+.sortRow{display:flex;align-items:center;gap:10px;margin:4px 2px 2px;font-size:13px;font-weight:700;color:var(--hint)}.sortRow select{flex:1;min-width:0;font-size:13px;padding:7px 10px;border-radius:999px}
