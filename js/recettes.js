@@ -104,11 +104,20 @@ function amountsFor(i,n){let m=meta(i);return m.parts.map(([name,q,u])=>q?Number
 function serving(i,n){
 let b=document.getElementById('portion');b.textContent=n+' pers.';b.dataset.n=n
 const m=meta(i)
+let sum=0,cnt=0
 document.getElementById('amounts').innerHTML=m.parts.map(([name,q,u],k)=>{
 const done=cookState.ingDone.has(k)
-const qty=q?Number((q*n/m.people).toFixed(2)).toLocaleString('fr-FR')+(u?'\u00a0'+u:''):''
-return '<li><label class="ingCheck'+(done?' done':'')+'"><input type=checkbox '+(done?'checked':'')+' onchange="toggleIng('+k+',this)"><span>'+(qty?'<b class=ingQty>'+esc(qty)+'</b> · ':'')+esc(name)+'</span></label></li>'
+const scaledQ=q?q*n/m.people:null
+const qty=scaledQ?Number(scaledQ.toFixed(2)).toLocaleString('fr-FR')+(u?'\u00a0'+u:''):''
+const est=scaledQ?calcIngPrice(name,scaledQ,u):null
+if(est){sum+=est.eur;cnt++}
+return '<li><label class="ingCheck'+(done?' done':'')+'"><input type=checkbox '+(done?'checked':'')+' onchange="toggleIng('+k+',this)"><span>'+(qty?'<b class=ingQty>'+esc(qty)+'</b> · ':'')+esc(name)+'</span>'+(est?'<small class=ingCost>~'+fmtEur(est.eur)+'</small>':'')+'</label></li>'
 }).join('')
+const tot=document.getElementById('ingTotal')
+if(tot){
+if(cnt){tot.hidden=false;tot.innerHTML='Coût ingrédients estimé ('+n+'\u00a0pers.)&nbsp;: <b>~'+fmtEur(sum)+'</b> · <b>~'+fmtEur(sum/n)+'</b>/pers.'+(cnt<m.parts.length?' <small>('+cnt+'/'+m.parts.length+' estimés)</small>':'')}
+else{tot.hidden=true;tot.textContent=''}
+}
 }
 function changeSize(i,step){serving(i,Math.max(1,Math.min(99,+document.getElementById('portion').dataset.n+step)))}
 function detail(i){
@@ -136,7 +145,7 @@ const stepsHtml=steps.length
 ?'<div class=cookBar><span class=progressTxt id=stepProgress>0 / '+steps.length+' étape'+(steps.length>1?'s':'')+'</span>'+('wakeLock' in navigator?'<button type=button onclick="toggleWakeLock(this)">🔆 Garder l’écran allumé</button>':'')+'</div><ol class=steps>'+steps.map((st,k)=>'<li class=stepCard><div class=stepHead><span class=stepNum>Étape '+st.n+'</span>'+(st.timer?'<button type=button class=stepTimer onclick="toggleTimer('+k+','+st.timer+',this)">⏱️ '+st.timer+'\u00a0min</button>':'')+'<button type=button class=stepCheck aria-label="Valider l’étape '+st.n+'" aria-pressed="false" onclick="toggleStep('+k+','+steps.length+',this)">✓</button></div><p class=stepBody>'+esc(st.text)+'</p></li>').join('')+'</ol>'
 :'<p class=empty>Aucune étape renseignée pour cette recette.</p>'
 const marmitonUrl='https://www.marmiton.org/recettes/recherche.aspx?aqt='+encodeURIComponent(d[0])
-pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div>'+statsHtml+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+toolsHtml+tipHtml+'<details><summary>Allergènes possibles</summary><p>'+esc(allergyTxt)+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><h3>Préparation</h3>'+stepsHtml+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<a class=extLink target=_blank rel="noopener noreferrer" href="'+marmitonUrl+'">🔎 Voir des variantes sur Marmiton ↗</a><div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
+pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div>'+statsHtml+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+toolsHtml+tipHtml+'<details><summary>Allergènes possibles</summary><p>'+esc(allergyTxt)+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><p class=ingTotal id=ingTotal hidden></p><h3>Préparation</h3>'+stepsHtml+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<a class=extLink target=_blank rel="noopener noreferrer" href="'+marmitonUrl+'">🔎 Voir des variantes sur Marmiton ↗</a><div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
 serving(i,m.people===1?2:m.people)
 }
 let bookAll=false,bookBin=false
