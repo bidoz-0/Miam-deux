@@ -1,0 +1,126 @@
+{
+  "recipes": {
+    "status": 200,
+    "rows": 100,
+    "colonnes": [
+      "id",
+      "slug",
+      "title",
+      "subtitle",
+      "culinary_style",
+      "region_macro",
+      "country_origin",
+      "servings",
+      "prep_time_min",
+      "cook_time_min",
+      "active_time_min",
+      "diff_technique",
+      "diff_parallelism",
+      "diff_active_time",
+      "diff_dishwashing",
+      "difficulty_score",
+      "difficulty_level",
+      "equipment_tier",
+      "is_batch_friendly",
+      "is_pantry_rescue",
+      "dietary_flags",
+      "chef_tip_student",
+      "created_at",
+      "emoji",
+      "allergens",
+      "budget_per_person_eur",
+      "equipment_plan_b"
+    ]
+  },
+  "recipe_ingredients": {
+    "status": 200,
+    "rows": 639,
+    "colonnes": [
+      "id",
+      "recipe_id",
+      "ingredient_id",
+      "group_name",
+      "quantity_base",
+      "display_qty",
+      "display_unit",
+      "preparation_note",
+      "is_optional",
+      "substitutions",
+      "sort_order"
+    ]
+  },
+  "ingredients": {
+    "status": 200,
+    "rows": 348,
+    "colonnes": [
+      "id",
+      "name_fr",
+      "aisle_category",
+      "base_unit",
+      "ciqual_code",
+      "kcal_per_100g",
+      "protein_per_100g",
+      "is_pantry_staple",
+      "created_by_user_id"
+    ]
+  },
+  "recipe_steps": {
+    "status": 200,
+    "rows": 503,
+    "colonnes": [
+      "recipe_id",
+      "step_number",
+      "section_title",
+      "instruction_text",
+      "timer_minutes"
+    ]
+  },
+  "recipe_equipment": {
+    "status": 200,
+    "rows": 294,
+    "colonnes": [
+      "recipe_id",
+      "equipment_id",
+      "is_required",
+      "student_alternative"
+    ]
+  },
+  "equipment": {
+    "status": 200,
+    "rows": 72,
+    "colonnes": [
+      "id",
+      "name_fr",
+      "equipment_category",
+      "crous_allowed"
+    ]
+  },
+  "recipe_images": {
+    "status": 200,
+    "rows": 100,
+    "colonnes": [
+      "recipe_id",
+      "image_url_full",
+      "image_url_thumb",
+      "source_provider",
+      "license_code",
+      "attribution_text",
+      "source_page_url"
+    ]
+  },
+  "v_recipe_student_cost": {
+    "status": 200,
+    "rows": 100,
+    "colonnes": [
+      "recipe_id",
+      "title",
+      "servings",
+      "total_mdd_eur",
+      "per_serving_mdd_eur",
+      "per_serving_gms_eur"
+    ]
+  },
+  "openapi": {
+    "status": 401
+  }
+}

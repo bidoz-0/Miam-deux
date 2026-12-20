@@ -1,0 +1,3523 @@
+[
+  {
+    "recipe_id": "REC-001",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1 L d'eau à ébullition franche (feu fort, 100 °C) dans ta casserole puis sale avec 5 g de sel. Pèle les 2 gousses d'ail et coupe-les en lamelles très fines.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-001",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Plonge les 100 g de spaghetti dans l'eau bouillante et cuis-les 8 min à feu moyen-vif (1 min de moins que le paquet pour garder un cœur ferme al dente).",
+    "timer_minutes": 8
+  },
+  {
+    "recipe_id": "REC-001",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "À 3 min de la fin, chauffe les 25 ml d'huile d'olive dans ta poêle à feu doux (120 °C max). Fais infuser l'ail et le piment 2 min : les lamelles doivent juste frémir et blondir sans jamais brunir.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-001",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Prélève 60 ml d'eau de cuisson trouble des pâtes avant d'égoutter. Verse cette eau dans la poêle hors du feu pour stopper la cuisson de l'ail et créer une base laiteuse.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-001",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajoute les spaghetti égouttés dans la poêle, remets sur feu moyen 1 min en mélangeant vigoureusement jusqu'à obtenir un nappage brillant. Ajoute le persil ciselé et sers immédiatement.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-002",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1 L d'eau salée à grosse ébullition (feu fort, 100 °C) dans ta casserole. Prépare à portée de main les dés de jambon, la crème et l'emmental.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-002",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Verse les 100 g de coquillettes dans l'eau bouillante et cuis-les 7 min à feu moyen-vif en remuant une fois au début pour qu'elles ne collent pas au fond.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-002",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Égoutte les pâtes en gardant 2 cuillères à soupe d'eau de cuisson au fond de la casserole. Remets aussitôt les coquillettes chaudes dedans.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-002",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Pose la casserole sur feu doux (environ 90 °C), ajoute les 10 g de beurre, les 50 ml de crème fraîche et les 75 g de dés de jambon, puis mélange 1 min jusqu'à ce que la crème frémisse légèrement.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-002",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, incorpore les 40 g d'emmental râpé et le poivre, puis remue 30 s jusqu'à obtenir une sauce lisse et filante qui enrobe bien chaque coquillette.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-003",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1 L d'eau salée à ébullition (feu fort, 100 °C). Pendant ce temps, pèle et émince finement le demi-oignon (40 g), puis égoutte les 90 g de thon.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-003",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Plonge les 90 g de penne dans l'eau bouillante et cuis-les 10 min à feu moyen-vif jusqu'à ce qu'elles soient tendres mais encore légèrement fermes.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-003",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta poêle à feu moyen (150 °C) et fais revenir l'oignon émincé 3 min avec une pincée de sel jusqu'à ce qu'il devienne translucide.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-003",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse les 160 g de tomates concassées et les herbes de Provence. Laisse mijoter 5 min à feu moyen-doux (frémissements réguliers) jusqu'à ce que la sauce épaississe légèrement.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-003",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajoute le thon émietté, poivre et mélange 1 min sur feu doux pour réchauffer le poisson. Verse les penne égouttées dans la poêle, enrobe bien de sauce et sers chaud.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-004",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 500 ml d'eau à frémissement (feu moyen-vif, 95–100 °C) dans ta casserole. Dépose délicatement l'œuf entier à la cuillère et cuis-le exactement 6 min pour obtenir un jaune coulant.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-004",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Sors l'œuf avec une écumoire et plonge-le aussitôt dans un bol d'eau très froide 1 min pour stopper la cuisson et faciliter l'écalage. Garde l'eau chaude de la casserole.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-004",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Remets l'eau à ébullition (feu fort, 100 °C), ajoute les 85 g de nouilles, le sachet d'assaisonnement, les 10 ml de sauce soja et les 40 g d'épinards. Cuis 3 min jusqu'à ce que les nouilles se détachent et soient souples.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-004",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Écale l'œuf mollet délicatement sous un filet d'eau froide puis coupe-le en deux dans la longueur.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-004",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Verse les nouilles et leur bouillon brûlant dans ton bol profond. Ajoute le maïs égoutté, les deux moitiés d'œuf, la ciboule ciselée et un filet d'huile de sésame.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-005",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Casse les 3 œufs dans un bol, ajoute une pincée de sel et de poivre, puis bats-les à la fourchette 20 s juste pour mêler blancs et jaunes sans faire trop mousser.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-005",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais griller les 2 tranches de pain de mie au grille-pain ou dans la poêle sèche à feu moyen (160 °C) 1 min par face jusqu'à ce qu'elles soient bien dorées et croustillantes. Réserve sur ton assiette.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-005",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse la poêle sur feu doux (100–110 °C) et fais fondre 10 g de beurre sans le laisser noircir. Garde 5 g de beurre pour tartiner les toasts chauds.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-005",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse les œufs battus et remue constamment à la spatule en ramenant les bords vers le centre pendant 2 à 3 min. Dès que de gros caillots brillants se forment mais qu'il reste un peu d'œuf liquide, retire du feu.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-005",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Incorpore aussitôt les 20 ml de crème fraîche hors du feu pour stopper la cuisson et lisser la texture. Dépose sur les toasts beurrés et parsème de ciboulette.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-006",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince et égoutte bien les 80 g de haricots rouges et les 40 g de maïs dans une passoire. Écrase grossièrement la moitié des haricots à la fourchette avec le cumin, du sel et du poivre.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-006",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pose la tortilla à plat. Répartis la moitié du cheddar (30 g) sur une moitié seulement, ajoute le mélange haricots-maïs, puis couvre avec les 30 g de cheddar restants et replie en demi-lune.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-006",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Graisse légèrement la poêle avec les 5 ml d'huile et chauffe à feu moyen (150–160 °C).",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-006",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Dépose la quesadilla pliée dans la poêle et cuis 3 min sur la première face en appuyant doucement avec la spatule jusqu'à ce qu'elle soit dorée et croustillante.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-006",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Retourne délicatement la quesadilla et poursuis 2 min sur l'autre face jusqu'à ce que le cheddar déborde légèrement en fondant. Glisse sur une planche, coupe en 3 triangles et déguste chaud.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-007",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Cuis les 80 g de riz dans 200 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min jusqu'à absorption complète, puis égrène-le à la fourchette et laisse tiédir 2 min à l'air libre.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-007",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe les 15 ml d'huile dans la poêle à feu moyen-vif (170 °C). Fais revenir le demi-oignon haché et les 80 g de petits pois encore surgelés pendant 2 min en remuant.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-007",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Pousse les légumes sur un côté de la poêle, casse les 2 œufs dans l'espace libre et brouille-les vivement 1 à 2 min à la spatule jusqu'à ce qu'ils soient pris en petits morceaux.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-007",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute le riz cuit dans la poêle, passe sur feu vif (180 °C) et fais sauter 3 min en cassant les paquets : quelques grains doivent légèrement dorer et crépiter.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-007",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Verse les 15 ml de sauce soja sur les bords chauds de la poêle pour la faire caraméliser légèrement, mélange 30 s, poivre et sers brûlant.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-008",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Casse les 3 œufs dans un bol avec les 15 ml de lait, une pincée de sel, du poivre et la moitié de la ciboulette. Bats énergiquement 20 s à la fourchette.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-008",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais fondre les 10 g de beurre dans ta poêle antiadhésive à feu moyen (140 °C) jusqu'à ce qu'il mousse légèrement sans brunir.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-008",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse les œufs d'un coup. Laisse prendre 20 s puis ramène délicatement les bords cuits vers le centre en inclinant la poêle pour faire couler l'œuf liquide vers les bords.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-008",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Baisse à feu doux (110 °C) quand le dessus est encore brillant et baveux. Répartis les 35 g d'emmental râpé au centre et attends 45 s qu'il commence à fondre.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-008",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, plie l'omelette en deux ou en trois avec ta spatule, fais-la glisser sur ton assiette et parsème du reste de ciboulette.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-009",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1 L d'eau salée à ébullition vive (feu fort, 100 °C). Pendant ce temps, rince les 80 g de tomates cerises et coupe-les en deux, puis taille les 60 g de mozzarella en petits dés.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-009",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Plonge les 100 g de fusilli dans l'eau bouillante et cuis-les 9 min à feu moyen-vif jusqu'à obtenir une texture al dente.",
+    "timer_minutes": 9
+  },
+  {
+    "recipe_id": "REC-009",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Prélève 30 ml (2 cuillères à soupe) d'eau de cuisson chaude dans un verre, puis égoutte les pâtes et remets-les dans la casserole vide hors du feu.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-009",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute les 40 g de pesto verde et les 30 ml d'eau de cuisson réservée. Mélange vivement 30 s pour transformer le pesto en crème verte lisse et fluide.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-009",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Incorpore les tomates cerises et les dés de mozzarella dans les pâtes chaudes : le fromage va juste s'assouplir sans fondre en bloc. Poivre et sers aussitôt.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-010",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Tartine la face intérieure des 2 tranches de pain de mie avec les 15 g de crème fraîche et poivre légèrement. Beurre finement les faces extérieures avec les 12 g de beurre.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-010",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Sur une tranche côté crème, dépose la moitié de l'emmental (25 g), la tranche de jambon pliée à la taille du pain, puis le reste de l'emmental. Referme avec la seconde tranche, face beurrée vers l'extérieur.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-010",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Préchauffe ta poêle à feu moyen-doux (140–150 °C) à sec.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-010",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Dépose le croque-monsieur dans la poêle, pose le couvercle et cuis 3 min jusqu'à ce que le dessous soit bien doré et croustillant.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-010",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Retourne le croque-monsieur à la spatule, remets le couvercle et poursuis 2 à 3 min sur feu doux jusqu'à ce que la seconde face dore et que le fromage soit totalement fondu au cœur.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-011",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Graisse l'intérieur d'un grand mug (350 ml minimum) avec les 3 g d'huile ou de beurre à l'aide d'un essuie-tout pour que l'œuf n'accroche pas.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-011",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Casse les 2 œufs dans le mug, ajoute les 30 ml de lait, une pincée de sel et du poivre, puis bats vivement 20 s à la fourchette.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-011",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 40 g de dés de jambon et les 25 g d'emmental râpé, mélange brièvement et lance une première cuisson au micro-ondes à 800 W pendant 1 min.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-011",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Sors le mug (attention, il est chaud), mélange à la fourchette pour ramener les bords pris vers le centre, puis relance 45 s à 1 min à 800 W.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-011",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Laisse reposer 1 min hors du micro-ondes pour que le cœur finisse de figer en douceur : l'omelette doit être gonflée et souple. Parsème de ciboulette et mange directement au mug.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-012",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Fais bouillir 150 ml d'eau à la bouilloire (100 °C). Pendant ce temps, rince et égoutte les 110 g de pois chiches.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-012",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Verse les 80 g de semoule dans un grand bol avec 10 ml d'huile d'olive, la moitié du cumin et une bonne pincée de sel. Mélange à la fourchette pour enrober les grains.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-012",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse exactement 90 ml d'eau bouillante sur la semoule, couvre aussitôt avec une assiette plate et laisse gonfler 5 min sans ouvrir.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-012",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Découvre et égrène la semoule à la fourchette : elle doit être légère et sans paquets. Ajoute les pois chiches égouttés (réchauffés 45 s au micro-ondes si tu préfères le bol bien chaud).",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-012",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Arrose avec les 5 ml d'huile d'olive restants, les 10 ml de jus de citron et le reste de cumin. Émiette les 40 g de feta par-dessus, poivre et déguste.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-013",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Fais griller les 80 g de pain au grille-pain ou à la poêle sèche à feu moyen (160 °C) 1 min par face jusqu'à obtenir une croûte bien dorée.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-013",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, prélève la chair de l'avocat (90 g) dans un bol, ajoute les 10 ml de jus de citron, une pincée de sel et écrase grossièrement à la fourchette.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-013",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Chauffe les 5 ml d'huile d'olive dans ta poêle à feu moyen-doux (130 °C) et casse l'œuf délicatement sans percer le jaune.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-013",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Laisse cuire 2 min sans toucher jusqu'à ce que le blanc devienne opaque, puis couvre 45 s sur feu doux pour finir de prendre le blanc proche du jaune tout en le gardant coulant.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-013",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Tartine généreusement le pain chaud d'avocat écrasé, glisse l'œuf au plat dessus, saupoudre de piment et de poivre noir, puis mange chaud.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-014",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Pèle et hache finement la gousse d'ail. Fais chauffer ta poêle à feu moyen (150 °C) puis fais fondre les 15 g de beurre jusqu'à ce qu'il mousse.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-014",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Verse les 200 g de gnocchis directement dans la poêle en une seule couche. Laisse-les dorer 2 min sans trop remuer puis mélange 2 min jusqu'à obtenir des faces bien blondes.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-014",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse à feu moyen-doux (130 °C), ajoute l'ail haché et les herbes, puis fais sauter 2 min : l'ail doit parfumer le beurre noisette sans noircir.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-014",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse 20 ml d'eau chaude dans la poêle et couvre 1 min pour donner un coup de vapeur qui rend l'intérieur des gnocchis ultra-moelleux.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-014",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, ajoute les 25 g de parmesan râpé et du poivre noir, secoue la poêle pour bien enrober chaque gnocchi et sers aussitôt.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-015",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Égoutte les sardines en gardant 1 cuillère à café de leur huile si tu aimes une texture plus souple. Cisèle très finement les 15 g d'échalote.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-015",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais griller les 80 g de pain au grille-pain (ou à la poêle sèche 1 min par face à feu moyen, 160 °C) jusqu'à ce qu'ils soient croustillants.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-015",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dépose les sardines dans un bol et écrase-les finement à la fourchette avec les 40 g de fromage frais jusqu'à obtenir des rillettes homogènes.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-015",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Incorpore l'échalote ciselée, les 10 ml de jus de citron et le poivre noir. Goûte avant de saler, les sardines étant déjà assaisonnées.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-015",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Tartine généreusement les rillettes sur le pain encore tiède et sers avec quelques feuilles de salade ou un quartier de citron.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-016",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Plonge les 85 g de nouilles chinoises dans 800 ml d'eau bouillante (100 °C) pendant 4 min, puis égoutte-les et passe-les 5 s sous l'eau froide pour qu'elles ne collent pas.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-016",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans un verre, mélange les 15 ml de sauce soja, les 8 g de miel et 15 ml d'eau. Râpe grossièrement ou taille en fins bâtonnets les 60 g de carotte.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-016",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile dans ta poêle à feu vif (180 °C). Fais sauter la carotte 2 min en remuant : elle doit rester légèrement croquante.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-016",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Pousse la carotte sur un côté, casse l'œuf dans le vide et brouille-le 1 min à la spatule jusqu'à ce qu'il soit juste cuit.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-016",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajoute les nouilles égouttées et la sauce préparée. Fais sauter 2 min sur feu vif jusqu'à ce que la sauce nappe brillamment les nouilles, puis parsème des 20 g de cacahuètes concassées.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-017",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Égoutte soigneusement les 90 g de thon et les 40 g de maïs en pressant bien pour éviter tout excès d'eau. Coupe les 50 g de tomate ou concombre en petits dés.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-017",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans un bol, fouette les 40 g de yaourt nature avec les 8 g de moutarde, une pincée de sel et du poivre noir jusqu'à obtenir une sauce lisse.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-017",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute le thon émietté, le maïs et les dés de crudités dans la sauce, puis mélange sans écraser les légumes.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-017",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Étale la tortilla à plat, dépose les 30 g de salade au centre en laissant 4 cm libres sur les bords, puis ajoute la garniture au thon en bande horizontale.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-017",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Rabats les deux côtés gauche et droit vers l'intérieur, puis roule fermement du bas vers le haut. Coupe en deux en biais et déguste frais.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-018",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Lave la patate douce (260 g), essuie-la et pique-la 10 à 12 fois tout autour avec les dents d'une fourchette.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-018",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pose la patate douce sur une assiette et cuis-la au micro-ondes à 800 W pendant 4 min, retourne-la, puis poursuis 3 à 4 min jusqu'à ce qu'une pointe de couteau s'enfonce sans résistance jusqu'au cœur.",
+    "timer_minutes": 8
+  },
+  {
+    "recipe_id": "REC-018",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Pendant les 2 dernières minutes, fais dorer les 60 g de lardons à sec dans une petite poêle à feu moyen-vif (160 °C) ou entre 2 feuilles d'essuie-tout au micro-ondes 2 min à 800 W jusqu'à ce qu'ils soient croustillants.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-018",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Mélange les 80 g de fromage blanc avec la ciboulette, les 5 ml de jus de citron, une pincée de sel et du poivre noir.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-018",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Incise la patate douce brûlante dans la longueur, presse les côtés pour ouvrir la chair orange fumante, garnis de fromage blanc frais et parsème des lardons croustillants.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-019",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Coupe la tomate (120 g) en petits dés en retirant l'excès de jus. Mélange-les dans un bol avec 10 ml d'huile d'olive, l'origan, une pincée de sel et du poivre.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-019",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais griller les 2 tranches de pain à sec dans ta poêle à feu moyen-vif (170 °C) pendant 1 min par face jusqu'à ce qu'elles soient bien dorées et fermes.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-019",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Sors le pain chaud, frotte immédiatement la face coupée de la gousse d'ail dessus, puis arrose avec les 5 ml d'huile d'olive restants.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-019",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Dépose les tranches de mozzarella (65 g) sur le pain, remets dans la poêle à feu doux (120 °C) et couvre 2 min jusqu'à ce que le fromage fonde et devienne souple.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-019",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Recouvre aussitôt des dés de tomates assaisonnés frais pour le contraste chaud-froid et déguste sans attendre.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-020",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Dissous le demi-cube de bouillon dans 300 ml d'eau très chaude (bouilloire ou micro-ondes). Hache finement les 25 g d'échalote.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-020",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais fondre 5 g de beurre dans ta casserole à feu moyen (140 °C), fais revenir l'échalote 1 min, puis ajoute les 85 g de riz rond et remue 1 min jusqu'à ce que les grains deviennent légèrement nacrés.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-020",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse les deux tiers du bouillon chaud (200 ml), baisse à feu moyen-doux (frémissement régulier à 95 °C) et cuis 6 min en remuant toutes les 2 min.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-020",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute les 100 ml de bouillon restants et poursuis 5 à 6 min en remuant plus souvent : le riz doit être tendre avec une très légère résistance au cœur et entouré d'un jus crémeux.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-020",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, ajoute les 10 g de beurre froid restants, les 30 g de parmesan râpé et le poivre. Mélange vigoureusement 30 s pour lier et sers immédiatement.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-021",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile dans ta poêle à feu moyen-vif (170 °C) jusqu'à ce qu'elle soit bien fluide.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-021",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Verse les 220 g de pommes rissolées encore surgelées et fais-les sauter 8 min en remuant toutes les 2 min jusqu'à ce qu'elles soient bien dorées et croustillantes.",
+    "timer_minutes": 8
+  },
+  {
+    "recipe_id": "REC-021",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Saupoudre l'ail en poudre, le paprika, une pincée de sel et de poivre, puis mélange 30 s pour bien enrober les dés de pommes de terre.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-021",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Baisse à feu doux (120 °C), creuse deux petits puits dans les pommes de terre, casse 1 œuf dans chaque puits et parsème les 35 g d'emmental autour.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-021",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Pose le couvercle et laisse cuire 3 min jusqu'à ce que les blancs soient totalement opaques, les jaunes encore coulants et le fromage fondu. Sers directement à la poêle.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-022",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Égoutte le tofu (100 g) et coupe-le en cubes de 1,5 cm. Cisèle la ciboule et prépare les 50 g d'épinards ou champignons.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-022",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Porte 450 ml d'eau à frémissement (feu moyen-vif, 95 °C) dans ta casserole avec les 5 ml de sauce soja.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-022",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Plonge les 150 g de nouilles udon précuites, les cubes de tofu et les légumes. Laisse cuire 3 min à petits bouillons jusqu'à ce que les nouilles soient bien séparées et brûlantes.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-022",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Coupe le feu. Prélève une petite louche de bouillon chaud dans un bol, délaye soigneusement les 20 g de pâte miso dedans à la cuillère jusqu'à disparition des grumeaux.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-022",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Reverse le miso délayé dans la casserole hors du feu, remue doucement pour obtenir un bouillon trouble et parfumé, verse dans ton bol et parsème de ciboule.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-023",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Coupe les 70 g de saucisses en rondelles en biais. Fais chauffer les 5 ml d'huile dans ta poêle à feu moyen-vif (160 °C).",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-023",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais dorer les rondelles de saucisses 3 min en remuant régulièrement jusqu'à ce qu'elles prennent une belle couleur caramélisée sur les bords.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-023",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse à feu moyen-doux (120 °C), verse les 250 g de haricots blancs à la tomate avec le paprika et la moutarde. Laisse mijoter 5 min en remuant de temps en temps pour que la sauce épaississe.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-023",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Pendant que les haricots mijotent, fais griller les 60 g de pain au grille-pain jusqu'à obtenir des toasts bien croustillants.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-023",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Poivre généreusement les haricots chauds, verse-les sur les toasts ou juste à côté dans une assiette creuse et sers brûlant.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-024",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta petite poêle à feu moyen (145 °C) et fais fondre les 40 g d'oignon émincé pendant 3 min jusqu'à ce qu'il soit tendre et blond.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-024",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, bats les 3 œufs avec du poivre (ne sale pas, les chips le sont déjà). Ajoute les 55 g de chips grossièrement cassées et les oignons tiédis, puis laisse imbiber 3 min.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-024",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse tout le mélange dans la poêle huilée à feu moyen-doux (130 °C) et cuis 3 min en décollant délicatement les bords à la spatule jusqu'à ce que le dessous soit bien doré.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-024",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Pose une assiette plate sur la poêle, retourne l'ensemble d'un geste franc, puis fais glisser la tortilla côté cru dans la poêle pour 2 min supplémentaires.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-024",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Vérifie que le centre reste légèrement souple sous la pression du doigt, glisse sur ton assiette et coupe en parts comme une vraie tortilla espagnole.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-025",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Dans une assiette creuse, bats l'œuf avec les 50 ml de lait, une pincée de sel et du poivre noir.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-025",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais fondre les 10 g de beurre dans ta poêle à feu moyen (145 °C) jusqu'à ce qu'il grésille doucement.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-025",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Trempe chaque tranche de pain 15 s par face dans le mélange œuf-lait pour bien l'imbiber sans la détremper.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-025",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Pose les 2 tranches dans la poêle et fais dorer 2 min 30 sur la première face jusqu'à ce qu'elle soit bien blonde et gonflée.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-025",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Retourne les tranches, baisse sur feu doux (120 °C), pose la tranche de jambon et les 35 g de fromage sur une tranche, couvre avec l'autre et cuis 2 min à couvert jusqu'à cœur fondant.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-026",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1,2 L d'eau modérément salée à ébullition (feu fort, 100 °C). Dans un bol, mélange 1 œuf entier, 1 jaune, les 40 g de parmesan et beaucoup de poivre noir jusqu'à obtenir une pâte épaisse.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-026",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Plonge les 120 g de spaghetti dans l'eau bouillante et cuis-les 9 min à feu moyen-vif jusqu'à une cuisson al dente.",
+    "timer_minutes": 9
+  },
+  {
+    "recipe_id": "REC-026",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, mets les 90 g de lardons à froid dans ta poêle (sans huile) et fais-les rissoler 5 min à feu moyen (160 °C) jusqu'à ce qu'ils soient bien dorés et croustillants. Coupe le feu.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-026",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Prélève 60 ml d'eau de cuisson des pâtes, ajoute 2 cuillères à soupe dans ton bol œuf-fromage pour le détendre, puis égoutte les pâtes et verse-les dans la poêle chaude avec les lardons hors du feu.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-026",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Verse la crème d'œuf et parmesan sur les pâtes hors du feu et mélange énergiquement 45 s en ajoutant un filet d'eau de cuisson si besoin jusqu'à obtenir une sauce brillante et soyeuse.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-027",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe ton four à 210 °C (chaleur tournante ou gril). Cuis les 110 g de macaroni 7 min dans 1 L d'eau bouillante salée (1 min sous le temps du paquet) puis égoutte-les.",
+    "timer_minutes": 8
+  },
+  {
+    "recipe_id": "REC-027",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans la casserole vide sur feu doux (120 °C), fais fondre les 15 g de beurre, ajoute les 15 g de farine et fouette 1 min pour obtenir un roux blond mousseux sans grumeaux.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-027",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse les 180 ml de lait froid petit à petit en fouettant sans arrêt sur feu moyen (130 °C) pendant 3 min jusqu'à ce que la béchamel épaississe et nappe la cuillère.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-027",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, ajoute 60 g de cheddar râpé, la moutarde, une pincée de poivre et mélange jusqu'à sauce lisse. Incorpore les macaroni égouttés.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-027",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Transvase dans un petit plat à gratin, saupoudre les 15 g de cheddar restants et les 15 g de chapelure, puis enfourne 7 min à 210 °C jusqu'à croûte bien dorée et bords bouillonnants.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-028",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe le four à 200 °C. Coupe les 260 g de pommes de terre en rondelles fines et pré-cuis-les 6 min au micro-ondes dans un bol couvert avec 2 cuillères d'eau (ou 10 min à l'eau bouillante) jusqu'à ce qu'elles soient presque tendres.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-028",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans ta poêle à feu moyen (155 °C), fais revenir les 80 g de lardons et les 60 g d'oignon émincé pendant 5 min jusqu'à coloration dorée.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-028",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les pommes de terre égouttées, verse les 30 ml de vin blanc (ou d'eau) pour déglacer les sucs, laisse évaporer 2 min, poivre généreusement et ajoute les 30 ml de crème fraîche.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-028",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Transvase tout dans un plat à gratin individuel. Tranche les 120 g de reblochon en deux dans l'épaisseur et pose-les dessus, croûte tournée vers le haut.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-028",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Enfourne 15 min à 200 °C jusqu'à ce que le fromage soit totalement fondu, bouillonnant et bien doré en surface. Laisse reposer 2 min avant de plonger ta fourchette.",
+    "timer_minutes": 15
+  },
+  {
+    "recipe_id": "REC-029",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Mélange les 15 g de mayonnaise, les 10 g de ketchup et une pointe de jus de cornichon pour faire ta sauce burger. Façonne sans tasser 2 boules de 70 g de bœuf haché.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-029",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais fondre les 5 g de beurre dans la poêle à feu moyen (150 °C) et toaste les faces intérieures du pain burger 1 min 30 jusqu'à belle couleur dorée. Réserve et tartine les deux faces de sauce.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-029",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Monte la poêle à feu très vif (210 °C) jusqu'à légère fumée. Dépose les 2 boules de viande, pose un carré de papier cuisson dessus et écrase-les à plat très fort pendant 10 s jusqu'à 4 mm d'épaisseur. Sale et poivre.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-029",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Laisse griller 1 min 30 sans bouger jusqu'à ce que les bords soient bruns et croustillants. Décolle en raclant bien les sucs, retourne, pose 1 tranche de cheddar sur chaque steak et laisse fondre 45 s.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-029",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Empile les 2 steaks au cheddar sur la base du pain, ajoute les rondelles de cornichons et l'oignon fin, referme avec le chapeau et sers immédiatement.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-030",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Fais fondre 8 g de beurre dans la poêle à feu moyen-doux (135 °C). Ajoute les 60 g d'oignon émincé avec une pincée de sel et cuis 7 à 8 min en remuant jusqu'à ce qu'ils soient fondants et ambrés. Ajoute le sucre ou vinaigre en fin de cuisson, puis réserve.",
+    "timer_minutes": 8
+  },
+  {
+    "recipe_id": "REC-030",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Beurre les faces extérieures des 2 tranches de pain avec les 10 g de beurre restants. Garnis l'intérieur avec le cheddar, les oignons caramélisés et la mozzarella, puis referme.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-030",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Essuie la poêle, chauffe-la à feu doux (130 °C), pose le sandwich, couvre et cuis 3 min jusqu'à obtenir une croûte dorée et bruyante sous le couteau.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-030",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Retourne délicatement le grilled cheese, remets le couvercle et poursuis 3 min à feu doux jusqu'à ce que la seconde face soit dorée et le cœur totalement fondu.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-030",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Laisse reposer 1 min sur une planche avant de couper en diagonale pour que le fromage file sans couler partout.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-031",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Cuis les 220 g de frites surgelées à l'airfryer à 200 °C pendant 15 min (en secouant à mi-cuisson) ou au four à 220 °C pendant 18 min jusqu'à ce qu'elles soient bien dorées et croustillantes.",
+    "timer_minutes": 16
+  },
+  {
+    "recipe_id": "REC-031",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, dissous le demi-cube de bouillon dans 200 ml d'eau très chaude avec les 10 ml de sauce soja.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-031",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dans ta petite casserole sur feu moyen (140 °C), fais fondre les 15 g de beurre, ajoute les 15 g de farine et fouette 2 min jusqu'à obtenir un roux couleur noisette.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-031",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse le bouillon chaud en filet en fouettant vigoureusement pour éviter tout grumeau, poivre généreusement et laisse réduire 3 min à feu moyen jusqu'à une sauce brune brillante qui nappe la cuillère.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-031",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Mets les frites brûlantes dans une assiette creuse, répartis les 80 g de cubes de mozzarella dessus, puis nappe aussitôt de sauce brune très chaude pour faire ramollir le fromage.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-032",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Cuis les 100 g de frites surgelées à l'airfryer 12 min à 200 °C (ou au four à 220 °C pendant 15 min) jusqu'à ce qu'elles soient bien dorées.",
+    "timer_minutes": 12
+  },
+  {
+    "recipe_id": "REC-032",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, saisis les 120 g de dés de poulet dans ta poêle avec 1 cuillère à café d'huile, le paprika, le curry et du sel pendant 5 min à feu vif (180 °C) jusqu'à belle coloration dorée et cœur blanc cuit.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-032",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dans la petite casserole sur feu doux (100 °C), chauffe les 60 ml de crème fraîche jusqu'au premier frémissement, puis ajoute les 55 g de fromages râpés et poivre en remuant 2 min jusqu'à obtenir une sauce fromagère épaisse et lisse.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-032",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Étale la grande tortilla à plat, tartine les 20 g de sauce au centre, empile le poulet, les frites chaudes et nappe généreusement de sauce fromagère. Rabats haut et bas puis les deux côtés pour former un rectangle serré.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-032",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Pose le tacos pliure vers le bas dans la poêle sèche à feu moyen (150 °C) et cuis 2 min par face en pressant avec une spatule jusqu'à obtenir une croûte bien dorée et croustillante.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-033",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe ton four à 210 °C. Dans une petite casserole sur feu doux (120 °C), fais fondre 7 g de beurre, ajoute les 8 g de farine, puis verse les 80 ml de lait en fouettant 3 min jusqu'à béchamel épaisse. Sale, poivre et ajoute une pointe de muscade.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-033",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Étale un peu de béchamel sur une tranche de pain, pose 30 g d'emmental, la tranche de jambon, puis referme avec la seconde tranche. Nappe le dessus du reste de béchamel et des 25 g d'emmental restants.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-033",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Enfourne 9 min à 210 °C (ou 7 min à l'airfryer à 195 °C) jusqu'à ce que le dessus soit gonflé et gratiné brun doré.",
+    "timer_minutes": 9
+  },
+  {
+    "recipe_id": "REC-033",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "À 3 min de la fin, fais fondre les 3 g de beurre restants dans ta poêle à feu doux (130 °C) et cuis l'œuf au plat 3 min jusqu'à blanc bien pris et jaune coulant.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-033",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Sors le croque brûlant sur ton assiette, glisse délicatement l'œuf au plat dessus, donne un tour de moulin à poivre et déguste aussitôt.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-034",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Fais cuire les 50 g de riz dans 130 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min jusqu'à absorption, puis égrène-le.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-034",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans ta poêle à feu vif (180 °C) avec 1 cuillère à café d'huile, fais revenir les 110 g de bœuf haché 4 min en l'émiettant à la spatule jusqu'à ce qu'il soit bien doré.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-034",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 70 g de haricots rouges égouttés, les épices tex-mex, 2 cuillères à soupe d'eau et une pincée de sel. Laisse réduire 2 min sur feu moyen pour que la garniture soit juteuse mais pas liquide.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-034",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Réchauffe la tortilla 15 s au micro-ondes. Garnis le centre de riz chaud, du mélange bœuf-haricots, des 45 g de cheddar et des 25 g de crème fraîche, puis replie les bords et roule serré.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-034",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Saisis le burrito 1 min par face dans la poêle sèche à feu moyen (150 °C) en commençant par la pliure jusqu'à belle marque grillée.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-035",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Lance les 75 g de riz dans 180 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min. Pendant ce temps, hache le demi-oignon et égoutte les haricots rouges.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-035",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans une sauteuse à feu vif (180 °C) avec 1 cuillère à café d'huile, fais dorer l'oignon et les 120 g de bœuf haché émietté pendant 4 min jusqu'à évaporation du jus.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-035",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute le cumin, le paprika et une pincée de piment, puis remue 30 s à feu moyen pour torréfier les épices.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-035",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse les 160 g de tomates concassées et les 120 g de haricots rouges. Baisse à feu doux (95 °C), couvre à moitié et laisse mijoter 12 min jusqu'à obtenir une sauce rouge sombre bien liée.",
+    "timer_minutes": 12
+  },
+  {
+    "recipe_id": "REC-035",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Sers le chili brûlant dans un bol sur le riz chaud et parsème immédiatement les 35 g de cheddar râpé pour qu'il fonde en surface.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-036",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe le four à 200 °C (ou l'airfryer à 190 °C). Entaille très légèrement la peau des 2 saucisses en diagonale.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-036",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais revenir les saucisses à sec dans une petite poêle à feu moyen (155 °C) pendant 4 min en les roulant régulièrement jusqu'à ce qu'elles soient bien dorées.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-036",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ouvre les 2 pains à hot-dog sans les séparer complètement, glisse 1 saucisse dans chaque pain puis répartis les 45 g de cheddar râpé par-dessus.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-036",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Passe les hot-dogs 4 min au four à 200 °C (ou 3 min à l'airfryer à 190 °C) jusqu'à ce que le pain soit légèrement croustillant et le cheddar entièrement fondu.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-036",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajoute un zigzag de moutarde et de ketchup, parsème les 15 g d'oignons frits croustillants et déguste aussitôt.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-037",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Mets les 260 g de cubes de pommes de terre dans une casserole d'eau froide salée, porte à ébullition (100 °C) et cuis 15 min jusqu'à ce qu'un couteau les traverse sans aucune résistance.",
+    "timer_minutes": 15
+  },
+  {
+    "recipe_id": "REC-037",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "À 10 min de la fin des pommes de terre, chauffe les 10 ml d'huile dans ta poêle à feu moyen (150 °C) et cuis le cordon bleu 5 min par face (ou 12 min à l'airfryer à 190 °C) jusqu'à panure bien dorée et cœur brûlant.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-037",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Égoutte les pommes de terre, remets-les 30 s dans la casserole vide sur feu très doux pour sécher l'excès d'humidité, puis écrase-les finement à la fourchette ou au presse-purée.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-037",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Chauffe les 60 ml de lait 30 s au micro-ondes, puis incorpore les 20 g de beurre froid en morceaux et le lait chaud dans la purée en mélangeant vigoureusement jusqu'à texture onctueuse.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-037",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Assaisonne la purée de muscade et de poivre, dresse dans une assiette chaude avec le cordon bleu croustillant coupé en biais pour laisser couler le fromage.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-038",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Hache le demi-oignon (40 g). Chauffe 1 cuillère à café d'huile dans ta sauteuse à feu vif (180 °C), fais revenir l'oignon 1 min puis ajoute les 120 g de bœuf haché et saisis 3 min en l'émiettant jusqu'à belle coloration brune.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-038",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Ajoute les 10 g de concentré de tomate et les herbes, remue 1 min sur feu moyen pour torréfier légèrement la tomate.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-038",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse les 180 g de pulpe de tomate et 30 ml d'eau. Sale, poivre, baisse à feu doux (95 °C) et laisse mijoter 12 min en remuant de temps en temps jusqu'à sauce riche et nappante.",
+    "timer_minutes": 12
+  },
+  {
+    "recipe_id": "REC-038",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "En parallèle, porte 1 L d'eau salée à ébullition (100 °C) et cuis les 110 g de spaghetti 9 min pour les garder al dente, puis égoutte-les.",
+    "timer_minutes": 9
+  },
+  {
+    "recipe_id": "REC-038",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Mélange les spaghetti chauds directement dans la sauce 30 s pour bien les enrober, dresse en nid dans une assiette creuse et recouvre des 25 g de parmesan râpé.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-039",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe ton four à 210 °C (ou airfryer à 195 °C). Fais dorer les 55 g de lardons à sec dans une petite poêle à feu moyen-vif (165 °C) pendant 3 min, puis égoutte l'excès de gras.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-039",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pose la tortilla sur du papier cuisson, étale les 45 g de crème fraîche en laissant 1 cm de bord libre, puis poivre légèrement.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-039",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Répartis les 35 g de mozzarella râpée, les lardons dorés et les 4 rondelles de chèvre. Saupoudre d'origan.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-039",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Enfourne 7 min à 210 °C (ou 5 min à l'airfryer à 195 °C) jusqu'à ce que les bords de la tortilla soient brunis et croustillants et le chèvre doré sur le dessus.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-039",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "À la sortie du four, verse aussitôt les 15 g de miel en filet sur le chèvre brûlant, coupe en 4 parts et mange chaud.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-040",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe ton four à 190 °C. Fais dorer les 75 g de lardons à sec dans une poêle à feu moyen (160 °C) pendant 4 min jusqu'à légère coloration, puis égoutte le gras rendu.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-040",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fonce ton moule individuel (14–16 cm) avec la demi-pâte brisée et son papier cuisson, puis pique le fond à la fourchette.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-040",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dans un bol, fouette les 2 œufs avec les 100 ml de crème fraîche, du poivre noir et une pincée de muscade (ne sale presque pas à cause des lardons).",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-040",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Répartis les lardons dorés au fond de la pâte, verse l'appareil œuf-crème par-dessus et parsème les 30 g d'emmental râpé.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-040",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Enfourne 25 min à 190 °C jusqu'à ce que la garniture soit gonflée, dorée et ne tremble plus au centre. Laisse tiédir 3 min avant de démouler.",
+    "timer_minutes": 25
+  },
+  {
+    "recipe_id": "REC-041",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe ton four à 195 °C. Dans une poêle à feu vif (180 °C) avec 1 cuillère à café d'huile, fais dorer l'oignon émincé et les 110 g de bœuf haché pendant 4 min en émiettant bien.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-041",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Ajoute les 170 g de coulis de tomate, 40 ml d'eau (indispensable pour cuire les pâtes sèches), les herbes, du sel et du poivre. Laisse frémir 5 min sur feu moyen.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-041",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dans un bol, assaisonne les 70 ml de crème fraîche d'une pincée de sel, de poivre et de muscade. Huile légèrement ton petit plat.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-041",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Monte en couches : un fond de bolognaise, une couche de lasagnes cassées à la bonne taille, bolognaise, un filet de crème, et répète 3 fois. Termine par de la crème et les 45 g de fromage râpé.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-041",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Enfourne 22 min à 195 °C (couvre d'alu les 10 premières minutes si ton mini-four chauffe très fort par le haut) jusqu'à ce qu'une pointe de couteau glisse facilement dans les pâtes et que le dessus soit gratiné.",
+    "timer_minutes": 22
+  },
+  {
+    "recipe_id": "REC-042",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Chauffe 5 ml d'huile dans ta poêle à feu vif (180 °C) et fais sauter les 120 g de dés de poulet salés et poivrés pendant 4 à 5 min jusqu'à belle coloration dorée et cœur cuit.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-042",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, ajoute les 25 g de sauce barbecue directement sur le poulet chaud pour bien le laquer, puis réserve dans une assiette et essuie la poêle.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-042",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Pose une première tortilla dans la poêle froide légèrement huilée (5 ml). Répartis 35 g de cheddar, le poulet barbecue, les 30 g d'oignon fin et les 35 g de cheddar restants, puis pose la seconde tortilla dessus.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-042",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Allume à feu moyen (150 °C) et cuis 3 min en appuyant légèrement à la spatule jusqu'à ce que le dessous soit bien doré et que le fromage commence à souder les deux galettes.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-042",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Retourne délicatement (aide-toi d'une assiette plate si besoin) et dore la seconde face 2 min. Glisse sur la planche, coupe en 4 triangles et sers brûlant.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-043",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe ton four à 210 °C. Cuis les 250 g de cubes de pommes de terre 15 min dans une casserole d'eau bouillante salée (100 °C) jusqu'à ce qu'elles s'écrasent facilement.",
+    "timer_minutes": 15
+  },
+  {
+    "recipe_id": "REC-043",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, fais revenir l'oignon haché et les 120 g de bœuf haché dans une poêle avec 1 cuillère à café d'huile à feu vif (180 °C) pendant 4 min. Ajoute le concentré de tomate, 30 ml d'eau, sel et poivre, et laisse réduire 1 min.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-043",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Égoutte les pommes de terre, écrase-les à la fourchette avec les 15 g de beurre et les 50 ml de lait tiédi, puis rectifie en sel, poivre et muscade.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-043",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Étale la viande bien tassée au fond de ton plat individuel, recouvre avec la purée, strie le dessus à la fourchette et parsème les 35 g d'emmental râpé.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-043",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Enfourne 10 min à 210 °C (mode gril les 2 dernières minutes) jusqu'à croûte dorée et bouillonnante sur les bords.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-044",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe ton four à 195 °C (ou l'airfryer à 185 °C). Déballe le fromage (125 g) et place-le dans un petit ramequin adapté ou sa demi-boîte en bois chemisée de papier cuisson.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-044",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Quadrille la croûte supérieure au couteau sur 5 mm de profondeur. Glisse les fines lamelles d'ail dans les entailles, ajoute le thym, un tour de poivre et verse les 15 g de miel.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-044",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Coupe les 100 g de pain en bâtonnets (mouillettes) et badigeonne-les des 10 ml d'huile d'olive.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-044",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Enfourne le camembert 15 min à 195 °C (12 min à l'airfryer à 185 °C) en ajoutant les mouillettes de pain sur la plaque pendant les 6 dernières minutes.",
+    "timer_minutes": 15
+  },
+  {
+    "recipe_id": "REC-044",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Vérifie que le cœur du fromage est totalement coulant en pressant légèrement le centre, puis trempe aussitôt tes mouillettes croustillantes.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-045",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Retire la peau du chorizo (45 g) et coupe-le en demi-rondelles. Fais-le chauffer à sec dans ta poêle à feu moyen (150 °C) pendant 2 min jusqu'à ce qu'il libère son huile rouge.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-045",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Ajoute les 200 g de gnocchis directement dans la poêle et fais-les dorer 5 min à feu moyen-vif (165 °C) en remuant souvent jusqu'à coloration dorée.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-045",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse à feu doux (120 °C), verse les 120 g de coulis de tomate, 20 ml d'eau et l'origan. Mélange bien et laisse frémir 3 min pour épaissir légèrement la sauce.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-045",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Répartis les 65 g de morceaux de mozzarella sur toute la surface, pose le couvercle et laisse fondre 3 min à feu très doux.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-045",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Découvre quand le fromage fait des fils et bulle sur les bords, donne un tour de poivre noir et sers aussitôt dans une assiette creuse.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-046",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1 L d'eau salée à ébullition (100 °C) et cuis les 100 g de penne pendant 10 min jusqu'à cuisson al dente.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-046",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, fais dorer les 45 g de lardons à sec dans ta poêle à feu moyen-vif (165 °C) pendant 2 min, puis ajoute les 100 g de dés de poulet et saisis 3 min jusqu'à belle coloration dorée.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-046",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse à feu doux (110 °C), verse les 80 ml de crème fraîche et les 15 g de moutarde à l'ancienne. Gratte bien les sucs collés au fond et laisse frémir 2 min.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-046",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Égoutte les penne en gardant 2 cuillères à soupe d'eau de cuisson, puis verse les pâtes et cette eau dans la poêle.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-046",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, incorpore les 25 g d'emmental râpé et du poivre noir, mélange 30 s jusqu'à sauce onctueuse qui accroche bien aux rainures des penne.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-047",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1 L d'eau salée à ébullition (100 °C) et cuis les 110 g de rigatoni 10 min à feu moyen-vif pour les garder al dente.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-047",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "À 4 min de la fin, chauffe les 80 ml de crème liquide dans ta poêle à feu très doux (90 °C) jusqu'aux tout premiers petits frémissements sur les bords.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-047",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 25 g de bleu, les 25 g d'emmental et les 25 g de mozzarella. Remue doucement 2 min sans jamais faire bouillir jusqu'à obtenir une crème lisse et brillante.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-047",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Égoutte les pâtes en gardant 30 ml d'eau de cuisson. Verse les pâtes dans la sauce avec 1 cuillère à soupe d'eau de cuisson pour détendre.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-047",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, ajoute les 15 g de parmesan et un généreux tour de poivre noir, mélange une dernière fois et sers brûlant.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-048",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Dans un saladier, mélange les 100 g de farine, les 3 g de levure chimique, une pincée de sel et 50 g de yaourt nature jusqu'à former une boule souple et peu collante.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-048",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Aplatis la boule en disque de 15 cm, dépose les 2 portions de fromage fondu au centre, referme la pâte en bourse bien soudée, puis aplatis doucement en galette de 18 cm sans percer.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-048",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Cuis le cheese naan à sec dans ta poêle bien chaude à feu moyen (165 °C) pendant 3 min par face sous couvercle : il doit gonfler et se tacheter de belles cloques brunes. Badigeonne d'un peu de beurre fondu et réserve au chaud.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-048",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Mélange les 110 g de lamelles de poulet avec les 15 g de yaourt restants, les épices tandoori et du sel. Saisis-les 5 min dans la même poêle huilée à feu vif (180 °C) jusqu'à ce qu'elles soient dorées et cuites à cœur.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-048",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Sers le poulet brûlant directement sur le cheese naan plié façon sandwich ou à côté pour saucer.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-049",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Fais fondre 8 g de beurre demi-sel dans ta grande poêle à feu moyen (150 °C) jusqu'à ce qu'il mousse doucement.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-049",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dépose la galette de sarrasin bien à plat et répartis aussitôt les 45 g d'emmental râpé au centre en formant un carré, puis pose les morceaux de jambon blanc autour du centre.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-049",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse à feu doux (125 °C), casse l'œuf au milieu du carré, étale délicatement le blanc autour du jaune et couvre 3 min jusqu'à ce que le blanc soit bien opaque et le fromage fondu.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-049",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Replie les quatre bords de la galette vers l'intérieur à la spatule en laissant le jaune bien visible au centre. Glisse les 4 g de beurre restants sous la galette pour la rendre croustillante.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-049",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Poivre le jaune d'œuf, fais glisser la galette sur ton assiette chaude et déguste aussitôt.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-050",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Cuis les 200 g de frites surgelées à l'airfryer à 200 °C pendant 14 min (ou au four à 220 °C pendant 16 min) jusqu'à ce qu'elles soient bien dorées et très croustillantes.",
+    "timer_minutes": 14
+  },
+  {
+    "recipe_id": "REC-050",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, saisis les 80 g de bœuf haché dans une poêle chaude à feu vif (180 °C) pendant 3 min avec les épices, du sel et du poivre.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-050",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 60 g de haricots rouges et les 80 g de coulis de tomate. Laisse réduire 4 min à feu moyen (140 °C) jusqu'à obtenir une sauce épaisse qui ne coule plus.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-050",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Dispose les frites brûlantes dans un plat résistant à la chaleur, nappe de chili chaud et recouvre des 50 g de cheddar râpé. Passe 2 à 3 min sous le gril à 210 °C (ou à l'airfryer à 190 °C) jusqu'à fromage fondu et bouillonnant.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-050",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajoute une belle cuillère de crème fraîche froide (25 g) au centre juste avant de servir pour le contraste chaud-froid.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-051",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince les 90 g de lentilles corail à l'eau froide dans une passoire fine. Hache l'oignon (45 g) et coupe la carotte (80 g) en tout petits dés de 5 mm pour qu'elle cuise vite.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-051",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile dans ta casserole à feu moyen (145 °C), fais revenir l'oignon et la carotte 2 min puis ajoute le curry et le cumin et mélange 1 min jusqu'à ce que les épices embaument.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-051",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les lentilles corail rincées, les 100 g de tomates concassées, les 100 ml de lait de coco et 180 ml d'eau. Porte à frémissement, couvre et cuis 12 min à feu doux (95 °C).",
+    "timer_minutes": 12
+  },
+  {
+    "recipe_id": "REC-051",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Découvre, sale et poivre, puis remue régulièrement pendant 3 min : les lentilles doivent avoir fondu en une purée jaune-orangée onctueuse et les dés de carotte doivent être tendres.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-051",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajuste la texture avec un filet d'eau chaude si le dahl est trop épais, verse dans un bol profond et ajoute un trait de jus de citron si tu en as.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-052",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta poêle à feu moyen (150 °C) et fais revenir l'oignon émincé et les 75 g de dés de poivron pendant 4 min jusqu'à ce qu'ils s'attendrissent.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-052",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Saupoudre le cumin et le paprika, mélange 30 s pour libérer les arômes.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-052",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse les 200 g de tomates concassées, sale et poivre. Laisse mijoter 6 min à découvert sur feu moyen-doux (100 °C) jusqu'à ce que la sauce épaississe nettement.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-052",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Creuse deux petits nids dans la sauce avec le dos d'une cuillère, casse 1 œuf dans chaque nid, baisse sur feu doux (90 °C), couvre et cuis 4 min jusqu'à ce que les blancs soient entièrement opaques et les jaunes coulants.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-052",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Parsème aussitôt les 25 g de feta émiettée et un tour de poivre noir. Mange directement à la poêle avec une tranche de pain complet si tu veux saucer.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-053",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Lave tous les légumes. Coupe les 180 g de tomates en gros quartiers, les 120 g de concombre en demi-rondelles de 5 mm, et les 50 g de poivron en lamelles.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-053",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Émince les 25 g d'oignon rouge en rondelles ultra-fines (passe-les 30 s sous l'eau froide si tu veux adoucir leur piquant).",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-053",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dispose les tomates, le concombre, le poivron, l'oignon rouge et les 30 g d'olives noires dans ton assiette creuse.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-053",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Assaisonne les légumes avec une pincée de sel, du poivre, les 5 ml de vinaigre de vin rouge et 10 ml d'huile d'olive, puis mélange délicatement.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-053",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dépose la tranche entière de feta (75 g) par-dessus, arrose-la des 5 ml d'huile d'olive restants, saupoudre généreusement d'origan séché et déguste frais.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-054",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince les 75 g de riz, puis cuis-le dans 140 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min jusqu'à absorption totale. Assaisonne le riz chaud avec les 15 ml de vinaigre et 1 pincée de sucre, puis laisse tiédir.",
+    "timer_minutes": 12
+  },
+  {
+    "recipe_id": "REC-054",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, taille les 80 g de concombre en rondelles, les 75 g d'avocat en lamelles et râpe les 50 g de carotte.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-054",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Coupe le pavé de saumon décongelé (125 g) en cubes. Fais-les saisir 3 min à feu moyen-vif (170 °C) dans une poêle avec 1 cuillère à café d'huile, puis ajoute 10 ml de sauce soja et laque 1 min jusqu'à cœur nacré et bords caramélisés.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-054",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Dépose le riz vinaigré tiède au fond d'un grand bol creux. Range par zones distinctes le concombre, la carotte râpée, les tranches d'avocat et les cubes de saumon laqué.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-054",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Arrose des 5 ml de sauce soja restants, parsème de graines de sésame et déguste aussitôt.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-055",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Coupe le pain (35 g) en dés de 1 cm. Fais-les dorer 3 min dans ta poêle avec 5 ml d'huile d'olive et une pointe d'ail en poudre à feu moyen (160 °C) jusqu'à ce qu'ils soient croquants, puis réserve.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-055",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans la même poêle avec les 5 ml d'huile restants à feu vif (180 °C), fais griller les 130 g d'aiguillettes de poulet salées et poivrées pendant 5 min en retournant à mi-cuisson jusqu'à dorure complète et cœur blanc.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-055",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dans un petit bol, fouette les 50 g de yaourt grec, les 5 g de moutarde, les 10 ml de jus de citron, 10 g de parmesan râpé, 1 cuillère à soupe d'eau, sel et poivre jusqu'à sauce fluide.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-055",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Dépose les 110 g de salade romaine croquante dans une assiette creuse et enrobe-la avec les deux tiers de la sauce.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-055",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dispose le poulet grillé tiède et les croûtons croustillants dessus, nappe du reste de sauce et parsème des 10 g de parmesan restants.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-056",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Mets les 65 g de semoule dans un saladier avec les 15 ml d'huile d'olive, les 25 ml de jus de citron, 60 ml d'eau froide (ou chaude si tu es pressé) et une pincée de sel. Mélange bien.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-056",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant que la semoule gonfle, coupe les 130 g de tomates et les 90 g de concombre en brunoise (petits dés réguliers de 5 mm), puis cisèle finement les 15 g de persil et de menthe.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-056",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Égrène la semoule à la fourchette pour bien séparer tous les grains : ils doivent être souples et gorgés de citron.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-056",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute les dés de tomates avec leur jus, le concombre, les 80 g de pois chiches égouttés et les herbes fraîches. Mélange longuement et poivre.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-056",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Si tu as 10 min devant toi, laisse reposer au frais pour que les arômes se fondent, sinon déguste directement.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-057",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Lave et coupe la courgette (120 g) et l'aubergine (100 g) en petits dés de 1,5 cm. Émince l'oignon et hache la gousse d'ail.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-057",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe les 15 ml d'huile d'olive dans ta poêle à feu moyen-vif (170 °C). Saisis d'abord les dés d'aubergine et d'oignon 5 min en remuant jusqu'à ce qu'ils dorent et s'assouplissent.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-057",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les dés de courgette, l'ail et les herbes de Provence, puis poursuis 4 min à feu moyen (150 °C) jusqu'à ce que la courgette colore légèrement.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-057",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse les 150 g de tomates concassées, sale et poivre. Couvre et laisse mijoter 6 min à feu doux (100 °C) jusqu'à ce que tous les légumes soient tendres à la pointe du couteau.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-057",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Creuse deux empreintes dans la ratatouille, casse les 2 œufs dedans, couvre et laisse pocher 4 min à feu doux jusqu'à blancs pris et jaunes coulants.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-058",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Coupe les 75 g de carotte et les 75 g de courgette (ou poireau bien lavé) en petits dés réguliers de 8 mm. Rince et égoutte les 100 g de haricots blancs.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-058",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe 1 cuillère à café d'huile d'olive dans ta casserole à feu moyen (150 °C) et fais suer les légumes 3 min avec une pincée d'herbes de Provence.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-058",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 100 g de tomates concassées, 400 ml d'eau et le demi-cube de bouillon. Porte à ébullition (100 °C), baisse à feu moyen-doux et cuis 7 min jusqu'à ce que la carotte commence à s'attendrir.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-058",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse les 45 g de petites pâtes et les 100 g de haricots blancs dans le bouillon frémissant. Poursuis la cuisson 8 min en remuant parfois jusqu'à ce que les pâtes soient cuites et le bouillon légèrement lié.",
+    "timer_minutes": 8
+  },
+  {
+    "recipe_id": "REC-058",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Poivre généreusement, verse dans un grand bol et parsème des 15 g de parmesan râpé (ou omets le fromage pour une version 100 % vegan).",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-059",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Pèle et coupe la carotte (90 g) en tout petits dés et émince le demi-oignon (40 g). Mets une petite casserole d'eau à bouillir (100 °C) pour les œufs.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-059",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta poêle à feu moyen (150 °C). Fais revenir l'oignon et les dés de carotte 2 min, ajoute 50 ml d'eau, couvre et laisse étuver 4 min jusqu'à ce que la carotte soit tendre.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-059",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "En parallèle, plonge délicatement les 2 œufs dans l'eau bouillante et cuis-les exactement 6 min (mollets) ou 9 min (durs), puis refroidis-les aussitôt sous l'eau froide.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-059",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute les 160 g de lentilles vertes égouttées, le cumin, du sel et du poivre dans la poêle. Réchauffe 3 min à feu doux en mélangeant pour bien enrober les lentilles.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-059",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Verse les lentilles chaudes dans une assiette creuse, écale les 2 œufs, coupe-les en deux et dépose-les dessus avec un filet de vinaigre ou de citron.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-060",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Éponge le tofu (120 g) dans du papier absorbant et coupe-le en cubes de 1,5 cm. Tranche les 90 g de carotte en rondelles très fines.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-060",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile dans ta poêle à feu moyen-vif (170 °C) et fais dorer les cubes de tofu 4 min en les retournant pour obtenir une belle croûte blonde sur plusieurs faces.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-060",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les rondelles de carotte, le curry en poudre et 40 ml d'eau. Couvre et laisse cuire 4 min à feu moyen (130 °C) jusqu'à ce que la carotte soit presque tendre.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-060",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Incorpore les 140 g de pois chiches égouttés et les 100 ml de lait de coco. Sale, poivre et laisse mijoter 5 min à découvert sur feu doux jusqu'à ce que la sauce nappe bien la cuillère.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-060",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Goûte et rectifie en sel ou jus de citron, puis sers chaud tel quel ou accompagné de 50 g de riz basmati.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-061",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Hache le demi-oignon (45 g). Chauffe les 5 ml d'huile d'olive dans ta casserole à feu moyen (150 °C) et fais revenir l'oignon 3 min avec le cumin, le paprika et le piment jusqu'à ce qu'il blondisse.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-061",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Ajoute les 160 g de tomates concassées, les 180 g de haricots rouges bien rincés et les 50 g de maïs égoutté, puis 30 ml d'eau.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-061",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Porte à petits bouillons, baisse à feu doux (95 °C) et laisse mijoter 10 min en remuant toutes les 3 min pour éviter que le fond n'attache.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-061",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Écrase quelques haricots rouges avec le dos de ta cuillère en bois pour lier la sauce, puis rectifie en sel et poivre.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-061",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Verse dans un grand bol brûlant, parsème les 25 g d'emmental râpé et sers avec une tranche de pain complet si tu as très faim.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-062",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince les 70 g de quinoa. Cuis-le dans 150 ml d'eau salée à couvert sur feu doux (95 °C) pendant 12 min jusqu'à ce que le petit germe blanc apparaisse et que l'eau soit absorbée.",
+    "timer_minutes": 12
+  },
+  {
+    "recipe_id": "REC-062",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, chauffe 5 ml d'huile d'olive dans ta poêle à feu vif (180 °C) et fais dorer les 130 g de dés de poulet salés et poivrés pendant 4 min jusqu'à coloration dorée. Réserve sur une assiette.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-062",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Mets les 160 g de brocolis surgelés dans la même poêle avec 40 ml d'eau, couvre et cuis 4 min à feu moyen-vif (150 °C) jusqu'à ce qu'ils soient verts vifs et tendres mais croquants.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-062",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Découvre pour évaporer l'eau restante, ajoute les 5 ml d'huile d'olive restants, l'ail haché et le poulet, puis fais sauter 2 min à feu moyen.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-062",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, arrose des 15 ml de jus de citron, mélange bien et sers dans un bol sur le quinoa égrené.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-063",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince les 75 g de riz basmati puis cuis-le 10 min à couvert sur feu doux (95 °C) dans 140 ml d'eau salée jusqu'à absorption.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-063",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, tranche les 130 g de courgette en demi-rondelles de 2 mm d'épaisseur. Pose une grande feuille de papier cuisson (35x35 cm) sur une assiette creuse.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-063",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dispose les rondelles de courgette au centre du papier, pose le filet de colin (130 g) dessus, arrose des 10 ml d'huile d'olive et des 15 ml de jus de citron, sale, poivre et saupoudre d'herbes.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-063",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Replie hermétiquement la feuille en papillote en torsadant les deux extrémités comme un bonbon. Cuis au micro-ondes à 800 W pendant 4 min (5 min si le colin était encore congelé).",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-063",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Laisse reposer 1 min fermé, ouvre avec précaution (vapeur brûlante), vérifie que la chair du colin s'effeuille facilement à la fourchette et sers avec le riz basmati et le jus citronné.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-064",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe l'airfryer à 195 °C (ou le four à 210 °C). Coupe les 200 g de patate douce en cubes de 1,5 cm et sèche les 120 g de pois chiches dans un essuie-tout.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-064",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Mélange la patate douce et les pois chiches dans un saladier avec les 10 ml d'huile d'olive, le paprika fumé, le cumin, du sel et du poivre.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-064",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Cuis 15 min à l'airfryer à 195 °C (ou 20 min au four à 210 °C) en secouant à mi-cuisson : les cubes de patate douce doivent être fondants et caramélisés sur les arêtes et les pois chiches dorés.",
+    "timer_minutes": 16
+  },
+  {
+    "recipe_id": "REC-064",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Pendant la cuisson, fouette les 60 g de yaourt grec avec les 10 ml de jus de citron, 1 cuillère à soupe d'eau, sel, poivre et une pincée d'ail en poudre.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-064",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Garnis le fond d'un bol avec les 50 g d'épinards ou mâche, verse la patate douce et les pois chiches encore chauds dessus et nappe de sauce fraîche au yaourt.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-065",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince et égoutte bien les 150 g de lentilles vertes. Cisèle les 15 g d'échalote et coupe la demi-pomme non pelée (80 g) en petits dés croquants.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-065",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans ton saladier, émulsionne à la fourchette les 5 g de moutarde, les 5 ml de vinaigre de cidre, les 15 ml d'huile, une pincée de sel et du poivre.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-065",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les lentilles égouttées, l'échalote et les dés de pomme dans la vinaigrette, puis mélange bien pour imprégner les lentilles.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-065",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Incorpore délicatement les 40 g de mâche ou roquette au dernier moment pour qu'elle garde tout son volume.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-065",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dispose les 65 g de lanières de truite fumée par-dessus, donne un tour de poivre noir et déguste frais.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-066",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Casse les 3 œufs dans un bol avec du poivre noir et une pincée d'ail en poudre (ne sale pas, la feta suffit), puis bats 20 s à la fourchette.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-066",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe les 5 ml d'huile d'olive dans ta poêle à feu moyen (150 °C) et fais tomber les 70 g d'épinards frais pendant 1 min 30 en remuant jusqu'à ce qu'ils soient tendres et qu'il n'y ait plus d'eau au fond.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-066",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Répartis les épinards uniformément dans la poêle, baisse à feu moyen-doux (130 °C) et verse les œufs battus par-dessus.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-066",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Laisse prendre 2 min en ramenant délicatement les bords vers le centre. Quand le dessus est encore brillant et baveux, émiette les 35 g de feta sur une moitié.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-066",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, plie l'omelette en deux à la spatule et laisse reposer 30 s avant de glisser sur ton assiette.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-067",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Lance les 70 g de riz dans 130 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min. Prépare la sauce dans un verre en mélangeant sauce soja, sucre (ou sirop), gingembre et 30 ml d'eau.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-067",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Éponge les 130 g de tofu, coupe-le en cubes de 1,5 cm et enrobe-les avec les 8 g de fécule de maïs dans un bol.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-067",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile dans ton wok à feu vif (180 °C) et fais dorer les cubes de tofu 5 min en les retournant jusqu'à ce qu'ils soient croustillants sur toutes les faces. Réserve.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-067",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Dans le même wok à feu moyen-vif (165 °C), fais sauter les 80 g de carottes et les 120 g de haricots verts surgelés avec 30 ml d'eau pendant 5 min jusqu'à ce qu'ils soient tendres-croquants.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-067",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Remets le tofu dans le wok, verse la sauce soja-gingembre et remue 1 min 30 sur feu vif jusqu'à ce que la sauce épaississe en un glaçage brillant. Sers sur le riz chaud.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-068",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Fais griller les 90 g de pain complet au grille-pain (ou à la poêle sèche 1 min par face à 160 °C) pour obtenir une base bien ferme.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-068",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans un bol, détends les 50 g de fromage frais à la fourchette avec 5 ml de jus de citron, l'aneth ou la ciboulette et du poivre noir.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-068",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Lave les 70 g de concombre et taille-le en rondelles ultra-fines (ou rubans à l'économe).",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-068",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Tartine généreusement le fromage frais aux herbes sur les deux tranches de pain tiédies.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-068",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dispose les rondelles de concombre en éventail, drape les 65 g de truite fumée dessus, arrose des 5 ml de citron restants et donne un dernier tour de poivre.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-069",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Pèle les 200 g de carottes et tranche-les en fines rondelles de 3 mm pour accélérer la cuisson. Rince les 60 g de lentilles corail et émince le demi-oignon.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-069",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta casserole à feu moyen (150 °C) et fais revenir l'oignon, les carottes, le gingembre et le curry 2 min en remuant.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-069",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les lentilles corail rincées, 450 ml d'eau et le demi-cube de bouillon. Porte à ébullition (100 °C), couvre et cuis 14 min à feu moyen-doux jusqu'à ce que les rondelles de carottes soient totalement tendres.",
+    "timer_minutes": 14
+  },
+  {
+    "recipe_id": "REC-069",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Coupe le feu et mixe longuement au mixeur plongeant (ou écrase bien au presse-purée) jusqu'à obtenir un velouté orange brillant et parfaitement lisse.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-098",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Enfourne 16 min à 195 °C (ou 12 min à l'airfryer à 185 °C) jusqu'à ce que le dessus soit bien doré et croustillant.",
+    "timer_minutes": 16
+  },
+  {
+    "recipe_id": "REC-069",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajuste en sel, poivre et eau chaude selon l'épaisseur souhaitée, verse dans un bol et ajoute une cuillère de yaourt végétal (ou nature) et quelques graines si tu en as.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-070",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Coupe le filet de poulet (130 g), le poivron (120 g) et l'oignon (50 g) en fines lanières de même taille. Mélange le yaourt nature (50 g) avec 5 ml de jus de citron, sel et poivre.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-070",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta grande poêle à feu vif (190 °C). Saisis les lanières de poivron et d'oignon 4 min en remuant peu pour qu'elles colorent légèrement tout en restant croquantes.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-070",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les lanières de poulet, le cumin, le paprika, le piment, du sel et du poivre. Fais sauter 5 min à feu vif jusqu'à ce que le poulet soit doré et parfaitement cuit à cœur.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-070",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Arrose la poêlée hors du feu avec les 5 ml de jus de citron restants. Tiédis les 2 tortillas 20 s au micro-ondes.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-070",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Tartine chaque tortilla de sauce yaourt citronné, garnis de la poêlée brûlante de poulet et poivrons, roule et déguste aussitôt.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-071",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Cuis les 70 g de riz semi-complet 15 à 16 min dans une grande casserole d'eau bouillante salée (100 °C), puis égoutte-le.",
+    "timer_minutes": 16
+  },
+  {
+    "recipe_id": "REC-071",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, chauffe 5 ml d'huile d'olive dans ta poêle à feu vif (185 °C) et fais dorer les 110 g de champignons émincés sans sel pendant 4 min jusqu'à belle couleur noisette.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-071",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 5 ml d'huile restants et les 120 g de dés de poulet. Fais sauter 4 min à feu vif jusqu'à ce que le poulet soit bien doré.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-071",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute les 130 g de demi-rondelles de courgette, l'ail haché et le thym. Sale, poivre et poursuis 5 min à feu moyen (150 °C) jusqu'à ce que la courgette soit tendre-croquante.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-071",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dresse le riz semi-complet dans une assiette creuse et couvre de la poêlée chaude parfumée au thym.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-072",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince et égoutte bien les 150 g de pois chiches ainsi que les 90 g de thon au naturel. Passe éventuellement les pois chiches 45 s au micro-ondes (800 W) pour une version tiède.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-072",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Coupe la tomate (120 g) en dés et émince très finement les 20 g d'oignon rouge.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-072",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Au fond du saladier, fouette les 15 ml d'huile d'olive, les 10 ml de jus de citron, le cumin, du sel et du poivre noir.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-072",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute les pois chiches, les dés de tomates, l'oignon rouge et le persil ciselé, puis mélange pour bien enrober.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-072",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Émiette délicatement le thon au naturel en gros morceaux par-dessus (sans trop remuer pour éviter la purée) et déguste.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-073",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Râpe finement la carotte (90 g). Dans un saladier, mélange les 55 g de flocons d'avoine, la carotte râpée, les 2 œufs, les 25 g de fromage, les épices, du sel et du poivre.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-073",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Laisse gonfler la préparation 5 min à température ambiante jusqu'à ce qu'elle forme une pâte souple qui se tient sur la cuillère.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-073",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta poêle à feu moyen (150 °C). Dépose 3 tas de pâte et aplatis-les au dos de la cuillère en galettes de 1 cm d'épaisseur.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-073",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Cuis 3 min 30 sur la première face sans les bouger jusqu'à ce que les bords soient bien dorés et fermes, puis retourne délicatement et cuis 3 min 30 sur la seconde face.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-073",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Sers les 3 galettes dorées et moelleuses bien chaudes à côté des 60 g de salade fraîche et d'une cuillère de yaourt citronné.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-074",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Cuis les 75 g de boulgour 10 min à couvert sur feu doux (95 °C) dans 160 ml d'eau salée jusqu'à absorption totale, puis égrène-le à la fourchette.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-074",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, torréfie les 15 g de graines de courge 1 min à sec dans ta poêle chaude à feu moyen (150 °C) jusqu'à ce qu'elles crépitent, puis réserve.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-074",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse 10 ml d'huile d'olive dans la poêle à feu vif (180 °C) et fais griller les 120 g de courgette et les 80 g de poivron 7 min avec le paprika, sel et poivre jusqu'à ce qu'ils soient marqués et tendres.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-074",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Dépose le boulgour chaud au fond d'un bol, arrose de 10 ml de jus de citron et range les légumes grillés par-dessus.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-074",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajoute les 60 g de houmous bien frais sur un côté du bol et parsème des graines grillées pour le croquant.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-075",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Coupe le filet de poulet (120 g) en lamelles de 3 mm et la carotte (80 g) en fins bâtonnets (allumettes).",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-075",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans ta casserole, porte 550 ml d'eau à ébullition (100 °C) avec le demi-cube de bouillon, les 10 ml de sauce soja, le gingembre et une toute petite pointe de cannelle (qui rappelle l'anis étoilé du pho). Ajoute la carotte et cuis 5 min.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-075",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse à léger frémissement (90 °C), plonge les fines lamelles de poulet et poche-les 3 min jusqu'à ce qu'elles deviennent totalement blanches et tendres.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-075",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute les 65 g de vermicelles de riz dans le bouillon chaud et cuis 3 min (ou selon le paquet) jusqu'à ce qu'ils soient translucides et souples.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-075",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Verse toute la soupe brûlante dans un grand bol, presse le jus de citron vert ou jaune et parsème de coriandre fraîche ciselée.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-076",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Prépare 350 ml de bouillon brûlant (95 °C). Dans ta sauteuse avec 5 ml d'huile et 5 g de beurre à feu vif (180 °C), fais dorer les 120 g de champignons émincés 4 min sans sel jusqu'à coloration dorée, puis réserve les deux tiers.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-076",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Baisse à feu moyen (140 °C), fais fondre l'échalote ciselée 1 min, puis ajoute les 90 g de riz Arborio et nacre-le 1 min 30 en remuant jusqu'à ce que les bords des grains deviennent translucides.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-076",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse les 50 ml de vin blanc sec pour déglacer et remue 2 min jusqu'à évaporation complète de l'alcool.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-076",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute le bouillon brûlant louche par louche (environ 4 louches) sur feu moyen-doux (frémissements doux, 95 °C) en remuant souvent et en attendant l'absorption avant chaque ajout, pendant 14 min jusqu'à grains tendres al dente.",
+    "timer_minutes": 14
+  },
+  {
+    "recipe_id": "REC-076",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, ajoute les 10 g de beurre froid, les 30 g de parmesan râpé, du poivre noir et une petite touche de bouillon. Mélange vivement 30 s pour émulsionner.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-076",
+    "step_number": 6,
+    "section_title": null,
+    "instruction_text": "Dresse le risotto bien souple dans une assiette creuse chaude et dispose les champignons dorés réservés sur le dessus.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-077",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Plonge les 85 g de nouilles de riz dans un saladier d'eau très chaude (80 °C) pendant 6 min jusqu'à ce qu'elles soient souples mais encore fermes, puis égoutte-les.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-077",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans un bol, dissous les 10 g de sucre roux dans 15 ml de sauce soja, 10 ml de nuoc-mâm, 15 ml de jus de citron vert et 15 ml d'eau. Ajoute une pincée de piment si tu aimes.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-098",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Laisse reposer 2 min hors du four pour que le sablé durcisse parfaitement et sers avec une petite poignée de salade verte.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-077",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Chauffe 10 ml d'huile dans ton wok à feu très vif (190 °C). Saisis les 100 g de crevettes et les bâtonnets de carotte 2 min jusqu'à ce que les crevettes soient roses et légèrement dorées.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-077",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Pousse tout sur un bord, ajoute 5 ml d'huile dans la zone libre, casse l'œuf et brouille-le 45 s à la spatule jusqu'à ce qu'il soit juste pris.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-077",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajoute les nouilles égouttées et la sauce pad thaï. Fais sauter vivement 2 min sur feu vif jusqu'à ce que les nouilles absorbent toute la sauce et deviennent brillantes et souples.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-077",
+    "step_number": 6,
+    "section_title": null,
+    "instruction_text": "Sers immédiatement parsemé des 20 g de cacahuètes concassées, de ciboule ciselée et d'un quartier de citron vert.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-078",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince et cuis les 80 g de riz dans 150 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min. Pendant ce temps, taille la carotte et la courgette en fins bâtonnets.",
+    "timer_minutes": 11
+  },
+  {
+    "recipe_id": "REC-078",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Mélange les 110 g de bœuf haché avec 10 ml de sauce soja, les 8 g de miel, 1/2 gousse d'ail hachée et du poivre.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-078",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dans ta poêle avec 1 cuillère à café d'huile à feu vif (180 °C), fais sauter rapidement la carotte 2 min, réserve ; puis la courgette 2 min, réserve ; puis tombe les épinards 1 min avec 5 ml de sauce soja et réserve.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-078",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Saisis le bœuf mariné dans la même poêle 3 à 4 min à feu vif jusqu'à ce qu'il soit bien caramélisé, puis réserve. Essuie vite la poêle et cuis l'œuf au plat 2 min 30 à feu doux (130 °C) pour un jaune bien coulant.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-078",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dépose le riz brûlant au fond d'un grand bol, range en quartiers le bœuf, les carottes, les courgettes et les épinards, pose l'œuf au centre, ajoute la sauce pimentée, l'huile et les graines de sésame. Mélange tout à table avant de manger.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-079",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Enrobe les 140 g de cubes de poulet avec les 30 g de yaourt, la moitié des épices, 1 pincée de sel et 1 cuillère à café de jus de citron. Lance la cuisson des 80 g de riz basmati dans 150 ml d'eau salée (10 min à couvert, feu doux 95 °C).",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-079",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais fondre 8 g de beurre dans ta sauteuse à feu vif (180 °C) et saisis les cubes de poulet 4 à 5 min sans trop remuer au début jusqu'à obtenir de belles taches dorées. Réserve le poulet.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-079",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse à feu moyen (140 °C), ajoute les 7 g de beurre restants, 1/2 gousse d'ail hachée, le reste des épices et fais revenir 1 min jusqu'à parfum intense.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-079",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse les 130 g de coulis de tomate, 30 ml d'eau et 1 pincée de sucre. Laisse mijoter 7 min à feu doux (100 °C) jusqu'à ce que la sauce réduise et devienne rouge orangé velouté.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-079",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Incorpore les 50 ml de crème fraîche et remets le poulet avec son jus. Laisse frémir doucement 3 min pour que la sauce nappe bien la viande sans bouillir fort.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-079",
+    "step_number": 6,
+    "section_title": null,
+    "instruction_text": "Sers le butter chicken brûlant à côté du riz basmati fumant, avec un filet de crème ou quelques feuilles de coriandre si tu en as.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-080",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Mélange les 140 g de cubes de poulet avec 30 g de yaourt grec, la moitié des épices et du sel. Lance la cuisson des 80 g de riz basmati dans 150 ml d'eau salée (10 min à couvert, feu doux 95 °C).",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-080",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe 10 ml d'huile dans ta sauteuse à feu vif (185 °C) et fais dorer les cubes de poulet 5 min sur toutes leurs faces jusqu'à légère caramélisation. Réserve.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-080",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 5 ml d'huile restants, baisse à feu moyen (150 °C) et fais bien dorer les 60 g d'oignon haché pendant 5 min avec une pincée de sel. Ajoute le reste des épices et remue 30 s.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-080",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse les 150 g de tomates concassées et 40 ml d'eau. Laisse mijoter 7 min à feu moyen-doux (100 °C) jusqu'à obtenir une sauce épaisse et brillante.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-080",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Remets le poulet dans la sauteuse, coupe le feu puis incorpore les 30 g de yaourt grec restants (hors du feu pour qu'il ne tranche jamais) et mélange jusqu'à sauce crémeuse. Sers avec le riz basmati.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-081",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Cuis les 80 g de riz rond dans 150 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min. Coupe la carotte et l'oignon en petits dés.",
+    "timer_minutes": 11
+  },
+  {
+    "recipe_id": "REC-081",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans une casserole à feu moyen (145 °C), fais fondre 10 g de beurre, reviens l'oignon et la carotte 3 min, ajoute 10 g de farine et 5 g de curry, puis verse 230 ml d'eau chaude, le demi-cube de bouillon, 10 ml de soja et 8 g de miel. Laisse épaissir 5 min à feu doux.",
+    "timer_minutes": 8
+  },
+  {
+    "recipe_id": "REC-081",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Passe le filet de poulet salé-poivré successivement dans la farine (15 g), l'œuf battu, puis la chapelure (30 g) en pressant bien pour qu'elle adhère.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-081",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Chauffe les 25 ml d'huile dans ta poêle à feu moyen-vif (170 °C) et fais frire l'escalope panée 3 min par face jusqu'à croûte dorée foncée et cœur blanc cuit. Égoutte sur papier absorbant.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-081",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Tranche le poulet katsu en lamelles de 2 cm. Dresse le riz d'un côté d'une assiette creuse, verse la sauce curry brillante de l'autre, et pose les tranches croustillantes à cheval dessus.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-082",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince et cuis les 75 g de riz thaï dans 140 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min. Coupe le poulet en lamelles et les légumes en morceaux.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-082",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans ton wok à feu moyen (150 °C), chauffe 30 ml de lait de coco avec les 15 g de pâte de curry vert pendant 2 min en écrasant bien la pâte jusqu'à ce que l'arôme de citronnelle se dégage.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-082",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 130 g de lamelles de poulet et fais-les revenir 3 min dans la pâte de curry pour les colorer légèrement.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-082",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Verse les 130 ml de lait de coco restants, 40 ml d'eau, les 110 g de courgette et les 60 g de poivron. Laisse mijoter 7 min à feu moyen-doux (95 °C) jusqu'à ce que les légumes soient tendres-croquants et le poulet cuit.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-082",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Assaisonne hors du feu avec les 10 ml de nuoc-mâm, les 5 g de sucre et les 10 ml de jus de citron vert, puis sers brûlant avec le riz thaï parfumé.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-083",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte seulement 650 ml d'eau légèrement salée à ébullition (100 °C) dans une casserole ou sauteuse afin de concentrer l'amidon. Râpe ou mets les 55 g de pecorino très fin dans un bol.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-083",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Cuis les 110 g de spaghetti 7 min (2 min sous le temps du paquet) en remuant souvent pour libérer un maximum d'amidon trouble dans l'eau.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-083",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "À 3 min de la fin, torréfie les 3 g de poivre noir concassé à sec dans ta poêle à feu moyen (145 °C) pendant 45 s jusqu'à odeur boisée, puis ajoute aussitôt 80 ml d'eau de cuisson des pâtes.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-083",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Prélève encore 60 ml d'eau de cuisson tiédie dans un verre et ajoute-la cuillère par cuillère dans le bol de pecorino en fouettant jusqu'à obtenir une pâte crémeuse lisse. Transfère les spaghetti dans la poêle au poivre pour finir 2 min.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-083",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Coupe impérativement le feu et attends 20 s que la poêle descende vers 70 °C. Verse la crème de pecorino sur les pâtes et mélange vigoureusement 45 s jusqu'à nappage soyeux et brillant.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-084",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince et cuis les 80 g de riz rond dans 150 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min. Pendant les 4 dernières minutes, pose les 100 g de brocolis sur le riz pour les cuire à la vapeur sans casserole supplémentaire.",
+    "timer_minutes": 11
+  },
+  {
+    "recipe_id": "REC-084",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans un petit bol, mélange les 20 ml de sauce soja, les 15 g de miel, les 10 ml de vinaigre, 1/2 cuillère à café de gingembre moulu et 20 ml d'eau.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-084",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Chauffe 1 cuillère à café d'huile dans ta poêle à feu vif (180 °C) et fais dorer les 140 g de morceaux de poulet pendant 5 min en les retournant jusqu'à belle couleur dorée.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-084",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Baisse à feu moyen (145 °C), verse la sauce teriyaki dans la poêle et laisse réduire 2 min en enrobant le poulet jusqu'à ce que la sauce devienne sirupeuse, sombre et brillante.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-084",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dresse le riz et les brocolis vapeur dans un bol profond, dépose le poulet laqué avec tout son glaçage dessus et parsème de graines de sésame et ciboule.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-085",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1 L d'eau peu salée à ébullition (100 °C) et cuis les 110 g de spaghetti 8 min (1 min avant al dente). Pendant ce temps, émince l'ail et coupe les olives en deux.",
+    "timer_minutes": 9
+  },
+  {
+    "recipe_id": "REC-085",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans ta poêle à feu moyen-doux (130 °C), chauffe les 15 ml d'huile d'olive, ajoute les 2 à 3 filets d'anchois, l'ail et une pincée de piment, et écrase les anchois à la cuillère 1 min jusqu'à ce qu'ils fondent complètement.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-085",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse les 170 g de tomates concassées, les 35 g d'olives noires et les 12 g de câpres. Laisse mijoter 7 min à feu moyen (105 °C) jusqu'à ce que la sauce épaississe et devienne brillante.",
+    "timer_minutes": 7
+  },
+  {
+    "recipe_id": "REC-085",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Transfère les spaghetti légèrement sous-cuits dans la poêle avec 40 ml de leur eau de cuisson et poursuis 1 min 30 sur feu moyen en remuant pour qu'ils boivent la sauce.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-085",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Goûte avant de saler (olives, câpres et anchois le sont déjà), parsème de persil ciselé et sers aussitôt.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-086",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Chauffe 5 g de beurre dans ta grande poêle à feu vif (185 °C) et fais dorer les 120 g de champignons bruns émincés sans sel pendant 4 min jusqu'à belle couleur noisette. Réserve.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-086",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans la même poêle avec les 10 g de beurre restants à feu moyen-vif (165 °C), fais dorer les 200 g de gnocchis pendant 5 min jusqu'à ce qu'ils soient gonflés et croustillants à l'extérieur.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-086",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse à feu doux (120 °C), remets les champignons, ajoute la gousse d'ail hachée, les 35 ml de crème fraîche, sel et poivre. Laisse enrober 2 min jusqu'à ce que la crème réduise en film nappant.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-086",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Coupe le feu, ajoute la moitié de la roquette directement dans la poêle chaude pour qu'elle tiédisse légèrement.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-086",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dresse dans une assiette creuse, ajoute le reste de roquette fraîche pour le croquant poivré et taille les copeaux de parmesan par-dessus.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-087",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1 L d'eau salée à ébullition (100 °C) et cuis les 100 g de tagliatelles selon le paquet (7–8 min pour des sèches, 3 min pour des fraîches). Cisèle l'échalote et coupe le saumon en gros cubes de 2 cm.",
+    "timer_minutes": 8
+  },
+  {
+    "recipe_id": "REC-087",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe les 5 ml d'huile d'olive dans ta poêle à feu moyen (155 °C), fais revenir l'échalote 1 min puis saisis les cubes de saumon 2 min en retournant une fois : ils doivent rester encore nacrés au cœur. Réserve le saumon.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-087",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Baisse à feu doux (110 °C), ajoute les 70 g d'épinards frais dans la poêle et fais-les tomber 1 min, puis verse les 70 ml de crème fraîche et le zeste finement râpé du citron. Laisse frémir 1 min.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-087",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Égoutte les tagliatelles en gardant 40 ml d'eau de cuisson. Ajoute les pâtes, l'eau réservée et le saumon dans la poêle et mélange délicatement 30 s sans briser le poisson.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-087",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajoute les 10 ml de jus de citron hors du feu, poivre généreusement et sers aussitôt dans une assiette creuse.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-088",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince et cuis les 70 g de riz basmati dans 130 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min. Lave soigneusement le poireau (160 g) et émince-le finement.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-088",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais fondre les 10 g de beurre dans ta poêle à feu moyen-vif (165 °C) et fais dorer les 130 g de morceaux de poulet salés et poivrés pendant 4 min.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-088",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute le poireau émincé et 40 ml d'eau. Baisse à feu moyen-doux (125 °C), couvre et laisse compoter 8 min en remuant une fois jusqu'à ce que le poireau soit totalement fondant.",
+    "timer_minutes": 8
+  },
+  {
+    "recipe_id": "REC-088",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Découvre, verse les 60 ml de crème fraîche et les 12 g de moutarde à l'ancienne, puis laisse frémir doucement 2 min jusqu'à obtenir une sauce onctueuse qui enrobe la volaille.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-088",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Rectifie en poivre noir et sers aussitôt sur le riz basmati chaud.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-089",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Si tu n'as pas de reste de riz froid, cuis les 80 g de riz dans 150 ml d'eau 10 min à feu doux (95 °C), puis étale-le 3 min sur une assiette plate pour évaporer la vapeur.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-089",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe 10 ml d'huile dans ton wok à feu très vif (190 °C). Saisis les 120 g de dés de poulet avec l'ail et les petits dés de carotte et poivron pendant 4 min jusqu'à belle dorure.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-089",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Pousse tout sur un côté, verse 5 ml d'huile, casse l'œuf dans le vide et brouille-le vivement 45 s en petits flocons dorés.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-089",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute le riz sec et égrené, puis saute énergiquement 3 min à feu vif en laissant le riz accrocher 15 s entre chaque remuage pour développer l'arôme grillé.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-089",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Verse les 15 ml de sauce huître, les 10 ml de sauce soja et le piment, mélange 45 s sur feu vif, ajoute la ciboule ciselée et sers brûlant.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-090",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Dissous le demi-cube de bouillon dans 280 ml d'eau bouillante. Hache l'ail et taille les 35 g de tomates séchées en fines lanières.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-090",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Chauffe 10 ml d'huile du bocal de tomates dans ta sauteuse à feu moyen (150 °C). Fais revenir les 95 g d'orzo sec avec l'ail, l'origan et les tomates séchées pendant 2 min jusqu'à ce que les pâtes nacrent légèrement.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-090",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse les 280 ml de bouillon chaud d'un coup, baisse à feu moyen-doux (95 °C) et cuis 9 min en remuant régulièrement comme un risotto jusqu'à absorption presque totale et pâte al dente.",
+    "timer_minutes": 9
+  },
+  {
+    "recipe_id": "REC-090",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Ajoute les 65 g d'épinards frais et la moitié de la feta (25 g), puis mélange 1 min 30 sur feu doux : la feta fond dans l'amidon des pâtes et crée une sauce ultra-crémeuse.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-090",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Poivre généreusement, dresse dans une assiette creuse et parsème des 25 g de feta restants et d'un filet de jus de citron.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-091",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Plonge les 230 g de cubes de pommes de terre dans une casserole d'eau froide salée, porte à ébullition (100 °C) et cuis 15 min jusqu'à ce qu'elles soient parfaitement fondantes.",
+    "timer_minutes": 15
+  },
+  {
+    "recipe_id": "REC-091",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, chauffe 10 g de beurre dans ta poêle à feu moyen-vif (165 °C) et fais dorer le filet de poulet salé-poivré 3 min par face jusqu'à belle croûte dorée. Réserve-le sous une assiette chaude.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-091",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Dans la même poêle sur feu vif (180 °C), fais sauter les 120 g de champignons émincés 3 min, puis baisse à feu moyen, ajoute l'échalote ciselée et le thym et cuis 1 min.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-091",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Déglace avec les 40 ml de vin blanc (ou bouillon) en raclant bien le fond, laisse réduire de moitié, puis verse les 60 ml de crème fraîche et remets le poulet 3 min à feu doux pour finir sa cuisson dans la sauce nappante.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-091",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Égoutte les pommes de terre, écrase-les avec 10 g de beurre et les 45 ml de lait chaud, puis assaisonne de poivre et de muscade. Dresse la purée, pose le poulet tranché en biais et nappe de sauce forestière.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-092",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Rince et cuis les 80 g de riz thaï dans 150 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min. Pendant ce temps, hache finement l'ail et mélange miel, sauce soja et jus de citron vert dans un verre.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-092",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Sèche soigneusement les 140 g de crevettes décongelées dans du papier absorbant.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-092",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Chauffe les 10 g de beurre (ou huile) dans ta poêle à feu vif (185 °C) et saisis les crevettes en une seule couche pendant 1 min par face jusqu'à coloration rose doré.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-092",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Baisse à feu moyen (145 °C), ajoute l'ail haché et le gingembre 30 s, puis verse le mélange miel-soja-citron vert. Laisse bouillonner 1 min 30 jusqu'à ce que la sauce se transforme en glaçage brillant.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-092",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Verse les crevettes et tout leur caramel salé-acidulé sur le riz thaï chaud, râpe un peu de zeste de citron vert dessus et sers immédiatement.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-093",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Porte 1 L d'eau salée à ébullition (100 °C) et cuis les 110 g de rigatoni 9 min (1 min avant al dente). Hache finement l'échalote et la gousse d'ail.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-093",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans ta poêle à feu moyen-doux (135 °C), fais fondre 5 g de beurre avec 5 ml d'huile d'olive et fais suer l'échalote, l'ail et une pincée de piment 3 min sans brûler.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-093",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 45 g de concentré de tomate et fais-le caraméliser 3 min à feu moyen en remuant sans cesse jusqu'à ce qu'il fonce légèrement et sente la tomate confite.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-093",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Baisse à feu doux (100 °C), verse les 75 ml de crème fraîche et 50 ml d'eau de cuisson des pâtes. Fouette 2 min jusqu'à obtenir une sauce rose orangé ultra-veloutée.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-093",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Ajoute les rigatoni égouttés, les 5 g de beurre froid restants et les 25 g de parmesan râpé hors du feu. Mélange vivement 45 s en ajoutant une larme d'eau de cuisson si besoin pour un brillant parfait.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-094",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe ton four à 200 °C (ou l'airfryer à 190 °C). Mélange les 15 g de moutarde à l'ancienne, les 12 g de miel, les 5 ml de sauce soja et les 10 ml de jus de citron.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-094",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Enrobe les 160 g de fleurettes de brocolis avec les 10 ml d'huile d'olive, une pincée d'ail en poudre, du sel et du poivre.",
+    "timer_minutes": 2
+  },
+  {
+    "recipe_id": "REC-094",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Pose le pavé de saumon sur un carré de papier cuisson, badigeonne généreusement le dessus avec le glaçage miel-moutarde, et dispose les brocolis tout autour.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-094",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Enfourne 14 min à 200 °C (ou 11 min à l'airfryer à 190 °C) jusqu'à ce que le dessus du saumon soit caramélisé, sa chair juste nacrée au cœur et les pointes des brocolis légèrement grillées.",
+    "timer_minutes": 12
+  },
+  {
+    "recipe_id": "REC-094",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Sers aussitôt avec un filet de citron frais (et 70 g de riz blanc si tu veux un plat plus copieux).",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-095",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe le four à 205 °C (ou l'airfryer à 195 °C). Coupe l'aubergine en deux dans la longueur, quadrille profondément la chair en losanges sans percer la peau, puis badigeonne de 10 ml d'huile neutre et d'une pincée de sel.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-095",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais rôtir les deux moitiés chair vers le haut 18 min au four à 205 °C (14 min à l'airfryer à 195 °C) jusqu'à ce que la chair soit totalement tendre à la pointe du couteau.",
+    "timer_minutes": 18
+  },
+  {
+    "recipe_id": "REC-095",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, cuis les 75 g de riz blanc 11 min à feu doux (95 °C) et cuis l'œuf mollet 6 min dans l'eau bouillante avant de le plonger dans l'eau froide.",
+    "timer_minutes": 11
+  },
+  {
+    "recipe_id": "REC-095",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "Mélange les 20 g de miso, les 12 g de miel, les 10 ml de vinaigre, 5 ml d'huile de sésame et 10 ml d'eau. Étale ce glaçage généreusement sur les aubergines tendres et remets 4 à 5 min au four (205 °C) jusqu'à bulles caramélisées.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-095",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Pose les deux demi-aubergines laquées sur un lit de riz blanc, ajoute l'œuf mollet coupé en deux, puis parsème de graines de sésame et de ciboule.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-096",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Coupe le poulet en gros morceaux, les 130 g de poivrons en fines lanières et émince l'oignon et l'ail. Chauffe les 10 ml d'huile d'olive dans ta sauteuse à feu vif (180 °C) et fais dorer le poulet salé-poivré 4 min. Réserve.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-096",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans la même sauteuse à feu moyen (150 °C), fais revenir l'oignon, l'ail et les lanières de poivrons 5 min jusqu'à ce qu'ils commencent à fondre et légèrement dorer.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-096",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Ajoute les 150 g de tomates concassées, le thym, le piment d'Espelette et remets le poulet. Couvre et laisse mijoter 10 min à feu doux (95 °C) jusqu'à ce que la sauce soit confite et le poulet bien tendre.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-096",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "En parallèle, cuis les 75 g de riz blanc dans 150 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-096",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Rectifie l'assaisonnement de la piperade au poulet et sers bien chaud avec le riz blanc pour recueillir la sauce.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-097",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Coupe la pomme de terre (130 g) en cubes de 1,5 cm, la carotte (90 g) en rondelles fines et émince l'oignon (55 g).",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-097",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Dans ta casserole à feu moyen (150 °C), fais fondre les 10 g de beurre et reviens l'oignon, la carotte et la pomme de terre 4 min jusqu'à légère dorure.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-097",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Saupoudre les 12 g de farine et les 5 g de curry, mélange 1 min, puis verse 300 ml d'eau chaude, le demi-cube de bouillon, les 10 ml de sauce soja et les 10 g de miel. Laisse mijoter 14 min à feu doux (95 °C) en remuant parfois jusqu'à sauce épaisse et légumes tendres.",
+    "timer_minutes": 14
+  },
+  {
+    "recipe_id": "REC-097",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "En parallèle, cuis les 80 g de riz rond 11 min à couvert dans 150 ml d'eau, et cuis l'œuf mollet 6 min à l'eau bouillante puis refroidis-le et écale-le.",
+    "timer_minutes": 11
+  },
+  {
+    "recipe_id": "REC-097",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dresse le riz d'un côté de l'assiette, le curry japonais nappant de l'autre, et pose l'œuf mollet coupé en deux au centre.",
+    "timer_minutes": null
+  },
+  {
+    "recipe_id": "REC-098",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Préchauffe ton four à 195 °C. Coupe les 220 g de courgette en petits dés et fais-les sauter 6 min dans ta poêle avec 10 ml d'huile d'olive, 1/2 gousse d'ail, du thym, sel et poivre à feu vif (175 °C) jusqu'à ce qu'elles colorent sans eau au fond.",
+    "timer_minutes": 6
+  },
+  {
+    "recipe_id": "REC-098",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Pendant ce temps, sable du bout des doigts dans un bol les 35 g de farine, les 20 g de beurre froid en dés, les 15 g de parmesan râpé et les 15 g de noisettes concassées jusqu'à obtenir de grosses miettes irrégulières.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-098",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse les courgettes dorées au fond de ton petit plat à gratin, répartis les 55 g de morceaux de fromage de chèvre dessus, puis recouvre uniformément de pâte à crumble sans la tasser.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-099",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Coupe le poulet en cubes, la carotte en fines rondelles de 3 mm, les champignons en quartiers et hache les 30 g d'oignon.",
+    "timer_minutes": 4
+  },
+  {
+    "recipe_id": "REC-099",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Fais fondre 10 g de beurre dans ta casserole à feu moyen (140 °C). Fais revenir l'oignon, les carottes et le poulet 3 min sans trop colorer (la blanquette reste claire), puis saupoudre les 10 g de farine et mélange 30 s.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-099",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse 240 ml d'eau chaude, le demi-cube de bouillon de volaille et les 80 g de champignons. Porte à frémissement, couvre et laisse mijoter 14 min à feu doux (95 °C) jusqu'à ce que carottes et poulet soient tendres.",
+    "timer_minutes": 14
+  },
+  {
+    "recipe_id": "REC-099",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "En parallèle, cuis les 75 g de riz dans 150 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min.",
+    "timer_minutes": 10
+  },
+  {
+    "recipe_id": "REC-099",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Dans un petit bol, fouette le jaune d'œuf avec les 50 ml de crème fraîche et les 10 ml de jus de citron. Coupe le feu sous la casserole, verse la liaison et remue 1 min sur chaleur résiduelle jusqu'à sauce veloutée. Sers brûlant avec le riz.",
+    "timer_minutes": 1
+  },
+  {
+    "recipe_id": "REC-100",
+    "step_number": 1,
+    "section_title": null,
+    "instruction_text": "Chauffe 10 ml d'huile d'olive dans ta sauteuse à feu moyen-vif (170 °C) et fais bien dorer la cuisse de poulet salée et poivrée 5 min en commençant côté peau jusqu'à peau dorée et croustillante.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-100",
+    "step_number": 2,
+    "section_title": null,
+    "instruction_text": "Baisse à feu moyen (145 °C), ajoute l'oignon émincé, l'ail haché, le curcuma, le gingembre et le cumin, puis fais revenir 3 min en remuant pour bien enrober la viande d'épices.",
+    "timer_minutes": 3
+  },
+  {
+    "recipe_id": "REC-100",
+    "step_number": 3,
+    "section_title": null,
+    "instruction_text": "Verse 180 ml d'eau chaude, ajoute les 35 g d'olives vertes rincées et les lamelles de citron confit (ou zeste + 15 ml jus de citron). Couvre et laisse mijoter 18 min à feu doux (95 °C) en retournant la cuisse à mi-cuisson jusqu'à ce que la chair se détache facilement de l'os.",
+    "timer_minutes": 18
+  },
+  {
+    "recipe_id": "REC-100",
+    "step_number": 4,
+    "section_title": null,
+    "instruction_text": "À 5 min de la fin, mets les 75 g de semoule dans un bol avec 5 ml d'huile d'olive et une pincée de sel, verse 85 ml d'eau bouillante de la bouilloire, couvre d'une assiette 5 min puis égrène à la fourchette.",
+    "timer_minutes": 5
+  },
+  {
+    "recipe_id": "REC-100",
+    "step_number": 5,
+    "section_title": null,
+    "instruction_text": "Découvre la sauteuse les 2 dernières minutes sur feu moyen pour obtenir un jus doré légèrement sirupeux. Dresse la semoule dans une assiette creuse, pose la cuisse de poulet dessus et arrose généreusement de sauce aux olives et citron.",
+    "timer_minutes": null
+  }
+]

@@ -1,0 +1,802 @@
+[
+  {
+    "recipe_id": "REC-011",
+    "title": "Mug omelette jambon-fromage au micro-ondes",
+    "servings": 1,
+    "total_mdd_eur": 1.15,
+    "per_serving_mdd_eur": 1.15,
+    "per_serving_gms_eur": 1.36
+  },
+  {
+    "recipe_id": "REC-097",
+    "title": "Curry japonais végétarien aux pommes de terre, carottes et œuf mollet",
+    "servings": 1,
+    "total_mdd_eur": 1.45,
+    "per_serving_mdd_eur": 1.45,
+    "per_serving_gms_eur": 1.71
+  },
+  {
+    "recipe_id": "REC-074",
+    "title": "Bol de boulgour aux légumes grillés, houmous minute et graines de courge",
+    "servings": 1,
+    "total_mdd_eur": 1.95,
+    "per_serving_mdd_eur": 1.95,
+    "per_serving_gms_eur": 2.3
+  },
+  {
+    "recipe_id": "REC-027",
+    "title": "Mac and cheese gratiné au cheddar et chapelure dorée",
+    "servings": 1,
+    "total_mdd_eur": 1.95,
+    "per_serving_mdd_eur": 1.95,
+    "per_serving_gms_eur": 2.3
+  },
+  {
+    "recipe_id": "REC-037",
+    "title": "Cordon bleu croustillant et purée de pommes de terre au beurre",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-081",
+    "title": "Katsu curry japonais au poulet pané croustillant et sauce curry douce",
+    "servings": 1,
+    "total_mdd_eur": 2.85,
+    "per_serving_mdd_eur": 2.85,
+    "per_serving_gms_eur": 3.36
+  },
+  {
+    "recipe_id": "REC-100",
+    "title": "Tajine express de cuisse de poulet au citron confit, olives vertes et semoule",
+    "servings": 1,
+    "total_mdd_eur": 1.95,
+    "per_serving_mdd_eur": 1.95,
+    "per_serving_gms_eur": 2.3
+  },
+  {
+    "recipe_id": "REC-055",
+    "title": "Salade César allégée au poulet grillé et sauce yaourt-parmesan",
+    "servings": 1,
+    "total_mdd_eur": 2.45,
+    "per_serving_mdd_eur": 2.45,
+    "per_serving_gms_eur": 2.89
+  },
+  {
+    "recipe_id": "REC-012",
+    "title": "Semoule express à la bouilloire, pois chiches au cumin et feta",
+    "servings": 1,
+    "total_mdd_eur": 1.35,
+    "per_serving_mdd_eur": 1.35,
+    "per_serving_gms_eur": 1.59
+  },
+  {
+    "recipe_id": "REC-003",
+    "title": "Pâtes au thon, tomates concassées et herbes de Provence",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-054",
+    "title": "Poke bowl étudiant au saumon, riz vinaigré, avocat et concombre",
+    "servings": 1,
+    "total_mdd_eur": 3.45,
+    "per_serving_mdd_eur": 3.45,
+    "per_serving_gms_eur": 4.07
+  },
+  {
+    "recipe_id": "REC-071",
+    "title": "Poêlée de courgettes, champignons de Paris, poulet et riz semi-complet",
+    "servings": 1,
+    "total_mdd_eur": 2.35,
+    "per_serving_mdd_eur": 2.35,
+    "per_serving_gms_eur": 2.77
+  },
+  {
+    "recipe_id": "REC-016",
+    "title": "Nouilles sautées express à la sauce soja, œuf et cacahuètes",
+    "servings": 1,
+    "total_mdd_eur": 1.35,
+    "per_serving_mdd_eur": 1.35,
+    "per_serving_gms_eur": 1.59
+  },
+  {
+    "recipe_id": "REC-008",
+    "title": "Omelette baveuse au fromage râpé et ciboulette",
+    "servings": 1,
+    "total_mdd_eur": 1.15,
+    "per_serving_mdd_eur": 1.15,
+    "per_serving_gms_eur": 1.36
+  },
+  {
+    "recipe_id": "REC-026",
+    "title": "Spaghetti alla carbonara façon étudiante ultra-crémeuse",
+    "servings": 1,
+    "total_mdd_eur": 1.85,
+    "per_serving_mdd_eur": 1.85,
+    "per_serving_gms_eur": 2.18
+  },
+  {
+    "recipe_id": "REC-099",
+    "title": "Blanquette de poulet express aux carottes, champignons et riz pilaf",
+    "servings": 1,
+    "total_mdd_eur": 2.65,
+    "per_serving_mdd_eur": 2.65,
+    "per_serving_gms_eur": 3.13
+  },
+  {
+    "recipe_id": "REC-022",
+    "title": "Soupe miso express au tofu, nouilles udon et ciboule",
+    "servings": 1,
+    "total_mdd_eur": 1.85,
+    "per_serving_mdd_eur": 1.85,
+    "per_serving_gms_eur": 2.18
+  },
+  {
+    "recipe_id": "REC-021",
+    "title": "Poêlée de pommes rissolées surgelées, œuf cassé et emmental",
+    "servings": 1,
+    "total_mdd_eur": 1.15,
+    "per_serving_mdd_eur": 1.15,
+    "per_serving_gms_eur": 1.36
+  },
+  {
+    "recipe_id": "REC-070",
+    "title": "Fajitas équilibrées au poulet, poivrons croquants et sauce yaourt citronné",
+    "servings": 1,
+    "total_mdd_eur": 2.45,
+    "per_serving_mdd_eur": 2.45,
+    "per_serving_gms_eur": 2.89
+  },
+  {
+    "recipe_id": "REC-044",
+    "title": "Camembert rôti à l'ail, miel et thym avec mouillettes de pain grillé",
+    "servings": 1,
+    "total_mdd_eur": 2.35,
+    "per_serving_mdd_eur": 2.35,
+    "per_serving_gms_eur": 2.77
+  },
+  {
+    "recipe_id": "REC-018",
+    "title": "Patate douce rôtie au micro-ondes, fromage blanc ciboulette et lardons",
+    "servings": 1,
+    "total_mdd_eur": 1.75,
+    "per_serving_mdd_eur": 1.75,
+    "per_serving_gms_eur": 2.07
+  },
+  {
+    "recipe_id": "REC-046",
+    "title": "Penne crémeuses au poulet, lardons et sauce moutarde à l'ancienne",
+    "servings": 1,
+    "total_mdd_eur": 2.45,
+    "per_serving_mdd_eur": 2.45,
+    "per_serving_gms_eur": 2.89
+  },
+  {
+    "recipe_id": "REC-091",
+    "title": "Filet de poulet sauce forestière aux champignons, échalote et purée maison",
+    "servings": 1,
+    "total_mdd_eur": 2.65,
+    "per_serving_mdd_eur": 2.65,
+    "per_serving_gms_eur": 3.13
+  },
+  {
+    "recipe_id": "REC-038",
+    "title": "Spaghetti bolognaise mijotée express au bœuf et parmesan",
+    "servings": 1,
+    "total_mdd_eur": 2.75,
+    "per_serving_mdd_eur": 2.75,
+    "per_serving_gms_eur": 3.25
+  },
+  {
+    "recipe_id": "REC-078",
+    "title": "Bibimbap coréen au bœuf mariné, légumes sautés et œuf au plat",
+    "servings": 1,
+    "total_mdd_eur": 3.35,
+    "per_serving_mdd_eur": 3.35,
+    "per_serving_gms_eur": 3.95
+  },
+  {
+    "recipe_id": "REC-066",
+    "title": "Omelette protéinée aux épinards frais et feta émiettée",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-032",
+    "title": "French tacos maison poulet, frites et sauce fromagère",
+    "servings": 1,
+    "total_mdd_eur": 2.95,
+    "per_serving_mdd_eur": 2.95,
+    "per_serving_gms_eur": 3.48
+  },
+  {
+    "recipe_id": "REC-073",
+    "title": "Galettes de flocons d'avoine, carotte râpée et œuf servies avec crudités",
+    "servings": 1,
+    "total_mdd_eur": 1.15,
+    "per_serving_mdd_eur": 1.15,
+    "per_serving_gms_eur": 1.36
+  },
+  {
+    "recipe_id": "REC-050",
+    "title": "Loaded fries au chili express, cheddar fondu et crème fraîche",
+    "servings": 1,
+    "total_mdd_eur": 2.45,
+    "per_serving_mdd_eur": 2.45,
+    "per_serving_gms_eur": 2.89
+  },
+  {
+    "recipe_id": "REC-045",
+    "title": "Gnocchis gratinés à la sauce tomate, mozzarella filante et chorizo",
+    "servings": 1,
+    "total_mdd_eur": 2.25,
+    "per_serving_mdd_eur": 2.25,
+    "per_serving_gms_eur": 2.66
+  },
+  {
+    "recipe_id": "REC-030",
+    "title": "Grilled cheese fondant double fromage et oignons caramélisés",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-019",
+    "title": "Bruschetta tomate fraîche, ail frotté et mozzarella fondante",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-020",
+    "title": "Riz crémeux façon risotto minute au bouillon et parmesan",
+    "servings": 1,
+    "total_mdd_eur": 1.1,
+    "per_serving_mdd_eur": 1.1,
+    "per_serving_gms_eur": 1.3
+  },
+  {
+    "recipe_id": "REC-079",
+    "title": "Butter chicken onctueux aux épices douces et riz basmati",
+    "servings": 1,
+    "total_mdd_eur": 2.95,
+    "per_serving_mdd_eur": 2.95,
+    "per_serving_gms_eur": 3.48
+  },
+  {
+    "recipe_id": "REC-014",
+    "title": "Gnocchis poêlés au beurre d'ail, herbes et parmesan",
+    "servings": 1,
+    "total_mdd_eur": 1.6,
+    "per_serving_mdd_eur": 1.6,
+    "per_serving_gms_eur": 1.89
+  },
+  {
+    "recipe_id": "REC-005",
+    "title": "Œufs brouillés ultra-crémeux sur toast beurré",
+    "servings": 1,
+    "total_mdd_eur": 1.15,
+    "per_serving_mdd_eur": 1.15,
+    "per_serving_gms_eur": 1.36
+  },
+  {
+    "recipe_id": "REC-017",
+    "title": "Wrap froid au thon, maïs, yaourt-moutarde et crudités",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-062",
+    "title": "Poêlée de brocolis surgelés, filet de poulet au citron et quinoa",
+    "servings": 1,
+    "total_mdd_eur": 2.35,
+    "per_serving_mdd_eur": 2.35,
+    "per_serving_gms_eur": 2.77
+  },
+  {
+    "recipe_id": "REC-082",
+    "title": "Curry vert thaï au poulet, courgettes et lait de coco",
+    "servings": 1,
+    "total_mdd_eur": 2.95,
+    "per_serving_mdd_eur": 2.95,
+    "per_serving_gms_eur": 3.48
+  },
+  {
+    "recipe_id": "REC-034",
+    "title": "Burrito généreux au bœuf épicé, riz, haricots rouges et cheddar",
+    "servings": 1,
+    "total_mdd_eur": 3.1,
+    "per_serving_mdd_eur": 3.1,
+    "per_serving_gms_eur": 3.66
+  },
+  {
+    "recipe_id": "REC-069",
+    "title": "Soupe veloutée de carottes, lentilles corail et gingembre",
+    "servings": 1,
+    "total_mdd_eur": 1.15,
+    "per_serving_mdd_eur": 1.15,
+    "per_serving_gms_eur": 1.36
+  },
+  {
+    "recipe_id": "REC-051",
+    "title": "Dahl de lentilles corail au lait de coco et curry doux",
+    "servings": 1,
+    "total_mdd_eur": 1.45,
+    "per_serving_mdd_eur": 1.45,
+    "per_serving_gms_eur": 1.71
+  },
+  {
+    "recipe_id": "REC-084",
+    "title": "Poulet teriyaki laqué au sésame sur bol de riz japonais",
+    "servings": 1,
+    "total_mdd_eur": 2.45,
+    "per_serving_mdd_eur": 2.45,
+    "per_serving_gms_eur": 2.89
+  },
+  {
+    "recipe_id": "REC-029",
+    "title": "Smash burger maison double cheddar et sauce burger",
+    "servings": 1,
+    "total_mdd_eur": 3.15,
+    "per_serving_mdd_eur": 3.15,
+    "per_serving_gms_eur": 3.72
+  },
+  {
+    "recipe_id": "REC-086",
+    "title": "Gnocchis poêlés aux champignons bruns, roquette et copeaux de parmesan",
+    "servings": 1,
+    "total_mdd_eur": 2.45,
+    "per_serving_mdd_eur": 2.45,
+    "per_serving_gms_eur": 2.89
+  },
+  {
+    "recipe_id": "REC-077",
+    "title": "Pad thaï express aux crevettes, nouilles de riz et cacahuètes torréfiées",
+    "servings": 1,
+    "total_mdd_eur": 3.25,
+    "per_serving_mdd_eur": 3.25,
+    "per_serving_gms_eur": 3.84
+  },
+  {
+    "recipe_id": "REC-042",
+    "title": "Quesadilla XXL au poulet grillé, double cheddar et sauce barbecue",
+    "servings": 1,
+    "total_mdd_eur": 2.65,
+    "per_serving_mdd_eur": 2.65,
+    "per_serving_gms_eur": 3.13
+  },
+  {
+    "recipe_id": "REC-010",
+    "title": "Croque-monsieur minute à la poêle",
+    "servings": 1,
+    "total_mdd_eur": 1.45,
+    "per_serving_mdd_eur": 1.45,
+    "per_serving_gms_eur": 1.71
+  },
+  {
+    "recipe_id": "REC-087",
+    "title": "Tagliatelles crémeuses au saumon, épinards frais et zeste de citron",
+    "servings": 1,
+    "total_mdd_eur": 2.95,
+    "per_serving_mdd_eur": 2.95,
+    "per_serving_gms_eur": 3.48
+  },
+  {
+    "recipe_id": "REC-065",
+    "title": "Salade complète de lentilles, truite fumée, pomme verte et vinaigrette moutardée",
+    "servings": 1,
+    "total_mdd_eur": 2.35,
+    "per_serving_mdd_eur": 2.35,
+    "per_serving_gms_eur": 2.77
+  },
+  {
+    "recipe_id": "REC-056",
+    "title": "Taboulé maison au citron, persil plat, menthe et tomates",
+    "servings": 1,
+    "total_mdd_eur": 1.45,
+    "per_serving_mdd_eur": 1.45,
+    "per_serving_gms_eur": 1.71
+  },
+  {
+    "recipe_id": "REC-025",
+    "title": "Pain perdu salé au jambon et comté à la poêle",
+    "servings": 1,
+    "total_mdd_eur": 1.55,
+    "per_serving_mdd_eur": 1.55,
+    "per_serving_gms_eur": 1.83
+  },
+  {
+    "recipe_id": "REC-023",
+    "title": "Haricots blancs à la tomate façon baked beans et saucisse poêlée",
+    "servings": 1,
+    "total_mdd_eur": 1.35,
+    "per_serving_mdd_eur": 1.35,
+    "per_serving_gms_eur": 1.59
+  },
+  {
+    "recipe_id": "REC-059",
+    "title": "Lentilles vertes aux carottes fondantes, cumin et deux œufs mollets",
+    "servings": 1,
+    "total_mdd_eur": 1.3,
+    "per_serving_mdd_eur": 1.3,
+    "per_serving_gms_eur": 1.53
+  },
+  {
+    "recipe_id": "REC-076",
+    "title": "Risotto crémeux aux champignons de Paris, vin blanc et parmesan",
+    "servings": 1,
+    "total_mdd_eur": 2.35,
+    "per_serving_mdd_eur": 2.35,
+    "per_serving_gms_eur": 2.77
+  },
+  {
+    "recipe_id": "REC-033",
+    "title": "Croque-madame béchamel express et œuf coulant",
+    "servings": 1,
+    "total_mdd_eur": 1.85,
+    "per_serving_mdd_eur": 1.85,
+    "per_serving_gms_eur": 2.18
+  },
+  {
+    "recipe_id": "REC-098",
+    "title": "Crumble salé de courgettes, chèvre frais et noisettes concassées",
+    "servings": 1,
+    "total_mdd_eur": 2.25,
+    "per_serving_mdd_eur": 2.25,
+    "per_serving_gms_eur": 2.66
+  },
+  {
+    "recipe_id": "REC-004",
+    "title": "Ramen instantanés pimpés à l'œuf mollet et ciboule",
+    "servings": 1,
+    "total_mdd_eur": 1.45,
+    "per_serving_mdd_eur": 1.45,
+    "per_serving_gms_eur": 1.71
+  },
+  {
+    "recipe_id": "REC-039",
+    "title": "Pizza sur pâte tortilla ultra-croustillante chèvre, miel et lardons",
+    "servings": 1,
+    "total_mdd_eur": 2.15,
+    "per_serving_mdd_eur": 2.15,
+    "per_serving_gms_eur": 2.54
+  },
+  {
+    "recipe_id": "REC-083",
+    "title": "Spaghetti cacio e pepe à l'émulsion de pecorino",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-043",
+    "title": "Hachis parmentier individuel au bœuf et croûte d'emmental",
+    "servings": 1,
+    "total_mdd_eur": 2.75,
+    "per_serving_mdd_eur": 2.75,
+    "per_serving_gms_eur": 3.25
+  },
+  {
+    "recipe_id": "REC-009",
+    "title": "Pâtes au pesto verde, tomates cerises et billes de mozzarella",
+    "servings": 1,
+    "total_mdd_eur": 1.95,
+    "per_serving_mdd_eur": 1.95,
+    "per_serving_gms_eur": 2.3
+  },
+  {
+    "recipe_id": "REC-064",
+    "title": "Bowl tiède de patate douce rôtie, pois chiches croustillants et sauce yaourt-citron",
+    "servings": 1,
+    "total_mdd_eur": 1.85,
+    "per_serving_mdd_eur": 1.85,
+    "per_serving_gms_eur": 2.18
+  },
+  {
+    "recipe_id": "REC-060",
+    "title": "Curry de pois chiches et tofu doré au lait de coco",
+    "servings": 1,
+    "total_mdd_eur": 2.15,
+    "per_serving_mdd_eur": 2.15,
+    "per_serving_gms_eur": 2.54
+  },
+  {
+    "recipe_id": "REC-041",
+    "title": "Lasagnes individuelles express à la bolognaise et béchamel",
+    "servings": 1,
+    "total_mdd_eur": 3.05,
+    "per_serving_mdd_eur": 3.05,
+    "per_serving_gms_eur": 3.6
+  },
+  {
+    "recipe_id": "REC-095",
+    "title": "Aubergine rôtie façon miso-sésame sur riz blanc et œuf mollet",
+    "servings": 1,
+    "total_mdd_eur": 2.15,
+    "per_serving_mdd_eur": 2.15,
+    "per_serving_gms_eur": 2.54
+  },
+  {
+    "recipe_id": "REC-035",
+    "title": "Chili con carne généreux au bœuf haché, haricots rouges et cheddar",
+    "servings": 1,
+    "total_mdd_eur": 3.05,
+    "per_serving_mdd_eur": 3.05,
+    "per_serving_gms_eur": 3.6
+  },
+  {
+    "recipe_id": "REC-092",
+    "title": "Crevettes sautées à l'ail, gingembre, miel et citron vert sur riz thaï",
+    "servings": 1,
+    "total_mdd_eur": 2.65,
+    "per_serving_mdd_eur": 2.65,
+    "per_serving_gms_eur": 3.13
+  },
+  {
+    "recipe_id": "REC-058",
+    "title": "Minestrone réconfortant aux légumes d'hiver, haricots blancs et petites pâtes",
+    "servings": 1,
+    "total_mdd_eur": 1.35,
+    "per_serving_mdd_eur": 1.35,
+    "per_serving_gms_eur": 1.59
+  },
+  {
+    "recipe_id": "REC-057",
+    "title": "Ratatouille express à la poêle et œuf poché minute",
+    "servings": 1,
+    "total_mdd_eur": 1.95,
+    "per_serving_mdd_eur": 1.95,
+    "per_serving_gms_eur": 2.3
+  },
+  {
+    "recipe_id": "REC-094",
+    "title": "Pavé de saumon laqué au miel et moutarde à l'ancienne, brocolis rôtis",
+    "servings": 1,
+    "total_mdd_eur": 2.95,
+    "per_serving_mdd_eur": 2.95,
+    "per_serving_gms_eur": 3.48
+  },
+  {
+    "recipe_id": "REC-028",
+    "title": "Tartiflette individuelle au reblochon et lardons fumés",
+    "servings": 1,
+    "total_mdd_eur": 3.45,
+    "per_serving_mdd_eur": 3.45,
+    "per_serving_gms_eur": 4.07
+  },
+  {
+    "recipe_id": "REC-002",
+    "title": "Coquillettes au jambon, crème et emmental fondu",
+    "servings": 1,
+    "total_mdd_eur": 1.25,
+    "per_serving_mdd_eur": 1.25,
+    "per_serving_gms_eur": 1.48
+  },
+  {
+    "recipe_id": "REC-088",
+    "title": "Poulet crémeux aux poireaux fondants, moutarde à l'ancienne et riz basmati",
+    "servings": 1,
+    "total_mdd_eur": 2.45,
+    "per_serving_mdd_eur": 2.45,
+    "per_serving_gms_eur": 2.89
+  },
+  {
+    "recipe_id": "REC-072",
+    "title": "Salade tiède de pois chiches, thon au naturel, tomates et oignon rouge",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-061",
+    "title": "Chili sin carne aux haricots rouges, maïs et épices douces",
+    "servings": 1,
+    "total_mdd_eur": 1.55,
+    "per_serving_mdd_eur": 1.55,
+    "per_serving_gms_eur": 1.83
+  },
+  {
+    "recipe_id": "REC-067",
+    "title": "Wok de tofu croustillant, haricots verts, carottes et sauce soja-gingembre",
+    "servings": 1,
+    "total_mdd_eur": 2.05,
+    "per_serving_mdd_eur": 2.05,
+    "per_serving_gms_eur": 2.42
+  },
+  {
+    "recipe_id": "REC-013",
+    "title": "Tartine chaude avocat, œuf au plat et piment",
+    "servings": 1,
+    "total_mdd_eur": 1.85,
+    "per_serving_mdd_eur": 1.85,
+    "per_serving_gms_eur": 2.18
+  },
+  {
+    "recipe_id": "REC-075",
+    "title": "Soupe complète poulet-vermicelles, carottes et coriandre façon pho express",
+    "servings": 1,
+    "total_mdd_eur": 2.15,
+    "per_serving_mdd_eur": 2.15,
+    "per_serving_gms_eur": 2.54
+  },
+  {
+    "recipe_id": "REC-052",
+    "title": "Shakshuka aux œufs coulants, tomates et cumin",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-007",
+    "title": "Riz sauté express aux œufs et petits pois surgelés",
+    "servings": 1,
+    "total_mdd_eur": 1.3,
+    "per_serving_mdd_eur": 1.3,
+    "per_serving_gms_eur": 1.53
+  },
+  {
+    "recipe_id": "REC-096",
+    "title": "Poulet basquaise express aux poivrons, tomates et piment d'Espelette",
+    "servings": 1,
+    "total_mdd_eur": 2.45,
+    "per_serving_mdd_eur": 2.45,
+    "per_serving_gms_eur": 2.89
+  },
+  {
+    "recipe_id": "REC-001",
+    "title": "Spaghetti aglio e olio express",
+    "servings": 1,
+    "total_mdd_eur": 0.85,
+    "per_serving_mdd_eur": 0.85,
+    "per_serving_gms_eur": 1
+  },
+  {
+    "recipe_id": "REC-085",
+    "title": "Spaghetti alla puttanesca aux olives noires, câpres et anchois",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-015",
+    "title": "Sardines écrasées au citron et fromage frais sur pain grillé",
+    "servings": 1,
+    "total_mdd_eur": 1.35,
+    "per_serving_mdd_eur": 1.35,
+    "per_serving_gms_eur": 1.59
+  },
+  {
+    "recipe_id": "REC-049",
+    "title": "Galette de sarrasin complète jambon, œuf miroir et emmental",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-036",
+    "title": "Hot-dog gratiné façon New York aux oignons frits et cheddar",
+    "servings": 1,
+    "total_mdd_eur": 1.75,
+    "per_serving_mdd_eur": 1.75,
+    "per_serving_gms_eur": 2.07
+  },
+  {
+    "recipe_id": "REC-089",
+    "title": "Riz sauté au poulet épicé, sauce huître et œuf façon street-food",
+    "servings": 1,
+    "total_mdd_eur": 2.45,
+    "per_serving_mdd_eur": 2.45,
+    "per_serving_gms_eur": 2.89
+  },
+  {
+    "recipe_id": "REC-053",
+    "title": "Salade grecque authentique à la feta, concombre et olives noires",
+    "servings": 1,
+    "total_mdd_eur": 2.15,
+    "per_serving_mdd_eur": 2.15,
+    "per_serving_gms_eur": 2.54
+  },
+  {
+    "recipe_id": "REC-040",
+    "title": "Quiche lorraine individuelle sans prise de tête",
+    "servings": 1,
+    "total_mdd_eur": 1.95,
+    "per_serving_mdd_eur": 1.95,
+    "per_serving_gms_eur": 2.3
+  },
+  {
+    "recipe_id": "REC-090",
+    "title": "Orzo crémeux façon risotto aux tomates séchées, épinards et feta rôtie",
+    "servings": 1,
+    "total_mdd_eur": 2.25,
+    "per_serving_mdd_eur": 2.25,
+    "per_serving_gms_eur": 2.66
+  },
+  {
+    "recipe_id": "REC-006",
+    "title": "Quesadilla express au cheddar, maïs et haricots rouges",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-093",
+    "title": "Pasta alla vodka sans alcool (sauce tomate-crème-parmesan-piment)",
+    "servings": 1,
+    "total_mdd_eur": 1.65,
+    "per_serving_mdd_eur": 1.65,
+    "per_serving_gms_eur": 1.95
+  },
+  {
+    "recipe_id": "REC-048",
+    "title": "Naan express à la poêle farci au fromage fondant et poulet tandoori",
+    "servings": 1,
+    "total_mdd_eur": 2.35,
+    "per_serving_mdd_eur": 2.35,
+    "per_serving_gms_eur": 2.77
+  },
+  {
+    "recipe_id": "REC-024",
+    "title": "Tortilla express aux chips de pommes de terre et oignon",
+    "servings": 1,
+    "total_mdd_eur": 1.25,
+    "per_serving_mdd_eur": 1.25,
+    "per_serving_gms_eur": 1.48
+  },
+  {
+    "recipe_id": "REC-031",
+    "title": "Poutine étudiante aux frites croustillantes, sauce brune et mozzarella",
+    "servings": 1,
+    "total_mdd_eur": 1.85,
+    "per_serving_mdd_eur": 1.85,
+    "per_serving_gms_eur": 2.18
+  },
+  {
+    "recipe_id": "REC-063",
+    "title": "Pavé de colin d'Alaska en papillote vapeur au micro-ondes, courgettes et riz basmati",
+    "servings": 1,
+    "total_mdd_eur": 1.95,
+    "per_serving_mdd_eur": 1.95,
+    "per_serving_gms_eur": 2.3
+  },
+  {
+    "recipe_id": "REC-068",
+    "title": "Tartine nordique au pain complet, fromage frais, truite fumée et concombre",
+    "servings": 1,
+    "total_mdd_eur": 2.15,
+    "per_serving_mdd_eur": 2.15,
+    "per_serving_gms_eur": 2.54
+  },
+  {
+    "recipe_id": "REC-047",
+    "title": "Pâtes aux quatre fromages façon bistrot",
+    "servings": 1,
+    "total_mdd_eur": 2.1,
+    "per_serving_mdd_eur": 2.1,
+    "per_serving_gms_eur": 2.48
+  },
+  {
+    "recipe_id": "REC-080",
+    "title": "Chicken tikka masala maison au yaourt grec et riz parfumé",
+    "servings": 1,
+    "total_mdd_eur": 2.95,
+    "per_serving_mdd_eur": 2.95,
+    "per_serving_gms_eur": 3.48
+  }
+]
