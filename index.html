@@ -387,8 +387,20 @@ label:has(.srOnly:focus-visible) .photoBtn{outline:2px solid var(--accent);outli
 .authRow button{flex:1}
 .duo .liveDot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--sheet)}
 #profiles .duo{position:relative}
+#authGate{position:fixed;inset:0;z-index:8;background:var(--sheet);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+#authGate:empty{display:none}
+.gateBox{width:min(100%,410px)}
+.gateHead{text-align:center;margin-bottom:20px}
+.gateLogo{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 12px;border-radius:22px;background:var(--wash);font-size:36px}
+.gateHead h1{margin:0;font-size:30px;color:var(--accent)}
+.gateHead p{margin:8px auto 0;max-width:30ch;font-size:14px;color:var(--hint);font-weight:500}
+.gateTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-bottom:14px}
+.gateTabs button{border-radius:999px;padding:10px;font-size:14px;background:transparent}
+.gateTabs button.primary{background:var(--accent);color:var(--contrast,white)}
+.gateBox .primary[type=submit]{width:100%;margin-top:12px;padding:14px;border-radius:16px}
+.gateSkip{display:block;margin:14px auto 0;background:transparent;color:var(--hint);font-size:14px;font-weight:650;padding:10px 16px}
 </style>
-<main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div>
+<main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
 const data=[
 ['Pizza maison','🍕',null,35,'Pâte à pizza,Tomates,Mozzarella,Basilic','1513104890138-7c749659a591'],
@@ -540,7 +552,7 @@ if(s.demoPartner){
 pop('<h1>Mon duo</h1><article><h2>'+esc(s.profileName)+' &amp; '+esc(s.demoPartner)+'</h2><div class=row><span class=portrait>👤</span><strong>Partenaire de démonstration</strong></div><p>Plat préféré · Pizza maison<br>Allergènes · Non renseignés</p><p>Simulation locale · Connecte-toi dans Paramètres pour relier vos deux téléphones.</p></article>'+btn('Se connecter','go(5)','primary')+btn('Quitter la simulation','s.demoPartner=null;modal.close();render()'))
 return
 }
-pop('<h1>Mon duo</h1><article><h2>Synchroniser à deux</h2><p class=empty>Crée un compte gratuit ou connecte-toi pour obtenir un vrai code ami et synchroniser vos deux téléphones en direct.</p>'+btn('Connexion / Inscription','go(5)','primary')+'</article><article class=invite><small>Mode essai local · Code démo</small><div class=row><strong>'+pretty+'</strong><button onclick="copyCode(this)">Copier</button></div><form onsubmit="event.preventDefault();previewInvite(this)"><label for=friend>Tester un duo simulé</label><div class=row><input required id=friend maxlength=10 autocomplete=off placeholder="ABCD-2345"><button>Simuler</button></div><output aria-live=polite>Démo locale · Non synchronisé entre téléphones.</output></form></article>')
+pop('<h1>Mon duo</h1><article><h2>Synchroniser à deux</h2><p class=empty>Crée un compte gratuit ou connecte-toi pour obtenir un vrai code ami et synchroniser vos deux téléphones en direct.</p>'+btn('Connexion / Inscription','modal.close();openAuthGate(\'login\')','primary')+'</article><article class=invite><small>Mode essai local · Code démo</small><div class=row><strong>'+pretty+'</strong><button onclick="copyCode(this)">Copier</button></div><form onsubmit="event.preventDefault();previewInvite(this)"><label for=friend>Tester un duo simulé</label><div class=row><input required id=friend maxlength=10 autocomplete=off placeholder="ABCD-2345"><button>Simuler</button></div><output aria-live=polite>Démo locale · Non synchronisé entre téléphones.</output></form></article>')
 }
 const gear=['Four','Plaques','Airfryer','Cuiseur à riz','Micro-ondes','Mixeur','Robot','Cocotte']
 function gearFields(active){return '<div class=gear>'+gear.map(t=>'<label><input type=checkbox name=gear value="'+t+'" '+(active?.includes(t)?'checked':'')+'> '+t+'</label>').join('')+'</div>'}
@@ -978,15 +990,19 @@ return cloud.sb
 }catch{return null}
 }
 async function initCloud(){
-const sb=await ensureSupabase();if(!sb)return
+renderAuthGate()
+const sb=await ensureSupabase()
+if(!sb){cloud.checkedSession=true;return}
 sb.auth.onAuthStateChange((_ev,session)=>{
 const prevId=cloud.user?.id
 cloud.user=session?.user||null
-if(cloud.user&&cloud.user.id!==prevId){onCloudSignedIn()}
-else if(!cloud.user&&prevId){onCloudSignedOut()}
+if(cloud.user&&cloud.user.id!==prevId){s.guest=false;renderAuthGate();onCloudSignedIn()}
+else if(!cloud.user&&prevId){onCloudSignedOut();renderAuthGate()}
 })
 const {data:res}=await sb.auth.getSession()
-if(res?.session?.user){cloud.user=res.session.user;await onCloudSignedIn()}
+cloud.checkedSession=true
+if(res?.session?.user){cloud.user=res.session.user;s.guest=false;renderAuthGate();await onCloudSignedIn()}
+else{renderAuthGate()}
 }
 async function onCloudSignedIn(){
 cloud.loaded=false
@@ -1223,28 +1239,56 @@ updated_at:new Date().toISOString()
 }catch{}
 }
 async function cloudAuth(form,mode){
-const out=document.getElementById('authMsg')
+const out=form.querySelector('.authMsg')||document.getElementById('authMsg')
 const email=form.elements.email.value.trim()
 const password=form.elements.password.value
-if(!email||password.length<6){out.textContent='Saisis un email valide et un mot de passe d’au moins 6 caractères.';return}
+const nameInput=form.elements.displayName?.value?.trim()
+if(nameInput){s.profileName=nameInput;persist()}
+if(!email||password.length<6){if(out)out.textContent='Saisis un email valide et un mot de passe d’au moins 6 caractères.';return}
 const sb=await ensureSupabase()
-if(!sb){out.textContent='Connexion Internet requise pour se connecter.';return}
-out.textContent=mode==='signup'?'Création du compte…':'Connexion…'
+if(!sb){if(out)out.textContent='Connexion Internet requise pour se connecter.';return}
+if(out)out.textContent=mode==='signup'?'Création du compte…':'Connexion…'
 if(mode==='signup'){
-const {data:res,error}=await sb.auth.signUp({email,password,options:{data:{display_name:s.profileName||'Moi'}}})
-if(error){out.textContent=error.message;return}
-if(res.session){note('Compte créé et connecté ✓')}
-else{out.textContent='Compte créé ! Vérifie ta boîte mail pour confirmer, puis connecte-toi.'}
+const {data:res,error}=await sb.auth.signUp({email,password,options:{data:{display_name:nameInput||s.profileName||'Moi'}}})
+if(error){if(out)out.textContent=error.message;return}
+if(res.session){s.guest=false;renderAuthGate();note('Compte créé et connecté ✓')}
+else if(out){out.textContent='Compte créé ! Vérifie ta boîte mail pour confirmer, puis connecte-toi.'}
 }else{
 const {error}=await sb.auth.signInWithPassword({email,password})
-if(error){out.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':error.message;return}
-note('Connecté ✓')
+if(error){if(out)out.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':error.message;return}
+s.guest=false;renderAuthGate();note('Connecté ✓')
 }
 }
 async function cloudSignOut(){
 if(!cloud.sb)return
+s.guest=false;persist()
 await cloud.sb.auth.signOut()
-note('Déconnecté · Mode local')
+renderAuthGate()
+note('Déconnecté')
+}
+let authMode='login'
+function hasSavedSession(){
+try{return Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'))}catch{return false}
+}
+function openAuthGate(mode='login'){
+authMode=mode
+s.guest=false
+renderAuthGate(true)
+}
+function continueAsGuest(){
+s.guest=true;persist()
+authGate.innerHTML=''
+render()
+}
+function renderAuthGate(force=false){
+const isWeb=location.protocol.startsWith('http')
+if(!force&&(!isWeb||cloud.user||s.guest||(!cloud.checkedSession&&hasSavedSession()))){
+authGate.innerHTML=''
+return
+}
+if(cloud.user){authGate.innerHTML='';return}
+const isSignup=authMode==='signup'
+authGate.innerHTML='<div class=gateBox><div class=gateHead><div class=gateLogo aria-hidden=true>🍽️</div><h1>Miam à deux</h1><p>Choisissez vos plats à deux, planifiez vos menus et partagez vos courses en direct.</p></div><article><div class=gateTabs><button type=button class="'+(isSignup?'':'primary')+'" onclick="openAuthGate(\'login\')">Se connecter</button><button type=button class="'+(isSignup?'primary':'')+'" onclick="openAuthGate(\'signup\')">Créer un compte</button></div><form class=editor onsubmit="event.preventDefault();cloudAuth(this,\''+authMode+'\')">'+(isSignup?field('Prénom ou pseudo',s.profileName==='G'||s.profileName==='L'?'':s.profileName,0,'name=displayName maxlength=30 autocomplete=nickname placeholder="Ex. Gabriel"'):'')+field('Email','',0,'required type=email name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'required type=password name=password minlength=6 autocomplete="'+(isSignup?'new-password':'current-password')+'" placeholder="6 caractères minimum"')+'<button type=submit class=primary>'+(isSignup?'Créer mon compte':'Se connecter')+'</button><p class=authMsg aria-live=polite></p></form></article><button type=button class=gateSkip onclick="continueAsGuest()">Continuer sans compte (essai local)</button></div>'
 }
 async function joinCloudDuo(form){
 const out=form.querySelector('output')
