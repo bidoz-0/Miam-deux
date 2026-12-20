@@ -328,8 +328,9 @@ label:has(input[type=checkbox]:checked),.dark label:has(input[type=checkbox]:che
 #profiles .heart.pop{animation:beat .55s both}
 @keyframes matchPop{0%{opacity:0;transform:translateY(22px) scale(.86)}14%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px) scale(.95)}}
 @media(prefers-reduced-motion:reduce){.matchToast,.matchToast strong,.matchToast i,#profiles .heart.pop{animation:none}}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-main{--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);height:100dvh;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;padding-top:0;padding-bottom:calc(112px + var(--safe-bot))}
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+main{--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;padding-top:0;padding-bottom:calc(112px + var(--safe-bot))}
+body:has(input:not([type=checkbox]):not([type=radio]):focus,textarea:focus) :is(#bar,main:after){opacity:0;pointer-events:none}
 header{top:0;height:calc(var(--top) + var(--safe-top));padding-top:var(--safe-top);z-index:3}
 .tools{top:calc(var(--top) + var(--safe-top))}
 #view article>form.row{top:calc(var(--top) + var(--safe-top) + 60px)}
@@ -349,7 +350,9 @@ main:has(.weekrows){overflow-y:hidden}
 .weekhead{padding-bottom:6px}
 .dayrow{padding:3px 0}
 .dayrow button{min-height:36px;padding:4px}
-@media(max-width:540px){:root{--sheet:#fcfaf4}.dark{--sheet:#1b1b1c}body{background:var(--sheet)}}
+:root{--sheet:#fcfaf4;--contrast:#fff}
+.dark{--sheet:#1b1b1c;--contrast:#123426}
+@media(max-width:540px){html,body{background:var(--sheet)}}
 /* Finitions : cibles tactiles, chevrons, alignements, états vides */
 .catBar,.listBar{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .catBar button,.listBar button{min-height:40px}
@@ -383,8 +386,38 @@ label:has(.srOnly:focus-visible) .photoBtn{outline:2px solid var(--accent);outli
 .cats details+details{border-top:1px solid var(--edge)}.cats summary{justify-content:space-between;font-size:17px}.cats summary span{flex:1}.cats summary small{color:var(--hint);font-weight:600}.cats summary::after{margin:0 4px 3px 4px}.cats details[open]>summary{margin-bottom:6px}
 .pick>label{padding-bottom:0}
 .center{display:flex;justify-content:center}
+.syncBadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:750;padding:4px 10px;border-radius:999px;background:var(--wash);color:var(--ink)}
+.syncBadge i{width:8px;height:8px;border-radius:50%;background:#8e8e93;display:inline-block}
+.syncBadge.live i{background:#22c55e}
+.authMsg{font-size:13px;font-weight:600;margin:8px 0 0;color:var(--accent);min-height:1.2em}
+.authRow{display:flex;gap:8px;margin-top:10px}
+.authRow button{flex:1}
+.duo .liveDot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--sheet)}
+#profiles .duo{position:relative}
+#authGate{position:fixed;inset:0;z-index:8;background:var(--sheet,#1b1b1c);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+#authGate:empty{display:none}
+body:has(#authGate:not(:empty)) main{visibility:hidden}
+.gateBox{width:min(100%,410px)}
+.gateHead{text-align:center;margin-bottom:20px}
+.gateLogo{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 12px;border-radius:22px;background:var(--wash);font-size:36px}
+.gateHead h1{margin:0;font-size:30px;color:#174c37}
+.dark .gateHead h1{color:#c8e8d5}
+.tinted .gateHead h1{color:var(--accent)}
+.gateHead p{margin:8px auto 0;max-width:30ch;font-size:14px;color:var(--hint);font-weight:500}
+.gateTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-bottom:14px}
+.gateTabs button{border-radius:999px;padding:10px;font-size:14px;background:transparent;color:var(--ink)}
+.gateTabs button.primary{background:#19563e;color:#fff}
+.dark .gateTabs button.primary{background:#97d2ae;color:#123426}
+.tinted .gateTabs button.primary{background:var(--accent);color:var(--contrast)}
+.gateBox .primary[type=submit]{width:100%;margin-top:12px;padding:14px;border-radius:16px}
+.gateSkip{display:block;margin:14px auto 0;background:transparent;color:var(--hint);font-size:14px;font-weight:650;padding:10px 16px}
+.cardMeta{font-size:12px;font-weight:650;color:var(--hint);margin-top:6px;line-height:1.3}
+.tipBox{background:var(--wash);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.4;margin:10px 0}
+.tipBox b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
+.bookTabs{display:flex;gap:8px;margin:8px 0 4px}
+.bookTabs button{flex:1;font-size:13px;padding:9px 10px;border-radius:999px}
 </style>
-<main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div>
+<main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
 const data=[
 ['Pizza maison','🍕',null,35,'Pâte à pizza,Tomates,Mozzarella,Basilic','1513104890138-7c749659a591'],
@@ -443,9 +476,13 @@ const CAT_MAP={
 'curry de légumes':['healthy']
 }
 const MEAT_RE=/poulet|bœuf|boeuf|porc|steak|viande|lardon|jambon|saumon|thon|cabillaud|crevette|poisson|saucisse|chorizo|bacon|dinde|canard|agneau|veau/i
+function photoUrl(raw,w=760,h=760){
+if(!raw)return ''
+return /^https?:\/\//.test(raw)?raw:'https://images.unsplash.com/photo-'+raw+'?w='+w+'&fit=crop&h='+h
+}
 function dishCats(i){
 const d=data[i];if(!d)return []
-const k=key(d[0]),out=new Set(s.cats[k]?[s.cats[k]]:(CAT_MAP[k]||[]))
+const k=key(d[0]),m=d[8],out=new Set(s.cats[k]?[s.cats[k]]:m?.style?[m.style]:(CAT_MAP[k]||[]))
 const full=(d[0]+' '+d[4]).toLowerCase()
 if(!out.size){
 if(d[3]<=20)out.add('flemme')
@@ -454,7 +491,8 @@ if(/pizza|burger|gratin|lasagne|poutine|tteokbokki|katsudon|raclette|nachos|ched
 if(d[3]>=35||/risotto|gyoza|mafé|mafe|tajine|pad |ceviche|khachapuri|rôti|roti/.test(full))out.add('recherche')
 if(!out.size)out.add('flemme')
 }
-if(!MEAT_RE.test(full))out.add('vege')
+if(Array.isArray(m?.dietary)){if(m.dietary.includes('vegetarien')||m.dietary.includes('vegan'))out.add('vege')}
+else if(!MEAT_RE.test(full))out.add('vege')
 return [...out]
 }
 function partnerSupers(){
@@ -503,24 +541,46 @@ const c=p[1].split(' ')
 }
 systemTheme.addEventListener?.('change',applyTheme)
 s.friendCode??=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('')
+const SB_URL='https://pappukfoyvcpgnccvnxg.supabase.co'
+const SB_KEY='sb_publishable_Y3958G22zliBt33o5VjeZg_m8gL-705'
+const cloud={sb:null,user:null,profile:null,partner:null,duo:null,channel:null,applying:false,pushTimer:null,pullTimer:null,loaded:false,snap:{swipes:new Map(),plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set()}}
+function activeFriendCode(){return (cloud.profile?.friend_code||s.friendCode||'').toUpperCase()}
 async function copyCode(el){
-try{await navigator.clipboard.writeText(s.friendCode);el.textContent='Copié ✓'}catch{el.textContent='Sélectionne le code à gauche'}}
+const code=activeFriendCode()
+try{await navigator.clipboard.writeText(code);el.textContent='Copié ✓'}catch{el.textContent='Sélectionne le code à gauche'}}
 function previewInvite(f){
 const code=f.elements[0].value.toUpperCase().replace(/[- ]/g,'')
 f.querySelector('output').textContent=code===s.friendCode?'C’est ton propre code.':!/^[A-Z2-9]{8}$/.test(code)?'Saisis les 8 caractères du code.':'';if(!f.querySelector('output').textContent){s.demoPartner=s.u===1?'G':'L';modal.close();render();note('Duo simulé sur cet appareil')}
 }
 s.profileName??=s.u===1?'L':'G'
+function partnerAvatar(){
+if(cloud.partner){
+return cloud.partner.avatar_url?'<img class=photo src="'+esc(cloud.partner.avatar_url)+'" alt="">':esc(Array.from(cloud.partner.display_name||'P')[0].toUpperCase())
+}
+return (!cloud.user&&s.demoPartner)?esc(s.demoPartner):'＋'
+}
 function duoSettings(){
-if(s.demoPartner){
-pop('<h1>Mon duo</h1><article><h2>'+esc(s.profileName)+' &amp; '+esc(s.demoPartner)+'</h2><div class=row><span class=portrait>👤</span><strong>Partenaire de démonstration</strong></div><p>Plat préféré · Pizza maison<br>Allergènes · Non renseignés</p><p>Simulation locale · Aucun téléphone connecté.</p></article>'+btn('Quitter la simulation','s.demoPartner=null;modal.close();render()'))
+const code=activeFriendCode(),pretty=code.slice(0,4)+'-'+code.slice(4)
+if(cloud.user){
+if(cloud.duo&&cloud.partner){
+const p=cloud.partner,tools=Array.isArray(p.gear)?p.gear:[]
+pop('<h1>Mon duo</h1><article><div class=row><h2>'+esc(s.profileName)+' &amp; '+esc(p.display_name||'Partenaire')+'</h2><span class="syncBadge live"><i></i>En direct</span></div><div class=row><span class=portrait>'+partnerAvatar()+'</span><strong>'+esc(p.display_name||'Partenaire')+'</strong></div><p>Plat préféré · '+esc(p.favorite_dish||'Non renseigné')+'<br>Allergènes · '+esc(p.allergies||'Non renseignés')+'</p>'+(tools.length?'<p class=tags>'+tools.map(x=>'<span class=tag>'+esc(x)+'</span>').join('')+'</p>':'')+'<p class=empty>Swipes, grosses envies, matchs, menus et listes de courses synchronisés en temps réel.</p></article>'+btn('Quitter ce duo','leaveCloudDuo()'))
 return
 }
-pop('<h1>Mon duo</h1><article class=invite><small>Mon code ami</small><div class=row><strong>'+s.friendCode.slice(0,4)+'-'+s.friendCode.slice(4)+'</strong><button onclick="copyCode(this)">Copier</button></div><button onclick="shareDuo(this)">Partager mon code</button><form onsubmit="event.preventDefault();previewInvite(this)"><label for=friend>Code de mon partenaire</label><div class=row><input required id=friend maxlength=10 autocomplete=off placeholder="ABCD-2345"><button class=primary>Simuler</button></div><output aria-live=polite>Démo locale · Les téléphones ne sont pas encore reliés.</output></form></article>')
+pop('<h1>Mon duo</h1><article class=invite><div class=row><small>Mon code ami (réel)</small><span class="syncBadge live"><i></i>Connecté</span></div><div class=row><strong>'+pretty+'</strong><button onclick="copyCode(this)">Copier</button></div><button onclick="shareDuo(this)">Partager mon code</button><form onsubmit="event.preventDefault();joinCloudDuo(this)"><label for=friend>Code de mon partenaire</label><div class=row><input required id=friend maxlength=10 autocomplete=off placeholder="ABCD-2345"><button class=primary>Relier</button></div><output aria-live=polite>Partage ton code ou entre celui de ton partenaire pour synchroniser vos deux téléphones.</output></form></article>')
+return
+}
+if(s.demoPartner){
+pop('<h1>Mon duo</h1><article><h2>'+esc(s.profileName)+' &amp; '+esc(s.demoPartner)+'</h2><div class=row><span class=portrait>👤</span><strong>Partenaire de démonstration</strong></div><p>Plat préféré · Pizza maison<br>Allergènes · Non renseignés</p><p>Simulation locale · Connecte-toi dans Paramètres pour relier vos deux téléphones.</p></article>'+btn('Se connecter','go(5)','primary')+btn('Quitter la simulation','s.demoPartner=null;modal.close();render()'))
+return
+}
+pop('<h1>Mon duo</h1><article><h2>Synchroniser à deux</h2><p class=empty>Crée un compte gratuit ou connecte-toi pour obtenir un vrai code ami et synchroniser vos deux téléphones en direct.</p>'+btn('Connexion / Inscription','modal.close();openAuthGate(\'login\')','primary')+'</article><article class=invite><small>Mode essai local · Code démo</small><div class=row><strong>'+pretty+'</strong><button onclick="copyCode(this)">Copier</button></div><form onsubmit="event.preventDefault();previewInvite(this)"><label for=friend>Tester un duo simulé</label><div class=row><input required id=friend maxlength=10 autocomplete=off placeholder="ABCD-2345"><button>Simuler</button></div><output aria-live=polite>Démo locale · Non synchronisé entre téléphones.</output></form></article>')
 }
 const gear=['Four','Plaques','Airfryer','Cuiseur à riz','Micro-ondes','Mixeur','Robot','Cocotte']
 function gearFields(active){return '<div class=gear>'+gear.map(t=>'<label><input type=checkbox name=gear value="'+t+'" '+(active?.includes(t)?'checked':'')+'> '+t+'</label>').join('')+'</div>'}
 async function shareDuo(el){
-if(navigator.share)try{await navigator.share({text:'Mon code Miam à deux · '+s.friendCode});return}catch(e){if(e.name==='AbortError')return}
+const code=activeFriendCode()
+if(navigator.share)try{await navigator.share({text:'Mon code Miam à deux · '+code.slice(0,4)+'-'+code.slice(4)});return}catch(e){if(e.name==='AbortError')return}
 await copyCode(el)
 }
 function avatar(){return s.avatar?'<img class=photo src="'+esc(s.avatar)+'" alt="">':esc(Array.from(s.profileName)[0].toUpperCase())}
@@ -562,8 +622,16 @@ function pickKey(e,k){
 if(e.key=='Enter'){e.preventDefault();let m=pickMatches(k);if(m[0]&&e.target.value.trim())pickAdd(k,m[0])}
 else if(e.key=='Backspace'&&!e.target.value&&PICK[k].list.length)pickAdd(k,PICK[k].list.length-1,1)
 }
+function accountCard(){
+if(cloud.user){
+const duoText=cloud.partner?'Relié en direct à '+esc(cloud.partner.display_name||'ton partenaire'):'Aucun partenaire relié · ouvre Mon duo en haut'
+return '<article><div class=row><h2>Compte &amp; synchro</h2><span class="syncBadge live"><i></i>En ligne</span></div><p><b>'+esc(cloud.user.email||'Compte connecté')+'</b><br><small>'+duoText+'</small></p><div class=authRow>'+btn('Synchroniser','pullCloudState(true)','secondary')+btn('Se déconnecter','cloudSignOut()')+'</div></article>'
+}
+const adminBox=s.admin?'<article><div class=row><h2>Mode test (djimti)</h2><span class="syncBadge live"><i></i>Admin local</span></div><p class=empty>Accès rapide local pour tester sans mot de passe (aucun accès aux vrais comptes Supabase). Joueur actif : <b>'+(s.u===0?'Joueur 1':'Joueur 2')+'</b>.</p><div class=authRow>'+btn('Changer de joueur','s.u=1-s.u;render();note(\'Actif : Joueur \'+(s.u+1))','primary')+btn('Reset swipes','s.v[s.u]=[];render();note(\'Swipes réinitialisés\')','secondary')+'</div><div class=authRow>'+btn('Tester anim match','celebrate(0)','secondary')+btn('Quitter mode test','exitAdminTest()')+'</div></article>':''
+return adminBox+'<article><div class=row><h2>Compte &amp; synchro</h2><span class=syncBadge><i></i>Local</span></div><p class=empty>Connecte-toi (email + mot de passe) pour synchroniser tes matchs, menus et listes entre plusieurs téléphones.</p><form class=editor id=authForm novalidate onsubmit="event.preventDefault();cloudAuth(this,\'login\')">'+field('Email','',0,'type=text inputmode=email autocapitalize=none autocorrect=off spellcheck=false name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete=current-password placeholder="6 caractères minimum"')+'<div class=authRow><button type=submit class=primary>Se connecter</button><button type=button onclick="cloudAuth(document.getElementById(\'authForm\'),\'signup\')">Créer un compte</button></div><p class=authMsg id=authMsg aria-live=polite></p></form></article>'
+}
 function preferences(){
-view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+'<div class=center>'+btn('Enregistrer','','primary')+'</div>'+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article class=cats><details><summary><span>Thème</span><small>'+({auto:'Système',light:'Clair',dark:'Sombre'}[s.theme]||'')+'</small></summary>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</details>'+paletteSettings()+'</article>'
+view.innerHTML=accountCard()+'<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+'<div class=center>'+btn('Enregistrer','','primary')+'</div>'+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article class=cats><details><summary><span>Thème</span><small>'+({auto:'Système',light:'Clair',dark:'Sombre'}[s.theme]||'')+'</small></summary>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</details>'+paletteSettings()+'</article>'
 }
 function saveProfile(f){
 if(!f[0].value.trim())return
@@ -573,7 +641,7 @@ function showMatches(){
 const sorted=matches().sort((a,b)=>Number(isSuper(b))-Number(isSuper(a)))
 pop('<h1>Nos matchs</h1>'+(sorted.map(i=>'<article><h2>'+title(i)+(isSuper(i)?'<span class=matchBadge>★ Grosse envie</span>':'')+'</h2>'+btn('Recette','detail('+i+')')+' '+btn('📅','scheduleMeal('+i+')','primary')+'</article>').join('')||'<p>Les plats que vous aimez tous les deux apparaîtront ici.</p>'+btn('Découvrir des plats','go(0)','primary')))
 }
-migrate();function persist(){s.recipes=data;localStorage.miamEssai=JSON.stringify(s)}
+migrate();function persist(){s.recipes=data;localStorage.miamEssai=JSON.stringify(s);scheduleCloudPush()}
 let page=0,timer
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),matches=()=>data.map((_,i)=>i).filter(i=>s.v.every(v=>v.some(([j,b])=>j===i&&b))),title=i=>data[i][1]+' '+esc(data[i][0]),list=()=>s.lists[s.l][1],btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',go=n=>{document.querySelector('main').scrollTop=0;window.scrollTo(0,0);page=n;modal.close();render()},note=t=>{msg.textContent=t;clearTimeout(timer);timer=setTimeout(()=>msg.textContent='',1800)},pop=h=>{
 modal.innerHTML='<div class=dialogHead></div><div class=scrollBody>'+h+'</div><footer></footer>'
@@ -593,7 +661,7 @@ function render(){
 persist();applyTheme()
 pageTitle.textContent=({0:'Découvrir',2:'Nos menus',3:'Courses',4:'Mes recettes',5:'Paramètres'})[page]||'Miam à deux'
 let count=matches().length
-profiles.innerHTML='<button class=heart aria-label="Nos matchs ('+count+')" onclick="showMatches()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21 3.6 12.6C-2 6.6 6 0 12 6.5 18 0 26 6.6 20.4 12.6Z"/></svg>'+(count?'<small>'+count+'</small>':'')+'</button><button class=duo aria-label="Mon duo" onclick="duoSettings()"><span>'+avatar()+'</span><span>'+(s.demoPartner||'＋')+'</span></button>'
+profiles.innerHTML='<button class=heart aria-label="Nos matchs ('+count+')" onclick="showMatches()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21 3.6 12.6C-2 6.6 6 0 12 6.5 18 0 26 6.6 20.4 12.6Z"/></svg>'+(count?'<small>'+count+'</small>':'')+'</button><button class=duo aria-label="Mon duo" onclick="duoSettings()"><span>'+avatar()+'</span><span>'+partnerAvatar()+'</span>'+(cloud.user&&cloud.duo?'<i class=liveDot aria-hidden=true></i>':'')+'</button>'
 const tabs=[
 [2,'Menus','M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5ZM3 10H21M8 3V7M16 3V7M8 15H9M14 15H15'],
 [3,'Courses','M2 3H5L8 16H19L22 7H6M9 20h.5M18 20h.5'],
@@ -607,7 +675,12 @@ if(page===5)return preferences();if(page===4)return cookbook()
 if(!page){
 const queue=deckIndices(),i=queue[0],d=i==null?null:data[i],nextIdx=queue[1],next=nextIdx==null?null:data[nextIdx],boost=partnerSupers()
 const catBar='<div class=catBar>'+btn('Explorer','openCategories()',s.cat==='all'?'':'secondary')+CATS.map(([id,label,em])=>btn(em+' '+label,'setCat(\''+id+'\')',s.cat===id?'primary':'')).join('')+'</div>'
-const face=(dish,idx)=>{const hi=idx!=null&&boost.has(idx);return '<div id=card role=button tabindex=0 aria-label="Voir la recette"><div class=art><div class=food>'+dish[1]+(dish[5]?'<img draggable=false alt="" onerror="this.remove()" src="https://images.unsplash.com/photo-'+dish[5]+'?w=760&fit=crop&h=760">':'')+'</div><div class=stamp></div></div><div class=caption><div><small'+(hi?' class=superHint':'')+'>'+(hi?'★ GROSSE ENVIE DE TON DUO':'À DÉCOUVRIR')+'</small><h1>'+esc(dish[0])+'</h1></div></div></div>'}
+const face=(dish,idx)=>{
+const hi=idx!=null&&boost.has(idx),m=dish[8]
+const metaBits=[m?.country,m?.pricePer?Number(m.pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'',m?.tier,dish[3]?dish[3]+'\u00a0min':''].filter(Boolean).join(' · ')
+const src=photoUrl(dish[5],760,760)
+return '<div id=card role=button tabindex=0 aria-label="Voir la recette"><div class=art><div class=food>'+dish[1]+(src?'<img draggable=false alt="" onerror="this.remove()" src="'+esc(src)+'">':'')+'</div><div class=stamp></div></div><div class=caption><div><small'+(hi?' class=superHint':'')+'>'+(hi?'★ GROSSE ENVIE DE TON DUO':'À DÉCOUVRIR')+'</small><h1>'+esc(dish[0])+'</h1>'+(metaBits?'<div class=cardMeta>'+esc(metaBits)+'</div>':'')+'</div></div></div>'
+}
 view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(s.cat==='all'?'Tu as vu tous les plats. Ajoute un plat dans Recettes.':'Plus aucun plat à découvrir dans cette catégorie.')+(s.cat!=='all'?'<p>'+btn('Voir toutes les envies','setCat(\'all\')','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
 if(d)bindSwipe(document.querySelector('#card'),i)
 }
@@ -898,13 +971,17 @@ document.getElementById('amounts').innerHTML=amountsFor(i,n).map(t=>'<li>'+esc(t
 function changeSize(i,step){serving(i,Math.max(1,Math.min(99,+document.getElementById('portion').dataset.n+step)))}
 function detail(i){
 let d=data[i],m=meta(i)
-let pic=d[5]?'<img alt="" src="https://images.unsplash.com/photo-'+d[5]+'?w=900&fit=crop&h=700" onerror="this.remove()">':''
+let pic=d[5]?'<img alt="" src="'+esc(photoUrl(d[5],900,700))+'" onerror="this.remove()">':''
 let risks=[['gluten',/pate|farine|pain|tortilla|nouille|lasagne/],['lait',/lait(?! de coco)|creme|mozzarella|cheddar|parmesan|feta|bechamel/],['œufs',/oeuf/],['soja',/soja/],['arachides',/arachide|cacahuete/],['fruits à coque',/pesto|amande|noix/]].filter(a=>a[1].test(norm(d[4]))).map(a=>a[0])
-pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div><p>Préparation '+Math.max(0,d[3]-m.cook)+' min · Cuisson '+m.cook+' min'+(m.price?' · '+esc(m.price)+' €':'')+'</p>'+(m.tools.length?'<p class=tags>'+m.tools.map(x=>'<span class=tag>'+esc(x)+'</span>').join('')+'</p>':'')+'<details><summary>Allergènes possibles</summary><p>'+esc([m.allergy,...risks].filter(Boolean).join(', ')||'Non renseignés')+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><h3>Préparation</h3><p class=pre>'+esc(d[6]||m.steps||'Non renseignée')+'</p>'+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+'<div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
+const priceLine=m.pricePer?'~'+Number(m.pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers. (MDD)':(m.price?esc(m.price)+'\u00a0€':'')
+const studentInfo=[m.country,m.diff?'Difficulté '+m.diff+'/5':'',m.tier?'Matériel '+m.tier:''].filter(Boolean).join(' · ')
+const tipHtml=(m.tip?'<div class=tipBox><b>💡 Astuce étudiante</b>'+esc(m.tip)+'</div>':'')+(m.plansB?.length?'<div class=tipBox><b>🛠️ Plans B studio</b>'+m.plansB.map(p=>'<div>'+esc(p)+'</div>').join('')+'</div>':'')
+pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div><p>Préparation '+Math.max(0,d[3]-m.cook)+' min · Cuisson '+m.cook+' min'+(priceLine?' · '+priceLine:'')+'</p>'+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+(m.tools.length?'<p class=tags>'+m.tools.map(x=>'<span class=tag>'+esc(x)+'</span>').join('')+'</p>':'')+tipHtml+'<details><summary>Allergènes possibles</summary><p>'+esc([m.allergy,...risks].filter(Boolean).join(', ')||'Non renseignés')+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><h3>Préparation</h3><p class=pre>'+esc(d[6]||m.steps||'Non renseignée')+'</p>'+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
 serving(i,m.people)
 }
+let bookAll=false
 function cookbook(){
-view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div id=results></div>'
+view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;cookbook()',bookAll?'':'primary')+btn('Catalogue ('+data.length+')','bookAll=true;cookbook()',bookAll?'primary':'')+'</div><div id=results></div>'
 filterBook('')
 }
 function norm(t){return key(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('œ','oe').replaceAll('æ','ae')}
@@ -917,11 +994,11 @@ for(let c of a){let next=[row[0]+1];for(let j=1;j<=w.length;j++)next.push(Math.m
 return row[w.length]<=1}))
 }
 function filterBook(q){
-const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>i>=14||d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
-const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4],q))
-document.getElementById('results').innerHTML=hits.map(([d,i])=>btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min</small></span>›','detail('+i+')','book')).join('')||(mine.length
+const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||(d[8]?.own)||(!d[8]?.catalog&&i>=14)||s.v[s.u].some(([j,b])=>j===i&&b))
+const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q))
+document.getElementById('results').innerHTML=hits.map(([d,i])=>btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')).join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
-:'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Découvrir des plats','go(0)')+btn('Ajouter une recette','custom()','primary')+'</div>')
+:'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Voir tout le catalogue','bookAll=true;cookbook()','primary')+btn('Découvrir des plats','go(0)')+'</div>')
 }
 function field(name,t,rows=0,attrs=''){
 return '<label>'+name+(rows?'<textarea rows="'+rows+'" '+attrs+'>'+esc(t)+'</textarea>':'<input value="'+esc(t)+'" '+attrs+'>')+'</label>'
@@ -950,7 +1027,428 @@ let old=data[i]||[],names=parts.map(a=>a[0])
 data[i]=[v('dishName'),old[1]||'🍽️',null,minutes('prep')+m.cook,names.join(','),old[5]||'',v('steps'),names,m]
 go(4);detail(i)
 }
+function uid(p){return p+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+function ensureIds(){
+for(const entry of s.lists){
+if(!entry[3])entry[3]=uid('lst')
+for(const row of entry[1])if(!row[3])row[3]=uid('itm')
+}
+}
+function spaceId(){return cloud.duo?cloud.duo.id:cloud.user?.id}
+function dishKey(i){return data[i]?key(data[i][0]):''}
+function dishIdxByKey(dk){return data.findIndex(d=>key(d[0])===dk)}
+function scheduleCloudPush(){
+if(!cloud.user||!cloud.loaded||cloud.applying)return
+clearTimeout(cloud.pushTimer)
+cloud.pushTimer=setTimeout(()=>pushCloudSnapshot(),380)
+}
+function scheduleCloudPull(){
+if(!cloud.user)return
+clearTimeout(cloud.pullTimer)
+cloud.pullTimer=setTimeout(()=>pullCloudState(false),260)
+}
+async function ensureSupabase(){
+if(cloud.sb)return cloud.sb
+if(!location.protocol.startsWith('http'))return null
+try{
+const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+cloud.sb=mod.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:8}}})
+return cloud.sb
+}catch{return null}
+}
+const STYLE_TO_CAT={bouffe_de_gros:'gros',bouffe_flemme:'flemme',healthy:'healthy',plus_recherche:'recherche'}
+function emojiForRecipe(r){
+const t=norm(r.title)
+if(/burger/.test(t))return '🍔'
+if(/ramen|nouille|udon/.test(t))return '🍜'
+if(/poke|bowl|bol|salade/.test(t))return '🥗'
+if(/quesadilla|taco|burrito/.test(t))return '🌮'
+if(/dahl|curry|mafe/.test(t))return '🍛'
+if(/shakshuka|oeuf|fanqie/.test(t))return '🍳'
+if(/ceviche|saumon|cabillaud/.test(t))return '🐟'
+if(/poutine|frite/.test(t))return '🍟'
+if(/khachapuri|pain|pizza/.test(t))return '🫓'
+if(/katsudon|poulet|kra pao/.test(t))return '🍗'
+if(/tteokbokki|kimchi|riz/.test(t))return '🍚'
+return r.culinary_style==='healthy'?'🥗':r.culinary_style==='bouffe_de_gros'?'🔥':r.culinary_style==='plus_recherche'?'✨':'⚡'
+}
+async function loadCatalogFromSupabase(){
+const sb=await ensureSupabase();if(!sb)return
+try{
+const [recRes,costRes,ingRes,stepRes,eqRes,imgRes]=await Promise.all([
+sb.from('recipes').select('*').order('id',{ascending:true}),
+sb.from('v_recipe_student_cost').select('*'),
+sb.from('recipe_ingredients').select('recipe_id,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('sort_order',{ascending:true}),
+sb.from('recipe_steps').select('recipe_id,step_number,instruction_text,timer_minutes').order('step_number',{ascending:true}),
+sb.from('recipe_equipment').select('recipe_id,student_alternative,equipment(name_fr)'),
+sb.from('recipe_images').select('recipe_id,image_url_full,attribution_text')
+])
+const rows=recRes.data||[];if(!rows.length)return
+const costBy=new Map((costRes.data||[]).map(c=>[c.recipe_id,c]))
+const imgBy=new Map((imgRes.data||[]).map(im=>[im.recipe_id,im]))
+const ingBy=new Map(),stepBy=new Map(),eqBy=new Map()
+for(const x of ingRes.data||[]){if(!ingBy.has(x.recipe_id))ingBy.set(x.recipe_id,[]);ingBy.get(x.recipe_id).push(x)}
+for(const x of stepRes.data||[]){if(!stepBy.has(x.recipe_id))stepBy.set(x.recipe_id,[]);stepBy.get(x.recipe_id).push(x)}
+for(const x of eqRes.data||[]){if(!eqBy.has(x.recipe_id))eqBy.set(x.recipe_id,[]);eqBy.get(x.recipe_id).push(x)}
+cloud.applying=true
+for(const r of rows){
+const ings=ingBy.get(r.id)||[],steps=stepBy.get(r.id)||[],eqs=eqBy.get(r.id)||[],cost=costBy.get(r.id),im=imgBy.get(r.id)
+const parts=ings.map(x=>{const nm=x.ingredients?.name_fr||'';return [x.preparation_note?nm+' ('+x.preparation_note+')':nm,x.display_qty??'',x.display_unit||'']}).filter(a=>a[0])
+const names=ings.map(x=>x.ingredients?.name_fr||'').filter(Boolean)
+const stepsText=steps.map(st=>st.step_number+'. '+st.instruction_text).join('\n')
+const tools=[...new Set(eqs.map(e=>e.equipment?.name_fr).filter(Boolean))]
+const plansB=eqs.filter(e=>e.student_alternative).map(e=>(e.equipment?.name_fr||'Matériel')+' → '+e.student_alternative)
+const m={
+parts,people:r.servings||2,cook:r.cook_time_min||0,tools,plansB,
+tip:r.chef_tip_student||'',country:r.country_origin||'',
+style:STYLE_TO_CAT[r.culinary_style]||'flemme',tier:r.equipment_tier||'',
+diff:r.difficulty_level||2,dietary:Array.isArray(r.dietary_flags)?r.dietary_flags:[],
+price:cost?.total_mdd_eur||'',pricePer:cost?.per_serving_mdd_eur||'',
+credit:im?.attribution_text||'',steps:stepsText,catalog:true,recipeId:r.id
+}
+const tuple=[r.title,emojiForRecipe(r),null,(r.prep_time_min||0)+(r.cook_time_min||0),names.join(','),im?.image_url_full||'',stepsText,names,m]
+const existing=dishIdxByKey(key(r.title))
+if(existing>=0){if(!data[existing][8]?.own)data[existing]=tuple}
+else data.push(tuple)
+}
+cloud.applying=false
 render()
+}catch{cloud.applying=false}
+}
+async function initCloud(){
+renderAuthGate()
+const sb=await ensureSupabase()
+if(!sb){cloud.checkedSession=true;return}
+await loadCatalogFromSupabase()
+sb.auth.onAuthStateChange((_ev,session)=>{
+const prevId=cloud.user?.id
+cloud.user=session?.user||null
+if(cloud.user&&cloud.user.id!==prevId){s.guest=false;renderAuthGate();onCloudSignedIn()}
+else if(!cloud.user&&prevId){onCloudSignedOut();renderAuthGate()}
+})
+const {data:res}=await sb.auth.getSession()
+cloud.checkedSession=true
+if(res?.session?.user){cloud.user=res.session.user;s.guest=false;renderAuthGate();await onCloudSignedIn()}
+else{renderAuthGate()}
+}
+async function onCloudSignedIn(){
+cloud.loaded=false
+await pullCloudState(false,true)
+subscribeCloud()
+}
+function onCloudSignedOut(){
+if(cloud.channel&&cloud.sb){cloud.sb.removeChannel(cloud.channel);cloud.channel=null}
+cloud.profile=null;cloud.partner=null;cloud.duo=null;cloud.loaded=false
+cloud.snap={swipes:new Map(),plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set()}
+render()
+}
+function subscribeCloud(){
+if(!cloud.sb||!cloud.user)return
+if(cloud.channel){cloud.sb.removeChannel(cloud.channel);cloud.channel=null}
+const ch=cloud.sb.channel('miam-live-'+cloud.user.id)
+for(const tbl of ['duos','profiles','swipes','meal_plans','shopping_lists','shopping_items','pantry_items','user_recipes']){
+ch.on('postgres_changes',{event:'*',schema:'public',table:tbl},()=>scheduleCloudPull())
+}
+ch.subscribe()
+cloud.channel=ch
+}
+async function pullCloudState(manual=false,initial=false){
+if(!cloud.sb||!cloud.user)return
+const sb=cloud.sb,me=cloud.user.id
+const prevMatches=new Set(matches())
+try{
+let {data:prof}=await sb.from('profiles').select('*').eq('id',me).maybeSingle()
+if(!prof){
+const code=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('')
+const up=await sb.from('profiles').upsert({id:me,display_name:s.profileName||'Moi',friend_code:code}).select().single()
+prof=up.data
+}
+cloud.profile=prof
+const {data:duo}=await sb.from('duos').select('*').or('user_a.eq.'+me+',user_b.eq.'+me).maybeSingle()
+cloud.duo=duo||null
+if(duo){
+const pid=duo.user_a===me?duo.user_b:duo.user_a
+const {data:pProf}=await sb.from('profiles').select('*').eq('id',pid).maybeSingle()
+cloud.partner=pProf||null
+}else cloud.partner=null
+
+const sp=spaceId()
+const [recRes,swRes,planRes,listRes,itemRes,panRes]=await Promise.all([
+sb.from('user_recipes').select('*').eq('space_id',sp),
+sb.from('swipes').select('*'),
+sb.from('meal_plans').select('*').eq('space_id',sp),
+sb.from('shopping_lists').select('*').eq('space_id',sp).order('sort_order',{ascending:true}),
+sb.from('shopping_items').select('*').eq('space_id',sp),
+sb.from('pantry_items').select('*').eq('space_id',sp).order('updated_at',{ascending:false})
+])
+
+cloud.applying=true
+if(prof){
+s.friendCode=prof.friend_code||s.friendCode
+if(initial||!s.profileName)s.profileName=prof.display_name||s.profileName
+if(prof.avatar_url!=null)s.avatar=prof.avatar_url
+if(prof.favorite_dish!=null)s.favorite=prof.favorite_dish
+if(prof.allergies!=null)s.allergies=prof.allergies
+if(Array.isArray(prof.gear))s.gear=prof.gear
+if(prof.theme)s.theme=prof.theme
+if(typeof prof.palette==='number')s.palette=prof.palette
+}
+
+for(const r of recRes.data||[]){
+const p=r.payload;if(!Array.isArray(p)||!p[0])continue
+const idx=dishIdxByKey(key(p[0]))
+if(idx>=0)data[idx]=p;else data.push(p)
+}
+
+const remoteSwipes=swRes.data||[]
+const mySwipes=remoteSwipes.filter(r=>r.user_id===me)
+const partnerSwipes=cloud.partner?remoteSwipes.filter(r=>r.user_id===cloud.partner.id):[]
+const hasRemoteData=mySwipes.length||(listRes.data||[]).length||(planRes.data||[]).length||(panRes.data||[]).length
+
+if(initial&&!hasRemoteData){
+ensureIds()
+cloud.loaded=true
+cloud.applying=false
+await pushCloudSnapshot(true)
+render()
+if(manual)note('Synchronisé ✓')
+return
+}
+
+s.u=0
+s.v=[[],[]]
+const snapSw=new Map()
+for(const r of mySwipes){
+const idx=dishIdxByKey(r.dish_key);if(idx<0)continue
+s.v[0].push(r.super_like?[idx,!!r.liked,true]:[idx,!!r.liked])
+snapSw.set(r.dish_key,(r.liked?'1':'0')+(r.super_like?'1':'0'))
+}
+for(const r of partnerSwipes){
+const idx=dishIdxByKey(r.dish_key);if(idx<0)continue
+s.v[1].push(r.super_like?[idx,!!r.liked,true]:[idx,!!r.liked])
+}
+
+const nextWeeks={},snapPlans=new Map()
+for(const r of planRes.data||[]){
+const idx=dishIdxByKey(r.dish_key);if(idx<0)continue
+const w=nextWeeks[r.week_start]??={plan:{},eaten:{}}
+w.plan[r.slot]=idx
+if(r.eaten)w.eaten[r.slot]=idx
+snapPlans.set(r.week_start+'|'+r.slot,r.dish_key+'|'+(r.eaten?1:0))
+}
+s.weeks=Object.keys(nextWeeks).length?nextWeeks:{[stampDate(anchor)]:{plan:{},eaten:{}}}
+loadWeek()
+
+const itemsByList=new Map(),snapItems=new Map(),snapLists=new Map()
+for(const it of itemRes.data||[]){
+if(!itemsByList.has(it.list_id))itemsByList.set(it.list_id,[])
+itemsByList.get(it.list_id).push([it.name,!!it.checked,!!it.starred,it.id])
+snapItems.set(it.id,it.list_id+'|'+it.name+'|'+(it.checked?1:0)+'|'+(it.starred?1:0))
+}
+const rLists=listRes.data||[]
+if(rLists.length){
+const prevActiveId=s.lists[s.l]?.[3]
+s.lists=rLists.map((l,idx)=>{
+snapLists.set(l.id,l.name+'|'+(l.memo||'')+'|'+idx)
+return [l.name,itemsByList.get(l.id)||[],l.memo||'',l.id]
+})
+s.memo=s.lists[0][2]||''
+const keepIdx=prevActiveId?s.lists.findIndex(l=>l[3]===prevActiveId):-1
+s.l=keepIdx>=0?keepIdx:Math.min(s.l,s.lists.length-1)
+}
+
+const snapPan=new Set()
+s.pantry=(panRes.data||[]).map(p=>{snapPan.add(p.item_key);return p.name})
+cloud.snap={swipes:snapSw,plans:snapPlans,lists:snapLists,items:snapItems,pantry:snapPan}
+cloud.loaded=true
+cloud.applying=false
+render()
+if(!initial&&cloud.partner){
+for(const idx of matches())if(!prevMatches.has(idx)){celebrate(idx);break}
+}
+if(manual)note('Synchronisé ✓')
+}catch(e){
+cloud.applying=false
+if(manual)note('Synchro impossible pour le moment')
+}
+}
+async function pushCloudSnapshot(force=false){
+if(!cloud.sb||!cloud.user||cloud.applying)return
+ensureIds()
+const sb=cloud.sb,me=cloud.user.id,sp=spaceId()
+try{
+await sb.from('profiles').update({
+display_name:s.profileName||'Moi',
+avatar_url:s.avatar||null,
+favorite_dish:s.favorite||'',
+allergies:s.allergies||'',
+gear:Array.isArray(s.gear)?s.gear:[],
+theme:s.theme||'auto',
+palette:s.palette||0,
+updated_at:new Date().toISOString()
+}).eq('id',me)
+
+const curSw=new Map(),swUp=[]
+for(const a of s.v[0]||[]){
+const dk=dishKey(a[0]);if(!dk)continue
+const sig=(a[1]?'1':'0')+(a[2]?'1':'0')
+curSw.set(dk,sig)
+if(force||cloud.snap.swipes.get(dk)!==sig){
+swUp.push({user_id:me,dish_key:dk,liked:!!a[1],super_like:!!a[2],updated_at:new Date().toISOString()})
+}
+}
+const swDel=[...cloud.snap.swipes.keys()].filter(dk=>!curSw.has(dk))
+if(swUp.length)await sb.from('swipes').upsert(swUp)
+if(swDel.length)await sb.from('swipes').delete().eq('user_id',me).in('dish_key',swDel)
+cloud.snap.swipes=curSw
+
+const curPlans=new Map(),plUp=[],plDel=[]
+for(const [wk,obj] of Object.entries(s.weeks||{})){
+for(const [sl,idx] of Object.entries(obj?.plan||{})){
+const dk=dishKey(idx);if(!dk)continue
+const eaten=obj.eaten?.[sl]===idx
+const pk=wk+'|'+sl,sig=dk+'|'+(eaten?1:0)
+curPlans.set(pk,sig)
+if(force||cloud.snap.plans.get(pk)!==sig){
+plUp.push({space_id:sp,week_start:wk,slot:+sl,dish_key:dk,eaten,updated_by:me,updated_at:new Date().toISOString()})
+}
+}
+}
+for(const pk of cloud.snap.plans.keys())if(!curPlans.has(pk))plDel.push(pk.split('|'))
+if(plUp.length)await sb.from('meal_plans').upsert(plUp)
+for(const [wk,sl] of plDel)await sb.from('meal_plans').delete().eq('space_id',sp).eq('week_start',wk).eq('slot',+sl)
+cloud.snap.plans=curPlans
+
+const curLists=new Map(),curItems=new Map(),lUp=[],iUp=[]
+s.lists.forEach((entry,idx)=>{
+const id=entry[3],memo=idx===0?(s.memo||''):(entry[2]||'')
+const sig=entry[0]+'|'+memo+'|'+idx
+curLists.set(id,sig)
+if(force||cloud.snap.lists.get(id)!==sig){
+lUp.push({id,space_id:sp,name:entry[0],memo,sort_order:idx,updated_at:new Date().toISOString()})
+}
+for(const row of entry[1]){
+const iid=row[3],isig=id+'|'+row[0]+'|'+(row[1]?1:0)+'|'+(row[2]?1:0)
+curItems.set(iid,isig)
+if(force||cloud.snap.items.get(iid)!==isig){
+iUp.push({id:iid,list_id:id,space_id:sp,name:row[0],checked:!!row[1],starred:!!row[2],updated_at:new Date().toISOString()})
+}
+}
+})
+const lDel=[...cloud.snap.lists.keys()].filter(id=>!curLists.has(id))
+const iDel=[...cloud.snap.items.keys()].filter(id=>!curItems.has(id))
+if(lUp.length)await sb.from('shopping_lists').upsert(lUp)
+if(iUp.length)await sb.from('shopping_items').upsert(iUp)
+if(iDel.length)await sb.from('shopping_items').delete().eq('space_id',sp).in('id',iDel)
+if(lDel.length)await sb.from('shopping_lists').delete().eq('space_id',sp).in('id',lDel)
+cloud.snap.lists=curLists;cloud.snap.items=curItems
+
+const curPan=new Set(),panUp=[]
+for(const name of s.pantry||[]){
+const ik=key(name);if(!ik||curPan.has(ik))continue
+curPan.add(ik)
+if(force||!cloud.snap.pantry.has(ik))panUp.push({space_id:sp,item_key:ik,name,updated_at:new Date().toISOString()})
+}
+if(panUp.length)await sb.from('pantry_items').upsert(panUp)
+cloud.snap.pantry=curPan
+
+const ownRecs=data.map((d,i)=>[d,i]).filter(([d,i])=>d[8]?.own||(!d[8]?.catalog&&i>=14))
+if(ownRecs.length){
+await sb.from('user_recipes').upsert(ownRecs.map(([d])=>({
+id:sp+'_'+key(d[0]),
+owner_id:me,
+space_id:sp,
+title:d[0],
+payload:d,
+updated_at:new Date().toISOString()
+})))
+}
+}catch{}
+}
+async function cloudAuth(form,mode){
+const out=form.querySelector('.authMsg')||document.getElementById('authMsg')
+const email=form.elements.email.value.trim()
+const password=form.elements.password.value
+const nameInput=form.elements.displayName?.value?.trim()
+if(email.toLowerCase()==='djimti'||(nameInput&&nameInput.toLowerCase()==='djimti')){
+s.admin=true;s.guest=true;s.profileName='djimti';s.demoPartner=s.demoPartner||'Duo test'
+authGate.innerHTML='';persist();render()
+note('Mode test admin activé (local) 🛠️')
+return
+}
+if(nameInput){s.profileName=nameInput;persist()}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<6){if(out)out.textContent='Saisis un email valide et un mot de passe d’au moins 6 caractères.';return}
+const sb=await ensureSupabase()
+if(!sb){if(out)out.textContent='Connexion Internet requise pour se connecter.';return}
+if(out)out.textContent=mode==='signup'?'Création du compte…':'Connexion…'
+if(mode==='signup'){
+const {data:res,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{display_name:nameInput||s.profileName||'Moi'}}})
+if(error){if(out)out.textContent=/rate limit/i.test(error.message)?'Trop d’e-mails envoyés par Supabase (limite gratuite). Désactive « Confirm email » dans Supabase Auth → Email.':error.message;return}
+if(res.session){s.guest=false;s.admin=false;renderAuthGate();note('Compte créé et connecté ✓')}
+else if(out){out.textContent='Compte créé ! Vérifie ta boîte mail pour confirmer, puis connecte-toi.'}
+}else{
+const {error}=await sb.auth.signInWithPassword({email,password})
+if(error){if(out)out.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':/not confirmed/i.test(error.message)?'Compte pas encore confirmé. Désactive « Confirm email » dans Supabase ou clique sur le lien reçu.':error.message;return}
+s.guest=false;s.admin=false;renderAuthGate();note('Connecté ✓')
+}
+}
+function exitAdminTest(){
+s.admin=false;s.guest=false;s.u=0;persist();render();openAuthGate('login');note('Mode test quitté')
+}
+async function cloudSignOut(){
+if(!cloud.sb)return
+s.guest=false;persist()
+await cloud.sb.auth.signOut()
+renderAuthGate()
+note('Déconnecté')
+}
+let authMode='login'
+function hasSavedSession(){
+try{return Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'))}catch{return false}
+}
+function openAuthGate(mode='login'){
+authMode=mode
+s.guest=false
+renderAuthGate(true)
+}
+function continueAsGuest(){
+s.guest=true;persist()
+authGate.innerHTML=''
+render()
+}
+function renderAuthGate(force=false){
+const isWeb=location.protocol.startsWith('http')
+if(!force&&(!isWeb||cloud.user||s.guest||(!cloud.checkedSession&&hasSavedSession()))){
+authGate.innerHTML=''
+return
+}
+if(cloud.user){authGate.innerHTML='';return}
+const isSignup=authMode==='signup'
+authGate.innerHTML='<div class=gateBox><div class=gateHead><div class=gateLogo aria-hidden=true>🍽️</div><h1>Miam à deux</h1><p>Choisissez vos plats à deux, planifiez vos menus et partagez vos courses en direct.</p></div><article><div class=gateTabs><button type=button class="'+(isSignup?'':'primary')+'" onclick="openAuthGate(\'login\')">Se connecter</button><button type=button class="'+(isSignup?'primary':'')+'" onclick="openAuthGate(\'signup\')">Créer un compte</button></div><form class=editor novalidate onsubmit="event.preventDefault();cloudAuth(this,\''+authMode+'\')">'+(isSignup?field('Prénom ou pseudo',s.profileName==='G'||s.profileName==='L'?'':s.profileName,0,'name=displayName maxlength=30 autocomplete=nickname placeholder="Ex. Gabriel"'):'')+field('Email ou identifiant','',0,'type=text inputmode=email autocapitalize=none autocorrect=off spellcheck=false name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete="'+(isSignup?'new-password':'current-password')+'" placeholder="6 caractères minimum"')+'<button type=submit class=primary>'+(isSignup?'Créer mon compte':'Se connecter')+'</button><p class=authMsg aria-live=polite></p></form></article><button type=button class=gateSkip onclick="continueAsGuest()">Continuer sans compte (essai local)</button></div>'
+}
+async function joinCloudDuo(form){
+const out=form.querySelector('output')
+const code=form.elements[0].value.toUpperCase().replace(/[^A-Z0-9]/g,'')
+if(code.length!==8){out.textContent='Saisis les 8 caractères du code ami.';return}
+out.textContent='Connexion du duo…'
+const {error}=await cloud.sb.rpc('join_duo_by_code',{p_code:code})
+if(error){out.textContent=error.message;return}
+modal.close()
+await pullCloudState(false,false)
+note('Duo relié en direct ♥')
+}
+async function leaveCloudDuo(){
+if(!cloud.sb||!cloud.duo)return
+if(!confirm('Quitter ce duo ? Tes swipes et ton profil sont conservés.'))return
+await cloud.sb.from('duos').delete().eq('id',cloud.duo.id)
+modal.close()
+await pullCloudState(false,false)
+note('Duo quitté')
+}
+render()
+initCloud()
+window.addEventListener('focusout',()=>setTimeout(()=>window.scrollTo(0,0),60))
+window.visualViewport?.addEventListener('resize',()=>{if(window.visualViewport.height>window.innerHeight*.85)window.scrollTo(0,0)})
 
 // Mise à jour auto : si GitHub Pages sert une version plus récente que celle en cache, on recharge.
 async function checkUpdate(){

@@ -32,10 +32,10 @@ Le carnet permet aussi de créer et modifier les recettes. Le profil donne accè
 ## État du projet
 
 Décisions produit récentes :
-- **Courses** : gestion de plusieurs listes de courses distinctes (création, renommage, suppression et choix de la liste cible), tri par rayon conservant les `★ Priorités` en tête, et basiques du placard pré-décochés à la génération des courses.
+- **Profil** : les allergènes et les équipements se saisissent en bulles, triées par ordre alphabétique, avec suggestions et emojis. Seuls les choix de la liste (codée en dur, en attendant la base de données) sont acceptés. Dans Paramètres, Thème et Palette sont rangés en catégories repliables.
+- **Comptes & synchro Supabase** : authentification multi-utilisateurs (email + mot de passe), vrai code ami sécurisé (`join_duo_by_code`), synchronisation temps réel entre deux téléphones (profil partenaire, swipes, grosses envies, matchs, planning hebdo, multi-listes de courses, articles cochés, placard et recettes perso) avec RLS strict par utilisateur/duo. Le mode local hors-ligne reste utilisable sans compte. Seule la clé publique `sb_publishable_…` figure dans `index.html`.
+- **Base recettes Supabase (Golden Dataset actif)** : les 16 recettes étudiantes détaillées du rapport (`REC-001` à `REC-016` : Bouffe de gros, Flemme, Healthy, Plus recherché) avec leurs 63 ingrédients canoniques, prix France 2026 (`v_recipe_student_cost`), paliers matériel (`T0`–`T3`), plans B studio, étapes numérotées et photos Wikimedia Commons sont chargées dynamiquement depuis Supabase dans l’appli (avec onglet « Catalogue » dans *Mes recettes*), prêtes à accueillir les 500 recettes suivantes sans modifier le front.
+- **Courses** : gestion de plusieurs listes de courses distinctes (création, renommage, suppression et choix de la liste cible), tri par rayon conservant les `★ Priorités` en tête, validation « Terminer les courses » et basiques du placard pré-décochés à la génération des courses.
 - **Découvrir** : catégories par type de plat façon « Explorer » (Bouffe de gros, Flemme, Healthy, Plus recherché, Végé), bouton et geste « Grosse envie » (`★`) qui met le plat en avant dans l’algorithme pour le partenaire, et animation de match légère sans pop-up bloquante.
-- **Magasins & grande base** : les quantités complètes et la disponibilité par enseigne attendront la future base de données reliée à des sources vérifiées.
 
-Les données restent dans le stockage local du navigateur. Les votes du partenaire et la liaison par code ami sont simulés. L’import et l’export sont présentés sous forme de boutons désactivés.
-
-Les comptes, la synchronisation entre téléphones et le partage des recettes restent à connecter à Supabase. Ne jamais intégrer de clé de service dans le fichier HTML.
+L’import et l’export de recettes restent présentés sous forme de boutons désactivés. Ne jamais intégrer de clé `service_role` dans le fichier HTML.
