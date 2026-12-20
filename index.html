@@ -454,6 +454,7 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 @keyframes sBeat{50%{transform:scale(1.07)}}
 @keyframes sUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.sLogo,.sName{animation:none}#splash{transition-duration:.01s}}
+.bookRow{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid #8e8e8f45}.bookRow .book{border-bottom:0;flex:1;min-width:0}.trash{flex:none;width:48px;align-self:center;height:44px;padding:0;border-radius:14px;background:transparent;font-size:19px}.danger{background:#b3261e;color:#fff}
 </style>
 <div id=splash aria-hidden=true><div class=sLogo>🍽️</div><div class=sName>Miam à deux</div></div><main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
@@ -482,6 +483,7 @@ s.memo??=''
 s.cat??='all'
 s.cats??={}
 s.filters??={}
+s.deleted??=[]
 if(s.cat&&s.cat!=='all'&&!s.filters.envie)s.filters.envie=[s.cat]
 s.cat='all'
 const CATS=[
@@ -1197,7 +1199,7 @@ return row[w.length]<=1}))
 function filterBook(q){
 const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||!!d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
 const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q))
-document.getElementById('results').innerHTML=hits.map(([d,i])=>btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')).join('')||(mine.length
+document.getElementById('results').innerHTML=hits.map(([d,i])=>(!bookAll&&d[8]?.own?'<div class=bookRow>':'')+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(!bookAll&&d[8]?.own?'<button class=trash aria-label="Supprimer '+esc(d[0])+'" onclick="askDelete('+i+')">🗑</button></div>':'')).join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
 :'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Voir tout le catalogue','bookAll=true;cookbook()','primary')+btn('Découvrir des plats','go(0)')+'</div>')
 }
@@ -1218,12 +1220,29 @@ function custom(i=-1){
 let d=data[i]||['','',null,20,''],m=meta(i)
 pop('<h2>'+(i<0?'Nouvelle recette':'Modifier la recette')+'</h2><form class=editor onsubmit="event.preventDefault();saveDish(this,'+i+')">'+field('Nom du plat',d[0],0,'required name=dishName')+stepper('persons','Personnes',m.people,1,99)+'<h3>Ingrédients</h3><div id=parts>'+m.parts.map(partRow).join('')+'</div><div><button type=button onclick="document.getElementById(&quot;parts&quot;).insertAdjacentHTML(&quot;beforeend&quot;,partRow())">＋ Nouvel ingrédient</button></div><h3>Minuterie</h3>'+clock('prep','Préparation',d[3]-m.cook)+clock('cook','Cuisson',m.cook)+field('Prix total facultatif (€)',m.price||'',0,'name=price type=number step=0.01 min=0')+'<h3>Équipements</h3>'+gearFields(m.tools)+field('Allergènes à signaler',m.allergy||'',0,'name=allergy')+field('Étapes',d[6]||m.steps||'',5,'name=steps')+btn('Enregistrer','','primary')+'</form>')
 }
+function askDelete(i){
+let d=data[i];if(!d||!d[8]?.own)return
+pop('<h2>Supprimer cette recette ?</h2><p><b>'+esc(d[1]+' '+d[0])+'</b></p><p class=empty>Elle disparaît de ton carnet, de tes menus et de tes matchs. Cette action est définitive.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Supprimer','deleteDish('+i+')','danger')+'</div>')
+}
+function deleteDish(i){
+let d=data[i];if(!d||!d[8]?.own)return
+const k=key(d[0]);(s.deleted??=[]).includes(k)||s.deleted.push(k)
+const fix=j=>j===i?null:j>i?j-1:j
+data.splice(i,1)
+s.v=(s.v||[]).map(v=>v.filter(a=>fix(a[0])!==null).map(a=>[fix(a[0]),...a.slice(1)]))
+const remap=o=>{if(!o)return;for(const [slot,j] of Object.entries(o)){const n=fix(j);if(n===null)delete o[slot];else o[slot]=n}}
+for(const o of new Set([...Object.values(s.weeks||{}).flatMap(w=>[w.plan,w.eaten]),s.plan,s.eaten]))remap(o)
+if(s.cooked){const c={};for(const [j,n] of Object.entries(s.cooked)){const x=fix(+j);if(x!==null)c[x]=n}s.cooked=c}
+if(cloud.user&&cloud.sb)cloud.sb.from('user_recipes').delete().eq('id',spaceId()+'_'+k).then(()=>{},()=>{})
+persist();modal.close();render();note('Recette supprimée')
+}
 function saveDish(f,i){
 let values=new FormData(f),v=k=>String(values.get(k)||'').trim(),minutes=k=>60*Number(v(k+'h'))+Number(v(k+'m'))
 let parts=Array.from(f.querySelectorAll('.part'),row=>Array.from(row.querySelectorAll('input,select'),el=>el.value.trim()))
 if(!v('dishName')||!parts.length||parts.some(a=>!a[0]))return alert('Ajoute un nom et les ingrédients.')
 let m={parts,people:+f.querySelector('#persons').value,cook:minutes('cook'),allergy:v('allergy'),price:v('price'),tools:values.getAll('gear'),own:true}
 if(i<0)i=data.length
+if(s.deleted)s.deleted=s.deleted.filter(x=>x!==key(v('dishName')))
 let old=data[i]||[],names=parts.map(a=>a[0])
 data[i]=[v('dishName'),old[1]||'🍽️',null,minutes('prep')+m.cook,names.join(','),old[5]||'',v('steps'),names,m]
 go(4);detail(i)
@@ -1429,6 +1448,7 @@ if(typeof prof.palette==='number')s.palette=prof.palette
 
 for(const r of recRes.data||[]){
 const p=r.payload;if(!Array.isArray(p)||!p[0])continue
+if((s.deleted||[]).includes(key(p[0])))continue
 const idx=dishIdxByKey(key(p[0]))
 if(idx>=0)data[idx]=p;else data.push(p)
 }

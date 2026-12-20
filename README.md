@@ -32,6 +32,7 @@ Le carnet permet aussi de créer et modifier les recettes. Le profil donne accè
 ## État du projet
 
 Décisions produit récentes :
+- **Supprimer une recette** : dans Recettes > Mes favoris, les recettes créées ou modifiées par l'utilisateur ont une corbeille 🗑 (confirmation avant suppression). Les indices des votes, menus et « cuisiné » sont recalculés, la recette est retirée de `user_recipes` côté Supabase, et `s.deleted` empêche la synchro de la ramener. Les recettes du catalogue ne se suppriment pas.
 - **Nom et icône** : l'appli s'appelle « Miam à deux » (onglet, écran d'accueil). Son icône est l'assiette 🍽️ sur fond vert (dossier `assets/icons/`, déclarées dans `index.html` et `manifest.webmanifest`). L'écran de démarrage reprend la même icône.
 - **Démarrage** : un écran de démarrage (logo qui apparaît, puis fondu) masque le chargement de l'appli. Il dure 0,75 s au minimum et 2,5 s au maximum, même si la connexion Supabase tarde.
 - **Clavier mobile** : on laisse iOS placer le champ au-dessus du clavier (aucun défilement calculé à la main, qui se battait avec celui d'iOS), puis l'écran revient à sa position d'avant. La liste de suggestions des allergènes et équipements s'ouvre sous le champ et ne défile qu'une seule fois, vers le haut, si le clavier la cache. Le défilement se fait dans `main`, pas dans `window`.
