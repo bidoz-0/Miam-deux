@@ -340,7 +340,7 @@ main:after{content:"";position:fixed;left:50%;transform:translateX(-50%);bottom:
 .weekAction{margin-bottom:4px}
 .weekAction button{width:100%}
 main:has(.deck){overflow-y:hidden}
-main:has(.deck) .art{height:clamp(165px,calc(100dvh - 445px - var(--safe-top) - var(--safe-bot)),435px)}
+main:has(.deck) .art{height:clamp(150px,calc(100dvh - 485px - var(--safe-top) - var(--safe-bot)),400px)}
 main:has(.deck) .deck{margin-bottom:16px}
 main:has(.weekrows){overflow-y:hidden}
 #view:has(.weekrows){height:calc(100dvh - var(--top) - var(--safe-top) - 96px - var(--safe-bot));min-height:0}
@@ -413,7 +413,7 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 .tipBox{background:var(--wash);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.4;margin:10px 0}
 .tipBox b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
 .bookTabs{display:flex;gap:8px;margin:8px 0 4px}
-.bookTabs button{flex:1;font-size:13px;padding:9px 10px;border-radius:999px}
+.bookTabs{align-items:center}.bookTabs button{flex:1;font-size:12.5px;padding:6px 10px;min-height:34px;border-radius:999px}.bookTabs .binBtn{flex:0 0 34px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;position:relative}.trash svg{width:18px;height:18px}.binBtn svg{width:17px;height:17px;margin:0}.binBtn small{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#b3261e;color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center}
 .pick input,.editor input,.editor textarea{scroll-margin-top:calc(var(--top,60px) + var(--safe-top,0px) + 70px)}
 .recStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:12px 0}
 .recStat{background:var(--wash);border-radius:14px;padding:10px 8px;text-align:center}
@@ -452,3 +452,5 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 @keyframes sBeat{50%{transform:scale(1.07)}}
 @keyframes sUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.sLogo,.sName{animation:none}#splash{transition-duration:.01s}}
+.bookRow{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid #8e8e8f45}.bookRow .book{border-bottom:0;flex:1;min-width:0}.trash{flex:none;width:40px;align-self:center;height:36px;padding:0;border-radius:12px;background:transparent;font-size:19px}.danger{background:#b3261e;color:#fff}
+.binHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 2px}.binHead small{color:var(--hint);font-weight:600}.binHead button{font-size:13px;padding:7px 12px;min-height:34px;border-radius:999px}.restore{flex:none;font-size:13px;padding:8px 12px;border-radius:999px;align-self:center}.bookRow .book{cursor:default}

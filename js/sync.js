@@ -202,6 +202,7 @@ if(typeof prof.palette==='number')s.palette=prof.palette
 
 for(const r of recRes.data||[]){
 const p=r.payload;if(!Array.isArray(p)||!p[0])continue
+if((s.deleted||[]).includes(key(p[0])))continue
 const idx=dishIdxByKey(key(p[0]))
 if(idx>=0)data[idx]=p;else data.push(p)
 }

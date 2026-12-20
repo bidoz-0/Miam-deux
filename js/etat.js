@@ -26,6 +26,8 @@ s.memo??=''
 s.cat??='all'
 s.cats??={}
 s.filters??={}
+s.deleted??=[]
+s.bin??=[]
 if(s.cat&&s.cat!=='all'&&!s.filters.envie)s.filters.envie=[s.cat]
 s.cat='all'
 s.theme??=s.dark==null?'auto':s.dark?'dark':'light'
