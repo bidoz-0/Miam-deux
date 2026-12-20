@@ -415,7 +415,7 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 .tipBox{background:var(--wash);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.4;margin:10px 0}
 .tipBox b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
 .bookTabs{display:flex;gap:8px;margin:8px 0 4px}
-.bookTabs{align-items:center}.bookTabs button{flex:1;font-size:12.5px;padding:6px 10px;min-height:34px;border-radius:999px}.bookTabs .binBtn{flex:0 0 30px;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;position:relative}.trash svg{width:21px;height:21px}.bookTabs .binBtn{font-size:15px;line-height:1}.binBtn small{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#b3261e;color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center}
+.bookTabs{align-items:center}.bookTabs button{flex:1;font-size:12.5px;padding:6px 10px;min-height:34px;border-radius:999px}.bookTabs .binBtn{flex:0 0 34px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;position:relative}.trash svg{width:18px;height:18px}.binBtn svg{width:17px;height:17px;margin:0}.binBtn small{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#b3261e;color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center}
 .pick input,.editor input,.editor textarea{scroll-margin-top:calc(var(--top,60px) + var(--safe-top,0px) + 70px)}
 .recStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:12px 0}
 .recStat{background:var(--wash);border-radius:14px;padding:10px 8px;text-align:center}
@@ -454,7 +454,7 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 @keyframes sBeat{50%{transform:scale(1.07)}}
 @keyframes sUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.sLogo,.sName{animation:none}#splash{transition-duration:.01s}}
-.bookRow{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid #8e8e8f45}.bookRow .book{border-bottom:0;flex:1;min-width:0}.trash{flex:none;width:48px;align-self:center;height:44px;padding:0;border-radius:14px;background:transparent;font-size:19px}.danger{background:#b3261e;color:#fff}
+.bookRow{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid #8e8e8f45}.bookRow .book{border-bottom:0;flex:1;min-width:0}.trash{flex:none;width:40px;align-self:center;height:36px;padding:0;border-radius:12px;background:transparent;font-size:19px}.danger{background:#b3261e;color:#fff}
 .binHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 2px}.binHead small{color:var(--hint);font-weight:600}.binHead button{font-size:13px;padding:7px 12px;min-height:34px;border-radius:999px}.restore{flex:none;font-size:13px;padding:8px 12px;border-radius:999px;align-self:center}.bookRow .book{cursor:default}
 </style>
 <div id=splash aria-hidden=true><div class=sLogo>🍽️</div><div class=sName>Miam à deux</div></div><main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
@@ -1186,7 +1186,7 @@ serving(i,m.people===1?2:m.people)
 }
 let bookAll=false,bookBin=false
 function cookbook(){
-view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;bookBin=false;cookbook()',!bookAll&&!bookBin?'primary':'')+btn('Catalogue ('+data.length+')','bookAll=true;bookBin=false;cookbook()',bookAll&&!bookBin?'primary':'')+'<button class="binBtn'+(bookBin?' primary':'')+'" aria-label="Corbeille ('+s.bin.length+')" title="Corbeille" onclick="bookBin=true;cookbook()">'+'🗑'+(s.bin.length?'<small>'+s.bin.length+'</small>':'')+'</button></div><div id=results></div>'
+view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;bookBin=false;cookbook()',!bookAll&&!bookBin?'primary':'')+btn('Catalogue ('+data.length+')','bookAll=true;bookBin=false;cookbook()',bookAll&&!bookBin?'primary':'')+'<button class="binBtn'+(bookBin?' primary':'')+'" aria-label="Corbeille ('+s.bin.length+')" title="Corbeille" onclick="bookBin=true;cookbook()">'+TRASH+(s.bin.length?'<small>'+s.bin.length+'</small>':'')+'</button></div><div id=results></div>'
 filterBook('')
 }
 function norm(t){return key(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('œ','oe').replaceAll('æ','ae')}
@@ -1198,12 +1198,13 @@ let row=Array.from({length:w.length+1},(_,i)=>i)
 for(let c of a){let next=[row[0]+1];for(let j=1;j<=w.length;j++)next.push(Math.min(row[j]+1,next[j-1]+1,row[j-1]+Number(c!==w[j-1])));row=next}
 return row[w.length]<=1}))
 }
+const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
 const NOFAV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.3 13a5 5 0 0 1 0-7.1 5 5 0 0 1 7.1 0l.6.6.6-.6a5 5 0 0 1 7.1 7.1L12 20.5ZM3 3l18 18"/></svg>'
 function filterBook(q){
 if(bookBin)return binList(q)
 const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||!!d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
 const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q))
-document.getElementById('results').innerHTML=hits.map(([d,i])=>(!bookAll?'<div class=bookRow>':'')+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(!bookAll?'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">'+(d[8]?.own?'🗑':NOFAV)+'</button></div>':'')).join('')||(mine.length
+document.getElementById('results').innerHTML=hits.map(([d,i])=>(!bookAll?'<div class=bookRow>':'')+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(!bookAll?'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">'+(d[8]?.own?TRASH:NOFAV)+'</button></div>':'')).join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
 :'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Voir tout le catalogue','bookAll=true;cookbook()','primary')+btn('Découvrir des plats','go(0)')+'</div>')
 }
