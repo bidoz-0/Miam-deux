@@ -553,6 +553,7 @@ let c=PICK[k]
 if(rm)c.list.splice(a,1);else if(!c.list.includes(a)){c.list.push(a);document.getElementById('in_'+k).value=''}
 pickDraw(k);pickSuggest(k)
 }
+document.addEventListener('pointerdown',e=>{for(const k in PICK){let l=document.getElementById('ls_'+k);if(l&&!l.hidden&&!e.target.closest('#ls_'+k+',#in_'+k))pickSuggest(k,1)}})
 function pickKey(e,k){
 if(e.key=='Enter'){e.preventDefault();let m=pickMatches(k);if(m[0]&&e.target.value.trim())pickAdd(k,m[0])}
 else if(e.key=='Backspace'&&!e.target.value&&PICK[k].list.length)pickAdd(k,PICK[k].list.length-1,1)
