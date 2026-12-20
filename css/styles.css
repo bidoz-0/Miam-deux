@@ -516,7 +516,8 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 
 .sortRow{display:flex;align-items:center;gap:10px;margin:4px 2px 2px;font-size:13px;font-weight:700;color:var(--hint)}.sortRow select{flex:1;min-width:0;font-size:13px;padding:7px 10px;border-radius:999px}
 
-/* iOS Safari : garde fond et texte du header sur un même calque GPU au-dessus de la carte swipée */
-main:has(.deck) header{position:relative;z-index:4;background:var(--sheet);isolation:isolate;transform:translateZ(0)}
-main:has(.deck) #bar{z-index:4}
-.deck{z-index:2}
+/* Découvrir : place les cartes au premier plan (au-dessus du header, des filtres, des boutons et de la barre du bas) */
+main:has(.deck) header,main:has(.deck) .catBar,main:has(.deck) .actions{position:relative;z-index:1;transform:none;isolation:auto}
+main:has(.deck):after{z-index:1}
+main:has(.deck) #bar{z-index:2}
+.deck{z-index:4;transform:translateZ(0)}
