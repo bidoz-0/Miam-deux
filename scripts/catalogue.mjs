@@ -245,12 +245,12 @@ async function apply(p, key) {
   await waitOnline([...new Set(p.children.filter(c => c.changed.includes('image')).map(c => c.want.image.image_url_thumb).filter(u => u?.startsWith('https://bidoz-0.github.io/')))])
   // Une colonne calculée par la base (ex. un score) ne s'écrit pas : on la retire et on réessaie.
   async function upsert(t, rows, onConflict) {
-    for (let tries = 0; rows.length && tries < 5; tries++) {
+    for (let tries = 0; rows.length && tries < 10; tries++) {
       try { return await api(key, 'POST', `${t}?on_conflict=${onConflict}`, rows, 'resolution=merge-duplicates,return=minimal') }
       catch (e) {
-        const col = /column "(\w+)" can only be updated to DEFAULT|non-DEFAULT value into column "(\w+)"/.exec(e.message)
+        const col = /column \\?"(\w+)\\?" can only be updated to DEFAULT|non-DEFAULT value into column \\?"(\w+)\\?"|Column \\?"(\w+)\\?" is a generated column/i.exec(e.message)
         if (!col) throw e
-        const name = col[1] || col[2]; console.log(`  (colonne ${t}.${name} calculée par Supabase : ignorée)`)
+        const name = col[1] || col[2] || col[3]; console.log(`  (colonne ${t}.${name} calculée par Supabase : ignorée)`)
         rows = rows.map(r => { const c = { ...r }; delete c[name]; return c })
       }
     }
