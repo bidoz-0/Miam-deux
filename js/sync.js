@@ -56,23 +56,33 @@ async function cloudData(query){
   if(error)throw error
   return data
 }
-async function cloudRows(queries){
-  const results=await Promise.all(queries.map(cloudData))
-  if(!results.every(Array.isArray))throw new Error('Données de synchronisation incomplètes')
-  return results
+async function cloudRows(query){
+  const rows=await cloudData(query)
+  if(!Array.isArray(rows))throw new Error('Données de synchronisation incomplètes')
+  return rows
+}
+// Même limite que scripts/catalogue.mjs. Les bornes de range sont inclusives.
+// Chaque requête doit avoir un ordre stable, y compris entre deux recettes.
+async function catalogRows(query){
+  const size=1000,all=[]
+  for(let offset=0; ;offset+=size){
+    const rows=await cloudRows(query.range(offset,offset+size-1))
+    all.push(...rows)
+    if(rows.length<size)return all
+  }
 }
 async function loadCatalogFromSupabase(){
 const sb=await ensureSupabase()
 if(!sb){catalogLoading=false;render();return}
 try{
-const [rows,costs,ingredientsRows,stepsRows,equipmentRows,images]=await cloudRows([
+const [rows,costs,ingredientsRows,stepsRows,equipmentRows,images]=await Promise.all([
 sb.from('recipes').select('*').order('id',{ascending:true}),
-sb.from('v_recipe_student_cost').select('*'),
-sb.from('recipe_ingredients').select('recipe_id,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('sort_order',{ascending:true}),
-sb.from('recipe_steps').select('recipe_id,step_number,instruction_text,timer_minutes').order('step_number',{ascending:true}),
-sb.from('recipe_equipment').select('recipe_id,student_alternative,equipment(name_fr)'),
-sb.from('recipe_images').select('recipe_id,image_url_full,image_url_thumb,attribution_text')
-])
+sb.from('v_recipe_student_cost').select('*').order('recipe_id'),
+sb.from('recipe_ingredients').select('recipe_id,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('recipe_id').order('sort_order').order('id'),
+sb.from('recipe_steps').select('recipe_id,step_number,instruction_text,timer_minutes').order('recipe_id').order('step_number'),
+sb.from('recipe_equipment').select('recipe_id,student_alternative,equipment(name_fr)').order('recipe_id').order('equipment_id'),
+sb.from('recipe_images').select('recipe_id,image_url_full,image_url_thumb,attribution_text').order('recipe_id')
+].map(catalogRows))
 if(!rows.length){catalogLoading=false;render();return}
 const costBy=new Map(costs.map(c=>[c.recipe_id,c]))
 const imgBy=new Map(images.map(im=>[im.recipe_id,im]))
@@ -190,14 +200,14 @@ partner=await cloudData(sb.from('profiles').select('*').eq('id',pid).maybeSingle
 }
 
 const sp=duo?.id??me
-const [recipes,remoteSwipes,plans,rLists,items,pantryRows]=await cloudRows([
+const [recipes,remoteSwipes,plans,rLists,items,pantryRows]=await Promise.all([
 sb.from('user_recipes').select('*').eq('space_id',sp),
 sb.from('swipes').select('*'),
 sb.from('meal_plans').select('*').eq('space_id',sp),
 sb.from('shopping_lists').select('*').eq('space_id',sp).order('sort_order',{ascending:true}),
 sb.from('shopping_items').select('*').eq('space_id',sp),
 sb.from('pantry_items').select('*').eq('space_id',sp).order('updated_at',{ascending:false})
-])
+].map(cloudRows))
 
 if(cloud.user?.id!==me)return
 // Un envoi local peut avoir débuté et fini pendant les lectures réseau.

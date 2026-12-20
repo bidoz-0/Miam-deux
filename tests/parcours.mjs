@@ -27,14 +27,21 @@ export async function parcours(page) {
   // Reproduire les réponses Supabase, y compris les erreurs renvoyées sans exception.
   await page.evaluate(() => {
     window.tables = { recipes: [{ id: 8, title: 'Riz' }, { id: 42, title: 'Velouté' }] }
+    tables.recipe_ingredients = Array.from({ length: 1001 }, (_, i) => ({
+      recipe_id: i < 1000 ? 8 : 42, ingredients: { name_fr: i < 1000 ? 'Riz' : 'Carottes' }
+    }))
     cloud.sb = {
       from(table) {
+        let start = 0, end
         const query = {
+          range(from, to) { start = from; end = to + 1; return query },
           select: () => query, eq: () => query, order: () => query, or: () => query,
           maybeSingle: () => query,
           then(resolve) {
-            resolve(table === window.failedTable ? { data: null, error: new Error(table) }
-              : { data: table in tables ? tables[table] : [] })
+            const rows = table in tables ? tables[table] : []
+            const failed = table === window.failedTable && start === window.failedOffset
+            resolve(failed ? { data: null, error: new Error(table) }
+              : { data: Array.isArray(rows) ? rows.slice(start, end ?? 1000) : rows })
           }
         }
         return query
@@ -52,6 +59,7 @@ export async function parcours(page) {
   })
   await page.evaluate(() => {
     window.failedTable = 'recipe_ingredients'
+    window.failedOffset = 1000
     return loadCatalogFromSupabase()
   })
   assert.equal(await page.evaluate(() => data[0][0]), 'Soupe')
@@ -59,6 +67,7 @@ export async function parcours(page) {
     window.failedTable = null
     return loadCatalogFromSupabase()
   })
+  assert.deepEqual(await page.evaluate(() => data[1][7]), ['Carottes'])
   const snapshot = () => page.evaluate(() => ({
     votes: s.v, plan: s.plan, eaten: s.eaten, past: s.weeks['2020-01-06'], cooked: s.cooked
   }))
@@ -85,6 +94,7 @@ export async function parcours(page) {
     tables.swipes = [{ user_id: 'moi', dish_key: 'riz', liked: true }]
     cloud.user = { id: 'moi' }
     window.failedTable = 'shopping_items'
+    window.failedOffset = 0
   })
   const before = await snapshot()
   await page.evaluate(() => pullCloudState(true, true))
