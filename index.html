@@ -1343,13 +1343,13 @@ const sb=await ensureSupabase()
 if(!sb){if(out)out.textContent='Connexion Internet requise pour se connecter.';return}
 if(out)out.textContent=mode==='signup'?'Création du compte…':'Connexion…'
 if(mode==='signup'){
-const {data:res,error}=await sb.auth.signUp({email,password,options:{data:{display_name:nameInput||s.profileName||'Moi'}}})
-if(error){if(out)out.textContent=error.message;return}
+const {data:res,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{display_name:nameInput||s.profileName||'Moi'}}})
+if(error){if(out)out.textContent=/rate limit/i.test(error.message)?'Trop d’e-mails envoyés par Supabase (limite gratuite). Désactive « Confirm email » dans Supabase Auth → Email.':error.message;return}
 if(res.session){s.guest=false;s.admin=false;renderAuthGate();note('Compte créé et connecté ✓')}
 else if(out){out.textContent='Compte créé ! Vérifie ta boîte mail pour confirmer, puis connecte-toi.'}
 }else{
 const {error}=await sb.auth.signInWithPassword({email,password})
-if(error){if(out)out.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':error.message;return}
+if(error){if(out)out.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':/not confirmed/i.test(error.message)?'Compte pas encore confirmé. Désactive « Confirm email » dans Supabase ou clique sur le lien reçu.':error.message;return}
 s.guest=false;s.admin=false;renderAuthGate();note('Connecté ✓')
 }
 }
