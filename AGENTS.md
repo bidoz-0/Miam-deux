@@ -4,24 +4,47 @@ Fichier lu par Claude Code (via `CLAUDE.md`), ChatGPT/Codex et Antigravity (via 
 
 ## Projet
 
-Prototype mobile en français : swipe de plats en couple, planning hebdo, carnet de recettes, liste de courses. Tout tient dans `index.html` (HTML + CSS + JS, sans build ni dépendance). Ouvrir le fichier dans un navigateur suffit.
+Appli mobile en français : swipe de plats en couple, planning hebdo, carnet de recettes, listes de courses, comptes et synchro à deux via Supabase. HTML, CSS et JavaScript simples, sans framework ni build : ouvrir `index.html` dans un navigateur suffit.
 
-En ligne : https://bidoz-0.github.io/Miam-deux/ (GitHub Pages, publié depuis `main` environ une minute après chaque fusion ; l'appli se recharge seule quand une nouvelle version sort).
+| Fichier | Contenu |
+|---|---|
+| `index.html` | Squelette de la page et liste des scripts, dans l'ordre de chargement |
+| `css/styles.css` | Tous les styles |
+| `js/etat.js` | Objet `s` (sauvegardé dans le navigateur), valeurs par défaut et migrations |
+| `js/outils.js` | `esc`, `btn`, `go`, `pop`, `note`, `persist`… partagés partout |
+| `js/theme.js` | Clair/sombre, palettes |
+| `js/decouvrir.js` | Swipe, filtres, votes, matchs |
+| `js/courses.js` | Listes de courses, rayons, placard |
+| `js/menus.js` | Planning de la semaine |
+| `js/recettes.js` | Fiche recette, cuisine pas à pas, carnet, éditeur |
+| `js/profil.js` | Paramètres, duo, allergènes, équipements |
+| `js/sync.js` | Supabase : catalogue, envoi/réception des données, temps réel |
+| `js/compte.js` | Connexion, inscription, duo en ligne |
+| `js/app.js` | `render()`, écran de démarrage, clavier mobile, mise à jour auto, barre du bas |
+| `js/demarrage.js` | Lance l'appli, chargé en dernier |
+
+En ligne : https://bidoz-0.github.io/Miam-deux/ (GitHub Pages, publié par `.github/workflows/ci.yml` après chaque fusion dans `main`, seulement si les tests passent ; l'appli se recharge seule quand une nouvelle version sort).
 
 ## Vérifier un changement
 
 ```bash
-node tests/smoke.mjs
+npm install                        # une seule fois
+npx playwright install chromium    # une seule fois
+npm test
 ```
 
-Ouvre la page dans Chromium, clique chaque onglet, recharge, et échoue sur toute erreur JS. Nécessite Playwright (`npm i -g playwright && npx playwright install chromium`, puis `NODE_PATH=$(npm root -g)` si le module n'est pas trouvé). Lance-le avant chaque commit. Pour un changement visuel, joins une capture d'écran en 390×844.
+Ouvre la page dans Chromium, vérifie que chaque fichier CSS/JS se charge, clique chaque onglet, recharge, et échoue sur toute erreur JS. Lance-le avant de pousser. GitHub le relance sur chaque pull request (`.github/workflows/ci.yml`) : une PR en rouge ne se fusionne pas. Pour un changement visuel, joins une capture d'écran en 390×844.
 
 ## Pièges du code
 
 - Une recette est un tableau positionnel, pas un objet : `[nom, emoji, null, minutes, 'ingr1,ingr2', idPhotoUnsplash, étapes, [ingrédients]]`. Les indices 6 et 7 n'existent que pour les recettes créées ou modifiées. Ne change pas cet ordre : il est enregistré chez les utilisateurs.
 - L'état vit dans `localStorage.miamEssai` (objet `s`). Toute nouvelle clé de `s` doit avoir une valeur par défaut (`s.x ??= …`) car les anciennes sauvegardes ne l'ont pas. Le bloc `s.unified` au début du script est une migration : ne le supprime pas.
 - Les vues sont construites par concaténation de chaînes HTML. Passe tout texte saisi par l'utilisateur dans `esc()`.
-- Deux feuilles de style se superposent : le premier bloc CSS (style d'origine) est écrasé par les règles suivantes. Modifie les règles du bas.
+- Deux feuilles de style se superposent dans `css/styles.css` : le début (style d'origine) est écrasé par les règles suivantes. Modifie les règles du bas.
+- Les scripts sont des scripts classiques, pas des modules : tout est global et partagé entre fichiers (les `onclick="…"` du HTML en dépendent). Ne mets pas `type=module` et n'utilise pas `import`/`export`.
+- Ordre de chargement : celui des balises `<script>` de `index.html`. Une fonction peut appeler une fonction d'un autre fichier, mais le code qui s'exécute dès le chargement (hors fonction) ne peut utiliser que ce qui est défini dans les fichiers précédents. Ce qui lance l'appli va dans `js/demarrage.js`.
+- Nouveau fichier : ajoute sa balise dans `index.html`, avant `demarrage.js`, avec `?v=dev`. Ne remplace jamais `?v=dev` : la mise en ligne y met le numéro de version, pour que les téléphones chargent les nouveaux fichiers.
+- La version de `supabase-js` est figée dans `js/sync.js` (`@supabase/supabase-js@2.120.1`). Pour la changer, fais-le dans une PR à part et teste la connexion.
 - Le partenaire, le code ami et l'import/export sont simulés. Ne les présente pas comme fonctionnels.
 
 ## Règles
@@ -32,12 +55,12 @@ Ouvre la page dans Chromium, clique chaque onglet, recharge, et échoue sur tout
 
 ## Travail à plusieurs agents
 
-Deux personnes codent (les deux propriétaires du dépôt), chacune avec des agents (Claude, ChatGPT, Antigravity), et presque tout est dans un seul fichier : les conflits arrivent vite.
+Deux personnes codent (les deux propriétaires du dépôt), chacune avec des agents (Claude, ChatGPT, Antigravity). Le code est rangé par écran : reste dans les fichiers de ta tâche pour limiter les conflits.
 
 - Ne pousse jamais directement sur `main`. Chaque push sur `main` met le site GitHub Pages en ligne : on n'y arrive que par pull request.
 - Avant de commencer : `git checkout main && git pull`, puis une branche par tâche, préfixée par l'agent (`claude/…`, `chatgpt/…`, `antigravity/…`).
 - Une tâche = une branche = une pull request. Ne reformate pas, ne renomme pas et ne réordonne pas du code hors de ta tâche : ça crée des conflits avec l'autre personne.
-- Lance `node tests/smoke.mjs` avant de pousser ta branche, et indique le résultat dans la description de la pull request.
+- Lance `npm test` avant de pousser ta branche, et indique le résultat dans la description de la pull request. Attends que la vérification GitHub soit verte.
 - Si `main` a bougé et que la pull request est en conflit : fusionne `main` dans ta branche (`git merge origin/main`), résous sans écraser le travail de l'autre, relance le test. Jamais de `git push --force`.
 - Ne fusionne pas la pull request toi-même : un des deux propriétaires la relit et la fusionne.
 - Pour voir une branche avant fusion : `https://htmlpreview.github.io/?https://github.com/bidoz-0/Miam-deux/blob/<branche>/index.html`.

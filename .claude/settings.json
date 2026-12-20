@@ -2,6 +2,7 @@
   "permissions": {
     "allow": [
       "Bash(node tests/smoke.mjs)",
+      "Bash(npm test)",
       "Bash(git status)",
       "Bash(git diff *)",
       "Bash(git log *)"
