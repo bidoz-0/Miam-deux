@@ -1,0 +1,155 @@
+{
+  "id": "REC-177",
+  "slug": "enchiladas-au-poulet",
+  "title": "Enchiladas au poulet",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Amérique",
+  "country_origin": "Mexique",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 20,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "Une fine couche de sauce tomate au fond du plat empêche les tortillas roulées d’attacher en cuisant.",
+  "emoji": "🌯",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.1,
+  "equipment_plan_b": [
+    "Fonctionne très bien avec un reste de poulet rôti effiloché"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_tortillas_de_ble_moyennes",
+      "group_name": "Principal",
+      "quantity_base": 4,
+      "display_qty": 4,
+      "display_unit": "tortillas",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.28,
+      "display_qty": 280,
+      "display_unit": "g",
+      "preparation_note": "en petits dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_haricots_rouges_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "égouttés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_epices_mexicaines_ou_cumin_paprika",
+      "group_name": "Principal",
+      "quantity_base": 0.008,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cheddar_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 90,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 190 °C. Fais sauter 280 g de dés de poulet 6 min avec 1 c. à soupe d’huile et 1 c. à café d’épices mexicaines.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange 250 g de coulis de tomate avec 1 c. à café d’épices et du sel. Étale 2 c. à soupe au fond d’un plat.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Garnis les 4 tortillas avec poulet, 120 g de haricots rouges et un tiers du cheddar. Roule et pose couture dessous.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Nappe du reste de sauce tomate, couvre du reste de cheddar et enfourne 18 min à 190 °C.",
+      "timer_minutes": 18
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Festival_de_la_Enchilada_59.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Festival_de_la_Enchilada_59.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Lameirasb / CC BY-SA 4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Festival_de_la_Enchilada_59.jpg"
+  }
+}

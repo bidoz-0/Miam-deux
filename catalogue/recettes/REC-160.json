@@ -1,0 +1,157 @@
+{
+  "id": "REC-160",
+  "slug": "salade-pommes-de-terre",
+  "title": "Salade pommes de terre",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 20,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "vegan",
+    "sans_gluten",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Choisis des pommes de terre à chair ferme (Charlotte, Amandine) pour qu’elles gardent une jolie tenue en tranches.",
+  "emoji": "🥔",
+  "allergens": [
+    "Moutarde"
+  ],
+  "budget_per_person_eur": 1.4,
+  "equipment_plan_b": [
+    "Ajoute 2 œufs durs ou des lardons grillés pour en faire un plat principal"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 500,
+      "display_unit": "g",
+      "preparation_note": "à chair ferme",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "finement ciselée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cornichons_aigre_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 4,
+      "display_unit": "pièces",
+      "preparation_note": "en rondelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ciboulette_fraiche",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": "ciselée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vinaigre_de_vin",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 3,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Cuis 500 g de pommes de terre avec la peau 18 min dans l’eau bouillante salée (test couteau).",
+      "timer_minutes": 18
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Égoutte, laisse tiédir 5 min, épluche et coupe en tranches épaisses de 1 cm.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Prépare la sauce dans un saladier (moutarde, vinaigre, huile d’olive, sel, poivre) et ajoute échalote, cornichons et ciboulette.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange délicatement avec les pommes de terre tièdes et laisse reposer 15 min avant de servir.",
+      "timer_minutes": 15
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Salade_de_pommes_de_terre.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Salade_de_pommes_de_terre.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "DocteurCosmos / CC BY-SA 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Salade_de_pommes_de_terre.jpg"
+  }
+}

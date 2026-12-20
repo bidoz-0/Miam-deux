@@ -1,0 +1,142 @@
+{
+  "id": "REC-199",
+  "slug": "gaufres-liegeoises-express",
+  "title": "Gaufres express",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Belgique",
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 12,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Un petit filet d’eau tiède à la place d’un tiers du lait rend les gaufres encore plus croustillantes à l’extérieur.",
+  "emoji": "🧇",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.1,
+  "equipment_plan_b": [
+    "Sans gaufrier -> La même pâte fait des crêpes épaisses ou pancakes au top à la poêle !"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.22,
+      "display_qty": 220,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": "fondu",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_vanille",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "sachet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_levure_chimique",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 0.5,
+      "display_unit": "sachet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Mélange 150 g de farine, ½ sachet de levure, 1 sachet de sucre vanillé et 1 pincée de sel.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 2 œufs, 40 g de beurre fondu et verse progressivement 220 ml de lait en fouettant.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Chauffe bien le gaufrier légèrement huilé, verse une petite louche et cuis 3 à 4 min jusqu’à couleur dorée croustillante.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saupoudre de sucre ou nappe de chocolat fondu aussitôt.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Waffles.png",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Waffles.png",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Pplc / CC BY-SA 4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Waffles.png"
+  }
+}

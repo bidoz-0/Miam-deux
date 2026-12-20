@@ -1,0 +1,155 @@
+{
+  "id": "REC-163",
+  "slug": "patatas-bravas",
+  "title": "Patatas bravas",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "Espagne",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 30,
+  "active_time_min": 12,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "vegan",
+    "sans_gluten",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Rôtir les dés au four ou à l’airfryer donne des bords ultra-croustillants avec quatre fois moins d’huile qu’en friture.",
+  "emoji": "🥔",
+  "allergens": [],
+  "budget_per_person_eur": 1.5,
+  "equipment_plan_b": [
+    "Sers avec un trait de mayonnaise à l’ail (aïoli) en plus de la sauce brava"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 500,
+      "display_unit": "g",
+      "preparation_note": "en cubes de 2 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_fume_ou_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_piment_en_flocons",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 3,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 210 °C. Coupe 500 g de pommes de terre en cubes réguliers de 2 cm.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enrobe les cubes avec 2 c. à soupe d’huile d’olive et du sel. Étale sur une plaque et enfourne 28 min en retournant à mi-cuisson.",
+      "timer_minutes": 28
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, prépare la sauce brava : fais revenir l’ail haché 1 min dans 1 c. à soupe d’huile, ajoute 1 c. à café de paprika fumé, ½ c. à café de piment et 150 g de coulis de tomate. Mijote 8 min.",
+      "timer_minutes": 9
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Sers les pommes de terre brûlantes nappées de sauce brava épicée.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plaque_de_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/PatatasBravasBrillante-2009.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/PatatasBravasBrillante-2009.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-3.0",
+    "attribution_text": "Tamorlan / CC BY 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:PatatasBravasBrillante-2009.jpg"
+  }
+}

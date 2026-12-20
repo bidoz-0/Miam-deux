@@ -1,0 +1,145 @@
+{
+  "id": "REC-138",
+  "slug": "aligot-aubrac",
+  "title": "Aligot maison",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 25,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Travail à feu très doux avec une cuillère en bois en faisant des grands 8 : la tomme fraîche file d’un coup dès qu’elle fond !",
+  "emoji": "🧀",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.4,
+  "equipment_plan_b": [
+    "Si tu ne trouves pas de tomme fraîche, utilise un mélange mozzarella râpée + cantal jeune râpé"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.55,
+      "display_qty": 550,
+      "display_unit": "g",
+      "preparation_note": "à purée (Bintje)",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomme_fraiche",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "g",
+      "preparation_note": "en fines lamelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_epaisse",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Épluche 550 g de pommes de terre, coupe-les en gros dés et cuis-les 20 min dans l’eau bouillante salée.",
+      "timer_minutes": 20
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Égoutte-les bien, passe-les au presse-purée dans la casserole à feu très doux avec 30 g de beurre, 80 g de crème fraîche et la gousse d’ail hachée.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute progressivement 250 g de tomme fraîche coupée en fines lamelles en travaillant énergiquement à la cuillère en bois.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Lisse et étire la préparation vers le haut jusqu’à ce qu’elle forme un long ruban élastique et brillant. Sers aussitôt !",
+      "timer_minutes": 2
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_presse_puree_ou_fourchette",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_cuillere_en_bois",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Bol_d'aligot.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Bol_d'aligot.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "Public-domain",
+    "attribution_text": "Slastic / Public domain",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Bol_d'aligot.jpg"
+  }
+}

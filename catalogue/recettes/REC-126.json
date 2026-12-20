@@ -1,0 +1,178 @@
+{
+  "id": "REC-126",
+  "slug": "curry-de-poulet-coco",
+  "title": "Curry de poulet",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Asie",
+  "country_origin": "Inde",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 20,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "sans_porc",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "Fais torréfier le curry 30 s avec l’oignon avant d’ajouter le lait de coco : tous les arômes explosent sans aucun goût de poudre crue.",
+  "emoji": "🍛",
+  "allergens": [],
+  "budget_per_person_eur": 2.9,
+  "equipment_plan_b": [
+    "Marche aussi avec des dés de pois chiches ou de dinde"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 300,
+      "display_unit": "g",
+      "preparation_note": "coupé en dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_de_coco_en_brique",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 200,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_curry_doux_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_basmati_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 140,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Rince 140 g de riz basmati puis lance sa cuisson (12 min à feu doux couvert dans 1,5 fois son volume d’eau salée).",
+      "timer_minutes": 12
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe 300 g de poulet en dés, émince l’oignon et hache l’ail.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais revenir l’oignon 4 min dans 1 c. à soupe d’huile à feu moyen. Ajoute l’ail et 2 c. à café de curry, mélange 30 s jusqu’à parfum puissant.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saisis les dés de poulet 4 min, puis verse 80 g de coulis de tomate et 200 ml de lait de coco. Sale.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Laisse mijoter 8 à 10 min à petits bouillons jusqu’à sauce nappante. Sers bien chaud sur le riz basmati.",
+      "timer_minutes": 10
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_curry%2C_Lakhimpur.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_curry%2C_Lakhimpur.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Rumi Borah~aswiki / CC BY-SA 4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Chicken_curry%2C_Lakhimpur.jpg"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "REC-142",
+  "slug": "gratin-de-brocolis",
+  "title": "Gratin de brocolis",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 25,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Passe les fleurettes sous l’eau froide après les avoir blanchies : elles restent bien vertes même après le passage au four.",
+  "emoji": "🥦",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.1,
+  "equipment_plan_b": [
+    "Version ultra-rapide avec un sachet de brocolis surgelés précuits 5 min"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_brocolis_surgeles_ou_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.45,
+      "display_qty": 450,
+      "display_unit": "g",
+      "preparation_note": "en fleurettes",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_30_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cheddar_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 200 °C. Blanchis 450 g de brocolis 6 min dans l’eau bouillante salée puis égoutte très soigneusement.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange 150 ml de crème liquide avec l’ail haché, sel et poivre.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dispose les brocolis dans un plat à gratin, verse la crème et couvre du mélange 80 g cheddar + 40 g emmental râpé.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 18 min à 200 °C jusqu’à ce que le cheddar forme une croûte dorée et filante.",
+      "timer_minutes": 18
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Broccoli_and_cheese.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Broccoli_and_cheese.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "Public-domain",
+    "attribution_text": "Renee Comet (Photographer) / Public domain",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Broccoli_and_cheese.jpg"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "REC-134",
+  "slug": "saucisse-aux-lentilles",
+  "title": "Saucisse aux lentilles",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 20,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "riche_en_proteines",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Les lentilles vertes en bocal ou boîte font passer cette recette de 50 min à 15 min tout en restant hyper nourrissantes.",
+  "emoji": "🍲",
+  "allergens": [],
+  "budget_per_person_eur": 2.5,
+  "equipment_plan_b": [
+    "Fonctionne aussi avec des saucisses de Toulouse ou fumées de volaille"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_saucisse_fumee",
+      "group_name": "Principal",
+      "quantity_base": 0.28,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lentilles_vertes_cuites_en_boite_ou_bocal",
+      "group_name": "Principal",
+      "quantity_base": 0.4,
+      "display_qty": 400,
+      "display_unit": "g",
+      "preparation_note": "rincées et égouttées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "en petits dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 1,
+      "display_unit": "petit",
+      "preparation_note": "émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_et_laurier",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "bouquet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Coupe 1 carotte en petits dés et émince 1 petit oignon. Fais-les revenir 5 min dans une casserole avec 1 c. à soupe d’huile.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 2 saucisses fumées piquées légèrement (pour qu’elles n’éclatent pas) et dore-les 3 min.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 400 g de lentilles égouttées, 100 ml d’eau, le bouquet garni et du poivre. Laisse mijoter 12 min à feu doux.",
+      "timer_minutes": 12
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Hors du feu, incorpore 1 c. à soupe de moutarde si tu aimes les sauces relevées, retire le bouquet garni et sers bien chaud.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Petit_sal%C3%A9_02.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Petit_sal%C3%A9_02.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Arnaud 25 / CC BY-SA 4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Petit_sal%C3%A9_02.jpg"
+  }
+}

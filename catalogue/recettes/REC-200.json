@@ -1,0 +1,127 @@
+{
+  "id": "REC-200",
+  "slug": "banane-poelee-miel",
+  "title": "Banane poêlée au miel",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 3,
+  "cook_time_min": 6,
+  "active_time_min": 8,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "sans_porc",
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Choisis des bananes encore légèrement fermes : elles gardent une jolie tenue tout en fondant dans le caramel miel-beurre.",
+  "emoji": "🍌",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 1,
+  "equipment_plan_b": [
+    "Dessert étudiant top sur un yaourt grec, des crêpes ou une boule de glace vanille"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_banane",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "bananes",
+      "preparation_note": "coupées en deux dans la longueur",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_miel_liquide",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cannelle_moulue",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Épluche 2 bananes et coupe-les en deux dans la longueur.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre 20 g de beurre dans une poêle à feu moyen. Pose les demi-bananes côté coupé vers le bas et dore 2 min.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 2 c. à soupe de miel et ½ c. à café de cannelle, retourne délicatement et laisse caraméliser 2 min.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Hors du feu, verse 1 c. à soupe de jus de citron pour réveiller le caramel et sers aussitôt.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_antiadhesive",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Brennan's_Bananas_Foster.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Brennan's_Bananas_Foster.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-2.0",
+    "attribution_text": "Wendy Harman / CC BY 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Brennan's_Bananas_Foster.jpg"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "REC-145",
+  "slug": "flamiche-aux-poireaux",
+  "title": "Flamiche aux poireaux",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 35,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Une pincée de sucre roux sur les poireaux qui suent révèle toute la douceur de cette spécialité du Nord.",
+  "emoji": "🥧",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.1,
+  "equipment_plan_b": [
+    "Fonctionne aussi avec une pâte feuilletée pour encore plus de croustillant"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_feuilletee",
+      "group_name": "Principal",
+      "quantity_base": 0.23,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poireau",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 3,
+      "display_unit": "pièces",
+      "preparation_note": "blancs et vert tendre émincés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_epaisse",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_noix_de_muscade",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 200 °C. Émince finement 3 poireaux bien lavés et fais-les fondre 12 min à feu doux dans 25 g de beurre sans les colorer.",
+      "timer_minutes": 12
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fouette 2 œufs avec 100 g de crème épaisse, sel, poivre et 1 pincée de muscade, puis incorpore les poireaux tiédis.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Déroule la pâte feuilletée dans un moule à tarte, pique le fond et verse le mélange.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 30 à 35 min à 200 °C jusqu’à feuilletage bien doré.",
+      "timer_minutes": 35
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/02._Flamiche_picarde_(3).jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/02._Flamiche_picarde_(3).jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Claude Humbert / CC BY-SA 4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:02._Flamiche_picarde_(3).jpg"
+  }
+}

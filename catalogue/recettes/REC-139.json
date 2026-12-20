@@ -1,0 +1,155 @@
+{
+  "id": "REC-139",
+  "slug": "truffade-auvergnate",
+  "title": "Truffade",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 25,
+  "active_time_min": 20,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Une bonne truffade se retourne comme une galette dorée : garde la poêle couverte pour attendrir les pommes de terre à cœur.",
+  "emoji": "🥔",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.9,
+  "equipment_plan_b": [
+    "Délicieuse avec une salade verte bien vinaigrée pour équilibrer le fromage"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.55,
+      "display_qty": 550,
+      "display_unit": "g",
+      "preparation_note": "en fines rondelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cantal_jeune",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 200,
+      "display_unit": "g",
+      "preparation_note": "en fines lamelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Épluche 550 g de pommes de terre et coupe-les en fines rondelles (3 mm). Essuie-les dans un torchon propre sans les rincer.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais chauffer 25 g de beurre et 1 c. à soupe d’huile dans une grande poêle. Cuis les rondelles 18 min à feu moyen en remuant souvent jusqu’à ce qu’elles soient dorées et fondantes.",
+      "timer_minutes": 18
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute la gousse d’ail hachée, sale, poivre et parsème 200 g de cantal jeune en fines lamelles.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Couvre 3 min hors du feu pour faire fondre le fromage, mélange en soulevant pour obtenir un filé fondant et sers bien chaud.",
+      "timer_minutes": 3
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_antiadhesive_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_econome",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_spatule",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Trufada_1.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Trufada_1.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "Public-domain",
+    "attribution_text": "Slastic / Public domain",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Trufada_1.jpg"
+  }
+}

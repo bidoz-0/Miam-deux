@@ -121,6 +121,39 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_banane",
+    "name_fr": "Bananes",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "piece",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_basilic_frais",
+    "name_fr": "Basilic frais",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_bavette_de_boeuf",
+    "name_fr": "Bavette de bœuf",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_beurre",
     "name_fr": "Beurre",
     "aisle_category": "Frais",
@@ -253,6 +286,28 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_biere_blonde",
+    "name_fr": "Bière blonde (pour pâte)",
+    "aisle_category": "Boissons",
+    "base_unit": "L",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_biscuits_cuiller",
+    "name_fr": "Biscuits à la cuiller",
+    "aisle_category": "Épicerie",
+    "base_unit": "piece",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_bleu_d_auvergne_ou_gorgonzola",
     "name_fr": "Bleu d'Auvergne ou gorgonzola",
     "aisle_category": "Épicerie",
@@ -319,6 +374,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_cabillaud_filet",
+    "name_fr": "Filet de cabillaud",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_cacahuetes_grillees_concassees",
     "name_fr": "Cacahuètes grillées concassées",
     "aisle_category": "Épicerie",
@@ -341,6 +407,28 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_cacao_en_poudre",
+    "name_fr": "Cacao amer en poudre",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "is_pantry_staple": true,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_cafe_fort",
+    "name_fr": "Café fort refroidi",
+    "aisle_category": "Boissons",
+    "base_unit": "L",
+    "is_pantry_staple": true,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_camembert_au_lait_pasteurise_ou_cru",
     "name_fr": "Camembert au lait pasteurisé ou cru",
     "aisle_category": "Frais",
@@ -349,6 +437,39 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_canard_confit",
+    "name_fr": "Cuisses de canard confites",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_cannelle_moulue",
+    "name_fr": "Cannelle moulue",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "is_pantry_staple": true,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_cantal_jeune",
+    "name_fr": "Cantal jeune ou tomme fraîche",
+    "aisle_category": "Frais",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -429,6 +550,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_cepes_seches",
+    "name_fr": "Cèpes séchés",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_cerises",
     "name_fr": "Cerises dénoyautées (fraîches ou surgelées)",
     "aisle_category": "Fruits et légumes",
@@ -437,6 +569,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_chair_a_saucisse",
+    "name_fr": "Chair à saucisse",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -550,6 +693,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_chou_fleur",
+    "name_fr": "Chou-fleur",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_choucroute_crue",
     "name_fr": "Choucroute crue ou cuite au naturel",
     "aisle_category": "Frais",
@@ -591,6 +745,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_ciboulette_fraiche",
+    "name_fr": "Ciboulette fraîche",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -715,6 +880,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_coriandre_fraiche",
+    "name_fr": "Coriandre fraîche",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_cornichons_aigre_doux",
     "name_fr": "Cornichons aigre-doux",
     "aisle_category": "Épicerie",
@@ -737,6 +913,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_coulis_fruits_rouges",
+    "name_fr": "Coulis de fruits rouges",
+    "aisle_category": "Frais",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_coulis_ou_pulpe_de_tomate",
     "name_fr": "Coulis ou pulpe de tomate",
     "aisle_category": "Fruits et légumes",
@@ -745,6 +932,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_courge_butternut",
+    "name_fr": "Courge butternut",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -1089,6 +1287,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_echine_de_porc",
+    "name_fr": "Échine de porc",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_emmental_cheddar_rapes",
     "name_fr": "Emmental + cheddar râpés",
     "aisle_category": "Frais",
@@ -1141,6 +1350,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_endives",
+    "name_fr": "Endives",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -1207,6 +1427,28 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_escalope_de_veau",
+    "name_fr": "Escalopes de veau",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_estragon",
+    "name_fr": "Estragon frais ou séché",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "is_pantry_staple": true,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -1452,6 +1694,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_gelatine_feuille",
+    "name_fr": "Feuilles de gélatine",
+    "aisle_category": "Épicerie",
+    "base_unit": "piece",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_gingembre_moulu_curry_doux",
     "name_fr": "Gingembre moulu + curry doux",
     "aisle_category": "Épicerie",
@@ -1537,6 +1790,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_gyoza_surgeles",
+    "name_fr": "Gyoza au poulet ou légumes",
+    "aisle_category": "Surgelés",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -1815,6 +2079,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_jarret_de_veau",
+    "name_fr": "Jarret de veau (osso buco)",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_jus_de_citron",
     "name_fr": "Jus de citron",
     "aisle_category": "Fruits et légumes",
@@ -2035,6 +2310,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_mascarpone",
+    "name_fr": "Mascarpone",
+    "aisle_category": "Frais",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_mayonnaise_ketchup",
     "name_fr": "Mayonnaise + ketchup",
     "aisle_category": "Épicerie",
@@ -2043,6 +2329,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": true,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_menthe_fraiche",
+    "name_fr": "Menthe fraîche",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -2230,6 +2527,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_nems_surgeles",
+    "name_fr": "Nems au poulet ou légumes",
+    "aisle_category": "Surgelés",
+    "base_unit": "piece",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -2673,6 +2981,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_pate_a_pizza",
+    "name_fr": "Pâte à pizza prête à dérouler",
+    "aisle_category": "Frais",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_pate_brisee_prete_a_derouler",
     "name_fr": "Pâte brisée prête à dérouler",
     "aisle_category": "Boulangerie",
@@ -2692,6 +3011,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_pate_feuilletee",
+    "name_fr": "Pâte feuilletée prête à dérouler",
+    "aisle_category": "Frais",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -2769,6 +3099,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_pepite_de_chocolat",
+    "name_fr": "Pépites de chocolat noir",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -2879,6 +3220,28 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": true,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_pita_pain",
+    "name_fr": "Pains pita",
+    "aisle_category": "Boulangerie",
+    "base_unit": "piece",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_poireau",
+    "name_fr": "Poireaux",
+    "aisle_category": "Fruits et légumes",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -3157,6 +3520,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_ricotta",
+    "name_fr": "Ricotta",
+    "aisle_category": "Frais",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_rigatoni_ou_penne_rigate_seches",
     "name_fr": "Rigatoni ou penne rigate sèches",
     "aisle_category": "Épicerie",
@@ -3308,6 +3682,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_safran_ou_curcuma",
+    "name_fr": "Safran (ou curcuma moulu)",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "is_pantry_staple": true,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -3487,6 +3872,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_saucisse_fumee",
+    "name_fr": "Saucisses fumées (Montbéliard)",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_saucisses_de_strasbourg_ou_francfort",
     "name_fr": "Saucisses de Strasbourg ou Francfort",
     "aisle_category": "Viandes et poissons",
@@ -3531,6 +3927,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_sirop_d_erable",
+    "name_fr": "Sirop d’érable",
+    "aisle_category": "Épicerie",
+    "base_unit": "L",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_spaghetti_ou_tonnarelli_secs",
     "name_fr": "Spaghetti ou tonnarelli secs",
     "aisle_category": "Épicerie",
@@ -3553,6 +3960,17 @@
     "created_by_user_id": null
   },
   {
+    "id": "ing_steak_de_boeuf",
+    "name_fr": "Faux-filet ou rumsteck",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
     "id": "ing_sucre_en_poudre",
     "name_fr": "Sucre en poudre",
     "aisle_category": "Épicerie",
@@ -3572,6 +3990,28 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": true,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_sucre_roux",
+    "name_fr": "Sucre roux ou cassonade",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "is_pantry_staple": true,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_sucre_vanille",
+    "name_fr": "Sucre vanillé",
+    "aisle_category": "Épicerie",
+    "base_unit": "piece",
+    "is_pantry_staple": true,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -3704,6 +4144,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_tomme_fraiche",
+    "name_fr": "Tomme fraîche de l’Aubrac",
+    "aisle_category": "Frais",
+    "base_unit": "kg",
+    "is_pantry_staple": false,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {
@@ -3913,6 +4364,17 @@
     "kcal_per_100g": null,
     "protein_per_100g": null,
     "is_pantry_staple": true,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_vinaigre_de_vin",
+    "name_fr": "Vinaigre de vin ou de cidre",
+    "aisle_category": "Épicerie",
+    "base_unit": "L",
+    "is_pantry_staple": true,
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
     "created_by_user_id": null
   },
   {

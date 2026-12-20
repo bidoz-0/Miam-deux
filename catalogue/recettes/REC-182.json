@@ -1,0 +1,171 @@
+{
+  "id": "REC-182",
+  "slug": "katsudon-japonais",
+  "title": "Katsudon au poulet",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Asie",
+  "country_origin": "Japon",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 18,
+  "active_time_min": 18,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "Coupe le feu juste avant que l’œuf soit complètement pris : il doit rester baveux sur le poulet croustillant et le riz chaud.",
+  "emoji": "🍱",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Soja"
+  ],
+  "budget_per_person_eur": 3.6,
+  "equipment_plan_b": [
+    "Fonctionne très bien avec un cordon bleu ou des tenders déjà panés pour une version ultra-flemme"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.28,
+      "display_qty": 2,
+      "display_unit": "filets",
+      "preparation_note": "aplatis",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_rond_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 160,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 3,
+      "display_qty": 3,
+      "display_unit": "pièces",
+      "preparation_note": "1 pour paner + 2 pour napper",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_chapelure",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "finement émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Lance 160 g de riz rond dans l’eau bouillante salée (12 min couvert).",
+      "timer_minutes": 12
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pane les 2 filets de poulet (farine ou direct œuf battu + 50 g chapelure), dore-les 4 min par face dans 2 c. à soupe d’huile et coupe-les en lanières.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans une petite poêle, fais fondre 1 oignon émincé 3 min dans 100 ml d’eau + 2 c. à soupe de soja + 2 c. à café de sucre.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pose les lanières de poulet dans le bouillon, verse 2 œufs légèrement battus par-dessus, couvre 2 min à feu doux.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais glisser l’ensemble directement sur 2 bols de riz brûlant.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Katsudon_001.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Katsudon_001.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC0",
+    "attribution_text": "Ocdp / CC0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Katsudon_001.jpg"
+  }
+}

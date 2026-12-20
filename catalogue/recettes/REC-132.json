@@ -1,0 +1,160 @@
+{
+  "id": "REC-132",
+  "slug": "poulet-a-l-estragon",
+  "title": "Poulet à l’estragon",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 20,
+  "active_time_min": 12,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "sans_porc",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "L’estragon séché fonctionne très bien hors saison : ajoute-le dès la crème pour qu’il réhydrate doucement sans devenir amer.",
+  "emoji": "🍗",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.1,
+  "equipment_plan_b": [
+    "Sers avec du riz blanc ou des tagliatelles fraîches pour saucer"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.32,
+      "display_qty": 2,
+      "display_unit": "filets",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_epaisse",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "ciselée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": true,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_estragon",
+      "group_name": "Principal",
+      "quantity_base": 0.004,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre 15 g de beurre dans une poêle à feu moyen-vif. Dore 2 filets de poulet 4 min par face puis réserve sur une assiette.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à feu doux et fais revenir 1 échalote ciselée pendant 2 min.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Déglace avec 60 ml de vin blanc sec (ou un filet d’eau) et laisse réduire 2 min.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 120 g de crème fraîche épaisse, 1 c. à café d’estragon, sel et poivre. Remets le poulet et laisse mijoter 6 min à feu doux jusqu’à ce qu’il soit bien cuit à cœur.",
+      "timer_minutes": 6
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/18-10-20_MG_4656.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/18-10-20_MG_4656.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "GFDL-1.2",
+    "attribution_text": "Daniela Kloth / GFDL 1.2",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:18-10-20_MG_4656.jpg"
+  }
+}

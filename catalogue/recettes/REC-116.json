@@ -1,0 +1,164 @@
+{
+  "id": "REC-116",
+  "slug": "flammekueche-alsacienne",
+  "title": "Flammekueche",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 15,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "express"
+  ],
+  "chef_tip_student": "Enfourne le plus chaud possible sur une plaque déjà préchauffée : la pâte sera ultra-croustillante comme dans une winstub alsacienne.",
+  "emoji": "🍕",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.3,
+  "equipment_plan_b": [
+    "Sans four -> Utilise une pâte à pizza fine et cuis-la 10 min à la poêle couverte à feu moyen"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_a_pizza",
+      "group_name": "Principal",
+      "quantity_base": 0.26,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": "fine",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_epaisse",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_fromage_blanc_3_ou_yaourt_grec",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lardons_fumes",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 1,
+      "display_unit": "gros",
+      "preparation_note": "émincé très finement",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_noix_de_muscade",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 240 °C (ou au maximum) avec la plaque vide à l’intérieur pour qu’elle soit brûlante.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Émince 1 gros oignon en fines demi-rondelles. Mélange 100 g de crème fraîche épaisse avec 100 g de fromage blanc, 1 pincée de muscade et du poivre.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Déroule la pâte à pizza très finement sur du papier cuisson. Étale la crème jusqu’à 1 cm du bord.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Répartis l’oignon cru et 150 g de lardons fumés crus de manière uniforme.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Glisse le papier cuisson sur la plaque chaude et enfourne 12 à 15 min jusqu’à ce que les bords soient dorés et légèrement cloques.",
+      "timer_minutes": 14
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plaque_de_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_papier_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Tarte_flamb%C3%A9e_alsacienne_514471722.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Tarte_flamb%C3%A9e_alsacienne_514471722.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-2.0",
+    "attribution_text": "Lulu Durand / CC BY 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Tarte_flamb%C3%A9e_alsacienne_514471722.jpg"
+  }
+}

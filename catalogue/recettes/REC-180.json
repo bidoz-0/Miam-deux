@@ -1,0 +1,160 @@
+{
+  "id": "REC-180",
+  "slug": "fish-and-chips",
+  "title": "Fish and chips",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Royaume-Uni",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 25,
+  "active_time_min": 15,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "Essuie bien les filets de cabillaud avant de les enrober : la pâte à la bière adhère nickel et ne glisse pas à la cuisson.",
+  "emoji": "🐟",
+  "allergens": [
+    "Poisson",
+    "Gluten"
+  ],
+  "budget_per_person_eur": 4.1,
+  "equipment_plan_b": [
+    "Sans bière -> Remplace par 100 ml d’eau gazeuse bien glacée"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_cabillaud_filet",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 2,
+      "display_unit": "filets",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_frites_surgelees",
+      "group_name": "Principal",
+      "quantity_base": 0.35,
+      "display_qty": 350,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_biere_blonde",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "ml",
+      "preparation_note": "bien fraîche",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 4,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_citron_jaune_non_traite",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": "en quartiers",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.004,
+      "display_qty": 4,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Lance 350 g de frites surgelées au four (20-25 min à 210 °C) ou à l’airfryer.",
+      "timer_minutes": 22
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange 80 g de farine, 1 pincée de sel et 100 ml de bière très froide au fouet jusqu’à pâte lisse.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Essuie 2 filets de cabillaud, trempe-les dans la pâte et dore-les dans une poêle avec 4 c. à soupe d’huile chaude, 4 min par face.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Égoutte sur papier absorbant, sale et sers avec les frites croustillantes et un quartier de citron.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele_large",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Fish_and_chips.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fish_and_chips.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "Andrew Dunn / CC BY-SA 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Fish_and_chips.jpg"
+  }
+}

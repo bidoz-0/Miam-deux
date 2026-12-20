@@ -1,0 +1,140 @@
+{
+  "id": "REC-184",
+  "slug": "riz-cantonais",
+  "title": "Riz cantonais",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Asie",
+  "country_origin": "Chine",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 10,
+  "active_time_min": 12,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Le secret d’un vrai riz cantonais qui ne colle pas : utiliser du riz cuit de la veille et bien froid !",
+  "emoji": "🍚",
+  "allergens": [
+    "Œufs",
+    "Soja"
+  ],
+  "budget_per_person_eur": 1.7,
+  "equipment_plan_b": [
+    "Remplace les dés de jambon par du poulet ou des crevettes"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_basmati_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 160,
+      "display_unit": "g",
+      "preparation_note": "cuit et refroidi",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_des_de_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_petits_pois_surgeles",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": "en omelette",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Cuis 160 g de riz si tu n’en as pas de la veille, puis étale-le 5 min sur une assiette pour le sécher. Blanchis 100 g de petits pois 3 min.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Bats 2 œufs, cuis une omelette fine 2 min dans 1 c. à soupe d’huile, découpe en petits dés et réserve.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans la même poêle très chaude avec 1 c. à soupe d’huile, saute 120 g de dés de jambon et les petits pois 2 min.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le riz froid, les dés d’omelette et 2 c. à soupe de sauce soja. Saute 3 min à feu vif.",
+      "timer_minutes": 3
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_wok_ou_grande_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Yeung_Chow_Fried_Rice.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Yeung_Chow_Fried_Rice.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-2.0",
+    "attribution_text": "Krista / CC BY 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Yeung_Chow_Fried_Rice.jpg"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "REC-130",
+  "slug": "bavette-echalote",
+  "title": "Bavette à l’échalote",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 12,
+  "active_time_min": 12,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "sans_porc",
+    "riche_en_proteines",
+    "express"
+  ],
+  "chef_tip_student": "Laisse reposer la bavette 3 min hors de la poêle avant de la trancher perpendiculairement aux fibres : elle reste tendre et juteuse.",
+  "emoji": "🥩",
+  "allergens": [
+    "Lait",
+    "Sulfites"
+  ],
+  "budget_per_person_eur": 5.2,
+  "equipment_plan_b": [
+    "Sans vinaigre de vin -> Un filet d’eau + 1 c. à café de moutarde pour déglacer"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_bavette_de_boeuf",
+      "group_name": "Principal",
+      "quantity_base": 0.32,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": "de 160 g",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 3,
+      "display_unit": "pièces",
+      "preparation_note": "finement émincées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vinaigre_de_vin",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_persil_plat_surgele_ou_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": "haché",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Émince finement 3 échalotes. Fais fondre 15 g de beurre dans une poêle à feu doux et cuis les échalotes 6 min sans les brûler jusqu’à ce qu’elles soient fondantes et dorées. Réserve.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Monte le feu à vif, ajoute 10 g de beurre et saisis les 2 bavettes 2 min par face (saignant). Sale, poivre et laisse reposer dans une assiette chaude.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Déglace la poêle avec 1 c. à soupe de vinaigre (ou 2 c. à soupe d’eau), remets les échalotes 30 s pour récupérer tous les sucs.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dépose la fondue d’échalotes sur la viande, parsème de persil et sers avec des frites ou des pâtes.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_lourde_ou_inox",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Entrec%C3%B4te_charolais_01_(fcm).jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Entrec%C3%B4te_charolais_01_(fcm).jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Frank C. Müller, Baden-Baden / CC BY-SA 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Entrec%C3%B4te_charolais_01_(fcm).jpg"
+  }
+}

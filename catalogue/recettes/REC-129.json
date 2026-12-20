@@ -1,0 +1,141 @@
+{
+  "id": "REC-129",
+  "slug": "steak-au-poivre",
+  "title": "Steak au poivre",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 10,
+  "active_time_min": 10,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "sans_porc",
+    "riche_en_proteines",
+    "express"
+  ],
+  "chef_tip_student": "Écrase grossièrement les grains de poivre avec le fond d’une casserole : le goût est 10 fois plus parfumé que du poivre déjà moulu.",
+  "emoji": "🥩",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 5.5,
+  "equipment_plan_b": [
+    "Sers avec des frites, des haricots verts ou des pommes de terre sautées"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_steak_de_boeuf",
+      "group_name": "Principal",
+      "quantity_base": 0.32,
+      "display_qty": 2,
+      "display_unit": "steaks",
+      "preparation_note": "de 160 g",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": "en grains concassés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_30_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_boeuf_ou_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 0.5,
+      "display_unit": "cube",
+      "preparation_note": "dans 40 ml d’eau chaude",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Sors les 2 steaks du frigo 15 min avant. Écrase grossièrement 2 c. à café de poivre noir et presse-les légèrement sur chaque face de la viande.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais mousser 20 g de beurre dans une poêle très chaude. Saisis les steaks 2 min par face pour une cuisson saignante (3 min à point). Sale en fin de cuisson et réserve au chaud sous une assiette.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans la même poêle à feu moyen, verse 40 ml de bouillon chaud pour décoller les sucs pendant 1 min.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 120 ml de crème liquide et laisse réduire 2 min jusqu’à sauce nappante. Nappe les steaks et sers immédiatement.",
+      "timer_minutes": 2
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_lourde_ou_inox",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_assiette_plate",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Steak_Au_Poivre.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Steak_Au_Poivre.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-2.0",
+    "attribution_text": "Mark Mitchell / CC BY 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Steak_Au_Poivre.jpg"
+  }
+}

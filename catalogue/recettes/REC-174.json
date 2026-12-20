@@ -1,0 +1,156 @@
+{
+  "id": "REC-174",
+  "slug": "risotto-aux-poireaux",
+  "title": "Risotto aux poireaux",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 25,
+  "active_time_min": 25,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Une noisette de beurre froid et le parmesan ajoutés HORS du feu donnent le crémeux légendaire (la mantecatura).",
+  "emoji": "🍚",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.1,
+  "equipment_plan_b": [
+    "Sans vin blanc -> Juste du bouillon chaud avec 1 trait de jus de citron"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_a_risotto_arborio_ou_carnaroli",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 160,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poireau",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 2,
+      "display_unit": "petits",
+      "preparation_note": "finement émincés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "ciselée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_legumes",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1.5,
+      "display_unit": "cube",
+      "preparation_note": "dans 650 ml d’eau chaude",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": true,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Maintiens 650 ml de bouillon chaud dans une petite casserole. Fais suer 2 poireaux émincés et 1 échalote 6 min dans 15 g de beurre.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 160 g de riz arborio et remue 2 min jusqu’à grains nacrés. Verse 80 ml de vin blanc sec et laisse absorber.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le bouillon chaud louche par louche pendant 18 min en remuant régulièrement jusqu’à grain fondant al dente.",
+      "timer_minutes": 18
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le feu, ajoute 10 g de beurre et 40 g de parmesan râpé, couvre 2 min puis mélange vigoureusement et sers.",
+      "timer_minutes": 2
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_cuillere_en_bois",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Flickr_-_cyclonebill_-_Risotto_med_citron_og_gr%C3%B8nne_b%C3%B8nner.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Flickr_-_cyclonebill_-_Risotto_med_citron_og_gr%C3%B8nne_b%C3%B8nner.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "cyclonebill / CC BY-SA 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Risotto_med_citron_og_gr%C3%B8nne_b%C3%B8nner.jpg"
+  }
+}

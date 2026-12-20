@@ -1,0 +1,162 @@
+{
+  "id": "REC-189",
+  "slug": "gateau-au-yaourt",
+  "title": "Gâteau au yaourt",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 30,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Zéro balance nécessaire : le pot de yaourt vide (125 g) sert de verre doseur pour absolument toute la recette !",
+  "emoji": "🍰",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 0.9,
+  "equipment_plan_b": [
+    "Glisse des pépites de chocolat ou des morceaux de pommes pour varier"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_yaourt_nature",
+      "group_name": "Principal",
+      "quantity_base": 0.125,
+      "display_qty": 1,
+      "display_unit": "pot",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.18,
+      "display_qty": 1.5,
+      "display_unit": "pots",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 3,
+      "display_unit": "pots",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 0.5,
+      "display_unit": "pot",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 3,
+      "display_qty": 3,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_levure_chimique",
+      "group_name": "Principal",
+      "quantity_base": 0.008,
+      "display_qty": 1,
+      "display_unit": "sachet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_vanille",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "sachet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 180 °C et beurre/farine un moule rond ou à cake.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse le pot de yaourt dans un saladier et nettoie-le. Ajoute 1,5 pot de sucre, 1 sachet de sucre vanillé et 3 œufs. Fouette.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 3 pots de farine, 1 sachet de levure puis ½ pot d’huile neutre. Mélange jusqu’à pâte lisse.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse dans le moule et enfourne 30 min à 180 °C (test lame sèche).",
+      "timer_minutes": 30
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/G%C3%A2teau_au_Yaourt.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/G%C3%A2teau_au_Yaourt.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Mathieu MD / CC BY-SA 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:G%C3%A2teau_au_Yaourt.jpg"
+  }
+}

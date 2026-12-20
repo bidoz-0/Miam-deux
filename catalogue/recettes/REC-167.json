@@ -1,0 +1,147 @@
+{
+  "id": "REC-167",
+  "slug": "pizza-margherita",
+  "title": "Pizza margherita",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 14,
+  "active_time_min": 8,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Essore la boule de mozzarella sur papier absorbant avant de la trancher : la pizza ne rendra pas d’eau à la cuisson.",
+  "emoji": "🍕",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.1,
+  "equipment_plan_b": [
+    "Ajoute les feuilles de basilic frais APRÈS la sortie du four pour ne pas les noircir"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_a_pizza",
+      "group_name": "Principal",
+      "quantity_base": 0.26,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mozzarella_boule",
+      "group_name": "Principal",
+      "quantity_base": 0.125,
+      "display_qty": 1,
+      "display_unit": "boule",
+      "preparation_note": "tranchée et essorée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_basilic_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": "quelques feuilles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_origan_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four au maximum (230-240 °C) avec la plaque dedans.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Déroule la pâte sur papier cuisson, étale 120 g de coulis de tomate salé avec ½ c. à café d’origan.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Répartis la mozzarella bien essorée et un filet d’huile d’olive.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Glisse sur la plaque chaude et enfourne 12 à 14 min. Parsème de basilic frais dès la sortie.",
+      "timer_minutes": 13
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plaque_de_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_papier_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Neapolitan_pizza_at_Trappica_(48701940197).jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Neapolitan_pizza_at_Trappica_(48701940197).jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-2.0",
+    "attribution_text": "Bex Walton from London, England / CC BY 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg"
+  }
+}
