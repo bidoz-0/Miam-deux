@@ -1,0 +1,157 @@
+{
+  "id": "REC-156",
+  "slug": "salade-chevre-chaud",
+  "title": "Salade chèvre chaud",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 6,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "express"
+  ],
+  "chef_tip_student": "Passe les tartines sous le gril au dernier moment seulement : le contraste chaud-fondant avec la salade froide est top.",
+  "emoji": "🥗",
+  "allergens": [
+    "Gluten",
+    "Lait",
+    "Fruits à coque"
+  ],
+  "budget_per_person_eur": 2.7,
+  "equipment_plan_b": [
+    "Sans four -> Fais fondre le fromage sur les toasts dans une poêle couverte"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_salade_verte_lavee",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_buche_de_fromage_de_chevre",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 4,
+      "display_unit": "rondelles",
+      "preparation_note": "épaisses",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_baguette_ou_pain_de_campagne",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 4,
+      "display_unit": "tranches",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_miel_liquide",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_noisettes_ou_amandes_concassees",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vinaigre_de_vin",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Allume le gril du four à 210 °C. Dispose 4 tranches de pain sur une plaque, pose 1 rondelle de chèvre sur chacune et ajoute un filet de miel.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Assaisonne 120 g de salade verte dans un saladier avec 2 c. à soupe d’huile d’olive, 1 c. à soupe de vinaigre, sel et poivre. Parsème de noix ou noisettes concassées.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne les tartines 5 à 6 min jusqu’à bords dorés et chèvre fondant.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pose les toasts chauds directement sur les assiettes de salade et sers aussitôt.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plaque_de_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Salade_de_ch%C3%A8vre_chaud_002.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-156.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Arnaud 25 / CC BY-SA 4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Salade_de_ch%C3%A8vre_chaud_002.jpg"
+  }
+}

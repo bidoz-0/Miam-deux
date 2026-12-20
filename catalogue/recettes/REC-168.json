@@ -1,0 +1,144 @@
+{
+  "id": "REC-168",
+  "slug": "pizza-regina",
+  "title": "Pizza regina",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 15,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "express"
+  ],
+  "chef_tip_student": "Tranche les champignons très finement (2 mm) : ils dorent vite sans libérer trop d’eau sur la pâte.",
+  "emoji": "🍕",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.7,
+  "equipment_plan_b": [
+    "Remplace le jambon blanc par du jambon de dinde pour une version sans porc"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_a_pizza",
+      "group_name": "Principal",
+      "quantity_base": 0.26,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mozzarella_rapee",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 2,
+      "display_unit": "tranches",
+      "preparation_note": "en lanières",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_champignons_de_paris",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": "finement émincés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_origan_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 230 °C. Déroule la pâte à pizza sur papier cuisson.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Étale 120 g de coulis de tomate, saupoudre ½ c. à café d’origan et 100 g de mozzarella râpée.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Répartis 2 tranches de jambon en lanières et 100 g de champignons crus finement émincés.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 13 à 15 min jusqu’à ce que la pâte soit croustillante et les bords dorés.",
+      "timer_minutes": 14
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plaque_de_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_papier_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Mushroom_pizza.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-168.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC0",
+    "attribution_text": "Swathi sri srinivasa raghavan / CC0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Mushroom_pizza.jpg"
+  }
+}

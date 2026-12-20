@@ -1,0 +1,177 @@
+{
+  "id": "REC-122",
+  "slug": "pot-au-feu",
+  "title": "Pot-au-feu",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 20,
+  "cook_time_min": 120,
+  "active_time_min": 25,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Pour une viande ultra-moelleuse, plonge le bœuf dans l’eau DÉJÀ bouillante (et écume bien la mousse grise au début). Le bouillon restant fait une soupe top le lendemain.",
+  "emoji": "🍲",
+  "allergens": [],
+  "budget_per_person_eur": 4.5,
+  "equipment_plan_b": [
+    "Sans cocotte -> Grande casserole haute à feu très doux avec un couvercle"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_boeuf_bourguignon",
+      "group_name": "Principal",
+      "quantity_base": 0.45,
+      "display_qty": 450,
+      "display_unit": "g",
+      "preparation_note": "paleron ou gîte",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 2,
+      "display_unit": "grosses",
+      "preparation_note": "coupées en tronçons",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poireau",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": "liés en botte",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_navet",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "coupé en 4",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 300,
+      "display_unit": "g",
+      "preparation_note": "épluchées entières",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "piqué d’un clou de girofle",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_et_laurier",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "bouquet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 6,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Porte 1,5 L d’eau salée à ébullition dans une grande casserole. Plonge 450 g de bœuf et écume la mousse grise qui remonte pendant 5 min.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute l’oignon, le bouquet garni et le poivre. Couvre et laisse frémir doucement 1 h 15 min à feu très doux.",
+      "timer_minutes": 75
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Épluche et coupe 2 carottes, 1 navet, 300 g de pommes de terre et rince 2 poireaux.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute carottes, navet et poireaux dans le bouillon et poursuis 25 min. Ajoute enfin les pommes de terre pour les 20 dernières minutes.",
+      "timer_minutes": 45
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Sers la viande tranchée et les légumes bien chauds avec un peu de bouillon, du gros sel, des cornichons et de la moutarde.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_ecumoire",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_econome",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Pot-au-feu2.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-122.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Andre / CC BY-SA 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Pot-au-feu2.jpg"
+  }
+}

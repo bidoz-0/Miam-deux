@@ -1,0 +1,172 @@
+{
+  "id": "REC-128",
+  "slug": "boeuf-carottes",
+  "title": "Bœuf carottes",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 105,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Les carottes deviennent sucrées et fondantes en mijotant longuement : coupe-les épaisses (2 cm) pour qu’elles ne finissent pas en purée.",
+  "emoji": "🥕",
+  "allergens": [],
+  "budget_per_person_eur": 4.4,
+  "equipment_plan_b": [
+    "Encore meilleur le lendemain, réchauffé à feu doux"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_boeuf_bourguignon",
+      "group_name": "Principal",
+      "quantity_base": 0.4,
+      "display_qty": 400,
+      "display_unit": "g",
+      "preparation_note": "en cubes",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.45,
+      "display_qty": 4,
+      "display_unit": "grosses",
+      "preparation_note": "en rondelles épaisses",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_concentre_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_boeuf_ou_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "cube",
+      "preparation_note": "dans 400 ml d’eau chaude",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_et_laurier",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "bouquet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.004,
+      "display_qty": 4,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Saisis 400 g de cubes de bœuf dans une cocotte avec 2 c. à soupe d’huile très chaude pendant 5 min sur toutes les faces. Réserve.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais revenir l’oignon émincé et l’ail 3 min. Ajoute 2 c. à soupe de concentré de tomate et mélange 1 min.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Remets le bœuf, verse 400 ml de bouillon chaud et ajoute le bouquet garni. Couvre et mijote 1 h à feu très doux.",
+      "timer_minutes": 60
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 4 grosses carottes en rondelles épaisses, sale légèrement, poivre et poursuis à couvert 45 min jusqu’à viande fondante.",
+      "timer_minutes": 45
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_econome",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Lamb-stew.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-128.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-3.0",
+    "attribution_text": "FiveRings (talk) / CC BY 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Lamb-stew.jpg"
+  }
+}

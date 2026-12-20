@@ -1,0 +1,179 @@
+{
+  "id": "REC-124",
+  "slug": "parmentier-de-canard",
+  "title": "Parmentier de canard",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 35,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Utilise 1 c. à soupe de graisse du confit (pas plus !) pour dorer les échalotes et parfumer tout le hachis.",
+  "emoji": "🦆",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 5.1,
+  "equipment_plan_b": [
+    "Tu peux remplacer les pommes de terre par de la patate douce pour une touche sucrée-salée"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_canard_confit",
+      "group_name": "Principal",
+      "quantity_base": 0.4,
+      "display_qty": 2,
+      "display_unit": "cuisses",
+      "preparation_note": "effilochées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 500,
+      "display_unit": "g",
+      "preparation_note": "à chair farineuse",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": "ciselées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_chapelure",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": "pour gratiner (facultatif)",
+      "is_optional": true,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_persil_plat_surgele_ou_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": "haché",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Épluche 500 g de pommes de terre, coupe-les en gros morceaux et cuis-les 20 min dans l’eau bouillante salée jusqu’à ce qu’elles soient tendres.",
+      "timer_minutes": 20
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, réchauffe brièvement les 2 cuisses confites pour retirer la peau et les os, puis effiloche la chair à la fourchette.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais revenir 2 échalotes ciselées 4 min dans une poêle avec un filet de graisse de canard. Ajoute le canard effiloché, le persil et du poivre ; saisis 3 min.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Égoutte les pommes de terre et écrase-les avec 25 g de beurre et 100 ml de lait chaud pour obtenir une purée lisse.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Tasse le canard au fond d’un plat à gratin, recouvre de purée striée à la fourchette, saupoudre de chapelure et gratine 18 min à 200 °C.",
+      "timer_minutes": 18
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_presse_puree_ou_fourchette",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Homerton_College_-_Shepherd's_pie_(cropped).jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-124.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Oxfordian Kissuth / CC BY-SA 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Homerton_College_-_Shepherd's_pie_(cropped).jpg"
+  }
+}

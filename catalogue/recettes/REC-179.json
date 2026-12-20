@@ -1,0 +1,171 @@
+{
+  "id": "REC-179",
+  "slug": "chicken-burger-croustillant",
+  "title": "Crispy chicken burger",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Amérique",
+  "country_origin": "États-Unis",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 12,
+  "active_time_min": 15,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "Toaster légèrement l’intérieur des pains burger empêche la sauce de les ramollir.",
+  "emoji": "🍔",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.3,
+  "equipment_plan_b": [
+    "À l’airfryer : 12 min à 195 °C avec un spray d’huile pour une panure ultra-légère"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pain_burger_brioche",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pains",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.28,
+      "display_qty": 2,
+      "display_unit": "filets",
+      "preparation_note": "aplatis finement",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "battu",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_chapelure",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cheddar_en_tranches",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "tranches",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_salade_verte_lavee",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 2,
+      "display_unit": "feuilles",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mayonnaise_ketchup",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 3,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Aplatis 2 filets de poulet à 1,5 cm d’épaisseur. Passe-les dans la farine, puis l’œuf battu, puis la chapelure salée/poivrée.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dore les filets panés dans une poêle avec 3 c. à soupe d’huile chaude, 4 à 5 min par face jusqu’à belle couleur dorée. Pose 1 tranche de cheddar dessus 30 s.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais dorer les 2 pains coupés côté mie dans un coin de la poêle ou au grille-pain.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Tartine de sauce, ajoute la salade, le poulet croustillant au cheddar et referme.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_3_assiettes",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele_large",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Crispy_chicken_burger.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-179.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "சௌந்தர்யா சுந்தரம் / CC BY-SA 4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Crispy_chicken_burger.jpg"
+  }
+}

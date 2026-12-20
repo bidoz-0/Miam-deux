@@ -1,0 +1,137 @@
+{
+  "id": "REC-195",
+  "slug": "creme-brulee",
+  "title": "Crème brûlée",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 35,
+  "active_time_min": 10,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Sans chalumeau ? Passe les ramequins sucrés 2 min TOUT EN HAUT du four sous le gril à 240 °C : croûte craquante express !",
+  "emoji": "🍮",
+  "allergens": [
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.5,
+  "equipment_plan_b": [
+    "Fonctionne aussi avec ½ c. à café de sucre vanillé"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_30_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "jaunes",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.035,
+      "display_qty": 35,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_vanille",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "sachet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_roux",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": "pour caraméliser",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 150 °C. Fouette 2 jaunes d’œufs avec 35 g de sucre et 1 sachet de sucre vanillé.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse 250 ml de crème liquide froide et mélange sans faire mousser. Répartis dans 2 ramequins.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 30 à 35 min à 150 °C jusqu’à bord pris et cœur encore légèrement tremblotant.",
+      "timer_minutes": 35
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Laisse refroidir puis place 2 h au frigo. Avant de servir, saupoudre de sucre roux et caramélise au chalumeau ou sous le gril.",
+      "timer_minutes": 120
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Creme_brul%C3%A9e.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-195.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "Public-domain",
+    "attribution_text": "Arnaud 25 / Public domain",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Creme_brul%C3%A9e.jpg"
+  }
+}

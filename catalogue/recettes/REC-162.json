@@ -1,0 +1,136 @@
+{
+  "id": "REC-162",
+  "slug": "tortilla-espagnole",
+  "title": "Tortilla espagnole",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "Espagne",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 25,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Une assiette plate légèrement plus large que la poêle est ton meilleur allié pour retourner la tortilla sans drame.",
+  "emoji": "🍳",
+  "allergens": [
+    "Œufs"
+  ],
+  "budget_per_person_eur": 1.5,
+  "equipment_plan_b": [
+    "Encore meilleure tiède ou froide en cubes pour l’apéro"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.45,
+      "display_qty": 450,
+      "display_unit": "g",
+      "preparation_note": "en fines tranches",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "finement émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 4,
+      "display_qty": 4,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 4,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.004,
+      "display_qty": 4,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Épluche et coupe 450 g de pommes de terre en fines demi-rondelles. Émince finement 1 oignon.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais confire doucement pommes de terre et oignon dans 4 c. à soupe d’huile d’olive pendant 18 min à feu moyen-doux couvert (remue sans écraser).",
+      "timer_minutes": 18
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Bats 4 œufs salés dans un grand bol. Égoutte les pommes de terre tièdes et plonge-les dans les œufs battus 2 min.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse le mélange dans la poêle chaude (petite ou moyenne, antiadhésive). Cuis 4 min à feu moyen, retourne à l’aide d’une assiette plate et cuis 3 min de l’autre côté.",
+      "timer_minutes": 7
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_antiadhesive_20_cm",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_assiette_plate",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-162.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "Kent Wang / CC BY-SA 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "id": "REC-164",
+  "slug": "moussaka-grecque",
+  "title": "Moussaka",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Grèce",
+  "servings": 2,
+  "prep_time_min": 20,
+  "cook_time_min": 50,
+  "active_time_min": 25,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc"
+  ],
+  "chef_tip_student": "Une pointe de cannelle dans la viande à la tomate fait toute la signature grecque — n’hésite pas !",
+  "emoji": "🍆",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.6,
+  "equipment_plan_b": [
+    "Rôtir les tranches d’aubergines au four évite qu’elles boivent trop d’huile"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_aubergine",
+      "group_name": "Principal",
+      "quantity_base": 0.45,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": "en tranches de 1 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 300,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomates_concassees_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cannelle_moulue",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 200 °C. Coupe 2 aubergines en tranches de 1 cm, badigeonne de 2 c. à soupe d’huile d’olive, sale et rôtis 15 min au four.",
+      "timer_minutes": 15
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais revenir l’oignon émincé 3 min, ajoute 300 g de bœuf haché, 250 g de tomates concassées et ½ c. à café de cannelle. Mijote 10 min.",
+      "timer_minutes": 13
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Prépare une béchamel : 25 g beurre fondu + 25 g farine + 250 ml lait en fouettant 5 min. Sale et poivre.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Alterne dans un plat : aubergines, viande, aubergines, puis nappe de béchamel et 60 g de fromage râpé.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 25 min à 190 °C jusqu’à croûte dorée et laisse reposer 10 min avant de découper.",
+      "timer_minutes": 25
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Mousakas.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-164.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Fotograf: Dieter Mueller (dino1948) Kamera: de:Nikon 885 / CC BY-SA 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Mousakas.jpg"
+  }
+}

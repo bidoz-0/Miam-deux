@@ -1,0 +1,165 @@
+{
+  "id": "REC-173",
+  "slug": "lasagnes-epinards-ricotta",
+  "title": "Lasagnes épinards & ricotta",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 35,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Termine toujours par une couche de sauce tomate + emmental sur la dernière feuille de lasagne pour qu’elle reste tendre.",
+  "emoji": "🥬",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.9,
+  "equipment_plan_b": [
+    "Les épinards surgelés hachés fonctionnent parfaitement : décongèle et presse bien l’eau"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_feuilles_de_lasagnes_seches_sans_precuisson",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 6,
+      "display_unit": "feuilles",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_epinards_frais_ou_surgeles",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 300,
+      "display_unit": "g",
+      "preparation_note": "essorés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ricotta",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 200,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.35,
+      "display_qty": 350,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_noix_de_muscade",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 190 °C. Mélange 300 g d’épinards essorés avec 200 g de ricotta, l’ail haché, 1 pincée de muscade, sel et poivre.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Étale un fond de coulis de tomate dans un plat rectangulaire, puis alterne feuilles de lasagnes, mélange épinards-ricotta et coulis.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Termine par du coulis de tomate et 80 g d’emmental râpé.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 30 à 35 min à 190 °C jusqu’à ce que la pointe du couteau traverse les pâtes sans résistance.",
+      "timer_minutes": 35
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Lasagne_-_stonesoup.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-173.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-2.0",
+    "attribution_text": "jules / stonesoup / CC BY 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "REC-169",
+  "slug": "calzone-jambon-fromage",
+  "title": "Calzone jambon-fromage",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 18,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [],
+  "chef_tip_student": "Pince bien les bords repliés et fais une petite fente sur le dessus pour laisser échapper la vapeur (sinon elle éclate !).",
+  "emoji": "🥟",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.6,
+  "equipment_plan_b": [
+    "Tu peux casser un œuf au centre avant de refermer pour un effet calzone authentique"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_a_pizza",
+      "group_name": "Principal",
+      "quantity_base": 0.26,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coulis_de_tomate",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 2,
+      "display_unit": "tranches",
+      "preparation_note": "en dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mozzarella_rapee",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_champignons_de_paris",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": "émincés",
+      "is_optional": true,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_origan_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 210 °C. Déroule la pâte et garnis UNE moitié en laissant 2 cm de bord libre.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Étale 80 g de coulis de tomate, ½ c. à café d’origan, 2 tranches de jambon en dés, les champignons et 100 g de mozzarella.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Replie l’autre moitié par-dessus en chausson, presse et roule bien les bords pour souder. Perce 2 petits trous sur le dessus.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Badigeonne d’un filet d’huile d’olive et enfourne 18 min à 210 °C jusqu’à croûte bien dorée.",
+      "timer_minutes": 18
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plaque_de_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_papier_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Pizzeria_Bella_Italia_(Cr%C3%A9pieux-la-Pape)_-_Calzone_(octobre_2022).jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-169.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC0",
+    "attribution_text": "Benoît Prieur / CC0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Pizzeria_Bella_Italia_(Cr%C3%A9pieux-la-Pape)_-_Calzone_(octobre_2022).jpg"
+  }
+}

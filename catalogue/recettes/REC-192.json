@@ -1,0 +1,146 @@
+{
+  "id": "REC-192",
+  "slug": "tarte-aux-pommes",
+  "title": "Tarte aux pommes",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 35,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Une fine couche de sucre vanillé et quelques petits dés de beurre sur les pommes les font joliment dorer.",
+  "emoji": "🍎",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.5,
+  "equipment_plan_b": [
+    "Tu peux tapisser le fond de 2 c. à soupe de compote pour encore plus de fondant"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_brisee_prete_a_derouler",
+      "group_name": "Principal",
+      "quantity_base": 0.23,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_croquante_granny_ou_gala",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 3,
+      "display_unit": "grosses",
+      "preparation_note": "en fines lamelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_vanille",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "sachet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_roux",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": "en noisettes",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cannelle_moulue",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": true,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 190 °C. Déroule la pâte brisée dans un plat à tarte et pique le fond.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Épluche et coupe 3 grosses pommes en fines lamelles régulières. Dispose-les en rosace serrée.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saupoudre 1 sachet de sucre vanillé, 25 g de sucre roux, ½ c. à café de cannelle et parsème de 20 g de noisettes de beurre.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 32 à 35 min à 190 °C jusqu’à ce que les bords soient dorés et les pommes fondantes.",
+      "timer_minutes": 35
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_econome",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Tarte_aux_pommes_002.JPG",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-192.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "MyName (Adri08 (talk)) / CC BY-SA 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Tarte_aux_pommes_002.JPG"
+  }
+}

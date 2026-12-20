@@ -1,0 +1,143 @@
+{
+  "id": "REC-188",
+  "slug": "pain-perdu-sucre",
+  "title": "Pain perdu sucré",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 8,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Plus le pain est rassis (de 1 ou 2 jours), mieux il boit le lait sans partir en bouillie !",
+  "emoji": "🍞",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 0.9,
+  "equipment_plan_b": [
+    "Encore plus gourmand avec une brioche tranchée légèrement rassie"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pain_de_mie_epais_ou_campagne",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 4,
+      "display_unit": "tranches",
+      "preparation_note": "rassises",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_vanille",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "sachet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cannelle_moulue",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fouette 2 œufs, 150 ml de lait, 1 sachet de sucre vanillé et ½ c. à café de cannelle dans une assiette creuse.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Trempe 4 tranches de pain 20 s par face pour bien les imbiber.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais mousser 20 g de beurre dans une poêle à feu moyen et dore les tranches 3 min par face jusqu’à caramel doré.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Sers chaud avec un voile de sucre roux ou du sirop d’érable.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_assiette_creuse",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele_antiadhesive",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/FrenchToast.JPG",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-188.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Jonathunder / CC BY-SA 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:FrenchToast.JPG"
+  }
+}

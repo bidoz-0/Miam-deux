@@ -1,0 +1,191 @@
+{
+  "id": "REC-185",
+  "slug": "bo-bun-express",
+  "title": "Bo bun express",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Asie",
+  "country_origin": "Vietnam",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 10,
+  "active_time_min": 15,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "Une bonne poignée d’herbes fraîches (menthe + coriandre) et des cacahuètes concassées font toute la magie du bol.",
+  "emoji": "🥗",
+  "allergens": [
+    "Arachides",
+    "Soja",
+    "Gluten"
+  ],
+  "budget_per_person_eur": 4.3,
+  "equipment_plan_b": [
+    "Sans nems -> Remplace par du bœuf supplémentaire sauté à l’ail et sauce soja"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_vermicelles_de_riz_secs",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 140,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_bavette_de_boeuf",
+      "group_name": "Principal",
+      "quantity_base": 0.22,
+      "display_qty": 220,
+      "display_unit": "g",
+      "preparation_note": "en fines lamelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_nems_surgeles",
+      "group_name": "Principal",
+      "quantity_base": 4,
+      "display_qty": 4,
+      "display_unit": "nems",
+      "preparation_note": "croustillants",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "râpée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_concombre",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 0.3,
+      "display_unit": "pièce",
+      "preparation_note": "en bâtonnets",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_salade_verte_lavee",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cacahuetes_grillees_concassees",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_menthe_fraiche",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_coriandre_fraiche",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_nuoc_mam_sucre_roux_jus_de_citron_vert",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 3,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Réchauffe 4 nems 8 min au four ou airfryer pour qu’ils soient bien croustillants. Coupe-les en deux.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Plonge 140 g de vermicelles de riz 4 min dans l’eau bouillante, égoutte et rince à l’eau froide.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Répartis dans 2 grands bols : salade, vermicelles, carotte râpée, concombre et herbes fraîches.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saisis 220 g de bœuf en lamelles 2 min à feu vif dans un trait d’huile. Dépose sur les bols avec les nems, arrose de sauce et parsème de cacahuètes.",
+      "timer_minutes": 3
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_grand_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Bo_Bun_Tha%C3%AF.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-185.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Arnaud 25 / CC BY-SA 4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Bo_Bun_Tha%C3%AF.jpg"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "REC-165",
+  "slug": "gyros-poulet-tzatziki",
+  "title": "Gyros poulet & tzatziki",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Grèce",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 12,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "riche_en_proteines",
+    "express"
+  ],
+  "chef_tip_student": "Râpe le concombre et presse-le fort avant de l’ajouter au yaourt grec : ton tzatziki restera épais et crémeux.",
+  "emoji": "🥙",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.9,
+  "equipment_plan_b": [
+    "Fonctionne aussi dans des tortillas classiques si tu n’as pas de pains pita"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pita_pain",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pains",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.28,
+      "display_qty": 280,
+      "display_unit": "g",
+      "preparation_note": "en fines lanières",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_yaourt_grec",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_concombre",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 0.3,
+      "display_unit": "pièce",
+      "preparation_note": "râpé et pressé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomates_mures",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "en dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_rouge",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 0.5,
+      "display_unit": "petit",
+      "preparation_note": "émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_origan_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Mélange 280 g de lanières de poulet avec 1 c. à soupe d’huile d’olive, 1 c. à café d’origan, sel et poivre.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Prépare le tzatziki : râpe et essore le concombre, mélange avec 150 g de yaourt grec, la gousse d’ail hachée, sel et poivre.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saisis le poulet 7 à 8 min dans une poêle bien chaude jusqu’à ce qu’il soit doré.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Réchauffe les 2 pains pita 1 min à sec, garnis de tzatziki, poulet grillé, dés de tomate et oignon rouge. Roule et croque !",
+      "timer_minutes": 2
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_rape",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Gyros.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-165.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "Stephanie D. from Oklahoma City, Oklahoma, USA / CC BY-SA 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Gyros.jpg"
+  }
+}

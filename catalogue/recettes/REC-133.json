@@ -1,0 +1,148 @@
+{
+  "id": "REC-133",
+  "slug": "porc-au-caramel",
+  "title": "Porc au caramel",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Asie",
+  "country_origin": "Vietnam",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 35,
+  "active_time_min": 15,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten"
+  ],
+  "chef_tip_student": "Dès que le caramel devient ambré, coupe le feu avant de verser l’eau chaude (attention aux projections !) : tu auras zéro goût de brûlé.",
+  "emoji": "🥢",
+  "allergens": [
+    "Soja"
+  ],
+  "budget_per_person_eur": 3.1,
+  "equipment_plan_b": [
+    "Sers avec un bol de riz jasmin et quelques rondelles de ciboule fraîche"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_echine_de_porc",
+      "group_name": "Principal",
+      "quantity_base": 0.35,
+      "display_qty": 350,
+      "display_unit": "g",
+      "preparation_note": "en cubes de 3 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_roux",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 1,
+      "display_unit": "petit",
+      "preparation_note": "émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Coupe 350 g d’échine de porc en cubes de 3 cm. Émince l’oignon et hache l’ail.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans une sauteuse sèche, fais fondre 40 g de sucre avec 1 c. à soupe d’eau à feu moyen jusqu’à belle couleur caramel ambré (sans remuer à la cuillère).",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Hors du feu, ajoute prudemment 100 ml d’eau chaude puis 2 c. à soupe de sauce soja. Remets sur feu doux pour dissoudre.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute la viande, l’oignon, l’ail et un tour de poivre. Couvre et mijote 20 min, puis découvre 10 min à feu moyen jusqu’à ce que la sauce nappe brillamment la viande.",
+      "timer_minutes": 30
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Porc_au_caramel.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-133.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC0",
+    "attribution_text": "Arnaud 25 / CC0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Porc_au_caramel.jpg"
+  }
+}

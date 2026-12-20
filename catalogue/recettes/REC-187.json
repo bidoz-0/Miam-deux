@@ -1,0 +1,158 @@
+{
+  "id": "REC-187",
+  "slug": "pancakes-moelleux",
+  "title": "Pancakes moelleux",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Amérique",
+  "country_origin": "États-Unis",
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 12,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Retourne le pancake dès que des petites bulles percent la surface : ils restent épais et ultra-moelleux.",
+  "emoji": "🥞",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.1,
+  "equipment_plan_b": [
+    "Délicieux au brunch avec sirop d’érable, rondelles de banane ou yaourt"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_levure_chimique",
+      "group_name": "Principal",
+      "quantity_base": 0.008,
+      "display_qty": 1,
+      "display_unit": "sachet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.18,
+      "display_qty": 180,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": "fondu",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sirop_d_erable",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Mélange 150 g de farine, 1 sachet de levure, 25 g de sucre et 1 pincée de sel.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 1 œuf, 20 g de beurre fondu et 180 ml de lait. Mélange juste assez pour humidifier (quelques mini-grumeaux rendent la pâte plus légère !).",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse des petites louches dans une poêle chaude légèrement beurrée à feu moyen. Retourne dès que des bulles apparaissent (environ 2 min), cuis 1 min de l’autre côté.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Empile les pancakes chauds et nappe de sirop d’érable.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele_antiadhesive",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Pancakes_(62621545).jpeg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-187.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-3.0",
+    "attribution_text": "Ian Cv / CC BY 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Pancakes_(62621545).jpeg"
+  }
+}

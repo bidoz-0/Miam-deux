@@ -1,0 +1,183 @@
+{
+  "id": "REC-123",
+  "slug": "osso-buco",
+  "title": "Osso buco",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 90,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc"
+  ],
+  "chef_tip_student": "Pratique 2 petites entailles dans la peau tout autour du jarret avant de le saisir : la viande restera bien plate dans la poêle.",
+  "emoji": "🍖",
+  "allergens": [
+    "Gluten"
+  ],
+  "budget_per_person_eur": 5.4,
+  "equipment_plan_b": [
+    "À servir avec un risotto simple, de la polenta ou des pâtes fraîches"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_jarret_de_veau",
+      "group_name": "Principal",
+      "quantity_base": 0.55,
+      "display_qty": 2,
+      "display_unit": "tranches",
+      "preparation_note": "épaisses",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "en petits dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomates_concassees_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_et_laurier",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "bouquet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.004,
+      "display_qty": 4,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Farine légèrement les 2 tranches de jarret de veau. Fais chauffer 2 c. à soupe d’huile d’olive dans une cocotte ou sauteuse large et saisis la viande 3 min par face jusqu’à belle coloration. Réserve.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans la même poêle, fais revenir l’oignon émincé, la carotte en dés et l’ail haché pendant 5 min.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Déglace avec 120 ml de vin blanc sec en grattant les sucs, puis laisse évaporer 2 min.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 250 g de tomates concassées, 150 ml d’eau, le bouquet garni, sel et poivre. Remets la viande, couvre et laisse mijoter à feu très doux 1 h 15 min en retournant à mi-cuisson.",
+      "timer_minutes": 75
+    },
+    {
+      "section_title": null,
+      "instruction_text": "La viande doit se détacher de l’os sans effort. Parsème de persil haché ou zeste de citron juste avant de servir.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Osobuco_-_2010-10-20_2.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-123.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "juantiagues / CC BY-SA 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Osobuco_-_2010-10-20_2.jpg"
+  }
+}

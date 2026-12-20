@@ -1,0 +1,177 @@
+{
+  "id": "REC-117",
+  "slug": "endives-au-jambon",
+  "title": "Endives au jambon",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 35,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [],
+  "chef_tip_student": "Retire le petit cône amer à la base des endives avec la pointe du couteau et ajoute 1 pincée de sucre dans la cuisson pour adoucir leur goût.",
+  "emoji": "🥬",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.1,
+  "equipment_plan_b": [
+    "Utilise des endives déjà cuites en bocal ou vapeur pour gagner 20 min"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_endives",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 4,
+      "display_unit": "pièces",
+      "preparation_note": "moyennes",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 4,
+      "display_unit": "tranches",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.35,
+      "display_qty": 350,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_noix_de_muscade",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 200 °C. Retire le cône dur à la base des 4 endives, puis cuis-les 15 min à l’eau bouillante salée (ou 8 min à la vapeur). Égoutte-les bien en pressant dans une passoire pour éviter l’eau au fond du plat.",
+      "timer_minutes": 15
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Prépare la béchamel : fais fondre 30 g de beurre dans une casserole, ajoute 30 g de farine et fouette 2 min. Verse 350 ml de lait progressivement en fouettant jusqu’à épaississement (5 min). Assaisonne de sel, poivre et muscade.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enroule chaque endive bien égouttée dans une tranche de jambon blanc et range les rouleaux côte à côte dans un plat à gratin.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Nappe généreusement de béchamel chaude et parsème de 80 g d’emmental râpé.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 20 min à 200 °C jusqu’à obtenir une belle croûte dorée et bouillonnante.",
+      "timer_minutes": 20
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Jielbeaumadier_chicon_au_jambon_maroilles_2010.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-117.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Jiel Beaumadier / CC BY-SA 4.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Jielbeaumadier_chicon_au_jambon_maroilles_2010.jpg"
+  }
+}

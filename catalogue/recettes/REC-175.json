@@ -1,0 +1,170 @@
+{
+  "id": "REC-175",
+  "slug": "risotto-aux-cepes",
+  "title": "Risotto aux cèpes",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 25,
+  "active_time_min": 25,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Filtre l’eau de trempage des cèpes séchés (pour retirer le sable) et utilise-la comme bouillon : parfum forestier incroyable !",
+  "emoji": "🍄",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.9,
+  "equipment_plan_b": [
+    "Mixe cèpes séchés + champignons de Paris pour alléger le prix"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_a_risotto_arborio_ou_carnaroli",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 160,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cepes_seches",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": "réhydratés 15 min",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "ciselée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_legumes",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "cube",
+      "preparation_note": "dans 600 ml d’eau chaude",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": true,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_persil_plat_surgele_ou_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": "haché",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Réhydrate 25 g de cèpes séchés 15 min dans 200 ml d’eau tiède. Égoutte-les en gardant l’eau filtrée ajoutée à 450 ml de bouillon chaud.",
+      "timer_minutes": 15
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais revenir 1 échalote ciselée et les cèpes hachés 4 min dans 15 g de beurre.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute 160 g de riz arborio 2 min, déglace au vin blanc (80 ml), puis verse le bouillon chaud louche par louche pendant 18 min.",
+      "timer_minutes": 20
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Hors du feu, incorpore 10 g de beurre froid, 40 g de parmesan et du persil. Repos 2 min et sers aussitôt.",
+      "timer_minutes": 2
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire_fine",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_cuillere_en_bois",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Risotto_aux_C%C3%A8pes_Frais.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-175.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Fefe0406 / CC BY-SA 3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Risotto_aux_C%C3%A8pes_Frais.jpg"
+  }
+}

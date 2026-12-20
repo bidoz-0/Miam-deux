@@ -1,0 +1,162 @@
+{
+  "id": "REC-131",
+  "slug": "escalope-milanaise",
+  "title": "Escalope milanaise",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 8,
+  "active_time_min": 15,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "riche_en_proteines",
+    "express"
+  ],
+  "chef_tip_student": "Une main pour la farine/chapelure, l’autre pour l’œuf : tes doigts ne finiront pas en boule de panure !",
+  "emoji": "🍖",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 4.8,
+  "equipment_plan_b": [
+    "Fonctionne très bien avec des escalopes de dinde ou de poulet pour un budget étudiant réduit"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_escalope_de_veau",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 2,
+      "display_unit": "escalopes",
+      "preparation_note": "fines",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "battu",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_chapelure",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_citron_jaune_non_traite",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": "en quartiers",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Prépare 3 assiettes creuses : 30 g de farine dans la 1re, 1 œuf battu salé/poivré dans la 2e, et 60 g de chapelure + 25 g de parmesan râpé dans la 3e.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Passe chaque escalope d’abord dans la farine (secoue l’excédent), puis dans l’œuf, puis dans la chapelure en appuyant bien.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais chauffer 2 c. à soupe d’huile d’olive et 20 g de beurre dans une grande poêle à feu moyen-vif.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais dorer les escalopes 3 à 4 min par face jusqu’à belle croûte dorée croustillante. Égoutte sur papier absorbant et sers avec un quartier de citron.",
+      "timer_minutes": 8
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_3_assiettes",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele_large",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Cotoletta_e_patate_al_forno.jpg",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-131.webp",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "Paolo Piscolla / CC BY-SA 2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Cotoletta_e_patate_al_forno.jpg"
+  }
+}
