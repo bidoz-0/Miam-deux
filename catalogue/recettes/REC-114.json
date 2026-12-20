@@ -14,7 +14,7 @@
   "diff_parallelism": 1,
   "diff_active_time": 2,
   "diff_dishwashing": 2,
-  "difficulty_score": 2,
+  "difficulty_score": 1.75,
   "difficulty_level": 2,
   "equipment_tier": "T1",
   "is_batch_friendly": true,
