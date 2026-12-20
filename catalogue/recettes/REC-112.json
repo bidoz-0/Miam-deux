@@ -1,0 +1,201 @@
+{
+  "id": "REC-112",
+  "slug": "coq-au-vin",
+  "title": "Coq au vin",
+  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 55,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 1,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [],
+  "chef_tip_student": "Remplace le coq (introuvable et long à cuire) par des cuisses de poulet : ultra-tendres en moins d’une heure avec exactement le même goût.",
+  "emoji": "🍗",
+  "allergens": [
+    "Gluten"
+  ],
+  "budget_per_person_eur": 3.9,
+  "equipment_plan_b": [
+    "Sans cocotte -> Utilise une grande poêle profonde avec couvercle"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_cuisse_de_poulet_entiere_ou_haut_de_cuisse",
+      "group_name": "Principal",
+      "quantity_base": 0.45,
+      "display_qty": 2,
+      "display_unit": "cuisses",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lardons_fumes",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_champignons_de_paris",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": "en quartiers",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": "en rondelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "hachée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_rouge",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_et_laurier",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "bouquet",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre 20 g de beurre dans une sauteuse. Fais dorer 80 g de lardons pendant 3 min puis retire-les.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saisis 2 cuisses de poulet côté peau en premier pendant 6 min à feu moyen-vif jusqu’à peau bien dorée. Ajoute l’oignon, la carotte en rondelles et l’ail, cuis 3 min.",
+      "timer_minutes": 9
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saupoudre 15 g de farine, mélange 1 min. Verse 250 ml de vin rouge, 100 ml d’eau, remets les lardons et ajoute le bouquet garni. Sale légèrement et poivre.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Couvre et laisse mijoter à feu doux pendant 35 min. Ajoute ensuite 150 g de champignons en quartiers et cuis 10 min de plus à découvert pour napper la sauce.",
+      "timer_minutes": 45
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Retire le bouquet garni et sers bien chaud avec des pommes de terre vapeur ou des pâtes fraîches.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Coq_au_vin%2C_termin%C3%A9_2005-11-20.JPG",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Coq_au_vin%2C_termin%C3%A9_2005-11-20.JPG",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Gene.arboit / CC-BY-SA-3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Coq_au_vin%2C_termin%C3%A9_2005-11-20.JPG"
+  }
+}

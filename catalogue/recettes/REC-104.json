@@ -1,0 +1,190 @@
+{
+  "id": "REC-104",
+  "slug": "soupe-a-l-oignon",
+  "title": "Soupe à l'oignon",
+  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 45,
+  "active_time_min": 20,
+  "diff_technique": 2,
+  "diff_parallelism": 1,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Prends ton temps pour caraméliser les oignons : c’est la patience à feu moyen-doux qui donne le vrai goût sucré de bistrot sans brûler.",
+  "emoji": "🧅",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [
+    "Sans four -> Fais fondre le fromage sur les tartines à la poêle couverte puis pose-les sur les bols brûlants"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 500,
+      "display_unit": "g",
+      "preparation_note": "finement émincés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": true,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_boeuf_ou_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1.5,
+      "display_unit": "cube",
+      "preparation_note": "dans 750 ml d’eau chaude",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_baguette_ou_pain_de_campagne",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 4,
+      "display_unit": "tranches",
+      "preparation_note": "rassises ou grillées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_comte_ou_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_et_laurier",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "brin",
+      "preparation_note": "de thym",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Épluche et émince finement 500 g d’oignons en fines demi-rondelles.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre 30 g de beurre dans une casserole. Ajoute les oignons avec une pincée de sel et fais-les revenir à feu moyen-doux pendant 20 min en remuant souvent jusqu’à obtenir une belle couleur caramel doré.",
+      "timer_minutes": 20
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saupoudre 1 c. à soupe de farine, remue 1 min puis déglace avec 80 ml de vin blanc sec (ou un filet d’eau). Laisse évaporer 2 min.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse 750 ml de bouillon chaud et ajoute le thym. Laisse mijoter à petits bouillons pendant 20 min, puis poivre généreusement et retire le thym.",
+      "timer_minutes": 20
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Grille 4 tranches de pain. Verse la soupe dans 2 bols allant au four, pose les tranches de pain par-dessus, recouvre de 80 g de fromage râpé et gratine 5 min sous le gril à 210 °C jusqu’à bulles dorées.",
+      "timer_minutes": 5
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Soupe_%C3%A0_l'oignon.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Soupe_%C3%A0_l'oignon.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-3.0",
+    "attribution_text": "Ludovic Péron / CC-BY-SA-3.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Soupe_%C3%A0_l'oignon.jpg"
+  }
+}
