@@ -457,3 +457,5 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 
 .heartBtn{color:var(--hint)}.heartBtn.on{color:#c0392b}.heartBtn svg{width:19px;height:19px}
 .sugList{margin:8px 0 0;padding:4px;list-style:none;background:var(--wash);border-radius:14px;max-height:220px;overflow:auto;overscroll-behavior:contain}.sugList[hidden]{display:none}.sugList li{padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink)}.sugList li:hover{background:var(--edge)}.sugList li.head{cursor:default;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--hint);padding:6px 12px 2px}.sugList li.head:hover{background:none}
+
+#msg,#msg:empty{display:block;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s .3s}#msg.show{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}#msg:empty{padding:0;border:0}
