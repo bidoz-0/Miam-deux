@@ -174,6 +174,7 @@ for (const [id, src] of Object.entries(sources)) {
     pack_qty: src.pack_qty,
     pack_label: src.pack_label,
     pack_price_eur: packPrice,
+    ...(src.vrac ? { vrac: true } : {}),
     source: pick.source,
     source_date: pick.date,
     samples: pick.samples,
