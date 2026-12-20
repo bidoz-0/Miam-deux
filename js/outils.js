@@ -1,5 +1,13 @@
 // Petits outils partagés : échappement HTML, boutons, navigation entre pages, fenêtre modale, sauvegarde.
-function persist(){s.recipes=data;localStorage.miamEssai=JSON.stringify(s);scheduleCloudPush()}
+function persist(){
+  s.recipes=data
+  const serialized=JSON.stringify(s)
+  // Chaque rendu passe ici. Éviter les écritures et les envois sans modification.
+  if(serialized===lastSaved)return
+  localStorage.setItem('miamEssai',serialized)
+  lastSaved=serialized
+  scheduleCloudPush()
+}
 let page=0,timer
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),matches=()=>data.map((_,i)=>i).filter(i=>s.v.every(v=>v.some(([j,b])=>j===i&&b))),title=i=>data[i]?data[i][1]+' '+esc(data[i][0]):'',list=()=>s.lists[s.l][1],btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',go=n=>{document.querySelector('main').scrollTop=0;window.scrollTo(0,0);page=n;modal.close();render()},note=t=>{msg.textContent=t;msg.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>{msg.classList.remove('show');timer=setTimeout(()=>msg.textContent='',350)},1800)},pop=h=>{
 modal.innerHTML='<div class=dialogHead></div><div class=scrollBody>'+h+'</div><footer></footer>'

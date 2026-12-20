@@ -20,6 +20,8 @@ npx playwright install chromium
 npm test
 ```
 
+Les tests Chromium vérifient les onglets, le parcours du match au placard et la relecture des sauvegardes. Ils simulent les réponses de Supabase pour vérifier la pagination du catalogue, les changements d’ordre des recettes et les erreurs réseau, sans toucher aux comptes.
+
 GitHub lance aussi ces tests sur chaque pull request et n’envoie le site en ligne que s’ils passent. Voir `AGENTS.md` pour les règles de travail (Claude, ChatGPT, Antigravity).
 
 ## Tester le parcours
@@ -34,6 +36,7 @@ Le carnet permet aussi de créer et modifier les recettes. Le profil donne accè
 ## État du projet
 
 Décisions produit récentes :
+- **Sauvegardes et catalogue** — Les votes, menus et compteurs locaux suivent l’identifiant de la recette quand le catalogue change d’ordre. Les anciennes recettes sans identifiant sont reconnues par leur nom. Les références aux plats retirés sont supprimées. Le catalogue est chargé par pages de 1 000 lignes. Si une requête échoue, l’appli conserve le catalogue en mémoire.
 - **Supprimer une recette** : dans Recettes > Mes favoris, les recettes créées ou modifiées par l'utilisateur ont une corbeille 🗑 (confirmation avant suppression). Les indices des votes, menus et « cuisiné » sont recalculés, la recette est retirée de `user_recipes` côté Supabase, et `s.deleted` empêche la synchro de la ramener. Pour une recette du catalogue, la corbeille la retire seulement des favoris (vote supprimé) : elle reste dans le catalogue et peut être reproposée dans Découvrir.
 - **Nom et icône** : l'appli s'appelle « Miam à deux » (onglet, écran d'accueil). Son icône est l'assiette 🍽️ sur fond vert (dossier `assets/icons/`, déclarées dans `index.html` et `manifest.webmanifest`). L'écran de démarrage reprend la même icône.
 - **Démarrage** : un écran de démarrage (logo qui apparaît, puis fondu) masque le chargement de l'appli. Il dure 0,75 s au minimum et 2,5 s au maximum, même si la connexion Supabase tarde.

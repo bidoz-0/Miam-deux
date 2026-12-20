@@ -49,25 +49,47 @@ if(/katsudon|poulet|kra pao/.test(t))return '🍗'
 if(/tteokbokki|kimchi|riz/.test(t))return '🍚'
 return r.culinary_style==='healthy'?'🥗':r.culinary_style==='bouffe_de_gros'?'🔥':r.culinary_style==='plus_recherche'?'✨':'⚡'
 }
+// Supabase peut résoudre une requête avec { data: null, error }.
+// Une erreur de lecture ne doit jamais être interprétée comme une liste vide.
+async function cloudData(query){
+  const {data,error}=await query
+  if(error)throw error
+  return data
+}
+async function cloudRows(query){
+  const rows=await cloudData(query)
+  if(!Array.isArray(rows))throw new Error('Données de synchronisation incomplètes')
+  return rows
+}
+// Même limite que scripts/catalogue.mjs. Les bornes de range sont inclusives.
+// Chaque requête doit avoir un ordre stable, y compris entre deux recettes.
+async function catalogRows(query){
+  const size=1000,all=[]
+  for(let offset=0; ;offset+=size){
+    const rows=await cloudRows(query.range(offset,offset+size-1))
+    all.push(...rows)
+    if(rows.length<size)return all
+  }
+}
 async function loadCatalogFromSupabase(){
 const sb=await ensureSupabase()
 if(!sb){catalogLoading=false;render();return}
 try{
-const [recRes,costRes,ingRes,stepRes,eqRes,imgRes]=await Promise.all([
+const [rows,costs,ingredientsRows,stepsRows,equipmentRows,images]=await Promise.all([
 sb.from('recipes').select('*').order('id',{ascending:true}),
-sb.from('v_recipe_student_cost').select('*'),
-sb.from('recipe_ingredients').select('recipe_id,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('sort_order',{ascending:true}),
-sb.from('recipe_steps').select('recipe_id,step_number,instruction_text,timer_minutes').order('step_number',{ascending:true}),
-sb.from('recipe_equipment').select('recipe_id,student_alternative,equipment(name_fr)'),
-sb.from('recipe_images').select('recipe_id,image_url_full,image_url_thumb,attribution_text')
-])
-const rows=recRes.data||[];if(!rows.length){catalogLoading=false;render();return}
-const costBy=new Map((costRes.data||[]).map(c=>[c.recipe_id,c]))
-const imgBy=new Map((imgRes.data||[]).map(im=>[im.recipe_id,im]))
+sb.from('v_recipe_student_cost').select('*').order('recipe_id'),
+sb.from('recipe_ingredients').select('recipe_id,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('recipe_id').order('sort_order').order('id'),
+sb.from('recipe_steps').select('recipe_id,step_number,instruction_text,timer_minutes').order('recipe_id').order('step_number'),
+sb.from('recipe_equipment').select('recipe_id,student_alternative,equipment(name_fr)').order('recipe_id').order('equipment_id'),
+sb.from('recipe_images').select('recipe_id,image_url_full,image_url_thumb,attribution_text').order('recipe_id')
+].map(catalogRows))
+if(!rows.length){catalogLoading=false;render();return}
+const costBy=new Map(costs.map(c=>[c.recipe_id,c]))
+const imgBy=new Map(images.map(im=>[im.recipe_id,im]))
 const ingBy=new Map(),stepBy=new Map(),eqBy=new Map()
-for(const x of ingRes.data||[]){if(!ingBy.has(x.recipe_id))ingBy.set(x.recipe_id,[]);ingBy.get(x.recipe_id).push(x)}
-for(const x of stepRes.data||[]){if(!stepBy.has(x.recipe_id))stepBy.set(x.recipe_id,[]);stepBy.get(x.recipe_id).push(x)}
-for(const x of eqRes.data||[]){if(!eqBy.has(x.recipe_id))eqBy.set(x.recipe_id,[]);eqBy.get(x.recipe_id).push(x)}
+for(const x of ingredientsRows){if(!ingBy.has(x.recipe_id))ingBy.set(x.recipe_id,[]);ingBy.get(x.recipe_id).push(x)}
+for(const x of stepsRows){if(!stepBy.has(x.recipe_id))stepBy.set(x.recipe_id,[]);stepBy.get(x.recipe_id).push(x)}
+for(const x of equipmentRows){if(!eqBy.has(x.recipe_id))eqBy.set(x.recipe_id,[]);eqBy.get(x.recipe_id).push(x)}
 cloud.applying=true
 const nextCatalog=[]
 for(const r of rows){
@@ -92,10 +114,10 @@ credit:im?.attribution_text||'',steps:stepsText,stepList,catalog:true,recipeId:r
 nextCatalog.push([r.title,r.emoji||emojiForRecipe(r),null,(r.prep_time_min||0)+(r.cook_time_min||0),names.join(','),im?.image_url_thumb||im?.image_url_full||'',stepsText,names,m])
 }
 const ownOnly=data.filter(d=>d?.[8]?.own)
-data.splice(0,data.length,...nextCatalog,...ownOnly)
+replaceDishes([...nextCatalog,...ownOnly])
 catalogLoading=false
-cloud.applying=false
 render()
+cloud.applying=false
 }catch{catalogLoading=false;cloud.applying=false;render()}
 }
 async function initCloud(){
@@ -155,38 +177,49 @@ return JSON.stringify([s.profileName||'Moi',s.avatar||null,s.favorite||'',s.alle
 }
 async function pullCloudState(manual=false,initial=false){
 if(!cloud.sb||!cloud.user)return
-if(!initial&&!manual&&(cloud.dirty||cloud.pushing))return
+initial=initial||!cloud.loaded
+if(!initial&&(cloud.dirty||cloud.pushing)){
+  if(manual)note('Enregistrement en cours, réessaie dans un instant')
+  return
+}
 const sb=cloud.sb,me=cloud.user.id
 const prevMatches=new Set(matches())
+const beforePull=lastSaved
 try{
-let {data:prof}=await sb.from('profiles').select('*').eq('id',me).maybeSingle()
+let prof=await cloudData(sb.from('profiles').select('*').eq('id',me).maybeSingle())
 if(!prof){
+if(cloud.user?.id!==me)return
 const code=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('')
-const up=await sb.from('profiles').upsert({id:me,display_name:s.profileName||'Moi',friend_code:code}).select().single()
-prof=up.data
+prof=await cloudData(sb.from('profiles').upsert({id:me,display_name:s.profileName||'Moi',friend_code:code}).select().single())
 }
-cloud.profile=prof
-const {data:duo}=await sb.from('duos').select('*').or('user_a.eq.'+me+',user_b.eq.'+me).maybeSingle()
-cloud.duo=duo||null
+const duo=await cloudData(sb.from('duos').select('*').or('user_a.eq.'+me+',user_b.eq.'+me).maybeSingle())
+let partner=null
 if(duo){
 const pid=duo.user_a===me?duo.user_b:duo.user_a
-const {data:pProf}=await sb.from('profiles').select('*').eq('id',pid).maybeSingle()
-cloud.partner=pProf||null
-}else cloud.partner=null
+partner=await cloudData(sb.from('profiles').select('*').eq('id',pid).maybeSingle())
+}
 
-const sp=spaceId()
-const [recRes,swRes,planRes,listRes,itemRes,panRes]=await Promise.all([
+const sp=duo?.id??me
+const [recipes,remoteSwipes,plans,rLists,items,pantryRows]=await Promise.all([
 sb.from('user_recipes').select('*').eq('space_id',sp),
 sb.from('swipes').select('*'),
 sb.from('meal_plans').select('*').eq('space_id',sp),
 sb.from('shopping_lists').select('*').eq('space_id',sp).order('sort_order',{ascending:true}),
 sb.from('shopping_items').select('*').eq('space_id',sp),
 sb.from('pantry_items').select('*').eq('space_id',sp).order('updated_at',{ascending:false})
-])
+].map(cloudRows))
 
-if(!initial&&!manual&&(cloud.dirty||cloud.pushing))return
+if(cloud.user?.id!==me)return
+// Un envoi local peut avoir débuté et fini pendant les lectures réseau.
+if(cloud.dirty||cloud.pushing||(!initial&&lastSaved!==beforePull)){
+  if(manual)note('Données modifiées, relance la synchronisation')
+  return
+}
 
 cloud.applying=true
+cloud.profile=prof
+cloud.duo=duo
+cloud.partner=partner
 if(prof){
 s.friendCode=prof.friend_code||s.friendCode
 if(initial||manual){
@@ -200,20 +233,20 @@ if(typeof prof.palette==='number')s.palette=prof.palette
 }
 }
 
-for(const r of recRes.data||[]){
+for(const r of recipes){
 const p=r.payload;if(!Array.isArray(p)||!p[0])continue
 if((s.deleted||[]).includes(key(p[0])))continue
 const idx=dishIdxByKey(key(p[0]))
 if(idx>=0)data[idx]=p;else data.push(p)
 }
 
-const remoteSwipes=swRes.data||[]
 const mySwipes=remoteSwipes.filter(r=>r.user_id===me)
 const partnerSwipes=cloud.partner?remoteSwipes.filter(r=>r.user_id===cloud.partner.id):[]
-const hasRemoteData=mySwipes.length||(listRes.data||[]).length||(planRes.data||[]).length||(panRes.data||[]).length
+const hasRemoteData=mySwipes.length||rLists.length||plans.length||pantryRows.length
 
 if(initial&&!hasRemoteData){
 ensureIds()
+persist()
 cloud.loaded=true
 cloud.applying=false
 await pushCloudSnapshot(true)
@@ -240,7 +273,7 @@ s.v[1].push(r.super_like?[idx,!!r.liked,true]:[idx,!!r.liked])
 }
 
 const nextWeeks={},snapPlans=new Map()
-for(const r of planRes.data||[]){
+for(const r of plans){
 const idx=dishIdxByKey(r.dish_key);if(idx<0)continue
 const w=nextWeeks[r.week_start]??={plan:{},eaten:{}}
 w.plan[r.slot]=idx
@@ -251,12 +284,11 @@ s.weeks=Object.keys(nextWeeks).length?nextWeeks:{[stampDate(anchor)]:{plan:{},ea
 loadWeek()
 
 const itemsByList=new Map(),snapItems=new Map(),snapLists=new Map()
-for(const it of itemRes.data||[]){
+for(const it of items){
 if(!itemsByList.has(it.list_id))itemsByList.set(it.list_id,[])
 itemsByList.get(it.list_id).push([it.name,!!it.checked,!!it.starred,it.id])
 snapItems.set(it.id,it.list_id+'|'+it.name+'|'+(it.checked?1:0)+'|'+(it.starred?1:0))
 }
-const rLists=listRes.data||[]
 if(rLists.length){
 const prevActiveId=s.lists[s.l]?.[3]
 s.lists=rLists.map((l,idx)=>{
@@ -269,23 +301,23 @@ s.l=keepIdx>=0?keepIdx:Math.min(s.l,s.lists.length-1)
 }
 
 const snapPan=new Set()
-s.pantry=(panRes.data||[]).map(p=>{snapPan.add(p.item_key);return p.name})
+s.pantry=pantryRows.map(p=>{snapPan.add(p.item_key);return p.name})
 cloud.snap={profile:profileSignature(),swipes:snapSw,plans:snapPlans,lists:snapLists,items:snapItems,pantry:snapPan}
 cloud.loaded=true
-cloud.applying=false
 const editingField=document.activeElement?.matches?.('input,textarea,select')
 if(initial||manual||(page!==5&&!editingField)){render()}
 else{
-let count=matches().length
-profiles.innerHTML='<button class=heart aria-label="Nos matchs ('+count+')" onclick="showMatches()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21 3.6 12.6C-2 6.6 6 0 12 6.5 18 0 26 6.6 20.4 12.6Z"/></svg>'+(count?'<small>'+count+'</small>':'')+'</button><button class=duo aria-label="Mon duo" onclick="duoSettings()"><span>'+avatar()+'</span><span>'+partnerAvatar()+'</span>'+(cloud.user&&cloud.duo?'<i class=liveDot aria-hidden=true></i>':'')+'</button>'
+persist()
+renderProfiles()
 }
+cloud.applying=false
 if(!initial&&cloud.partner){
 for(const idx of matches())if(!prevMatches.has(idx)){celebrate(idx);break}
 }
 if(manual)note('Synchronisé ✓')
 }catch(e){
 cloud.applying=false
-if(manual)note('Synchro impossible pour le moment')
+if((manual||initial)&&cloud.user?.id===me)note('Synchro impossible pour le moment')
 }
 }
 async function pushCloudSnapshot(force=false){

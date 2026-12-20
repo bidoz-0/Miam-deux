@@ -291,12 +291,7 @@ function deleteDish(i){
 let d=data[i];if(!d||!d[8]?.own)return
 const k=key(d[0]);(s.deleted??=[]).includes(k)||s.deleted.push(k)
 s.bin.push({t:'own',k,d:JSON.parse(JSON.stringify(d)),v:(s.v||[]).map(v=>{const a=v.find(x=>x[0]===i);return a?a.slice(1):null}),at:Date.now()})
-const fix=j=>j===i?null:j>i?j-1:j
-data.splice(i,1)
-s.v=(s.v||[]).map(v=>v.filter(a=>fix(a[0])!==null).map(a=>[fix(a[0]),...a.slice(1)]))
-const remap=o=>{if(!o)return;for(const [slot,j] of Object.entries(o)){const n=fix(j);if(n===null)delete o[slot];else o[slot]=n}}
-for(const o of new Set([...Object.values(s.weeks||{}).flatMap(w=>[w.plan,w.eaten]),s.plan,s.eaten]))remap(o)
-if(s.cooked){const c={};for(const [j,n] of Object.entries(s.cooked)){const x=fix(+j);if(x!==null)c[x]=n}s.cooked=c}
+replaceDishes(data.filter((_,index)=>index!==i))
 if(cloud.user&&cloud.sb)cloud.sb.from('user_recipes').delete().eq('id',spaceId()+'_'+k).then(()=>{},()=>{})
 persist();modal.close();render();note('Recette supprimée')
 }
