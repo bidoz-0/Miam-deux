@@ -71,6 +71,12 @@ function estimateShopPrice(raw){
 const x=matchPriceItem(raw);if(!x)return null
 const pq=parseShopQty(raw)
 const base=pq?qtyToBase(pq.q,pq.u,x.unit):null
+if(x.vrac&&x.unit==='kg'){
+const kg=base>0?base:x.pack_qty
+const eur=Math.round(kg*x.unit_price_eur*100)/100
+const lbl=formatQtyUnit(kg,'kg')+' ('+fmtEur(x.unit_price_eur)+'/kg)'
+return {eur,packs:Math.max(1,Math.round(kg/x.pack_qty)),kg,vrac:true,packLabel:lbl,item:x}
+}
 const packs=base>0?Math.max(1,Math.ceil(base/x.pack_qty-1e-9)):1
 const packLabel=packs>1?(x.pack_label.startsWith('×')?packs+x.pack_label+' ('+formatPackPrefix(x,packs)+')':packs+'× '+x.pack_label):x.pack_label
 return {eur:packs*x.pack_price_eur,packs,packLabel,item:x}
@@ -78,6 +84,12 @@ return {eur:packs*x.pack_price_eur,packs,packLabel,item:x}
 function stepShopQty(k,delta){
 const row=list()[k];if(!row)return
 const p=estimateShopPrice(row[0]);if(!p)return
+if(p.vrac){
+const nextKg=Math.max(p.item.pack_qty,Math.round((p.kg+delta*p.item.pack_qty)*1000)/1000)
+if(nextKg===p.kg&&delta<0)return
+row[0]=formatQtyUnit(nextKg,'kg')+' · '+stripAmount(row[0])
+persist();render();return
+}
 const next=Math.max(1,p.packs+delta)
 if(next===p.packs&&delta<0)return
 row[0]=formatPackPrefix(p.item,next)+' · '+stripAmount(row[0])
@@ -229,7 +241,7 @@ let groups=new Map()
 for(let k of indices){let label=get(k);if(!groups.has(label))groups.set(label,[]);groups.get(label).push(k)}
 return [...groups].map(([label,ids])=>'<h3 class=group>'+label+'</h3>'+ids.map(draw).join('')).join('')
 }
-const KNOWN_ITEMS=('Farine|🌾;Sucre|🍬;Sel|🧂;Poivre|🧂;Huile d’olive|🫒;Huile|🛢️;Vinaigre|🍶;Beurre|🧈;Lait|🥛;Crème fraîche|🥛;Crème|🥛;Oeufs|🥚;Yaourt|🥛;Fromage|🧀;Fromage râpé|🧀;Mozzarella|🧀;Parmesan|🧀;Feta|🧀;Emmental|🧀;Chèvre|🧀;Pâtes|🍝;Spaghetti|🍝;Riz|🍚;Semoule|🍚;Boulgour|🍚;Quinoa|🍚;Lentilles|🫘;Pois chiches|🫘;Haricots rouges|🫘;Haricots verts|🫛;Petits pois|🫛;Tomates|🍅;Tomates concassées|🥫;Concentré de tomate|🥫;Pommes de terre|🥔;Patate douce|🍠;Carottes|🥕;Oignons|🧅;Ail|🧄;Échalotes|🧅;Courgettes|🥒;Aubergine|🍆;Poivrons|🫑;Brocoli|🥦;Chou-fleur|🥦;Épinards|🥬;Salade|🥬;Champignons|🍄;Concombre|🥒;Avocat|🥑;Maïs|🌽;Poireaux|🥬;Citron|🍋;Pomme|🍎;Banane|🍌;Orange|🍊;Fraises|🍓;Raisin|🍇;Poulet|🍗;Blanc de poulet|🍗;Boeuf haché|🥩;Steak|🥩;Porc|🥩;Jambon|🥓;Lardons|🥓;Saucisses|🌭;Saumon|🐟;Thon|🐟;Cabillaud|🐟;Crevettes|🦐;Tofu|🧈;Pain|🍞;Baguette|🥖;Tortillas|🫓;Pâte feuilletée|🥐;Pâte brisée|🥧;Levure|🧁;Chocolat|🍫;Miel|🍯;Moutarde|🥫;Mayonnaise|🥫;Ketchup|🥫;Sauce soja|🥫;Bouillon|🍲;Basilic|🌿;Persil|🌿;Coriandre|🌿;Thym|🌿;Gingembre|🫚;Cumin|🌶️;Paprika|🌶️;Curry|🌶️;Piment|🌶️;Cacahuètes|🥜;Noix|🌰;Amandes|🌰;Olives|🫒;Lait de coco|🥥;Café|☕;Thé|🍵;Eau|💧;Jus d’orange|🧃;Bière|🍺;Vin|🍷;Papier toilette|🧻;Liquide vaisselle|🧴;Éponges|🧽').split(';').map(x=>x.split('|'))
+const KNOWN_ITEMS=('Farine|🌾;Sucre|🍬;Sel|🧂;Poivre|🧂;Huile d’olive|🫒;Huile|🛢️;Vinaigre|🍶;Beurre|🧈;Lait|🥛;Crème fraîche|🥛;Crème|🥛;Oeufs|🥚;Yaourt|🥛;Fromage|🧀;Fromage râpé|🧀;Mozzarella|🧀;Parmesan|🧀;Feta|🧀;Emmental|🧀;Chèvre|🧀;Pâtes|🍝;Spaghetti|🍝;Riz|🍚;Semoule|🍚;Boulgour|🍚;Quinoa|🍚;Lentilles|🫘;Pois chiches|🫘;Haricots rouges|🫘;Haricots verts|🫛;Petits pois|🫛;Tomates|🍅;Tomates concassées|🥫;Concentré de tomate|🥫;Coulis de tomate|🥫;Pommes de terre|🥔;Patate douce|🍠;Carottes|🥕;Oignons|🧅;Ail|🧄;Échalotes|🧅;Courgettes|🥒;Aubergine|🍆;Poivrons|🫑;Brocoli|🥦;Chou-fleur|🥦;Épinards|🥬;Salade|🥬;Champignons|🍄;Concombre|🥒;Avocat|🥑;Maïs|🌽;Poireaux|🥬;Citron|🍋;Jus de citron|🍋;Pomme|🍎;Banane|🍌;Orange|🍊;Fraises|🍓;Raisin|🍇;Poulet|🍗;Blanc de poulet|🍗;Boeuf haché|🥩;Steak|🥩;Porc|🥩;Jambon|🥓;Lardons|🥓;Saucisses|🌭;Saumon|🐟;Thon|🐟;Cabillaud|🐟;Crevettes|🦐;Moules|🦪;Tofu|🧈;Pain|🍞;Baguette|🥖;Tortillas|🫓;Pâte feuilletée|🥐;Pâte brisée|🥧;Levure|🧁;Chocolat|🍫;Miel|🍯;Moutarde|🥫;Mayonnaise|🥫;Ketchup|🥫;Sauce soja|🥫;Bouillon|🍲;Basilic|🌿;Persil|🌿;Coriandre|🌿;Thym|🌿;Gingembre|🫚;Cumin|🌶️;Paprika|🌶️;Curry|🌶️;Piment|🌶️;Cacahuètes|🥜;Noix|🌰;Amandes|🌰;Olives|🫒;Lait de coco|🥥;Café|☕;Thé|🍵;Eau|💧;Jus d’orange|🧃;Bière|🍺;Vin|🍷;Papier toilette|🧻;Liquide vaisselle|🧴;Éponges|🧽').split(';').map(x=>x.split('|'))
 function capital(t){t=String(t).trim();return t.charAt(0).toUpperCase()+t.slice(1)}
 function itemIcon(t){
 const n=norm(stripAmount(t));if(!n)return '🛍️'
@@ -243,16 +255,46 @@ if(!best&&v.length>2&&new RegExp('\\b'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'
 }
 return best||'🛍️'
 }
+const singKey=t=>norm(t).replace(/s\b/g,'')
+const COMPOUND_RE=/\+| ou |\(|\/|,|:|\b(type|facon|environ)\b/i
+const NOISY_TAIL_RE=/\s+(moyen(?:ne)?s?|petit(?:e)?s?|grand(?:e)?s?|gros(?:se)?s?|mur(?:e)?s?|jaunes?|rouges?|verts?|blanc(?:he)?s?|noirs?|frais|fraiche?s?|secs?|seches?|surgeles?|en boite|en conserve|en brique|en poudre|liquide|epais(?:se)?|rapes?|nature|ferme|doux|douce|sale(?:e)?|fumes?|denoyautees?|egouttees?|bio|entiers?|moulus?|fins?|demi[- ]ecreme|vierge extra|pur boeuf|de paris|de dijon|a l'ancienne|a poeler|basmati|thai|corail|de bl[eé]|t55).*$/i
+function cleanSugName(raw){
+const n=capital(stripAmount(raw))
+if(!n||COMPOUND_RE.test(norm(n)))return ''
+return n
+}
 function shopPool(){
-const out=new Map()
-for(const [name] of KNOWN_ITEMS)out.set(key(name),name)
-for(const t of [...s.pantry,...data.flatMap((_,i)=>ingredients(i))]){const n=capital(stripAmount(t));if(n&&!out.has(key(n)))out.set(key(n),n)}
+const out=new Map(),sing=new Set()
+const add=(raw,fromCatalog)=>{
+const n=fromCatalog?capital(stripAmount(raw)):cleanSugName(raw)
+if(!n)return
+const sk=singKey(n)
+if(sing.has(sk))return
+if(!fromCatalog){
+const base=n.replace(NOISY_TAIL_RE,'').trim()
+if(base&&base!==n&&sing.has(singKey(base)))return
+for(const existing of knownSingSet){
+if(existing.length>=4&&singKey(n).startsWith(existing+' '))return
+}
+}
+out.set(key(n),n);sing.add(sk)
+}
+const knownSingSet=new Set(KNOWN_ITEMS.map(([name])=>singKey(name)))
+for(const [name] of KNOWN_ITEMS)add(name,true)
+for(const t of s.pantry)add(t,false)
+for(const t of data.flatMap((_,i)=>ingredients(i)))add(t,false)
 return [...out.values()]
 }
 function shopIdeas(){
 const active=new Set(list().map(a=>key(a[0])))
-const own=[...new Set([...Object.values(s.plan).flatMap(ingredients),...s.pantry,...matches().flatMap(ingredients)].map(t=>capital(stripAmount(t))))]
-return own.filter(t=>!active.has(key(t))).slice(0,8)
+const seen=new Set(),out=[]
+for(const t of [...Object.values(s.plan).flatMap(ingredients),...s.pantry,...matches().flatMap(ingredients)]){
+const n=cleanSugName(t);if(!n)continue
+const sk=singKey(n);if(seen.has(sk)||active.has(key(n)))continue
+seen.add(sk);out.push(n)
+if(out.length>=8)break
+}
+return out
 }
 let shopHold=false
 function shopSuggest(close,fromFocus){

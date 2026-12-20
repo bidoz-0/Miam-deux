@@ -114,8 +114,9 @@ if(est){sum+=est.eur;cnt++}
 const px=matchPriceItem(name)
 if(px){
 const base=scaledQ?qtyToBase(scaledQ,u,px.unit):null
-const packs=base>0?Math.max(1,Math.ceil(base/px.pack_qty-1e-9)):1
-const packEur=packs*px.pack_price_eur
+const packEur=px.vrac&&px.unit==='kg'
+?Math.round((base>0?base:px.pack_qty)*px.unit_price_eur*100)/100
+:Math.max(1,base>0?Math.ceil(base/px.pack_qty-1e-9):1)*px.pack_price_eur
 storeSum+=packEur;storeCnt++
 if(isPantryStaple(name))hasStaple=true;else storeNoStaple+=packEur
 }
