@@ -27,18 +27,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
 
-  mise-en-ligne:
-    name: Mise en ligne
+  preparer:
+    name: Préparer le site
     needs: tests
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       # Numéro de version dans les liens CSS/JS : les téléphones chargent tout de suite les nouveaux fichiers
@@ -50,5 +45,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  mise-en-ligne:
+    name: Mise en ligne
+    needs: preparer
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
