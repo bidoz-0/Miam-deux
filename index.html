@@ -444,6 +444,7 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 .stepCard.done .stepCheck{background:var(--accent);color:var(--contrast,white);border-color:transparent}
 .stepBody{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .extLink{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 10px;padding:10px 14px;border-radius:14px;background:var(--wash);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
+.hint{margin:4px 0 12px;color:var(--hint);font-size:14px}.fopts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;max-height:52vh;overflow:auto}.fopt{cursor:pointer;display:block;border:0;padding:0}.fopt input{position:absolute;opacity:0;pointer-events:none}.fopt span{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 14px;border-radius:999px;background:var(--wash);font-weight:650;font-size:15px;border:2px solid transparent}.fopt small{flex-basis:100%;font-weight:500;font-size:12px;color:var(--hint)}.fopt em{font-style:normal;font-size:12px;color:var(--hint);font-weight:600}.fopt input:disabled+span{opacity:.38}.fopt:has(input:disabled){cursor:not-allowed}.fopt input:checked+span{border-color:var(--accent);background:var(--panel);box-shadow:inset 0 0 0 1px var(--accent)}.fopt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
@@ -479,6 +480,9 @@ if(typeof s.l!=='number'||s.l<0||s.l>=s.lists.length)s.l=0
 s.memo??=''
 s.cat??='all'
 s.cats??={}
+s.filters??={}
+if(s.cat&&s.cat!=='all'&&!s.filters.envie)s.filters.envie=[s.cat]
+s.cat='all'
 const CATS=[
 ['all','Toutes','🍽️','Tout le catalogue'],
 ['gros','Bouffe de gros','🔥','Généreux & réconfort'],
@@ -539,14 +543,53 @@ const other=s.v[1-s.u]||[]
 return new Set(other.filter(a=>a[1]&&a[2]).map(a=>a[0]))
 }
 function isSuper(i){return s.v.some(v=>v.some(a=>a[0]===i&&a[1]&&a[2]))}
-function deckIndices(cat=s.cat){
+const COUNTRY_OF={'pizza maison':'Italie','pâtes au pesto':'Italie','burger maison':'États-Unis','tacos au poulet':'Mexique','pancakes':'États-Unis','ramen aux œufs':'Japon','dahl de lentilles':'Inde','gratin dauphinois':'France','poulet rôti':'France','risotto aux champignons':'Italie','gyozas':'Japon','salade grecque':'Grèce','lasagnes':'Italie','curry de légumes':'Inde'}
+const FLAGS={'france':'🇫🇷','italie':'🇮🇹','espagne':'🇪🇸','portugal':'🇵🇹','grece':'🇬🇷','allemagne':'🇩🇪','belgique':'🇧🇪','suisse':'🇨🇭','royaume-uni':'🇬🇧','angleterre':'🇬🇧','irlande':'🇮🇪','pologne':'🇵🇱','georgie':'🇬🇪','turquie':'🇹🇷','liban':'🇱🇧','israel':'🇮🇱','maroc':'🇲🇦','tunisie':'🇹🇳','algerie':'🇩🇿','egypte':'🇪🇬','senegal':'🇸🇳','mali':'🇲🇱','cameroun':'🇨🇲','ethiopie':'🇪🇹','afrique du sud':'🇿🇦','inde':'🇮🇳','thailande':'🇹🇭','vietnam':'🇻🇳','chine':'🇨🇳','japon':'🇯🇵','coree':'🇰🇷','coree du sud':'🇰🇷','indonesie':'🇮🇩','philippines':'🇵🇭','etats-unis':'🇺🇸','usa':'🇺🇸','hawai':'🌺','canada':'🇨🇦','mexique':'🇲🇽','perou':'🇵🇪','bresil':'🇧🇷','argentine':'🇦🇷','jamaique':'🇯🇲','cuba':'🇨🇺','australie':'🇦🇺'}
+const flagOf=name=>FLAGS[norm(name)]||'🌍'
+function dishCountries(i){
+const d=data[i];if(!d)return []
+let src=d[8]?.country||COUNTRY_OF[key(d[0])]||''
+return [...new Set(String(src).split(/\s*[\/,;]\s*/).map(x=>x.trim()).filter(Boolean))]
+}
+const FILTER_KINDS={
+envie:{label:'Envie',emoji:'🍽️',title:'Envie du moment'},
+region:{label:'Région',emoji:'🌍',title:'Région du monde'},
+viande:{label:'Viandes',emoji:'🥩',title:'Viandes et poissons'},
+legume:{label:'Légumes',emoji:'🥕',title:'Légumes'}
+}
+const FILTER_OPTS={
+viande:[['Volaille','🐔',/poulet|dinde|canard|volaille/],['Bœuf','🐄',/boeuf|steak|veau/],['Porc & charcuterie','🐖',/porc|jambon|lardon|bacon|saucisse|chorizo|charcut/],['Agneau','🐑',/agneau|merguez/],['Poisson','🐟',/saumon|thon|cabillaud|poisson|sardine|colin|truite/],['Fruits de mer','🦐',/crevette|moule|calamar|poulpe|fruits de mer|gambas/]],
+legume:[['Tomate','🍅',/tomate/],['Pomme de terre','🥔',/pomme de terre|patate/],['Carotte','🥕',/carotte/],['Courgette','🥒',/courgette|concombre/],['Champignon','🍄',/champignon/],['Oignon & ail','🧅',/oignon|ail\b|echalote|poireau/],['Poivron','🫑',/poivron|piment/],['Salade & verts','🥬',/salade|epinard|chou|roquette|laitue|brocoli/],['Aubergine','🍆',/aubergine/],['Avocat','🥑',/avocat/],['Maïs','🌽',/mais\b/],['Légumineuses','🫘',/lentille|pois chiche|haricot|feve/]]
+}
+const dishText=i=>norm(data[i][0]+' '+(data[i][4]||''))
+function dishHas(kind,id,i){
+const o=FILTER_OPTS[kind].find(x=>x[0]===id);return !!o&&o[2].test(dishText(i))
+}
+function filterOptions(kind){
+// les compteurs tiennent compte des autres filtres : on ne compte que les plats encore à découvrir qui y répondent
+const v=s.v[s.u]||[],pool=data.map((_,i)=>i).filter(i=>!v.some(a=>a[0]===i)&&matchesFilters(i,kind))
+const cnt=(id)=>pool.filter(i=>passFilter(kind,id,i)).length
+let ids
+if(kind==='envie')return CATS.filter(c=>c[0]!=='all').map(([id,label,em,desc])=>({id,label,emoji:em,desc,n:cnt(id)}))
+if(kind==='region'){const m=new Set();data.forEach((_,i)=>dishCountries(i).forEach(c=>m.add(c)));ids=[...m].sort((a,b)=>a.localeCompare(b,'fr')).map(c=>[c,flagOf(c)])}
+else ids=FILTER_OPTS[kind].filter(o=>data.some((_,i)=>dishHas(kind,o[0],i))).map(o=>[o[0],o[1]])
+return ids.map(([id,em])=>({id,label:id,emoji:em,n:cnt(id)}))
+}
+function passFilter(kind,id,i){
+return kind==='envie'?dishCats(i).includes(id):kind==='region'?dishCountries(i).includes(id):dishHas(kind,id,i)
+}
+const filtersCount=()=>Object.values(s.filters).reduce((n,a)=>n+(a?.length||0),0)
+function matchesFilters(i,except){
+return Object.entries(s.filters).every(([kind,ids])=>kind===except||!ids?.length||ids.some(id=>passFilter(kind,id,i)))
+}
+function deckIndices(){
 const v=s.v[s.u]||[],pv=partnerVotes()
 const score=i=>{
 const w=pv.get(i)
 return deckNoiseFor(i)+(w==='super'?140:w==='like'?65:w==='pass'?-35:0)
 }
 return data.map((_,i)=>i)
-.filter(i=>!v.some(a=>a[0]===i)&&(cat==='all'||dishCats(i).includes(cat)))
+.filter(i=>!v.some(a=>a[0]===i)&&matchesFilters(i))
 .sort((a,b)=>score(b)-score(a))
 }
 function stripAmount(t){
@@ -732,24 +775,36 @@ Array.from(bar.children).forEach((el,k)=>el.setAttribute('aria-current',tabs[k][
 if(page===5)return preferences();if(page===4)return cookbook()
 if(!page){
 const queue=deckIndices(),i=queue[0],d=i==null?null:data[i],nextIdx=queue[1],next=nextIdx==null?null:data[nextIdx],boost=partnerSupers()
-const catBar='<div class=catBar>'+btn('Explorer','openCategories()',s.cat==='all'?'':'secondary')+CATS.map(([id,label,em])=>btn(em+' '+label,'setCat(\''+id+'\')',s.cat===id?'primary':'')).join('')+'</div>'
+const catBar='<div class=catBar>'+Object.entries(FILTER_KINDS).map(([k,f])=>{const n=s.filters[k]?.length||0;return btn(f.emoji+' '+f.label+(n?' · '+n:''),'openFilter(\''+k+'\')',n?'primary':'')}).join('')+(filtersCount()?btn('✕ Effacer','clearFilters()','secondary'):'')+'</div>'
 const face=(dish,idx)=>{
 const hi=idx!=null&&boost.has(idx),m=dish[8]
 const metaBits=[m?.country,m?.pricePer?Number(m.pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'',m?.tier,dish[3]?dish[3]+'\u00a0min':''].filter(Boolean).join(' · ')
 const src=photoUrl(dish[5],760,760)
 return '<div id=card role=button tabindex=0 aria-label="Voir la recette"><div class=art><div class=food>'+dish[1]+(src?'<img draggable=false alt="" onerror="this.remove()" src="'+esc(src)+'">':'')+'</div><div class=stamp></div></div><div class=caption><div><small'+(hi?' class=superHint':'')+'>'+(hi?'★ GROSSE ENVIE DE TON DUO':'À DÉCOUVRIR')+'</small><h1>'+esc(dish[0])+'</h1>'+(metaBits?'<div class=cardMeta>'+esc(metaBits)+'</div>':'')+'</div></div></div>'
 }
-view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(s.cat==='all'?'Tu as vu tous les plats. Ajoute un plat dans Recettes.':'Plus aucun plat à découvrir dans cette catégorie.')+(s.cat!=='all'?'<p>'+btn('Voir toutes les envies','setCat(\'all\')','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
+view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(filtersCount()?'Plus aucun plat à découvrir avec ces filtres.':'Tu as vu tous les plats. Ajoute un plat dans Recettes.')+(filtersCount()?'<p>'+btn('Effacer les filtres','clearFilters()','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
 if(d)bindSwipe(document.querySelector('#card'),i)
 }
 
 if(page==2)week()
 if(page==3)renderGroceries()
 }
-function setCat(id){s.cat=id;modal.close();render()}
-function openCategories(){
-pop('<h1>Explorer par envie</h1><div class=catGrid>'+CATS.map(([id,label,em,desc])=>{const n=deckIndices(id).length;return '<button class="catTile'+(s.cat===id?' primary':'')+'" onclick="setCat(\''+id+'\')"><span class=catEmoji>'+em+'</span><b>'+esc(label)+'</b><small>'+esc(desc)+' · '+n+' plat'+(n>1?'s':'')+'</small></button>'}).join('')+'</div>')
+function openFilter(kind){
+const f=FILTER_KINDS[kind],on=s.filters[kind]||[]
+pop('<h1>'+f.emoji+' '+esc(f.title)+'</h1><p class=hint>Coche autant de choix que tu veux.</p><div class=fopts>'+filterOptions(kind).map(o=>'<label class=fopt><input type=checkbox '+(on.includes(o.id)?'checked ':(o.n?'':'disabled '))+'data-id="'+esc(o.id)+'" onchange="toggleFilter(\''+kind+'\',this.dataset.id,this.checked)"><span><i class=ico>'+o.emoji+'</i> '+esc(o.label)+' <em>'+o.n+'</em>'+(o.desc?'<small>'+esc(o.desc)+'</small>':'')+'</span></label>').join('')+'</div><div class=authRow>'+btn('Tout décocher','clearFilter(\''+kind+'\')','secondary')+'<button class=primary id=fCount onclick="modal.close()"></button></div>')
+fCountUpdate()
 }
+function fCountUpdate(){
+let b=document.getElementById('fCount');if(b){let n=deckIndices().length;b.textContent='Voir '+n+'\u00a0plat'+(n>1?'s':'')}
+}
+function toggleFilter(kind,id,on){
+let a=new Set(s.filters[kind]||[]);on?a.add(id):a.delete(id);s.filters[kind]=[...a]
+render();fCountUpdate()
+}
+function clearFilter(kind){
+s.filters[kind]=[];document.querySelectorAll('.fopts input').forEach(x=>x.checked=false);render();fCountUpdate()
+}
+function clearFilters(){s.filters={};render()}
 function renderGroceries(){
 const cur=s.lists[s.l]
 const listBar='<div class=listBar>'+s.lists.map(([name,arr],idx)=>btn(esc(name)+' · '+arr.filter(a=>!a[1]).length,'selectList('+idx+')',idx===s.l?'primary':'')).join('')+btn('＋ Liste','openNewList()','secondary')+'</div>'
