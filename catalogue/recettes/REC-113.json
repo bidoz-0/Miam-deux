@@ -1,0 +1,167 @@
+{
+  "id": "REC-113",
+  "slug": "clafoutis-aux-cerises",
+  "title": "Clafoutis aux cerises",
+  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 40,
+  "active_time_min": 10,
+  "diff_technique": 2,
+  "diff_parallelism": 1,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Hors saison, les cerises surgelées dénoyautées fonctionnent très bien (et pas besoin de les décongeler avant de les mettre au fond du plat).",
+  "emoji": "🍒",
+  "allergens": [
+    "Œufs",
+    "Lait",
+    "Gluten"
+  ],
+  "budget_per_person_eur": 1.8,
+  "equipment_plan_b": [
+    "Fonctionne aussi avec des poires ou des pommes coupées en dés"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_cerises",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "g",
+      "preparation_note": "dénoyautées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": "pour beurrer le plat et parsemer",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 180 °C et beurre généreusement un petit plat à gratin.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Répartis 250 g de cerises dénoyautées au fond du plat.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans un saladier, fouette 2 œufs avec 60 g de sucre et 1 pincée de sel. Incorpore 45 g de farine en évitant les grumeaux, puis verse progressivement 250 ml de lait pour obtenir une pâte lisse (type pâte à crêpes).",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse la pâte sur les cerises et parsème de quelques noisettes de beurre.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne à 180 °C pendant 35 à 40 min : le dessus doit être bien doré et la pointe d’un couteau doit ressortir propre. Déguste tiède ou frais.",
+      "timer_minutes": 40
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fouet",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Clafouti%2C_August_2008.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Clafouti%2C_August_2008.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-2.0",
+    "attribution_text": "Larry & Teddy Page / CC-BY-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Clafouti%2C_August_2008.jpg"
+  }
+}

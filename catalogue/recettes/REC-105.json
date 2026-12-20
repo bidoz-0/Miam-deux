@@ -1,0 +1,211 @@
+{
+  "id": "REC-105",
+  "slug": "salade-nicoise",
+  "title": "Salade niçoise",
+  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 15,
+  "cook_time_min": 10,
+  "active_time_min": 15,
+  "diff_technique": 2,
+  "diff_parallelism": 1,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "sans_porc",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "Une vraie niçoise ne met pas de mayonnaise ni de pâtes : juste des légumes croquants, un filet d’huile d’olive, du sel et du poivre.",
+  "emoji": "🥗",
+  "allergens": [
+    "Œufs",
+    "Poisson"
+  ],
+  "budget_per_person_eur": 3.1,
+  "equipment_plan_b": [
+    "Sans plaque -> Remplace les œufs durs par des dés de fromage frais ou plus de thon"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_tomates_mures",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 3,
+      "display_unit": "pièces",
+      "preparation_note": "en quartiers",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_concombre",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": "en fines rondelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivron_rouge_ou_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": "en très fines lanières",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote_ou_oignon",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 1,
+      "display_unit": "petit",
+      "preparation_note": "émincé finement",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": "cuits durs 9 min",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thon_au_naturel_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 140,
+      "display_unit": "g",
+      "preparation_note": "égoutté",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filets_d_anchois_a_l_huile",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 4,
+      "display_unit": "filets",
+      "preparation_note": "coupés en morceaux",
+      "is_optional": true,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_olives_noires_denoyautees",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": "pour frotter le saladier",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Plonge 2 œufs dans une casserole d’eau frémissante pendant 9 min, puis passe-les sous l’eau froide, écale-les et coupe-les en quartiers.",
+      "timer_minutes": 9
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Frotte l’intérieur d’un saladier avec la gousse d’ail coupée en deux pour parfumer légèrement.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe 3 tomates en quartiers et sale-les légèrement sur la planche. Tranche finement le demi-concombre, le demi-poivron et le petit oignon.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Émiette 140 g de thon égoutté (et détaille les filets d’anchois si tu en utilises).",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dispose tous les légumes dans le saladier, ajoute les œufs, le thon, les anchois et 40 g d’olives noires. Arrose de 2 c. à soupe d’huile d’olive, poivre et sers bien frais.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_planche_et_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Salade_ni%C3%A7oise.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Salade_ni%C3%A7oise.jpg",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "Fred Benenson / CC-BY-SA-2.0",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Salade_ni%C3%A7oise.jpg"
+  }
+}
