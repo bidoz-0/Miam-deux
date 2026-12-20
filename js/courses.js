@@ -246,7 +246,13 @@ function capital(t){t=String(t).trim();return t.charAt(0).toUpperCase()+t.slice(
 function itemIcon(t){
 const n=norm(stripAmount(t));if(!n)return '🛍️'
 let best=null
-for(const [name,e] of KNOWN_ITEMS){const k=norm(name);if(n===k)return e;if(!best&&k.length>2&&new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'s?\\b').test(n))best=e}
+for(const [name,e] of KNOWN_ITEMS){
+const k=norm(name)
+for(const v of [k,k.replace(/s\b/g,'')]){
+if(n===v)return e
+if(!best&&v.length>2&&new RegExp('\\b'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'s?\\b').test(n))best=e
+}
+}
 return best||'🛍️'
 }
 const singKey=t=>norm(t).replace(/s\b/g,'')

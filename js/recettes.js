@@ -120,7 +120,7 @@ const packEur=px.vrac&&px.unit==='kg'
 storeSum+=packEur;storeCnt++
 if(isPantryStaple(name))hasStaple=true;else storeNoStaple+=packEur
 }
-return '<li><label class="ingCheck'+(done?' done':'')+'"><input type=checkbox '+(done?'checked':'')+' onchange="toggleIng('+k+',this)"><span>'+(qty?'<b class=ingQty>'+esc(qty)+'</b> · ':'')+esc(name)+'</span>'+(est?'<small class=ingCost>~'+fmtEur(est.eur)+'</small>':'')+'</label></li>'
+return '<li><label class="ingCheck'+(done?' done':'')+'"><input type=checkbox '+(done?'checked':'')+' onchange="toggleIng('+k+',this)"><span>'+(qty?'<b class=ingQty>'+esc(qty)+'</b> · ':'')+'<i class=ico>'+itemIcon(name)+'</i> '+esc(name)+'</span>'+(est?'<small class=ingCost>~'+fmtEur(est.eur)+'</small>':'')+'</label></li>'
 }).join('')
 const tot=document.getElementById('ingTotal')
 if(tot){
@@ -133,6 +133,17 @@ tot.innerHTML=line1+line2
 }
 }
 function changeSize(i,step){serving(i,Math.max(1,Math.min(99,+document.getElementById('portion').dataset.n+step)))}
+const TOOL_ICONS=[[/airfryer|friteuse/,'🍟'],[/cuiseur.*riz/,'🍚'],[/micro/,'⚡'],[/mixeur|blender/,'🥤'],[/robot/,'🤖'],[/cocotte|faitout/,'🥘'],[/four/,'🔥'],[/wok/,'🥡'],[/poele|plaque|sauteuse/,'🍳'],[/casserole/,'🍲'],[/couteau/,'🔪'],[/planche/,'🪵'],[/saladier|bol/,'🥣'],[/fouet/,'🥄'],[/passoire|egouttoir/,'🫙'],[/rape/,'🧀'],[/balance/,'⚖️'],[/moule|plat/,'🍰'],[/rouleau/,'🥖'],[/grill|barbecue/,'🍖'],[/minuteur/,'⏱️']]
+function toolIcon(t){const n=norm(t);return (TOOL_ICONS.find(([rx])=>rx.test(n))||[0,'🍴'])[1]}
+function allergenIcon(a){
+const n=norm(a),hit=Object.entries(PICK.allergy.items).find(([k])=>{const x=norm(k);return x===n||x.includes(n)||n.includes(x)})
+return hit?hit[1]:'⚠️'
+}
+function allergenTags(txt){
+const list=String(txt).split(',').map(x=>x.trim()).filter(Boolean)
+if(!list.length||/^(aucun|non renseign)/i.test(list[0]))return '<p>'+esc(txt)+'</p>'
+return '<p class=tags>'+list.map(a=>'<span class=tag>'+allergenIcon(a)+' '+esc(a)+'</span>').join('')+'</p>'
+}
 function detail(i){
 if(!data[i])return
 cleanupCook()
@@ -150,15 +161,15 @@ m.diff?['📊 Niveau',diffLabel(m.diff)]:null,
 priceVal?['💶 Budget',priceVal]:null
 ].filter(Boolean)
 const statsHtml=stats.length?'<div class=recStats>'+stats.map(([l,v])=>'<div class=recStat><small>'+l+'</small><b>'+v+'</b></div>').join('')+'</div>':''
-const studentInfo=[m.country,m.tier?'Matériel '+m.tier:''].filter(Boolean).join(' · ')
-const toolsHtml=m.tools.length?'<h3>Ustensiles</h3><p class=tags>'+m.tools.map(x=>{const ok=hasUserGear(x);return '<span class="tag'+(ok?' hasGear':'')+'">'+(ok?'✓ ':'')+esc(x)+'</span>'}).join('')+'</p>':''
+const studentInfo=[m.country?flagOf(m.country)+'\u00a0'+m.country:'',m.tier?'🧰 Matériel '+m.tier:''].filter(Boolean).join(' · ')
+const toolsHtml=m.tools.length?'<h3>🍴 Ustensiles</h3><p class=tags>'+m.tools.map(x=>{const ok=hasUserGear(x);return '<span class="tag'+(ok?' hasGear':'')+'">'+toolIcon(x)+' '+(ok?'✓ ':'')+esc(x)+'</span>'}).join('')+'</p>':''
 const tipHtml=(m.tip?'<div class=tipBox><b>💡 Astuce cuisine</b>'+esc(m.tip)+'</div>':'')+(m.plansB?.length?'<div class=tipBox><b>🛠️ Plans B si tu n’as pas le matériel</b>'+m.plansB.map(p=>'<div>'+esc(p)+'</div>').join('')+'</div>':'')
 const steps=parseStepList(d,m)
 const stepsHtml=steps.length
 ?'<div class=cookBar><span class=progressTxt id=stepProgress>0 / '+steps.length+' étape'+(steps.length>1?'s':'')+'</span>'+('wakeLock' in navigator?'<button type=button onclick="toggleWakeLock(this)">🔆 Garder l’écran allumé</button>':'')+'</div><ol class=steps>'+steps.map((st,k)=>'<li class=stepCard><div class=stepHead><span class=stepNum>Étape '+st.n+'</span>'+(st.timer?'<button type=button class=stepTimer onclick="toggleTimer('+k+','+st.timer+',this)">⏱️ '+st.timer+'\u00a0min</button>':'')+'<button type=button class=stepCheck aria-label="Valider l’étape '+st.n+'" aria-pressed="false" onclick="toggleStep('+k+','+steps.length+',this)">✓</button></div><p class=stepBody>'+esc(st.text)+'</p></li>').join('')+'</ol>'
 :'<p class=empty>Aucune étape renseignée pour cette recette.</p>'
 const marmitonUrl='https://www.marmiton.org/recettes/recherche.aspx?aqt='+encodeURIComponent(d[0])
-pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div>'+statsHtml+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+toolsHtml+tipHtml+'<details><summary>Allergènes possibles</summary><p>'+esc(allergyTxt)+'</p><small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><p class=ingTotal id=ingTotal hidden></p><h3>Préparation</h3>'+stepsHtml+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<a class=extLink target=_blank rel="noopener noreferrer" href="'+marmitonUrl+'">🔎 Voir des variantes sur Marmiton ↗</a><div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
+pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div>'+statsHtml+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+toolsHtml+tipHtml+'<details><summary>⚠️ Allergènes possibles</summary>'+allergenTags(allergyTxt)+'<small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><p class=ingTotal id=ingTotal hidden></p><h3>Préparation</h3>'+stepsHtml+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<a class=extLink target=_blank rel="noopener noreferrer" href="'+marmitonUrl+'">🔎 Voir des variantes sur Marmiton ↗</a><div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
 serving(i,m.people===1?2:m.people)
 }
 let bookAll=false,bookBin=false
