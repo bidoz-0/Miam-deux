@@ -382,6 +382,10 @@ details[open]>summary::after{rotate:225deg;margin-bottom:-3px}
 .photoBtn{margin-left:auto;background:var(--wash);border-radius:999px;padding:10px 16px;font-weight:650;font-size:14px}
 .srOnly{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 label:has(.srOnly:focus-visible) .photoBtn{outline:2px solid var(--accent);outline-offset:2px}
+.pick{display:block;padding-bottom:10px;position:relative;font-weight:700}.pick .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pick .tags:empty{display:none}.pick .tag button{all:unset;cursor:pointer;margin-left:4px;font-size:16px;line-height:1;padding:0 2px}.pick ul{margin:8px 0 0;padding:4px;list-style:none;background:var(--wash);border-radius:14px;max-height:220px;overflow:auto}.ico{font-style:normal;display:inline-block;width:1.3em;text-align:center}.pick ul[hidden]{display:none}.pick li{padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink)}.pick li.on,.pick li:hover{background:var(--edge)}.pick li.none{color:var(--hint);cursor:default}
+.cats details+details{border-top:1px solid var(--edge)}.cats summary{justify-content:space-between;font-size:17px}.cats summary span{flex:1}.cats summary small{color:var(--hint);font-weight:600}.cats summary::after{margin:0 4px 3px 4px}.cats details[open]>summary{margin-bottom:6px}
+.pick>label{padding-bottom:0}
+.center{display:flex;justify-content:center}
 .syncBadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:750;padding:4px 10px;border-radius:999px;background:var(--wash);color:var(--ink)}
 .syncBadge i{width:8px;height:8px;border-radius:50%;background:#8e8e93;display:inline-block}
 .syncBadge.live i{background:#22c55e}
@@ -524,7 +528,7 @@ const palettes=[
 ['Tsuki','0F0D10 2B2428 5A2F3F B06A7F F2D7DF',2,4,4,3,0,1]
 ]
 function paletteSettings(){
-return '<article class="palettes"><h2>Palette de couleurs</h2>'+palettes.map(([name,colors],i)=>'<label class="choice palette"><span>'+name+'<span class="swatches" aria-hidden="true">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</span></span><input type="radio" name="palette" value="'+i+'" '+((s.palette||0)===i?'checked':'')+' onchange="s.palette=+this.value;applyTheme();persist()"></label>').join('')+'</article>'
+return '<details class="palettes"><summary><span>Palette</span><small>'+esc(palettes[s.palette||0][0])+'</small></summary>'+palettes.map(([name,colors],i)=>'<label class="choice palette"><span>'+name+'<span class="swatches" aria-hidden="true">'+colors.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</span></span><input type="radio" name="palette" value="'+i+'" '+((s.palette||0)===i?'checked':'')+' onchange="s.palette=+this.value;applyTheme();persist()"></label>').join('')+'</details>'
 }
 function applyTheme(){
 const root=document.documentElement
@@ -583,6 +587,41 @@ function avatar(){return s.avatar?'<img class=photo src="'+esc(s.avatar)+'" alt=
 async function uploadPhoto(el){
 let f=el.files[0];if(!f)return
 try{let img=await createImageBitmap(f),c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=160;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);img.close();s.avatar=c.toDataURL('image/jpeg',.82);persist();document.querySelector('.duo span').innerHTML=avatar();document.getElementById('portrait').innerHTML=avatar()}catch{alert('Photo non enregistrée. Essaie une image JPEG.')}}
+const PICK={
+allergy:{label:'Allergènes',hint:'Tes allergènes',items:{'Gluten':'🌾','Blé':'🌾','Seigle':'🌾','Orge':'🍺','Avoine':'🌾','Sarrasin':'🥞','Crustacés':'🦐','Mollusques':'🐚','Œufs':'🥚','Poisson':'🐟','Arachides':'🥜','Soja':'🫘','Lait':'🥛','Lactose':'🧀','Fruits à coque':'🌰','Amandes':'🌰','Noisettes':'🌰','Noix':'🌰','Noix de cajou':'🥜','Pistaches':'🌱','Céleri':'🥬','Moutarde':'🟡','Sésame':'🥯','Sulfites':'🍷','Lupin':'🌼','Maïs':'🌽','Kiwi':'🥝'},list:[]},
+gear:{label:'Mes équipements',hint:'Tes équipements',items:{'Four':'🔥','Plaques':'🍳','Airfryer':'🍟','Cuiseur à riz':'🍚','Micro-ondes':'⚡','Mixeur':'🥤','Robot':'🤖','Cocotte':'🥘'},list:[]}
+}
+const plain=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const pickSort=(a,b)=>a.localeCompare(b,'fr')
+function pickField(k,saved){
+let c=PICK[k];c.list=(Array.isArray(saved)?saved:String(saved||'').split(',')).map(x=>Object.keys(c.items).find(a=>plain(a)==plain(String(x).trim()))).filter((x,i,a)=>x&&a.indexOf(x)==i).sort(pickSort)
+return '<div class=pick><label>'+c.label+'</label><input id=in_'+k+' aria-label="'+c.label+'" placeholder="'+c.hint+'" autocomplete=off role=combobox aria-expanded=false aria-controls=ls_'+k+' oninput="pickSuggest(\''+k+'\')" onfocus="pickSuggest(\''+k+'\')" onclick="pickSuggest(\''+k+'\')" onkeydown="pickKey(event,\''+k+'\')" onblur="setTimeout(()=>pickSuggest(\''+k+'\',1),150)"><ul id=ls_'+k+' role=listbox hidden></ul><div id=tg_'+k+' class=tags>'+pickTags(k)+'</div></div>'
+}
+function pickDraw(k){let b=document.getElementById('tg_'+k);if(b)b.innerHTML=pickTags(k)}
+function pickTags(k){
+let c=PICK[k];return c.list.map((a,i)=>'<span class=tag><i class=ico>'+c.items[a]+'</i> '+esc(a)+' <button type=button aria-label="Retirer '+esc(a)+'" onclick="pickAdd(\''+k+'\','+i+',1)">×</button></span>').join('')
+}
+function pickMatches(k){
+let c=PICK[k],q=plain(document.getElementById('in_'+k).value.trim())
+return Object.keys(c.items).filter(a=>!c.list.includes(a)&&plain(a).includes(q)).sort(pickSort).sort((a,b)=>plain(b).startsWith(q)-plain(a).startsWith(q))
+}
+function pickSuggest(k,close){
+let l=document.getElementById('ls_'+k),i=document.getElementById('in_'+k);if(!l)return
+let m=close?[]:pickMatches(k),q=i.value.trim(),c=PICK[k]
+l.innerHTML=m.length?m.map((a,n)=>'<li role=option'+(n?'':' class=on')+' data-v="'+esc(a)+'" onmousedown="event.preventDefault();pickAdd(\''+k+'\',this.dataset.v)"><i class=ico>'+c.items[a]+'</i> '+esc(a)+'</li>').join(''):(q&&!close?'<li class=none>Aucun choix pour\u00a0«\u00a0'+esc(q)+'\u00a0»</li>':'')
+l.hidden=!l.innerHTML;i.setAttribute('aria-expanded',!l.hidden)
+}
+function pickAdd(k,a,rm){
+let c=PICK[k]
+if(rm)c.list.splice(a,1);else if(!c.list.includes(a)){c.list.push(a);c.list.sort(pickSort);document.getElementById('in_'+k).value=''}
+pickDraw(k);pickSuggest(k,1)
+}
+document.addEventListener('click',e=>{let l=e.target;if(l.tagName=='LABEL'&&l.closest('.editor')&&l.querySelector('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea'))e.preventDefault()})
+document.addEventListener('pointerdown',e=>{for(const k in PICK){let l=document.getElementById('ls_'+k);if(l&&!l.hidden&&!e.target.closest('#ls_'+k+',#in_'+k))pickSuggest(k,1)}})
+function pickKey(e,k){
+if(e.key=='Enter'){e.preventDefault();let m=pickMatches(k);if(m[0]&&e.target.value.trim())pickAdd(k,m[0])}
+else if(e.key=='Backspace'&&!e.target.value&&PICK[k].list.length)pickAdd(k,PICK[k].list.length-1,1)
+}
 function accountCard(){
 if(cloud.user){
 const duoText=cloud.partner?'Relié en direct à '+esc(cloud.partner.display_name||'ton partenaire'):'Aucun partenaire relié · ouvre Mon duo en haut'
@@ -592,11 +631,11 @@ const adminBox=s.admin?'<article><div class=row><h2>Mode test (djimti)</h2><span
 return adminBox+'<article><div class=row><h2>Compte &amp; synchro</h2><span class=syncBadge><i></i>Local</span></div><p class=empty>Connecte-toi (email + mot de passe) pour synchroniser tes matchs, menus et listes entre plusieurs téléphones.</p><form class=editor id=authForm novalidate onsubmit="event.preventDefault();cloudAuth(this,\'login\')">'+field('Email','',0,'type=text inputmode=email autocapitalize=none autocorrect=off spellcheck=false name=email autocomplete=email placeholder="toi@exemple.fr"')+field('Mot de passe','',0,'type=password name=password autocomplete=current-password placeholder="6 caractères minimum"')+'<div class=authRow><button type=submit class=primary>Se connecter</button><button type=button onclick="cloudAuth(document.getElementById(\'authForm\'),\'signup\')">Créer un compte</button></div><p class=authMsg id=authMsg aria-live=polite></p></form></article>'
 }
 function preferences(){
-view.innerHTML=accountCard()+'<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+field('Allergènes',s.allergies||'')+'<h3>Mes équipements</h3>'+gearFields(s.gear)+btn('Enregistrer','','primary')+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article><h2>Apparence</h2>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</article>'+paletteSettings()
+view.innerHTML=accountCard()+'<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+'<div class=center>'+btn('Enregistrer','','primary')+'</div>'+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article class=cats><details><summary><span>Thème</span><small>'+({auto:'Système',light:'Clair',dark:'Sombre'}[s.theme]||'')+'</small></summary>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();persist()"></label>').join('')+'</details>'+paletteSettings()+'</article>'
 }
 function saveProfile(f){
 if(!f[0].value.trim())return
-s.favorite=f[1].value;s.allergies=f[2].value;s.gear=new FormData(f).getAll("gear");s.profileName=f[0].value.trim();render();note('Profil enregistré')
+s.favorite=f[1].value;s.allergies=PICK.allergy.list.join(', ');s.gear=[...PICK.gear.list];s.profileName=f[0].value.trim();render();note('Profil enregistré')
 }
 function showMatches(){
 const sorted=matches().sort((a,b)=>Number(isSuper(b))-Number(isSuper(a)))
