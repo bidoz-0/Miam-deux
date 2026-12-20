@@ -78,8 +78,8 @@ try{
 const [rows,costs,ingredientsRows,stepsRows,equipmentRows,images]=await Promise.all([
 sb.from('recipes').select('*').order('id',{ascending:true}),
 sb.from('v_recipe_student_cost').select('*').order('recipe_id'),
-sb.from('recipe_ingredients').select('recipe_id,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('recipe_id').order('sort_order').order('id'),
-sb.from('recipe_steps').select('recipe_id,step_number,instruction_text,timer_minutes').order('recipe_id').order('step_number'),
+sb.from('recipe_ingredients').select('recipe_id,group_name,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('recipe_id').order('sort_order').order('id'),
+sb.from('recipe_steps').select('recipe_id,section_title,step_number,instruction_text,timer_minutes').order('recipe_id').order('step_number'),
 sb.from('recipe_equipment').select('recipe_id,student_alternative,equipment(name_fr)').order('recipe_id').order('equipment_id'),
 sb.from('recipe_images').select('recipe_id,image_url_full,image_url_thumb,attribution_text').order('recipe_id')
 ].map(catalogRows))
@@ -93,17 +93,19 @@ for(const x of equipmentRows){if(!eqBy.has(x.recipe_id))eqBy.set(x.recipe_id,[])
 cloud.applying=true
 const nextCatalog=[]
 for(const r of rows){
-const ings=ingBy.get(r.id)||[],steps=stepBy.get(r.id)||[],eqs=eqBy.get(r.id)||[],cost=costBy.get(r.id),im=imgBy.get(r.id)
-const parts=ings.map(x=>{const nm=x.ingredients?.name_fr||'';return [x.preparation_note?nm+' ('+x.preparation_note+')':nm,x.display_qty??'',x.display_unit||'']}).filter(a=>a[0])
-const names=ings.map(x=>x.ingredients?.name_fr||'').filter(Boolean)
+const ings=(ingBy.get(r.id)||[]).filter(x=>x.ingredients?.name_fr),steps=stepBy.get(r.id)||[],eqs=eqBy.get(r.id)||[],cost=costBy.get(r.id),im=imgBy.get(r.id)
+const groups=ings.map(x=>x.group_name||'Principal')
+const sides=[...new Set(groups.filter(g=>g.startsWith('Avec ')))]
+const parts=ings.map(x=>[x.ingredients.name_fr+(x.preparation_note?' ('+x.preparation_note+')':''),x.display_qty??'',x.display_unit||''])
+const names=ings.map(x=>x.ingredients.name_fr)
 const stepsText=steps.map(st=>st.step_number+'. '+st.instruction_text).join('\n')
-const stepList=steps.map(st=>({n:st.step_number,text:st.instruction_text,timer:st.timer_minutes||0}))
+const stepList=steps.map(st=>({n:st.step_number,text:st.instruction_text,timer:st.timer_minutes||0,section:st.section_title||''}))
 const tools=[...new Set(eqs.map(e=>e.equipment?.name_fr).filter(Boolean))]
 const plansB=[...(Array.isArray(r.equipment_plan_b)?r.equipment_plan_b:[]),...eqs.filter(e=>e.student_alternative).map(e=>(e.equipment?.name_fr||'Matériel')+' → '+e.student_alternative)]
 const allergens=Array.isArray(r.allergens)?r.allergens:null
 const pricePer=r.budget_per_person_eur??cost?.per_serving_mdd_eur??''
 const m={
-parts,people:r.servings||1,cook:r.cook_time_min||0,tools,plansB,
+parts,groups,sides,shopNames:names,subtitle:r.subtitle||'',people:r.servings||1,cook:r.cook_time_min||0,tools,plansB,
 tip:r.chef_tip_student||'',country:r.country_origin||'',
 style:STYLE_TO_CAT[r.culinary_style]||'flemme',tier:r.equipment_tier||'',
 diff:r.difficulty_level||2,dietary:Array.isArray(r.dietary_flags)?r.dietary_flags:[],
