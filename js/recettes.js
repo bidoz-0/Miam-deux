@@ -154,11 +154,19 @@ return row[w.length]<=1}))
 }
 const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
 const NOFAV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.3 13a5 5 0 0 1 0-7.1 5 5 0 0 1 7.1 0l.6.6.6-.6a5 5 0 0 1 7.1 7.1L12 20.5ZM3 3l18 18"/></svg>'
+const HEART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.3 13a5 5 0 0 1 0-7.1 5 5 0 0 1 7.1 0l.6.6.6-.6a5 5 0 0 1 7.1 7.1L12 20.5Z"/></svg>'
+const HEART_ON=HEART.replace('fill="none"','fill="currentColor"')
+function likeDish(i){
+if(!data[i])return
+s.v[s.u]=(s.v[s.u]||[]).filter(a=>a[0]!==i);s.v[s.u].push([i,true])
+persist();render();note('Ajoutée aux favoris')
+}
 function filterBook(q){
 if(bookBin)return binList(q)
 const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||!!d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
 const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q))
-document.getElementById('results').innerHTML=hits.map(([d,i])=>(!bookAll?'<div class=bookRow>':'')+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(!bookAll?'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">'+(d[8]?.own?TRASH:NOFAV)+'</button></div>':'')).join('')||(mine.length
+const liked=new Set(s.v[s.u].filter(a=>a[1]).map(a=>a[0]))
+document.getElementById('results').innerHTML=hits.map(([d,i])=>'<div class=bookRow>'+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(bookAll?'<button class="trash heartBtn'+(liked.has(i)?' on':'')+'" aria-pressed="'+liked.has(i)+'" aria-label="'+(liked.has(i)?'Retirer des favoris':'Ajouter aux favoris')+' '+esc(d[0])+'" onclick="'+(liked.has(i)?'askUnfav':'likeDish')+'('+i+')">'+(liked.has(i)?HEART_ON:HEART)+'</button>':'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">'+(d[8]?.own?TRASH:NOFAV)+'</button>')+'</div>').join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
 :'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Voir tout le catalogue','bookAll=true;cookbook()','primary')+btn('Découvrir des plats','go(0)')+'</div>')
 }
@@ -182,7 +190,7 @@ pop('<h2>'+(i<0?'Nouvelle recette':'Modifier la recette')+'</h2><form class=edit
 function binList(q){
 const rows=s.bin.map((e,n)=>[e,n]).reverse().filter(([e])=>!q.trim()||searchHit(e.t==='own'?e.d[0]:e.name,q))
 const label=e=>e.t==='own'?'Recette supprimée':'Retirée des favoris'
-document.getElementById('results').innerHTML=(s.bin.length?'<div class=binHead><small>'+s.bin.length+' élément'+(s.bin.length>1?'s':'')+'</small>'+btn('Vider la corbeille','askEmptyBin()','danger')+'</div>':'')+(rows.map(([e,n])=>{const name=e.t==='own'?e.d[0]:e.name,em=e.t==='own'?e.d[1]:e.emoji;return '<div class=bookRow><div class=book><span>'+em+'</span><span>'+esc(name)+'<small>'+label(e)+' · '+binAge(e.at)+'</small></span></div><button class=restore aria-label="Récupérer '+esc(name)+'" onclick="restoreBin('+n+')">↩ Récupérer</button></div>'}).join('')||'<div class=emptyState><b>'+(q.trim()?'Rien dans la corbeille pour «\u00a0'+esc(q.trim())+'\u00a0»':'La corbeille est vide')+'</b><p class=empty>Les recettes supprimées et les plats retirés des favoris arrivent ici : tu peux les récupérer tant que tu ne vides pas la corbeille.</p></div>')
+document.getElementById('results').innerHTML=(s.bin.length?'<div class=binHead><small>'+s.bin.length+' élément'+(s.bin.length>1?'s':'')+'</small>'+btn('Vider la corbeille','askEmptyBin()','danger')+'</div>':'')+(rows.map(([e,n])=>{const name=e.t==='own'?e.d[0]:e.name,em=e.t==='own'?e.d[1]:e.emoji;return '<div class=bookRow><div class=book><span>'+em+'</span><span>'+esc(name)+'<small>'+label(e)+' · '+binAge(e.at)+'</small></span></div><button class=restore aria-label="Récupérer '+esc(name)+'" onclick="restoreBin('+n+')">↩ Récupérer</button><button class="trash" aria-label="Supprimer définitivement '+esc(name)+'" onclick="askBinDel('+n+')">'+TRASH+'</button></div>'}).join('')||'<div class=emptyState><b>'+(q.trim()?'Rien dans la corbeille pour «\u00a0'+esc(q.trim())+'\u00a0»':'La corbeille est vide')+'</b><p class=empty>Les recettes supprimées et les plats retirés des favoris arrivent ici : tu peux les récupérer tant que tu ne vides pas la corbeille.</p></div>')
 }
 function binAge(at){
 const m=Math.floor((Date.now()-at)/60000)
@@ -206,6 +214,12 @@ s.bin.splice(n,1);persist();render()
 function askEmptyBin(){
 pop('<h2>Vider la corbeille ?</h2><p class=empty>Les '+s.bin.length+' éléments seront supprimés pour de bon, tu ne pourras plus les récupérer.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Vider','emptyBin()','danger')+'</div>')
 }
+function askBinDel(n){
+const e=s.bin[n];if(!e)return
+const name=e.t==='own'?e.d[0]:e.name
+pop('<h2>Supprimer définitivement ?</h2><p><b>'+esc(name)+'</b></p><p class=empty>Tu ne pourras plus la récupérer.</p><div class=authRow>'+btn('Annuler','modal.close()','secondary')+btn('Supprimer','binDel('+n+')','danger')+'</div>')
+}
+function binDel(n){s.bin.splice(n,1);persist();modal.close();render();note('Supprimée définitivement')}
 function emptyBin(){s.bin=[];persist();modal.close();render();note('Corbeille vidée')}
 function askDelete(i){
 let d=data[i];if(!d||!d[8]?.own)return
