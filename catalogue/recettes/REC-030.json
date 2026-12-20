@@ -1,0 +1,150 @@
+{
+  "id": "REC-030",
+  "slug": "grilled-cheese-fondant-double-fromage-et-oignons-caramelises",
+  "title": "Grilled cheese fondant double fromage et oignons caramélisés",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "États-Unis",
+  "servings": 1,
+  "prep_time_min": 5,
+  "cook_time_min": 14,
+  "active_time_min": 11,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "petit_budget"
+  ],
+  "chef_tip_student": "L'association mozzarella (pour le filant) + cheddar affiné (pour le goût) donne le meilleur grilled cheese possible.",
+  "emoji": "🥪",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [
+    "Sans beurre -> Badigeonne très finement l'extérieur du pain de mayonnaise : elle dore encore plus uniformément que le beurre"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pain_de_mie_epais_ou_campagne",
+      "group_name": "Principal",
+      "quantity_base": 0.085,
+      "display_qty": 85,
+      "display_unit": "g",
+      "preparation_note": "2 tranches",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cheddar_rape_ou_en_tranches",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mozzarella_rapee",
+      "group_name": "Principal",
+      "quantity_base": 0.035,
+      "display_qty": 35,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": "1 petit oignon émincé finement",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel",
+      "group_name": "Principal",
+      "quantity_base": 0.018,
+      "display_qty": 18,
+      "display_unit": "g",
+      "preparation_note": "8 g pour l'oignon + 10 g pour le pain",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_ou_vinaigre_balsamique",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "g",
+      "preparation_note": "1/2 c. à café",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre 8 g de beurre dans la poêle à feu moyen-doux (135 °C). Ajoute les 60 g d'oignon émincé avec une pincée de sel et cuis 7 à 8 min en remuant jusqu'à ce qu'ils soient fondants et ambrés. Ajoute le sucre ou vinaigre en fin de cuisson, puis réserve.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Beurre les faces extérieures des 2 tranches de pain avec les 10 g de beurre restants. Garnis l'intérieur avec le cheddar, les oignons caramélisés et la mozzarella, puis referme.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Essuie la poêle, chauffe-la à feu doux (130 °C), pose le sandwich, couvre et cuis 3 min jusqu'à obtenir une croûte dorée et bruyante sous le couteau.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Retourne délicatement le grilled cheese, remets le couvercle et poursuis 3 min à feu doux jusqu'à ce que la seconde face soit dorée et le cœur totalement fondu.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Laisse reposer 1 min sur une planche avant de couper en diagonale pour que le fromage file sans couler partout.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_antiadhesive",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_spatule",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Classic_Grilled_Cheese_Sandwich_(25791331763)_(cropped).jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Classic_Grilled_Cheese_Sandwich_(25791331763)_(cropped).jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "Willis Lam / CC-BY-SA-2.0",
+    "source_page_url": null
+  }
+}

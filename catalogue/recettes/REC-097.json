@@ -1,0 +1,162 @@
+{
+  "id": "REC-097",
+  "slug": "curry-japonais-vegetarien-aux-pommes-de-terre-carottes-et-oe",
+  "title": "Curry japonais végétarien aux pommes de terre, carottes et œuf mollet",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Japon",
+  "servings": 1,
+  "prep_time_min": 8,
+  "cook_time_min": 20,
+  "active_time_min": 16,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": true,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Râper un quart de pomme fruit (ou ajouter 1 cuillère de compote de pommes) dans le curry japonais est le vrai secret des familles au Japon pour sa douceur caractéristique.",
+  "emoji": "🍛",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Soja",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.45,
+  "equipment_plan_b": [
+    "Avec blocs de curry japonais (Golden Curry) -> Remplace beurre + farine + curry par 1 carré (20 g) fondu dans le bouillon"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.13,
+      "display_qty": 130,
+      "display_unit": "g",
+      "preparation_note": "pelée en cubes de 1,5 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 90,
+      "display_unit": "g",
+      "preparation_note": "en demi-rondelles fines",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.055,
+      "display_qty": 55,
+      "display_unit": "g",
+      "preparation_note": "émincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_rond_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_uf_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_farine_curry_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.027,
+      "display_qty": 27,
+      "display_unit": "g",
+      "preparation_note": "10 g beurre + 12 g farine + 5 g curry",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_miel_ou_compote_1_2_cube_bouillon",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": "10 ml soja + 10 g miel",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Coupe la pomme de terre (130 g) en cubes de 1,5 cm, la carotte (90 g) en rondelles fines et émince l'oignon (55 g).",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans ta casserole à feu moyen (150 °C), fais fondre les 10 g de beurre et reviens l'oignon, la carotte et la pomme de terre 4 min jusqu'à légère dorure.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saupoudre les 12 g de farine et les 5 g de curry, mélange 1 min, puis verse 300 ml d'eau chaude, le demi-cube de bouillon, les 10 ml de sauce soja et les 10 g de miel. Laisse mijoter 14 min à feu doux (95 °C) en remuant parfois jusqu'à sauce épaisse et légumes tendres.",
+      "timer_minutes": 14
+    },
+    {
+      "section_title": null,
+      "instruction_text": "En parallèle, cuis les 80 g de riz rond 11 min à couvert dans 150 ml d'eau, et cuis l'œuf mollet 6 min à l'eau bouillante puis refroidis-le et écale-le.",
+      "timer_minutes": 11
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dresse le riz d'un côté de l'assiette, le curry japonais nappant de l'autre, et pose l'œuf mollet coupé en deux au centre.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole_moyenne",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole_a_riz",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couteau",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-097.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-097.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

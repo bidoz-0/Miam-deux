@@ -1,0 +1,150 @@
+{
+  "id": "REC-093",
+  "slug": "pasta-alla-vodka-sans-alcool-sauce-tomate-creme-parmesan-pim",
+  "title": "Pasta alla vodka sans alcool (sauce tomate-crème-parmesan-piment)",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 1,
+  "prep_time_min": 5,
+  "cook_time_min": 14,
+  "active_time_min": 11,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Caramélise le concentré de tomate 3 minutes avec l'échalote et le piment jusqu'à couleur brique foncé : c'est cette réaction qui donne toute la richesse de la sauce tendance sans avoir besoin d'alcool.",
+  "emoji": "🍝",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [
+    "1 seule plaque -> Cuis les rigatoni, garde 100 ml d'eau de cuisson, puis monte la sauce directement dans la casserole"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_rigatoni_ou_penne_rigate_seches",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_concentre_de_tomate_double",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": "2 grosses c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_30_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote_1_gousse_d_ail",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": "finement hachées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_huile_d_olive_piment_en_flocons",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": "10 g beurre + 5 ml huile",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Porte 1 L d'eau salée à ébullition (100 °C) et cuis les 110 g de rigatoni 9 min (1 min avant al dente). Hache finement l'échalote et la gousse d'ail.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans ta poêle à feu moyen-doux (135 °C), fais fondre 5 g de beurre avec 5 ml d'huile d'olive et fais suer l'échalote, l'ail et une pincée de piment 3 min sans brûler.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 45 g de concentré de tomate et fais-le caraméliser 3 min à feu moyen en remuant sans cesse jusqu'à ce qu'il fonce légèrement et sente la tomate confite.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à feu doux (100 °C), verse les 75 ml de crème fraîche et 50 ml d'eau de cuisson des pâtes. Fouette 2 min jusqu'à obtenir une sauce rose orangé ultra-veloutée.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les rigatoni égouttés, les 5 g de beurre froid restants et les 25 g de parmesan râpé hors du feu. Mélange vivement 45 s en ajoutant une larme d'eau de cuisson si besoin pour un brillant parfait.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele_profonde",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_cuillere_en_bois",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Penne_alla_Vodka.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Penne_alla_Vodka.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-2.0",
+    "attribution_text": "joyosity / CC-BY-2.0",
+    "source_page_url": null
+  }
+}

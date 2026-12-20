@@ -1,0 +1,161 @@
+{
+  "id": "REC-078",
+  "slug": "bibimbap-coreen-au-boeuf-marine-legumes-sautes-et-oeuf-au-pl",
+  "title": "Bibimbap coréen au bœuf mariné, légumes sautés et œuf au plat",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Corée du Sud",
+  "servings": 1,
+  "prep_time_min": 10,
+  "cook_time_min": 15,
+  "active_time_min": 16,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Saisis chaque légume séparément 2 minutes dans la même poêle sans la laver : tu gardes de belles couleurs nettes dans le bol et une seule poêle à laver.",
+  "emoji": "🍚",
+  "allergens": [
+    "Œufs",
+    "Soja",
+    "Sésame"
+  ],
+  "budget_per_person_eur": 3.35,
+  "equipment_plan_b": [
+    "Sans pâte gochujang -> Mélange 10 g de concentré de tomate + 10 ml de sauce soja + 5 g de miel + 1 bonne pincée de piment"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_rond_ou_thai_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte_courgette_epinards_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 160,
+      "display_unit": "g",
+      "preparation_note": "60 g carotte râpée + 60 g courgette + 40 g épinards",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_uf_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_miel_ail_huile_de_sesame",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "ml",
+      "preparation_note": "15 ml soja + 8 g miel + 5 ml sésame",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pate_pimentee_gochujang_ou_sriracha",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_graines_de_sesame",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Rince et cuis les 80 g de riz dans 150 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min. Pendant ce temps, taille la carotte et la courgette en fins bâtonnets.",
+      "timer_minutes": 11
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange les 110 g de bœuf haché avec 10 ml de sauce soja, les 8 g de miel, 1/2 gousse d'ail hachée et du poivre.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans ta poêle avec 1 cuillère à café d'huile à feu vif (180 °C), fais sauter rapidement la carotte 2 min, réserve ; puis la courgette 2 min, réserve ; puis tombe les épinards 1 min avec 5 ml de sauce soja et réserve.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saisis le bœuf mariné dans la même poêle 3 à 4 min à feu vif jusqu'à ce qu'il soit bien caramélisé, puis réserve. Essuie vite la poêle et cuis l'œuf au plat 2 min 30 à feu doux (130 °C) pour un jaune bien coulant.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dépose le riz brûlant au fond d'un grand bol, range en quartiers le bœuf, les carottes, les courgettes et les épinards, pose l'œuf au centre, ajoute la sauce pimentée, l'huile et les graines de sésame. Mélange tout à table avant de manger.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_grand_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Korean.cuisine-Bibimbap-01.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Korean.cuisine-Bibimbap-01.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-2.0",
+    "attribution_text": "Alpha / CC-BY-SA-2.0",
+    "source_page_url": null
+  }
+}

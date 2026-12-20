@@ -1,0 +1,152 @@
+{
+  "id": "REC-065",
+  "slug": "salade-complete-de-lentilles-truite-fumee-pomme-verte-et-vin",
+  "title": "Salade complète de lentilles, truite fumée, pomme verte et vinaigrette moutardée",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 7,
+  "cook_time_min": 0,
+  "active_time_min": 7,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T0",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_gluten",
+    "express",
+    "sans_porc"
+  ],
+  "chef_tip_student": "La truite fumée MDD revient généralement un peu moins cher au kilo que le saumon fumé tout en étant plus maigre et riche en oméga-3.",
+  "emoji": "🥗",
+  "allergens": [
+    "Poisson",
+    "Moutarde"
+  ],
+  "budget_per_person_eur": 2.35,
+  "equipment_plan_b": [
+    "Budget plus serré -> Remplace la truite fumée par 80 g de maquereau fumé ou 2 œufs durs pour passer sous 1,60 €"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_lentilles_vertes_cuites_en_boite_ou_bocal",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": "rincées et égouttées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_truite_fumee_en_tranches",
+      "group_name": "Principal",
+      "quantity_base": 0.065,
+      "display_qty": 65,
+      "display_unit": "g",
+      "preparation_note": "en lanières",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_croquante_granny_ou_gala",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": "1/2 pomme en petits dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote_ou_oignon_rouge",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": "finement ciselé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mache_ou_roquette",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_colza_ou_olive_vinaigre_de_cidre_moutarde",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "ml",
+      "preparation_note": "15 ml huile + 5 ml vinaigre + 5 g moutarde",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Rince et égoutte bien les 150 g de lentilles vertes. Cisèle les 15 g d'échalote et coupe la demi-pomme non pelée (80 g) en petits dés croquants.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans ton saladier, émulsionne à la fourchette les 5 g de moutarde, les 5 ml de vinaigre de cidre, les 15 ml d'huile, une pincée de sel et du poivre.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les lentilles égouttées, l'échalote et les dés de pomme dans la vinaigrette, puis mélange bien pour imprégner les lentilles.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Incorpore délicatement les 40 g de mâche ou roquette au dernier moment pour qu'elle garde tout son volume.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dispose les 65 g de lanières de truite fumée par-dessus, donne un tour de poivre noir et déguste frais.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couteau",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fourchette",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-065.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-065.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

@@ -43,3 +43,7 @@ Deux personnes codent (les deux propriétaires du dépôt), chacune avec des age
 - Pour voir une branche avant fusion : `https://htmlpreview.github.io/?https://github.com/bidoz-0/Miam-deux/blob/<branche>/index.html`.
 - Commits petits, message en français à l'impératif (« Ajouter le filtre végétarien »).
 - Note les décisions produit importantes dans la section « État du projet » du `README.md`, pour que les autres agents les voient.
+
+## Catalogue de recettes
+
+Le catalogue commun (recettes, ingrédients, matériel) vit dans `catalogue/` : un fichier JSON par recette. À la fusion dans `main`, `.github/workflows/catalogue.yml` le recopie dans Supabase. Mode d'emploi et valeurs acceptées : `catalogue/LISEZMOI.md`. Vérifier : `node scripts/catalogue.mjs verifier`, puis `node scripts/catalogue.mjs plan`. Ne modifie jamais le catalogue directement dans Supabase.

@@ -1,0 +1,146 @@
+{
+  "id": "REC-011",
+  "slug": "mug-omelette-jambon-fromage-au-micro-ondes",
+  "title": "Mug omelette jambon-fromage au micro-ondes",
+  "subtitle": null,
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 3,
+  "cook_time_min": 2,
+  "active_time_min": 4,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T0",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": true,
+  "dietary_flags": [
+    "sans_gluten",
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Fais toujours deux cuissons courtes séparées d'un coup de fourchette : ça évite que l'œuf ne devienne caoutchouteux sur les bords et cru au milieu.",
+  "emoji": "☕",
+  "allergens": [
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.15,
+  "equipment_plan_b": [
+    "Sans micro-ondes -> Cuis le même mélange 4 min à la poêle sur feu doux"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièces",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "ml",
+      "preparation_note": "2 c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_des_de_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol_ou_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": "pour graisser le mug",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ciboulette_ou_poivre",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Graisse l'intérieur d'un grand mug (350 ml minimum) avec les 3 g d'huile ou de beurre à l'aide d'un essuie-tout pour que l'œuf n'accroche pas.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Casse les 2 œufs dans le mug, ajoute les 30 ml de lait, une pincée de sel et du poivre, puis bats vivement 20 s à la fourchette.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 40 g de dés de jambon et les 25 g d'emmental râpé, mélange brièvement et lance une première cuisson au micro-ondes à 800 W pendant 1 min.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Sors le mug (attention, il est chaud), mélange à la fourchette pour ramener les bords pris vers le centre, puis relance 45 s à 1 min à 800 W.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Laisse reposer 1 min hors du micro-ondes pour que le cœur finisse de figer en douceur : l'omelette doit être gonflée et souple. Parsème de ciboulette et mange directement au mug.",
+      "timer_minutes": 1
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_grand_mug_350_ml",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fourchette",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Omelet_With_Fixings.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Omelet_With_Fixings.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA",
+    "attribution_text": "Stripey the crab / CC-BY-SA",
+    "source_page_url": null
+  }
+}

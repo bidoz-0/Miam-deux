@@ -1,0 +1,151 @@
+{
+  "id": "REC-074",
+  "slug": "bol-de-boulgour-aux-legumes-grilles-houmous-minute-et-graine",
+  "title": "Bol de boulgour aux légumes grillés, houmous minute et graines de courge",
+  "subtitle": null,
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "Liban",
+  "servings": 1,
+  "prep_time_min": 7,
+  "cook_time_min": 14,
+  "active_time_min": 13,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "vegan",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Fais griller les graines de courge 1 minute à sec dans la poêle chaude : elles gonflent, claquent et décuplent leur goût de noisette.",
+  "emoji": "🥗",
+  "allergens": [
+    "Gluten",
+    "Sésame"
+  ],
+  "budget_per_person_eur": 1.95,
+  "equipment_plan_b": [
+    "Sans houmous prêt -> Écrase 80 g de pois chiches en boîte à la fourchette avec 10 ml d'huile d'olive, du citron et une pointe d'ail en poudre"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_boulgour_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_courgette",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "en demi-rondelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivron_rouge_ou_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": "en lanières",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_houmous_nature",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": "2 grosses c. à soupe",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_graines_de_courge_ou_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive_jus_de_citron_paprika",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Cuis les 75 g de boulgour 10 min à couvert sur feu doux (95 °C) dans 160 ml d'eau salée jusqu'à absorption totale, puis égrène-le à la fourchette.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, torréfie les 15 g de graines de courge 1 min à sec dans ta poêle chaude à feu moyen (150 °C) jusqu'à ce qu'elles crépitent, puis réserve.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse 10 ml d'huile d'olive dans la poêle à feu vif (180 °C) et fais griller les 120 g de courgette et les 80 g de poivron 7 min avec le paprika, sel et poivre jusqu'à ce qu'ils soient marqués et tendres.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dépose le boulgour chaud au fond d'un bol, arrose de 10 ml de jus de citron et range les légumes grillés par-dessus.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 60 g de houmous bien frais sur un côté du bol et parsème des graines grillées pour le croquant.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/BuddhaBowlLot.jpg",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/BuddhaBowlLot.jpg?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA",
+    "attribution_text": "Wikimedia Commons (BuddhaBowlLot.jpg)",
+    "source_page_url": null
+  }
+}

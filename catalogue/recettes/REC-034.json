@@ -1,0 +1,160 @@
+{
+  "id": "REC-034",
+  "slug": "burrito-genereux-au-boeuf-epice-riz-haricots-rouges-et-chedd",
+  "title": "Burrito généreux au bœuf épicé, riz, haricots rouges et cheddar",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Mexique",
+  "servings": 1,
+  "prep_time_min": 8,
+  "cook_time_min": 14,
+  "active_time_min": 14,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Tiédis la tortilla 15 secondes au micro-ondes avant de garnir : elle devient super souple et ne se déchire jamais au pliage.",
+  "emoji": "🌯",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.1,
+  "equipment_plan_b": [
+    "1 seule plaque -> Utilise 100 g de riz déjà cuit de la veille ou en sachet micro-ondable pour tout faire dans la poêle"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_grande_tortilla_de_ble",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "g",
+      "preparation_note": "1 galette XXL",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "g",
+      "preparation_note": "soit ~130 g cuit",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_haricots_rouges_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.07,
+      "display_qty": 70,
+      "display_unit": "g",
+      "preparation_note": "rincés et égouttés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cheddar_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_epaisse",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_epices_tex_mex_ou_cumin_paprika",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": "1 c. à café",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fais cuire les 50 g de riz dans 130 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min jusqu'à absorption, puis égrène-le.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans ta poêle à feu vif (180 °C) avec 1 cuillère à café d'huile, fais revenir les 110 g de bœuf haché 4 min en l'émiettant à la spatule jusqu'à ce qu'il soit bien doré.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les 70 g de haricots rouges égouttés, les épices tex-mex, 2 cuillères à soupe d'eau et une pincée de sel. Laisse réduire 2 min sur feu moyen pour que la garniture soit juteuse mais pas liquide.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Réchauffe la tortilla 15 s au micro-ondes. Garnis le centre de riz chaud, du mélange bœuf-haricots, des 45 g de cheddar et des 25 g de crème fraîche, puis replie les bords et roule serré.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Saisis le burrito 1 min par face dans la poêle sèche à feu moyen (150 °C) en commençant par la pliure jusqu'à belle marque grillée.",
+      "timer_minutes": 2
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_spatule",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-034.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-034.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

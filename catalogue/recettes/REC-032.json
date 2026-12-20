@@ -1,0 +1,160 @@
+{
+  "id": "REC-032",
+  "slug": "french-tacos-maison-poulet-frites-et-sauce-fromagere",
+  "title": "French tacos maison poulet, frites et sauce fromagère",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 1,
+  "prep_time_min": 10,
+  "cook_time_min": 16,
+  "active_time_min": 16,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Fais toujours griller le tacos côté pliure vers le bas en premier en posant une casserole lourde dessus : il se soude parfaitement façon presse à panini.",
+  "emoji": "🌯",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.95,
+  "equipment_plan_b": [
+    "Sans four ni airfryer -> Remplace les frites par 100 g de pommes rissolées cuites à la poêle avant le poulet"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_grande_tortilla_de_ble_xxl",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "g",
+      "preparation_note": "diamètre 25–30 cm",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "en petits dés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_frites_surgelees",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_30_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_cheddar_rapes",
+      "group_name": "Principal",
+      "quantity_base": 0.055,
+      "display_qty": 55,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_et_curry_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.002,
+      "display_qty": 2,
+      "display_unit": "g",
+      "preparation_note": "1/2 c. à café de chaque",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_algerienne_ou_barbecue",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Cuis les 100 g de frites surgelées à l'airfryer 12 min à 200 °C (ou au four à 220 °C pendant 15 min) jusqu'à ce qu'elles soient bien dorées.",
+      "timer_minutes": 12
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, saisis les 120 g de dés de poulet dans ta poêle avec 1 cuillère à café d'huile, le paprika, le curry et du sel pendant 5 min à feu vif (180 °C) jusqu'à belle coloration dorée et cœur blanc cuit.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dans la petite casserole sur feu doux (100 °C), chauffe les 60 ml de crème fraîche jusqu'au premier frémissement, puis ajoute les 55 g de fromages râpés et poivre en remuant 2 min jusqu'à obtenir une sauce fromagère épaisse et lisse.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Étale la grande tortilla à plat, tartine les 20 g de sauce au centre, empile le poulet, les frites chaudes et nappe généreusement de sauce fromagère. Rabats haut et bas puis les deux côtés pour former un rectangle serré.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pose le tacos pliure vers le bas dans la poêle sèche à feu moyen (150 °C) et cuis 2 min par face en pressant avec une spatule jusqu'à obtenir une croûte bien dorée et croustillante.",
+      "timer_minutes": 4
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele_large",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_four_ou_airfryer",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-032.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-032.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

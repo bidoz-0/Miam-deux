@@ -1,0 +1,160 @@
+{
+  "id": "REC-100",
+  "slug": "tajine-express-de-cuisse-de-poulet-au-citron-confit-olives-v",
+  "title": "Tajine express de cuisse de poulet au citron confit, olives vertes et semoule",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Maroc",
+  "servings": 1,
+  "prep_time_min": 7,
+  "cook_time_min": 25,
+  "active_time_min": 17,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "petit_budget",
+    "sans_porc"
+  ],
+  "chef_tip_student": "La cuisse de poulet (environ 3,99 €/kg en MDD premier prix) reste bien plus juteuse que le blanc en cuisson mijotée et divise le coût de la viande par deux.",
+  "emoji": "🍋",
+  "allergens": [
+    "Gluten"
+  ],
+  "budget_per_person_eur": 1.95,
+  "equipment_plan_b": [
+    "Sans citron confit -> Remplace par le zeste en fines lamelles + le jus d'un demi-citron jaune frais + 1 pincée de sel"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_cuisse_de_poulet_entiere_ou_haut_de_cuisse",
+      "group_name": "Principal",
+      "quantity_base": 0.22,
+      "display_qty": 220,
+      "display_unit": "g",
+      "preparation_note": "avec os et peau",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_semoule_de_couscous_moyenne",
+      "group_name": "Principal",
+      "quantity_base": 0.075,
+      "display_qty": 75,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune_1_gousse_d_ail",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": "émincés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_olives_vertes_denoyautees",
+      "group_name": "Principal",
+      "quantity_base": 0.035,
+      "display_qty": 35,
+      "display_unit": "g",
+      "preparation_note": "rincées",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_citron_jaune_ou_1_2_citron_confit",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": "écorce en fines lanières + jus",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_curcuma_gingembre_cumin",
+      "group_name": "Principal",
+      "quantity_base": 0.004,
+      "display_qty": 4,
+      "display_unit": "g",
+      "preparation_note": "1/2 c. à café de chaque",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "ml",
+      "preparation_note": "10 ml tajine + 5 ml semoule",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Chauffe 10 ml d'huile d'olive dans ta sauteuse à feu moyen-vif (170 °C) et fais bien dorer la cuisse de poulet salée et poivrée 5 min en commençant côté peau jusqu'à peau dorée et croustillante.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à feu moyen (145 °C), ajoute l'oignon émincé, l'ail haché, le curcuma, le gingembre et le cumin, puis fais revenir 3 min en remuant pour bien enrober la viande d'épices.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse 180 ml d'eau chaude, ajoute les 35 g d'olives vertes rincées et les lamelles de citron confit (ou zeste + 15 ml jus de citron). Couvre et laisse mijoter 18 min à feu doux (95 °C) en retournant la cuisse à mi-cuisson jusqu'à ce que la chair se détache facilement de l'os.",
+      "timer_minutes": 18
+    },
+    {
+      "section_title": null,
+      "instruction_text": "À 5 min de la fin, mets les 75 g de semoule dans un bol avec 5 ml d'huile d'olive et une pincée de sel, verse 85 ml d'eau bouillante de la bouilloire, couvre d'une assiette 5 min puis égrène à la fourchette.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Découvre la sauteuse les 2 dernières minutes sur feu moyen pour obtenir un jus doré légèrement sirupeux. Dresse la semoule dans une assiette creuse, pose la cuisse de poulet dessus et arrose généreusement de sauce aux olives et citron.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bouilloire",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-100.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-100.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

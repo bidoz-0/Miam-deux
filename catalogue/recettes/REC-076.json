@@ -1,0 +1,164 @@
+{
+  "id": "REC-076",
+  "slug": "risotto-cremeux-aux-champignons-de-paris-vin-blanc-et-parmes",
+  "title": "Risotto crémeux aux champignons de Paris, vin blanc et parmesan",
+  "subtitle": null,
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 1,
+  "prep_time_min": 8,
+  "cook_time_min": 22,
+  "active_time_min": 17,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_gluten"
+  ],
+  "chef_tip_student": "Fais la mantecatura hors du feu avec 10 g de beurre bien froid et le parmesan en fouettant 30 secondes à la cuillère : le choc thermique crée l'effet vague des grands restos italiens.",
+  "emoji": "🍄",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.35,
+  "equipment_plan_b": [
+    "1 seule plaque -> Garde le bouillon brûlant dans un mug/bol chauffé au micro-ondes ou une carafe remplie à la bouilloire"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_a_risotto_arborio_ou_carnaroli",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 90,
+      "display_unit": "g",
+      "preparation_note": "non rincé",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_champignons_de_paris_bruns_ou_blancs",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": "émincés",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": "finement ciselée",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "ml",
+      "preparation_note": "ou 1 c. à café jus de citron + eau",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_legumes",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "g",
+      "preparation_note": "dilué dans 350 ml d'eau chaude",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_demi_sel_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
+      "display_unit": "g",
+      "preparation_note": "15 g beurre + 5 ml huile",
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Prépare 350 ml de bouillon brûlant (95 °C). Dans ta sauteuse avec 5 ml d'huile et 5 g de beurre à feu vif (180 °C), fais dorer les 120 g de champignons émincés 4 min sans sel jusqu'à coloration dorée, puis réserve les deux tiers.",
+      "timer_minutes": 4
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse à feu moyen (140 °C), fais fondre l'échalote ciselée 1 min, puis ajoute les 90 g de riz Arborio et nacre-le 1 min 30 en remuant jusqu'à ce que les bords des grains deviennent translucides.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse les 50 ml de vin blanc sec pour déglacer et remue 2 min jusqu'à évaporation complète de l'alcool.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le bouillon brûlant louche par louche (environ 4 louches) sur feu moyen-doux (frémissements doux, 95 °C) en remuant souvent et en attendant l'absorption avant chaque ajout, pendant 14 min jusqu'à grains tendres al dente.",
+      "timer_minutes": 14
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le feu, ajoute les 10 g de beurre froid, les 30 g de parmesan râpé, du poivre noir et une petite touche de bouillon. Mélange vivement 30 s pour émulsionner.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dresse le risotto bien souple dans une assiette creuse chaude et dispose les champignons dorés réservés sur le dessus.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_sauteuse_ou_casserole_large",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole_ou_bouilloire",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_cuillere_en_bois",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/-2019-12-22_Mushroom_Risotto_with_onion_and_herbs_finished_with_Parmesan_and_Mushroom,_Trimingham.JPG",
+    "image_url_thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/-2019-12-22_Mushroom_Risotto_with_onion_and_herbs_finished_with_Parmesan_and_Mushroom,_Trimingham.JPG?width=800",
+    "source_provider": "wikimedia_commons",
+    "license_code": "CC-BY-SA-4.0",
+    "attribution_text": "Kolforn / CC-BY-SA-4.0",
+    "source_page_url": null
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "REC-048",
+  "slug": "naan-express-a-la-poele-farci-au-fromage-fondant-et-poulet-t",
+  "title": "Naan express à la poêle farci au fromage fondant et poulet tandoori",
+  "subtitle": null,
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "Inde",
+  "servings": 1,
+  "prep_time_min": 10,
+  "cook_time_min": 12,
+  "active_time_min": 15,
+  "diff_technique": 2,
+  "diff_parallelism": 2,
+  "diff_active_time": 2,
+  "diff_dishwashing": 2,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "riche_en_proteines",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Mélange juste de la farine, du yaourt nature et 1/2 cuillère de levure chimique : aucune attente de pousse, ton cheese naan gonfle direct à la poêle.",
+  "emoji": "🫓",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.35,
+  "equipment_plan_b": [
+    "Sans rouleau à pâtisserie -> Utilise une bouteille en verre propre ou étale simplement la pâte à la main huilée"
+  ],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_yaourt_nature_ou_grec",
+      "group_name": "Principal",
+      "quantity_base": 0.065,
+      "display_qty": 65,
+      "display_unit": "g",
+      "preparation_note": "1/2 pot",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_levure_chimique",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": "1/2 c. à café",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_fromage_fondu_en_portions_type_vache_qui_rit",
+      "group_name": "Principal",
+      "quantity_base": 0.035,
+      "display_qty": 35,
+      "display_unit": "g",
+      "preparation_note": "2 portions",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 110,
+      "display_unit": "g",
+      "preparation_note": "en fines lamelles",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_epices_tandoori_ou_curry_paprika",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 3,
+      "display_unit": "g",
+      "preparation_note": "1 c. à café",
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre_fondu_ou_huile",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Dans un saladier, mélange les 100 g de farine, les 3 g de levure chimique, une pincée de sel et 50 g de yaourt nature jusqu'à former une boule souple et peu collante.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Aplatis la boule en disque de 15 cm, dépose les 2 portions de fromage fondu au centre, referme la pâte en bourse bien soudée, puis aplatis doucement en galette de 18 cm sans percer.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Cuis le cheese naan à sec dans ta poêle bien chaude à feu moyen (165 °C) pendant 3 min par face sous couvercle : il doit gonfler et se tacheter de belles cloques brunes. Badigeonne d'un peu de beurre fondu et réserve au chaud.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange les 110 g de lamelles de poulet avec les 15 g de yaourt restants, les épices tandoori et du sel. Saisis-les 5 min dans la même poêle huilée à feu vif (180 °C) jusqu'à ce qu'elles soient dorées et cuites à cœur.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Sers le poulet brûlant directement sur le cheese naan plié façon sandwich ou à côté pour saucer.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele_antiadhesive",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-048.jpg",
+    "image_url_thumb": "https://pappukfoyvcpgnccvnxg.supabase.co/storage/v1/object/public/recipe-photos/rec-048.jpg",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}
