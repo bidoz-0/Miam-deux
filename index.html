@@ -444,7 +444,7 @@ body:has(#authGate:not(:empty)) main{visibility:hidden}
 .stepCard.done .stepCheck{background:var(--accent);color:var(--contrast,white);border-color:transparent}
 .stepBody{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
 .extLink{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 10px;padding:10px 14px;border-radius:14px;background:var(--wash);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
-.hint{margin:4px 0 12px;color:var(--hint);font-size:14px}.fopts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;max-height:52vh;overflow:auto}.fopt{cursor:pointer;display:block;border:0;padding:0}.fopt input{position:absolute;opacity:0;pointer-events:none}.fopt span{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 14px;border-radius:999px;background:var(--wash);font-weight:650;font-size:15px;border:2px solid transparent}.fopt small{flex-basis:100%;font-weight:500;font-size:12px;color:var(--hint)}.fopt em{font-style:normal;font-size:12px;color:var(--hint);font-weight:600}.fopt input:checked+span{border-color:var(--accent);background:var(--panel);box-shadow:inset 0 0 0 1px var(--accent)}.fopt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.hint{margin:4px 0 12px;color:var(--hint);font-size:14px}.fopts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;max-height:52vh;overflow:auto}.fopt{cursor:pointer;display:block;border:0;padding:0}.fopt input{position:absolute;opacity:0;pointer-events:none}.fopt span{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 14px;border-radius:999px;background:var(--wash);font-weight:650;font-size:15px;border:2px solid transparent}.fopt small{flex-basis:100%;font-weight:500;font-size:12px;color:var(--hint)}.fopt em{font-style:normal;font-size:12px;color:var(--hint);font-weight:600}.fopt input:disabled+span{opacity:.38}.fopt:has(input:disabled){cursor:not-allowed}.fopt input:checked+span{border-color:var(--accent);background:var(--panel);box-shadow:inset 0 0 0 1px var(--accent)}.fopt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <main><header><b id=pageTitle>Découvrir</b><div class=row id=profiles></div></header><section id=view></section><nav id=bar aria-label="Navigation principale"></nav></main><dialog id=modal></dialog><div id=msg></div><div id=matchFx aria-live=polite></div><div id=authGate></div>
 <script>
@@ -566,19 +566,21 @@ function dishHas(kind,id,i){
 const o=FILTER_OPTS[kind].find(x=>x[0]===id);return !!o&&o[2].test(dishText(i))
 }
 function filterOptions(kind){
-if(kind==='envie')return CATS.filter(c=>c[0]!=='all').map(([id,label,em,desc])=>({id,label,emoji:em,desc,n:data.filter((_,i)=>dishCats(i).includes(id)).length}))
-if(kind==='region'){
-const m=new Map();data.forEach((_,i)=>dishCountries(i).forEach(c=>m.set(c,(m.get(c)||0)+1)))
-return [...m].sort((a,b)=>a[0].localeCompare(b[0],'fr')).map(([c,n])=>({id:c,label:c,emoji:flagOf(c),n}))
-}
-return FILTER_OPTS[kind].map(([id,em])=>({id,label:id,emoji:em,n:data.filter((_,i)=>dishHas(kind,id,i)).length})).filter(o=>o.n)
+// les compteurs tiennent compte des autres filtres : on ne compte que les plats encore à découvrir qui y répondent
+const v=s.v[s.u]||[],pool=data.map((_,i)=>i).filter(i=>!v.some(a=>a[0]===i)&&matchesFilters(i,kind))
+const cnt=(id)=>pool.filter(i=>passFilter(kind,id,i)).length
+let ids
+if(kind==='envie')return CATS.filter(c=>c[0]!=='all').map(([id,label,em,desc])=>({id,label,emoji:em,desc,n:cnt(id)}))
+if(kind==='region'){const m=new Set();data.forEach((_,i)=>dishCountries(i).forEach(c=>m.add(c)));ids=[...m].sort((a,b)=>a.localeCompare(b,'fr')).map(c=>[c,flagOf(c)])}
+else ids=FILTER_OPTS[kind].filter(o=>data.some((_,i)=>dishHas(kind,o[0],i))).map(o=>[o[0],o[1]])
+return ids.map(([id,em])=>({id,label:id,emoji:em,n:cnt(id)}))
 }
 function passFilter(kind,id,i){
 return kind==='envie'?dishCats(i).includes(id):kind==='region'?dishCountries(i).includes(id):dishHas(kind,id,i)
 }
 const filtersCount=()=>Object.values(s.filters).reduce((n,a)=>n+(a?.length||0),0)
-function matchesFilters(i){
-return Object.entries(s.filters).every(([kind,ids])=>!ids?.length||ids.some(id=>passFilter(kind,id,i)))
+function matchesFilters(i,except){
+return Object.entries(s.filters).every(([kind,ids])=>kind===except||!ids?.length||ids.some(id=>passFilter(kind,id,i)))
 }
 function deckIndices(){
 const v=s.v[s.u]||[],pv=partnerVotes()
@@ -789,7 +791,7 @@ if(page==3)renderGroceries()
 }
 function openFilter(kind){
 const f=FILTER_KINDS[kind],on=s.filters[kind]||[]
-pop('<h1>'+f.emoji+' '+esc(f.title)+'</h1><p class=hint>Coche autant de choix que tu veux.</p><div class=fopts>'+filterOptions(kind).map(o=>'<label class=fopt><input type=checkbox '+(on.includes(o.id)?'checked ':'')+'data-id="'+esc(o.id)+'" onchange="toggleFilter(\''+kind+'\',this.dataset.id,this.checked)"><span><i class=ico>'+o.emoji+'</i> '+esc(o.label)+' <em>'+o.n+'</em>'+(o.desc?'<small>'+esc(o.desc)+'</small>':'')+'</span></label>').join('')+'</div><div class=authRow>'+btn('Tout décocher','clearFilter(\''+kind+'\')','secondary')+'<button class=primary id=fCount onclick="modal.close()"></button></div>')
+pop('<h1>'+f.emoji+' '+esc(f.title)+'</h1><p class=hint>Coche autant de choix que tu veux.</p><div class=fopts>'+filterOptions(kind).map(o=>'<label class=fopt><input type=checkbox '+(on.includes(o.id)?'checked ':(o.n?'':'disabled '))+'data-id="'+esc(o.id)+'" onchange="toggleFilter(\''+kind+'\',this.dataset.id,this.checked)"><span><i class=ico>'+o.emoji+'</i> '+esc(o.label)+' <em>'+o.n+'</em>'+(o.desc?'<small>'+esc(o.desc)+'</small>':'')+'</span></label>').join('')+'</div><div class=authRow>'+btn('Tout décocher','clearFilter(\''+kind+'\')','secondary')+'<button class=primary id=fCount onclick="modal.close()"></button></div>')
 fCountUpdate()
 }
 function fCountUpdate(){
