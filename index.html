@@ -349,7 +349,9 @@ main:has(.weekrows){overflow-y:hidden}
 .weekhead{padding-bottom:6px}
 .dayrow{padding:3px 0}
 .dayrow button{min-height:36px;padding:4px}
-@media(max-width:540px){:root{--sheet:#fcfaf4}.dark{--sheet:#1b1b1c}body{background:var(--sheet)}}
+:root{--sheet:#fcfaf4;--contrast:#fff}
+.dark{--sheet:#1b1b1c;--contrast:#123426}
+@media(max-width:540px){body{background:var(--sheet)}}
 /* Finitions : cibles tactiles, chevrons, alignements, états vides */
 .catBar,.listBar{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .catBar button,.listBar button{min-height:40px}
@@ -387,16 +389,21 @@ label:has(.srOnly:focus-visible) .photoBtn{outline:2px solid var(--accent);outli
 .authRow button{flex:1}
 .duo .liveDot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--sheet)}
 #profiles .duo{position:relative}
-#authGate{position:fixed;inset:0;z-index:8;background:var(--sheet);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+#authGate{position:fixed;inset:0;z-index:8;background:var(--sheet,#1b1b1c);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto}
 #authGate:empty{display:none}
+body:has(#authGate:not(:empty)) main{visibility:hidden}
 .gateBox{width:min(100%,410px)}
 .gateHead{text-align:center;margin-bottom:20px}
 .gateLogo{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 12px;border-radius:22px;background:var(--wash);font-size:36px}
-.gateHead h1{margin:0;font-size:30px;color:var(--accent)}
+.gateHead h1{margin:0;font-size:30px;color:#174c37}
+.dark .gateHead h1{color:#c8e8d5}
+.tinted .gateHead h1{color:var(--accent)}
 .gateHead p{margin:8px auto 0;max-width:30ch;font-size:14px;color:var(--hint);font-weight:500}
 .gateTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-bottom:14px}
-.gateTabs button{border-radius:999px;padding:10px;font-size:14px;background:transparent}
-.gateTabs button.primary{background:var(--accent);color:var(--contrast,white)}
+.gateTabs button{border-radius:999px;padding:10px;font-size:14px;background:transparent;color:var(--ink)}
+.gateTabs button.primary{background:#19563e;color:#fff}
+.dark .gateTabs button.primary{background:#97d2ae;color:#123426}
+.tinted .gateTabs button.primary{background:var(--accent);color:var(--contrast)}
 .gateBox .primary[type=submit]{width:100%;margin-top:12px;padding:14px;border-radius:16px}
 .gateSkip{display:block;margin:14px auto 0;background:transparent;color:var(--hint);font-size:14px;font-weight:650;padding:10px 16px}
 </style>
