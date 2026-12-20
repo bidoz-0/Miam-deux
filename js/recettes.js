@@ -141,7 +141,7 @@ serving(i,m.people===1?2:m.people)
 }
 let bookAll=false,bookBin=false
 function cookbook(){
-view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;bookBin=false;cookbook()',!bookAll&&!bookBin?'primary':'')+btn('Catalogue ('+data.length+')','bookAll=true;bookBin=false;cookbook()',bookAll&&!bookBin?'primary':'')+'<button class="binBtn'+(bookBin?' primary':'')+'" aria-label="Corbeille ('+s.bin.length+')" title="Corbeille" onclick="bookBin=true;cookbook()">'+TRASH+(s.bin.length?'<small>'+s.bin.length+'</small>':'')+'</button></div><div id=results></div>'
+view.innerHTML='<div class="row tools"><input id=search placeholder="Rechercher un plat ou un ingrédient" oninput="filterBook(this.value)">'+btn('＋ Ajouter','custom()','primary')+'</div><div class=bookTabs>'+btn('Mes favoris','bookAll=false;bookBin=false;cookbook()',!bookAll&&!bookBin?'primary':'')+btn('Catalogue ('+data.length+')','bookAll=true;bookBin=false;cookbook()',bookAll&&!bookBin?'primary':'')+'<button class="binBtn'+(bookBin?' primary':'')+'" aria-label="Corbeille ('+s.bin.length+')" title="Corbeille" onclick="bookBin=true;cookbook()">'+TRASH+(s.bin.length?'<small>'+s.bin.length+'</small>':'')+'</button></div>'+(bookBin?'':'<label class=sortRow>Trier par<select aria-label="Trier les recettes" onchange="s.bookSort=this.value;persist();filterBook(document.getElementById(&quot;search&quot;).value)">'+opts(BOOK_SORTS,s.bookSort)+'</select></label>')+'<div id=results></div>'
 filterBook('')
 }
 function searchHit(text,q){
@@ -161,10 +161,22 @@ if(!data[i])return
 s.v[s.u]=(s.v[s.u]||[]).filter(a=>a[0]!==i);s.v[s.u].push([i,true])
 persist();render();note('Ajoutée aux favoris')
 }
+const BOOK_SORTS=[['recent','Date de like (récents d’abord)'],['old','Date de like (anciens d’abord)'],['az','Alphabétique (A → Z)'],['za','Alphabétique (Z → A)'],['time','Temps (plus rapides d’abord)'],['price','Prix (moins chers d’abord)']]
+function sortBook(hits){
+const at=new Map();s.v[s.u].forEach((a,n)=>{if(a[1])at.set(a[0],n)})
+const when=i=>at.has(i)?at.get(i):-1,cost=d=>Number(d[8]?.pricePer)||Infinity,by={
+recent:(a,b)=>when(b[1])-when(a[1])||b[1]-a[1],
+old:(a,b)=>(when(a[1])<0)-(when(b[1])<0)||when(a[1])-when(b[1])||a[1]-b[1],
+az:(a,b)=>a[0][0].localeCompare(b[0][0],'fr'),
+za:(a,b)=>b[0][0].localeCompare(a[0][0],'fr'),
+time:(a,b)=>a[0][3]-b[0][3]||a[0][0].localeCompare(b[0][0],'fr'),
+price:(a,b)=>(cost(a[0])===cost(b[0])?0:cost(a[0])<cost(b[0])?-1:1)||a[0][0].localeCompare(b[0][0],'fr')}
+return hits.slice().sort(by[s.bookSort]||by.recent)
+}
 function filterBook(q){
 if(bookBin)return binList(q)
 const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll||!!d[8]?.own||s.v[s.u].some(([j,b])=>j===i&&b))
-const hits=mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q))
+const hits=sortBook(mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q)))
 const liked=new Set(s.v[s.u].filter(a=>a[1]).map(a=>a[0]))
 document.getElementById('results').innerHTML=hits.map(([d,i])=>'<div class=bookRow>'+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+'</small></span>›','detail('+i+')','book')+(bookAll?'<button class="trash heartBtn'+(liked.has(i)?' on':'')+'" aria-pressed="'+liked.has(i)+'" aria-label="'+(liked.has(i)?'Retirer des favoris':'Ajouter aux favoris')+' '+esc(d[0])+'" onclick="'+(liked.has(i)?'askUnfav':'likeDish')+'('+i+')">'+(liked.has(i)?HEART_ON:HEART)+'</button>':'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">'+(d[8]?.own?TRASH:NOFAV)+'</button>')+'</div>').join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'

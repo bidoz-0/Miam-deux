@@ -47,6 +47,8 @@ Décisions produit récentes :
 - **Découvrir** : catégories par type de plat façon « Explorer » (Bouffe de gros, Flemme, Healthy, Plus recherché, Végé), bouton et geste « Grosse envie » (`★`) qui met le plat en avant dans l’algorithme pour le partenaire, et animation de match légère sans pop-up bloquante.
 - Corbeille (bouton rond à droite des onglets de Recettes) : une recette supprimée ou un favori retiré y atterrit, on peut le récupérer ou vider la corbeille (définitif). La corbeille reste locale à l’appareil. Chaque élément peut aussi être supprimé définitivement (avec confirmation).
 - **Catalogue** : chaque ligne a un cœur pour ajouter ou retirer la recette des favoris.
+- **Tri des recettes** : un sélecteur « Trier par » (date de like récents/anciens, A → Z, Z → A, temps, prix) dans Recettes ; le choix est gardé dans `s.bookSort`. La date de like est l'ordre des votes dans `s.v`.
+- **Découvrir** : le bloc titre de la carte a une hauteur fixe (titre coupé à 3 lignes avec « … »), donc la carte et les boutons ne bougent plus d'une recette à l'autre.
 - **Ajout aux courses** : la saisie propose une liste déroulante (articles courants avec emoji, ingrédients de toutes les recettes, placard ; ingrédients des menus et des matchs quand le champ est vide). Un article inconnu peut être ajouté tel quel. La liste se ferme après chaque ajout. Les messages « Ajouté ! » et « Supprimé ! » apparaissent en fondu.
 
 L’import et l’export de recettes restent présentés sous forme de boutons désactivés. Ne jamais intégrer de clé `service_role` dans le code.
