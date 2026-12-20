@@ -32,7 +32,7 @@ Le carnet permet aussi de créer et modifier les recettes. Le profil donne accè
 ## État du projet
 
 Décisions produit récentes :
-- **Nom et icône** : l'appli s'appelle « Miam à deux » (onglet, écran d'accueil). Son icône est l'assiette 🍽️ sur fond vert (`icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-48.png`, déclarées dans `manifest.webmanifest`). L'écran de démarrage reprend la même icône.
+- **Nom et icône** : l'appli s'appelle « Miam à deux » (onglet, écran d'accueil). Son icône est l'assiette 🍽️ sur fond vert (dossier `assets/icons/`, déclarées dans `index.html` et `manifest.webmanifest`). L'écran de démarrage reprend la même icône.
 - **Démarrage** : un écran de démarrage (logo qui apparaît, puis fondu) masque le chargement de l'appli. Il dure 0,75 s au minimum et 2,5 s au maximum, même si la connexion Supabase tarde.
 - **Clavier mobile** : on laisse iOS placer le champ au-dessus du clavier (aucun défilement calculé à la main, qui se battait avec celui d'iOS), puis l'écran revient à sa position d'avant. La liste de suggestions des allergènes et équipements s'ouvre sous le champ et ne défile qu'une seule fois, vers le haut, si le clavier la cache. Le défilement se fait dans `main`, pas dans `window`.
 - **Profil** : les allergènes et les équipements se saisissent en bulles, triées par ordre alphabétique, avec suggestions et emojis. Seuls les choix de la liste (codée en dur, en attendant la base de données) sont acceptés. Dans Paramètres, Thème, Palette et Compte & synchro sont rangés en catégories repliables, en bas de page.
