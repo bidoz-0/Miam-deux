@@ -486,9 +486,21 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 /* Estimation des prix (Courses & Fiche recette) */
 .itemPrice,.ingCost{flex:none;font-size:12px;font-weight:700;color:var(--hint);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ingCost{margin-left:auto;padding-left:8px}
-.ingTotal{margin:6px 0 12px;padding:9px 12px;border-radius:12px;background:var(--wash);font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ingTotal{margin:6px 0 12px;padding:10px 12px;border-radius:12px;background:var(--wash);font-size:13px;line-height:1.45;color:var(--ink);font-variant-numeric:tabular-nums;display:grid;gap:3px}
 .ingTotal[hidden]{display:none}
+.ingTotal .storeLine{color:var(--accent)}
 .ingTotal small{color:var(--hint);font-weight:600}
+.itemWrap{border-bottom:1px solid var(--edge)}
+.itemWrap .item{border-bottom:0;padding-bottom:2px}
+.itemWrap.done .itemSub{opacity:.55}
+.itemSub{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 8px 34px}
+.qtyStep{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--hint)}
+.qtyStep b{color:var(--ink);font-weight:750}
+.qtyStep button,.dark .qtyStep button,.tinted .qtyStep button{width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:var(--wash);color:var(--ink);font-size:16px;font-weight:800;line-height:1;box-shadow:none;display:grid;place-items:center}
+.qtyStep button:disabled{opacity:.35;cursor:default}
+.shopPick{display:flex;align-items:center;gap:8px}
+.shopPick input{flex:none}
+.shopPick>span{flex:1;min-width:0}
 .shopTotal,.dark .shopTotal,.tinted .shopTotal{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--wash);color:var(--ink);text-align:left;box-shadow:none}
 .shopTotal span{min-width:0}
 .shopTotal b{display:block;font-size:14px;font-weight:800}

@@ -104,19 +104,31 @@ function amountsFor(i,n){let m=meta(i);return m.parts.map(([name,q,u])=>q?Number
 function serving(i,n){
 let b=document.getElementById('portion');b.textContent=n+' pers.';b.dataset.n=n
 const m=meta(i)
-let sum=0,cnt=0
+let sum=0,cnt=0,storeSum=0,storeNoStaple=0,storeCnt=0,hasStaple=false
 document.getElementById('amounts').innerHTML=m.parts.map(([name,q,u],k)=>{
 const done=cookState.ingDone.has(k)
 const scaledQ=q?q*n/m.people:null
 const qty=scaledQ?Number(scaledQ.toFixed(2)).toLocaleString('fr-FR')+(u?'\u00a0'+u:''):''
 const est=scaledQ?calcIngPrice(name,scaledQ,u):null
 if(est){sum+=est.eur;cnt++}
+const px=matchPriceItem(name)
+if(px){
+const base=scaledQ?qtyToBase(scaledQ,u,px.unit):null
+const packs=base>0?Math.max(1,Math.ceil(base/px.pack_qty-1e-9)):1
+const packEur=packs*px.pack_price_eur
+storeSum+=packEur;storeCnt++
+if(isPantryStaple(name))hasStaple=true;else storeNoStaple+=packEur
+}
 return '<li><label class="ingCheck'+(done?' done':'')+'"><input type=checkbox '+(done?'checked':'')+' onchange="toggleIng('+k+',this)"><span>'+(qty?'<b class=ingQty>'+esc(qty)+'</b> · ':'')+esc(name)+'</span>'+(est?'<small class=ingCost>~'+fmtEur(est.eur)+'</small>':'')+'</label></li>'
 }).join('')
 const tot=document.getElementById('ingTotal')
 if(tot){
-if(cnt){tot.hidden=false;tot.innerHTML='Coût ingrédients estimé ('+n+'\u00a0pers.)&nbsp;: <b>~'+fmtEur(sum)+'</b> · <b>~'+fmtEur(sum/n)+'</b>/pers.'+(cnt<m.parts.length?' <small>('+cnt+'/'+m.parts.length+' estimés)</small>':'')}
-else{tot.hidden=true;tot.textContent=''}
+if(cnt||storeCnt){
+tot.hidden=false
+const line1=cnt?'<div>Coût utilisé ('+n+'\u00a0pers.)&nbsp;: <b>~'+fmtEur(sum)+'</b> · <b>~'+fmtEur(sum/n)+'</b>/pers.'+(cnt<m.parts.length?' <small>('+cnt+'/'+m.parts.length+')</small>':'')+'</div>':''
+const line2=storeCnt?'<div class=storeLine>Tout acheter en magasin&nbsp;: <b>~'+fmtEur(storeSum)+'</b>'+(hasStaple&&storeNoStaple>0?' <small>(hors placard&nbsp;: ~'+fmtEur(storeNoStaple)+')</small>':'')+'</div>':''
+tot.innerHTML=line1+line2
+}else{tot.hidden=true;tot.textContent=''}
 }
 }
 function changeSize(i,step){serving(i,Math.max(1,Math.min(99,+document.getElementById('portion').dataset.n+step)))}

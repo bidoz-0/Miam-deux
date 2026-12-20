@@ -53,12 +53,35 @@ if(!m)return null
 const u=parts.length>2?parts[1].trim():m[2].trim()
 return {q:Number(m[1].replace(',','.')),u}
 }
+function formatPackPrefix(x,packs){
+const total=Math.round(x.pack_qty*packs*1000)/1000
+if(x.unit==='kg')return total<1?Math.round(total*1000)+' g':total.toLocaleString('fr-FR',{maximumFractionDigits:2})+' kg'
+if(x.unit==='L')return total<1?(Math.round(total*1000)%10===0?Math.round(total*100)+' cl':Math.round(total*1000)+' ml'):total.toLocaleString('fr-FR',{maximumFractionDigits:2})+' L'
+return total.toLocaleString('fr-FR',{maximumFractionDigits:1})
+}
+function formatQtyUnit(qty,unit){
+const v=Math.round(qty*1000)/1000
+if(unit==='kg')return v<1?Math.round(v*1000)+' g':v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' kg'
+if(unit==='L')return v<1?(Math.round(v*1000)%10===0?Math.round(v*100)+' cl':Math.round(v*1000)+' ml'):v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' L'
+if(!unit)return v.toLocaleString('fr-FR',{maximumFractionDigits:2})
+const uLabel=v>1&&/^(piece|gousse|tranche|pincee)$/.test(unit)?unit+'s':unit
+return v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' '+uLabel
+}
 function estimateShopPrice(raw){
 const x=matchPriceItem(raw);if(!x)return null
 const pq=parseShopQty(raw)
 const base=pq?qtyToBase(pq.q,pq.u,x.unit):null
-const packs=base>0?Math.max(1,Math.ceil(base/x.pack_qty)):1
-return {eur:packs*x.pack_price_eur,packLabel:(packs>1?packs+'× ':'')+x.pack_label,item:x}
+const packs=base>0?Math.max(1,Math.ceil(base/x.pack_qty-1e-9)):1
+const packLabel=packs>1?(x.pack_label.startsWith('×')?packs+x.pack_label+' ('+formatPackPrefix(x,packs)+')':packs+'× '+x.pack_label):x.pack_label
+return {eur:packs*x.pack_price_eur,packs,packLabel,item:x}
+}
+function stepShopQty(k,delta){
+const row=list()[k];if(!row)return
+const p=estimateShopPrice(row[0]);if(!p)return
+const next=Math.max(1,p.packs+delta)
+if(next===p.packs&&delta<0)return
+row[0]=formatPackPrefix(p.item,next)+' · '+stripAmount(row[0])
+persist();render()
 }
 function shopPriceDate(){
 if(!priceDb?.updated_at)return ''
@@ -89,7 +112,7 @@ const dt=shopPriceDate()
 const totalSub=estCount+'/'+rows.length+' article'+(rows.length>1?'s':'')+(cartEur>0?' · dont ~'+fmtEur(cartEur)+' dans le panier':'')+(dt?' · '+dt:'')
 const totalBar=estCount?'<button type=button class=shopTotal onclick="openPriceInfo()"><span><b>Total magasin estimé</b><small>'+esc(totalSub)+'</small></span><strong>~'+fmtEur(totalEur)+'</strong></button>':''
 const listBar='<div class=listBar>'+s.lists.map(([name,arr],idx)=>btn(esc(name)+' · '+arr.filter(a=>!a[1]).length,'selectList('+idx+')',idx===s.l?'primary':'')).join('')+btn('＋ Liste','openNewList()','secondary')+'</div>'
-view.innerHTML='<div class="row tools">'+listBar+'<button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'+'<article><div class=listTools><h2>'+esc(cur[0])+' · '+rows.filter(a=>!a[1]).length+'</h2>'+btn('Gérer','manageList()','secondary')+'</div><div class=editor><textarea aria-label="Texte libre" rows=2 placeholder="Note libre pour cette liste…" oninput="setListMemo(this.value)">'+esc(listMemo())+'</textarea></div><form class=row onsubmit="event.preventDefault();shopSubmit(this)"><input id=shopIn required autocomplete=off role=combobox aria-expanded=false aria-controls=shopSug aria-label="Ajouter un article" placeholder="Ajouter un article" oninput="shopSuggest()" onfocus="shopSuggest(0,1)" onclick="shopSuggest()"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form><ul id=shopSug class=sugList role=listbox hidden></ul>'+(grouped(ordered(),k=>rows[k][1]?'✓ Dans le panier':rows[k][2]?'★ Priorités':category(rows[k][0]),k=>{const [t,b,star]=rows[k],p=prices[k];return '<div class="row item"><input aria-label="Cocher" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><i class=ico>'+itemIcon(t)+'</i><input aria-label="Contenu" style="flex:1;'+(b?'text-decoration:line-through;opacity:.6':'')+'" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist();render()">'+(p?'<small class=itemPrice title="'+esc(p.packLabel)+'">~'+fmtEur(p.eur)+'</small>':'')+'<button class=fav aria-label="Priorité pour '+esc(t)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button>'+btn('×','list().splice('+k+',1);persist();render();note(&quot;Supprimé\u00a0!&quot;)')+'</div>'})||'<p class=empty>Rien à acheter pour le moment.</p>')+totalBar+(rows.some(a=>a[1])?'<button class="primary finish" onclick="finishShopping()">Terminer les courses ('+rows.filter(a=>a[1]).length+')</button>':'')+'</article>'
+view.innerHTML='<div class="row tools">'+listBar+'<button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'+'<article><div class=listTools><h2>'+esc(cur[0])+' · '+rows.filter(a=>!a[1]).length+'</h2>'+btn('Gérer','manageList()','secondary')+'</div><div class=editor><textarea aria-label="Texte libre" rows=2 placeholder="Note libre pour cette liste…" oninput="setListMemo(this.value)">'+esc(listMemo())+'</textarea></div><form class=row onsubmit="event.preventDefault();shopSubmit(this)"><input id=shopIn required autocomplete=off role=combobox aria-expanded=false aria-controls=shopSug aria-label="Ajouter un article" placeholder="Ajouter un article" oninput="shopSuggest()" onfocus="shopSuggest(0,1)" onclick="shopSuggest()"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form><ul id=shopSug class=sugList role=listbox hidden></ul>'+(grouped(ordered(),k=>rows[k][1]?'✓ Dans le panier':rows[k][2]?'★ Priorités':category(rows[k][0]),k=>{const [t,b,star]=rows[k],p=prices[k];const sub=p?'<div class=itemSub><span class=qtyStep><button type=button aria-label="Moins de '+esc(stripAmount(t))+'" '+(p.packs<=1?'disabled':'')+' onclick="stepShopQty('+k+',-1)">−</button><span>À prendre\u00a0: <b>'+esc(p.packLabel)+'</b></span><button type=button aria-label="Plus de '+esc(stripAmount(t))+'" onclick="stepShopQty('+k+',1)">+</button></span><small class=itemPrice>~'+fmtEur(p.eur)+'</small></div>':'';return '<div class="itemWrap'+(b?' done':'')+'"><div class="row item"><input aria-label="Cocher" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><i class=ico>'+itemIcon(t)+'</i><input aria-label="Contenu" style="flex:1;'+(b?'text-decoration:line-through;opacity:.6':'')+'" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist();render()"><button class=fav aria-label="Priorité pour '+esc(t)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button>'+btn('×','list().splice('+k+',1);persist();render();note(&quot;Supprimé\u00a0!&quot;)')+'</div>'+sub+'</div>'})||'<p class=empty>Rien à acheter pour le moment.</p>')+totalBar+(rows.some(a=>a[1])?'<button class="primary finish" onclick="finishShopping()">Terminer les courses ('+rows.filter(a=>a[1]).length+')</button>':'')+'</article>'
 }
 function selectList(idx){s.l=idx;render()}
 function openNewList(){
@@ -113,15 +136,46 @@ const removed=s.lists.splice(s.l,1)[0][0]
 if(s.l>=s.lists.length)s.l=0
 modal.close();render();note('Liste « '+removed+' » supprimée')
 }
+function normQtyUnit(q,u){
+const nu=norm(String(u||''))
+if(nu==='g'||nu==='gr')return {q:q/1000,u:'kg'}
+if(nu==='kg')return {q,u:'kg'}
+if(nu==='ml')return {q:q/1000,u:'L'}
+if(nu==='cl')return {q:q/100,u:'L'}
+if(nu==='dl')return {q:q/10,u:'L'}
+if(nu==='l'||nu==='litre'||nu==='litres')return {q,u:'L'}
+return {q,u:nu.replace(/^(piece|gousse|tranche|pincee)s$/,'$1')}
+}
+function mergeShopEntry(existingRaw,incomingRaw){
+const name=stripAmount(incomingRaw)
+const a=parseShopQty(existingRaw),b=parseShopQty(incomingRaw)
+if(!b)return null
+if(!a)return incomingRaw
+const na=normQtyUnit(a.q,a.u),nb=normQtyUnit(b.q,b.u)
+if(na.u===nb.u)return formatQtyUnit(na.q+nb.q,na.u)+' · '+name
+return null
+}
 function shop(ids,people){
 if(!ids.length)return note('Menu vide')
-const seen=new Set(),regular=[],staples=[]
-for(const raw of ids.flatMap(i=>(people?amountsFor(i,people):ingredients(i)).map(t=>t.trim())).filter(Boolean)){
-const k=key(raw);if(seen.has(k))continue;seen.add(k)
-;(isPantryStaple(raw)?staples:regular).push(raw)
+const byName=new Map()
+for(const i of ids){
+if(!data[i])continue
+const m=meta(i),n=people||(m.people===1?2:m.people)
+for(const [rawName,rawQ,rawU] of m.parts){
+const name=String(rawName||'').trim();if(!name)continue
+const k=key(name)
+const scaledQ=rawQ?rawQ*n/(m.people||1):null
+const next=scaledQ?formatQtyUnit(scaledQ,rawU||'')+' · '+name:name
+if(!byName.has(k)){byName.set(k,next);continue}
+const cur=byName.get(k)
+const merged=mergeShopEntry(cur,next)
+if(merged)byName.set(k,merged)
 }
+}
+const regular=[],staples=[]
+for(const raw of byName.values())(isPantryStaple(raw)?staples:regular).push(raw)
 const targetSel=s.lists.length>1?'<label class=shopTarget>Ajouter dans la liste<select id=shopList>'+opts(s.lists.map((l,idx)=>[idx,l[0]]),s.l)+'</select></label>':''
-const row=(t,checked)=>'<label><input type=checkbox '+(checked?'checked ':'')+'value="'+esc(t)+'"> '+esc(t)+(checked?'':'<span class=stapleTag>au placard</span>')+'</label>'
+const row=(t,checked)=>{const p=estimateShopPrice(t);return '<label class=shopPick><input type=checkbox '+(checked?'checked ':'')+'value="'+esc(t)+'"><span>'+esc(t)+(checked?'':'<span class=stapleTag>au placard</span>')+'</span>'+(p?'<small class=itemPrice>'+esc(p.packLabel)+' · ~'+fmtEur(p.eur)+'</small>':'')+'</label>'}
 pop('<h2>À acheter</h2>'+targetSel+regular.map(t=>row(t,true)).join('')+(staples.length?'<div class=stapleTitle>Basiques du placard (pré-décochés)</div>'+staples.map(t=>row(t,false)).join(''):'')+btn('Ajouter la sélection','transfer()','primary'))
 }
 function remember(t){
@@ -145,8 +199,18 @@ done.forEach(a=>remember(a[0]));s.lists[s.l][1]=list().filter(a=>!a[1]);persist(
 note(done.length+' article'+(done.length>1?'s':'')+' rangé'+(done.length>1?'s':'')+' au placard')
 }
 function queueItem(t){
-if(!key(t)||list().some(a=>key(a[0])===key(t)))return false
-list().push([t.trim(),false,false]);return true
+if(!key(t))return false
+const clean=t.trim()
+if(list().some(a=>key(a[0])===key(clean)))return false
+if(parseShopQty(clean)){
+const nameKey=key(stripAmount(clean))
+const existing=list().find(a=>!a[1]&&key(stripAmount(a[0]))===nameKey)
+if(existing){
+const merged=mergeShopEntry(existing[0],clean)
+if(merged){existing[0]=merged;return true}
+}
+}
+list().push([clean,false,false]);return true
 }
 function repeatItem(k,button){queueItem(s.pantry[k]);render();button.outerHTML='<small role=status>✓ Dans la liste</small>'}
 function category(t){
