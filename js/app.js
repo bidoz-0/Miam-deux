@@ -25,6 +25,7 @@ return '<div id=card role=button tabindex=0 aria-label="Voir la recette"><div cl
 }
 view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(catalogLoading&&!data.length?'Chargement des recettes…':filtersCount()?'Plus aucun plat à découvrir avec ces filtres.':'Tu as vu tous les plats. Ajoute un plat dans Recettes.')+(filtersCount()?'<p>'+btn('Effacer les filtres','clearFilters()','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
 if(d)bindSwipe(document.querySelector('#card'),i)
+preloadPhotos(queue.slice(1,7))
 }
 
 if(page==2)week()

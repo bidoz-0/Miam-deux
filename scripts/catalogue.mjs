@@ -226,7 +226,23 @@ function describe(p) {
   return lines.join('\n')
 }
 
+// Une photo hébergée par le site n'est en ligne qu'après la mise en ligne de GitHub Pages,
+// qui tourne en même temps : on attend qu'elle réponde avant de la donner à Supabase.
+async function waitOnline(urls) {
+  for (const url of urls) {
+    for (let essai = 1; ; essai++) {
+      const r = await fetch(url, { method: 'HEAD' }).catch(() => null)
+      if (r?.ok) break
+      if (essai > 40) throw new Error(`photo toujours introuvable après 10 min : ${url}`)
+      if (essai === 1) console.log('  (attente de la mise en ligne des photos par GitHub Pages…)')
+      await sleep(15000)
+    }
+  }
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+
 async function apply(p, key) {
+  await waitOnline([...new Set(p.children.filter(c => c.changed.includes('image')).map(c => c.want.image.image_url_thumb).filter(u => u?.startsWith('https://bidoz-0.github.io/')))])
   // Une colonne calculée par la base (ex. un score) ne s'écrit pas : on la retire et on réessaie.
   async function upsert(t, rows, onConflict) {
     for (let tries = 0; rows.length && tries < 5; tries++) {
