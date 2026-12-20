@@ -1063,10 +1063,12 @@ cloud.dirty=true
 clearTimeout(cloud.pushTimer)
 cloud.pushTimer=setTimeout(()=>pushCloudSnapshot(),320)
 }
-function scheduleCloudPull(){
-if(!cloud.user||cloud.dirty||cloud.pushing||Date.now()<cloud.ignorePullUntil)return
+function scheduleCloudPull(defer=false){
+if(!cloud.user)return
+const wait=Math.max(0,cloud.ignorePullUntil-Date.now())
+if(!defer&&(cloud.dirty||cloud.pushing||wait>0))return
 clearTimeout(cloud.pullTimer)
-cloud.pullTimer=setTimeout(()=>pullCloudState(false,false),300)
+cloud.pullTimer=setTimeout(()=>pullCloudState(false,false),Math.max(260,wait+120))
 }
 async function ensureSupabase(){
 if(cloud.sb)return cloud.sb
@@ -1178,11 +1180,11 @@ const me=cloud.user.id
 const ch=cloud.sb.channel('miam-live-'+me)
 for(const tbl of ['duos','profiles','swipes','meal_plans','shopping_lists','shopping_items','pantry_items','user_recipes']){
 ch.on('postgres_changes',{event:'*',schema:'public',table:tbl},(payload)=>{
-const row=payload.new||payload.old||{}
+const row=payload.eventType==='DELETE'?(payload.old||{}):(payload.new||payload.old||{})
 if(tbl==='profiles'&&row.id===me)return
 if(tbl==='swipes'&&row.user_id===me)return
-if(Date.now()<cloud.ignorePullUntil)return
-scheduleCloudPull()
+if(tbl==='meal_plans'&&payload.eventType!=='DELETE'&&row.updated_by===me)return
+scheduleCloudPull(tbl!=='profiles'&&tbl!=='swipes')
 })
 }
 ch.subscribe()
@@ -1284,10 +1286,8 @@ w.plan[r.slot]=idx
 if(r.eaten)w.eaten[r.slot]=idx
 snapPlans.set(r.week_start+'|'+r.slot,r.dish_key+'|'+(r.eaten?1:0))
 }
-if(initial||manual||Object.keys(nextWeeks).length){
 s.weeks=Object.keys(nextWeeks).length?nextWeeks:{[stampDate(anchor)]:{plan:{},eaten:{}}}
 loadWeek()
-}
 
 const itemsByList=new Map(),snapItems=new Map(),snapLists=new Map()
 for(const it of itemRes.data||[]){
@@ -1334,10 +1334,11 @@ cloud.pushing=true
 cloud.dirty=false
 ensureIds()
 const sb=cloud.sb,me=cloud.user.id,sp=spaceId()
+let wrote=false
 try{
 const profSig=profileSignature()
 if(force||profSig!==cloud.snap.profile){
-await sb.from('profiles').update({
+const {error}=await sb.from('profiles').update({
 display_name:s.profileName||'Moi',
 avatar_url:s.avatar||null,
 favorite_dish:s.favorite||'',
@@ -1347,7 +1348,7 @@ theme:s.theme||'auto',
 palette:s.palette||0,
 updated_at:new Date().toISOString()
 }).eq('id',me)
-cloud.snap.profile=profSig
+if(!error){cloud.snap.profile=profSig;wrote=true}
 }
 
 const curSw=new Map(),swUp=[]
@@ -1360,9 +1361,10 @@ swUp.push({user_id:me,dish_key:dk,liked:!!a[1],super_like:!!a[2],updated_at:new 
 }
 }
 const swDel=[...cloud.snap.swipes.keys()].filter(dk=>!curSw.has(dk))
-if(swUp.length)await sb.from('swipes').upsert(swUp)
-if(swDel.length)await sb.from('swipes').delete().eq('user_id',me).in('dish_key',swDel)
-cloud.snap.swipes=curSw
+let swOk=true
+if(swUp.length){const {error}=await sb.from('swipes').upsert(swUp);if(error)swOk=false;else wrote=true}
+if(swDel.length){const {error}=await sb.from('swipes').delete().eq('user_id',me).in('dish_key',swDel);if(error)swOk=false;else wrote=true}
+if(swOk)cloud.snap.swipes=curSw
 
 const curPlans=new Map(),plUp=[],plDel=[]
 for(const [wk,obj] of Object.entries(s.weeks||{})){
@@ -1377,9 +1379,10 @@ plUp.push({space_id:sp,week_start:wk,slot:+sl,dish_key:dk,eaten,updated_by:me,up
 }
 }
 for(const pk of cloud.snap.plans.keys())if(!curPlans.has(pk))plDel.push(pk.split('|'))
-if(plUp.length)await sb.from('meal_plans').upsert(plUp)
-for(const [wk,sl] of plDel)await sb.from('meal_plans').delete().eq('space_id',sp).eq('week_start',wk).eq('slot',+sl)
-cloud.snap.plans=curPlans
+let plOk=true
+if(plUp.length){const {error}=await sb.from('meal_plans').upsert(plUp);if(error)plOk=false;else wrote=true}
+for(const [wk,sl] of plDel){const {error}=await sb.from('meal_plans').delete().eq('space_id',sp).eq('week_start',wk).eq('slot',+sl);if(error)plOk=false;else wrote=true}
+if(plOk)cloud.snap.plans=curPlans
 
 const curLists=new Map(),curItems=new Map(),lUp=[],iUp=[]
 s.lists.forEach((entry,idx)=>{
@@ -1399,11 +1402,12 @@ iUp.push({id:iid,list_id:id,space_id:sp,name:row[0],checked:!!row[1],starred:!!r
 })
 const lDel=[...cloud.snap.lists.keys()].filter(id=>!curLists.has(id))
 const iDel=[...cloud.snap.items.keys()].filter(id=>!curItems.has(id))
-if(lUp.length)await sb.from('shopping_lists').upsert(lUp)
-if(iUp.length)await sb.from('shopping_items').upsert(iUp)
-if(iDel.length)await sb.from('shopping_items').delete().eq('space_id',sp).in('id',iDel)
-if(lDel.length)await sb.from('shopping_lists').delete().eq('space_id',sp).in('id',lDel)
-cloud.snap.lists=curLists;cloud.snap.items=curItems
+let listOk=true
+if(lUp.length){const {error}=await sb.from('shopping_lists').upsert(lUp);if(error)listOk=false;else wrote=true}
+if(iUp.length){const {error}=await sb.from('shopping_items').upsert(iUp);if(error)listOk=false;else wrote=true}
+if(iDel.length){const {error}=await sb.from('shopping_items').delete().eq('space_id',sp).in('id',iDel);if(error)listOk=false;else wrote=true}
+if(lDel.length){const {error}=await sb.from('shopping_lists').delete().eq('space_id',sp).in('id',lDel);if(error)listOk=false;else wrote=true}
+if(listOk){cloud.snap.lists=curLists;cloud.snap.items=curItems}
 
 const curPan=new Set(),panUp=[]
 for(const name of s.pantry||[]){
@@ -1411,12 +1415,12 @@ const ik=key(name);if(!ik||curPan.has(ik))continue
 curPan.add(ik)
 if(force||!cloud.snap.pantry.has(ik))panUp.push({space_id:sp,item_key:ik,name,updated_at:new Date().toISOString()})
 }
-if(panUp.length)await sb.from('pantry_items').upsert(panUp)
-cloud.snap.pantry=curPan
+if(panUp.length){const {error}=await sb.from('pantry_items').upsert(panUp);if(!error){cloud.snap.pantry=curPan;wrote=true}}
+else cloud.snap.pantry=curPan
 
 const ownRecs=data.map((d,i)=>[d,i]).filter(([d,i])=>d[8]?.own||(!d[8]?.catalog&&i>=14))
 if(ownRecs.length){
-await sb.from('user_recipes').upsert(ownRecs.map(([d])=>({
+const {error}=await sb.from('user_recipes').upsert(ownRecs.map(([d])=>({
 id:sp+'_'+key(d[0]),
 owner_id:me,
 space_id:sp,
@@ -1424,11 +1428,12 @@ title:d[0],
 payload:d,
 updated_at:new Date().toISOString()
 })))
+if(!error)wrote=true
 }
 }catch{}
 finally{
 cloud.pushing=false
-cloud.ignorePullUntil=Date.now()+1500
+if(wrote)cloud.ignorePullUntil=Date.now()+1200
 if(cloud.dirty)scheduleCloudPush()
 }
 }
