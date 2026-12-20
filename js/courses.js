@@ -135,5 +135,5 @@ return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=em
 }
 function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value;modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value));go(3)}
 function ordered(){return list().map((_,k)=>k).sort((a,b)=>Number(!!list()[a][1])-Number(!!list()[b][1])||Number(!!list()[b][2])-Number(!!list()[a][2]))}
-function addItem(t){if(!queueItem(t)&&key(t))note('Déjà dans la liste');render();const i=document.getElementById('shopIn');if(i){shopHold=true;i.focus();shopHold=false}}
+function addItem(t){if(queueItem(t))note('Ajouté\u00a0!');else if(key(t))note('Déjà dans la liste');render();const i=document.getElementById('shopIn');if(i){shopHold=true;i.focus();shopHold=false}}
 function ingredients(i){return data[i]?(data[i][7]||data[i][4].split(',').map(t=>t.trim()).filter(Boolean)):[]}
