@@ -1,0 +1,45 @@
+# Met à jour catalogue/prix.json une fois par mois (1er du mois à 6 h UTC)
+# à partir d'INSEE Melodi (DS_IPC_PM) et d'Open Prices (France).
+# Ouvre une pull request à relire : ne fusionne jamais directement dans main.
+name: Mise à jour des prix
+
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  maj-prix:
+    name: Actualiser les prix
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Récupérer les prix officiels et ouverts
+        run: node scripts/maj-prix.mjs maj --rapport /tmp/rapport-prix.md
+      - name: Ouvrir une pull request si des prix ont changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet catalogue/prix.json; then
+            echo "Aucun prix modifié ce mois-ci."
+            exit 0
+          fi
+          branche="prix/maj-$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branche"
+          git add catalogue/prix.json
+          git commit -m "Mettre à jour les prix estimés ($(date -u +%Y-%m))"
+          git push --force-with-lease origin "$branche"
+          gh pr create --base main --head "$branche" \
+            --title "Mise à jour mensuelle des prix ($(date -u +%Y-%m))" \
+            --body-file /tmp/rapport-prix.md \
+            || gh pr edit "$branche" --body-file /tmp/rapport-prix.md
