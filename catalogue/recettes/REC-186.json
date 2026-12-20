@@ -22,7 +22,7 @@
   "dietary_flags": [
     "sans_porc"
   ],
-  "chef_tip_student": "Le colin surgelé convient très bien. Fais-le décongeler au frigo la veille et farine-le juste avant la cuisson.",
+  "chef_tip_student": "Fais décongeler le colin au frigo la veille. Pour changer, remplace le riz et les haricots par 450 g de pommes de terre pour deux. Coupe-les en dés, couvre d’eau froide et compte 12 à 15 min à partir de l’ébullition.",
   "emoji": "🐟",
   "allergens": [
     "Poisson",
@@ -114,7 +114,7 @@
     },
     {
       "ingredient_id": "ing_riz_basmati_sec",
-      "group_name": "Avec Riz et haricots verts",
+      "group_name": "Principal",
       "quantity_base": 0.12,
       "display_qty": 120,
       "display_unit": "g",
@@ -124,35 +124,20 @@
     },
     {
       "ingredient_id": "ing_haricots_verts_surgeles",
-      "group_name": "Avec Riz et haricots verts",
+      "group_name": "Principal",
       "quantity_base": 0.2,
       "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_pomme_de_terre",
-      "group_name": "Avec Pommes de terre",
-      "quantity_base": 0.45,
-      "display_qty": 450,
-      "display_unit": "g",
-      "preparation_note": null,
-      "is_optional": true,
-      "substitutions": []
     }
   ],
   "etapes": [
     {
-      "section_title": "Avec Riz et haricots verts",
+      "section_title": null,
       "instruction_text": "Fais cuire le riz à l’eau selon le paquet. Ajoute les haricots surgelés dans la même casserole pour le temps indiqué sur leur sachet, puis égoutte le tout.",
       "timer_minutes": null
-    },
-    {
-      "section_title": "Avec Pommes de terre",
-      "instruction_text": "Coupe les pommes de terre en petits dés. Plonge-les dans l’eau froide, porte à ébullition et compte 12 à 15 min. Égoutte quand la pointe du couteau entre facilement.",
-      "timer_minutes": 12
     },
     {
       "section_title": null,
