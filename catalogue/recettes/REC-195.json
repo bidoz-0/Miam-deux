@@ -1,0 +1,147 @@
+{
+  "id": "REC-195",
+  "slug": "wrap-poulet-croustillant-et-salade",
+  "title": "Wrap poulet croustillant et salade",
+  "subtitle": "Du poulet pané minute et une sauce au yaourt bien fraîche.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 10,
+  "active_time_min": 20,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc"
+  ],
+  "chef_tip_student": "Pour une chapelure maison, écrase du pain sec dans un torchon propre.",
+  "emoji": "🌯",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait",
+    "Moutarde"
+  ],
+  "budget_per_person_eur": 2.6,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_tortilla_de_ble_grand_format",
+      "group_name": "Principal",
+      "quantity_base": 0.13,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.24,
+      "display_qty": 240,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_uf_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_chapelure",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_salade_verte_lavee",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_yaourt_nature",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le poulet en fines aiguillettes. Passe-les dans l’œuf battu puis la chapelure en pressant bien.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais-les dorer dans l’huile à feu moyen 4 à 5 min de chaque côté. Vérifie que le poulet est cuit à cœur (74 °C).",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange moutarde et yaourt. Étale sur les tortillas, ajoute la salade et le poulet tranché. Rabats les bords et roule.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_bol",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

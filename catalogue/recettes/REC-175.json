@@ -2,7 +2,7 @@
   "id": "REC-175",
   "slug": "risotto-aux-cepes",
   "title": "Risotto aux cèpes",
-  "subtitle": null,
+  "subtitle": "Une poignée de cèpes séchés suffit à parfumer toute la casserole.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "Italie",
@@ -27,7 +27,9 @@
   "chef_tip_student": "Filtre l’eau de trempage des cèpes séchés (pour retirer le sable) et utilise-la comme bouillon : parfum forestier incroyable !",
   "emoji": "🍄",
   "allergens": [
-    "Lait"
+    "Lait",
+    "Céleri",
+    "Sulfites"
   ],
   "budget_per_person_eur": 3.9,
   "equipment_plan_b": [

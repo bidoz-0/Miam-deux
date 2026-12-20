@@ -2,14 +2,14 @@
   "id": "REC-071",
   "slug": "poelee-de-courgettes-champignons-de-paris-poulet-et-riz-semi",
   "title": "Poêlée poulet & courgettes",
-  "subtitle": null,
+  "subtitle": "Poulet, champignons et courgettes dorés avec de l’ail et du thym.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
-  "prep_time_min": 6,
-  "cook_time_min": 16,
-  "active_time_min": 12,
+  "servings": 2,
+  "prep_time_min": 7,
+  "cook_time_min": 22,
+  "active_time_min": 17,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -24,49 +24,47 @@
     "sans_gluten",
     "sans_porc"
   ],
-  "chef_tip_student": "Ne sale jamais les champignons au début de la cuisson : le sel fait sortir toute leur eau et les empêche de dorer.",
+  "chef_tip_student": "Pour bien dorer les courgettes, étale-les en une seule couche.",
   "emoji": "🍄",
   "allergens": [],
   "budget_per_person_eur": 2.35,
-  "equipment_plan_b": [
-    "Sans champignons frais -> Utilise 120 g de champignons émincés surgelés MDD directement poêlés à feu vif"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
-      "preparation_note": "en dés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_courgette",
       "group_name": "Principal",
-      "quantity_base": 0.13,
-      "display_qty": 130,
+      "quantity_base": 0.26,
+      "display_qty": 260,
       "display_unit": "g",
-      "preparation_note": "en demi-rondelles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_champignons_de_paris",
       "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
+      "quantity_base": 0.22,
+      "display_qty": 220,
       "display_unit": "g",
-      "preparation_note": "nettoyés et émincés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_riz_semi_complet_sec",
       "group_name": "Principal",
-      "quantity_base": 0.07,
-      "display_qty": 70,
+      "quantity_base": 0.14,
+      "display_qty": 140,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -75,19 +73,29 @@
     {
       "ingredient_id": "ing_ail",
       "group_name": "Principal",
-      "quantity_base": 1,
-      "display_qty": 1,
+      "quantity_base": 2,
+      "display_qty": 2,
       "display_unit": "gousse",
-      "preparation_note": "hachée",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_huile_d_olive_thym_ou_persil",
+      "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -96,28 +104,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Cuis les 70 g de riz semi-complet 15 à 16 min dans une grande casserole d'eau bouillante salée (100 °C), puis égoutte-le.",
-      "timer_minutes": 16
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Pendant ce temps, chauffe 5 ml d'huile d'olive dans ta poêle à feu vif (185 °C) et fais dorer les 110 g de champignons émincés sans sel pendant 4 min jusqu'à belle couleur noisette.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les 5 ml d'huile restants et les 120 g de dés de poulet. Fais sauter 4 min à feu vif jusqu'à ce que le poulet soit bien doré.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les 130 g de demi-rondelles de courgette, l'ail haché et le thym. Sale, poivre et poursuis 5 min à feu moyen (150 °C) jusqu'à ce que la courgette soit tendre-croquante.",
-      "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dresse le riz semi-complet dans une assiette creuse et couvre de la poêlée chaude parfumée au thym.",
+      "instruction_text": "Fais cuire le riz selon le paquet. Égoutte-le et couvre-le pour le garder chaud.",
       "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe les courgettes en demi-rondelles et émince les champignons. Dore dans la moitié de l’huile 7 min puis réserve.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Poêle le poulet en dés dans le reste d’huile avec le thym 8 min. Vérifie que le poulet est cuit à cœur (74 °C). Remets les légumes, ajoute l’ail haché et remue 1 min. Sers avec le riz.",
+      "timer_minutes": 8
     }
   ],
   "equipements": [

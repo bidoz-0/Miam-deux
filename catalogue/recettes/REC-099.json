@@ -2,14 +2,14 @@
   "id": "REC-099",
   "slug": "blanquette-de-poulet-express-aux-carottes-champignons-et-riz",
   "title": "Blanquette de poulet",
-  "subtitle": null,
+  "subtitle": "La sauce crémeuse d’une blanquette avec du poulet en petits morceaux.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 8,
-  "cook_time_min": 22,
-  "active_time_min": 17,
+  "cook_time_min": 24,
+  "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -23,85 +23,113 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Mélange le jaune d'œuf avec la crème et quelques gouttes de citron dans un bol, puis incorpore-le HORS du feu dans la blanquette : la sauce devient soyeuse et nacrée sans jamais coaguler.",
+  "chef_tip_student": "La farine suffit pour lier la sauce sans ajouter de jaune d’œuf.",
   "emoji": "🍲",
   "allergens": [
     "Gluten",
     "Lait",
-    "Œufs"
+    "Céleri"
   ],
   "budget_per_person_eur": 2.65,
-  "equipment_plan_b": [
-    "Sans jaune d'œuf -> Laisse réduire la crème seule 3 min de plus avec 1 c. à café de fécule de maïs diluée dans un peu d'eau froide"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.14,
-      "display_qty": 140,
-      "display_unit": "g",
-      "preparation_note": "en cubes de 2,5 cm",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_carotte",
-      "group_name": "Principal",
-      "quantity_base": 0.09,
-      "display_qty": 90,
-      "display_unit": "g",
-      "preparation_note": "en fines rondelles",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_champignons_de_paris",
-      "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
-      "display_unit": "g",
-      "preparation_note": "en quartiers",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_riz_long_blanc_sec",
-      "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
+      "quantity_base": 0.28,
+      "display_qty": 280,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_creme_fraiche_liquide_1_jaune_d_oeuf",
+      "ingredient_id": "ing_carotte",
       "group_name": "Principal",
-      "quantity_base": 0.065,
-      "display_qty": 65,
+      "quantity_base": 0.18,
+      "display_qty": 180,
       "display_unit": "g",
-      "preparation_note": "50 ml crème + 1 jaune",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_beurre_farine_1_2_cube_bouillon_volaille",
+      "ingredient_id": "ing_champignons_de_paris",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 160,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_long_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
       "group_name": "Principal",
       "quantity_base": 0.025,
       "display_qty": 25,
       "display_unit": "g",
-      "preparation_note": "10 g beurre + 10 g farine",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_jus_de_citron_oignon",
+      "ingredient_id": "ing_farine_de_ble_t55",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
+      "quantity_base": 0.02,
+      "display_qty": 20,
       "display_unit": "g",
-      "preparation_note": "30 g oignon + 10 ml citron",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 0.5,
+      "display_unit": "cube",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.055,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -109,28 +137,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Coupe le poulet en cubes, la carotte en fines rondelles de 3 mm, les champignons en quartiers et hache les 30 g d'oignon.",
-      "timer_minutes": 4
+      "instruction_text": "Fais revenir l’oignon émincé et les carottes en rondelles fines dans le beurre 5 min. Ajoute le poulet en dés et remue 3 min.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Fais fondre 10 g de beurre dans ta casserole à feu moyen (140 °C). Fais revenir l'oignon, les carottes et le poulet 3 min sans trop colorer (la blanquette reste claire), puis saupoudre les 10 g de farine et mélange 30 s.",
-      "timer_minutes": 3
+      "instruction_text": "Saupoudre de farine, mélange puis verse progressivement 150 ml d’eau par personne. Ajoute le bouillon et les champignons émincés.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Verse 240 ml d'eau chaude, le demi-cube de bouillon de volaille et les 80 g de champignons. Porte à frémissement, couvre et laisse mijoter 14 min à feu doux (95 °C) jusqu'à ce que carottes et poulet soient tendres.",
+      "instruction_text": "Couvre et laisse mijoter 14 min en remuant. Vérifie que le poulet est cuit à cœur (74 °C). Pendant ce temps, cuis le riz selon le paquet et égoutte-le.",
       "timer_minutes": 14
     },
     {
       "section_title": null,
-      "instruction_text": "En parallèle, cuis les 75 g de riz dans 150 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min.",
-      "timer_minutes": 10
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dans un petit bol, fouette le jaune d'œuf avec les 50 ml de crème fraîche et les 10 ml de jus de citron. Coupe le feu sous la casserole, verse la liaison et remue 1 min sur chaleur résiduelle jusqu'à sauce veloutée. Sers brûlant avec le riz.",
-      "timer_minutes": 1
+      "instruction_text": "Ajoute la crème et le citron hors du feu. Sers sur le riz.",
+      "timer_minutes": null
     }
   ],
   "equipements": [

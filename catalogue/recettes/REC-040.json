@@ -2,13 +2,13 @@
   "id": "REC-040",
   "slug": "quiche-lorraine-individuelle-sans-prise-de-tete",
   "title": "Quiche lorraine",
-  "subtitle": null,
+  "subtitle": "Une quiche généreuse aux lardons et une part à garder pour demain.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 8,
-  "cook_time_min": 25,
+  "cook_time_min": 35,
   "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
@@ -22,7 +22,7 @@
   "dietary_flags": [
     "petit_budget"
   ],
-  "chef_tip_student": "Garde la moitié restante de la pâte brisée roulée au frigo pour un deuxième dîner (ou congèle-la à plat) : zéro gaspillage.",
+  "chef_tip_student": "Laisse reposer 5 min avant de découper des parts nettes.",
   "emoji": "🥧",
   "allergens": [
     "Gluten",
@@ -30,26 +30,23 @@
     "Lait"
   ],
   "budget_per_person_eur": 1.95,
-  "equipment_plan_b": [
-    "Sans pâte brisée -> Réalise une quiche sans pâte en ajoutant 20 g de farine dans l'appareil œuf-crème",
-    "Airfryer -> 175 °C pendant 18 min"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_pate_brisee_prete_a_derouler",
       "group_name": "Principal",
-      "quantity_base": 0.115,
-      "display_qty": 115,
-      "display_unit": "g",
-      "preparation_note": "1/2 disque",
+      "quantity_base": 0.23,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_lardons_fumes",
       "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -58,18 +55,18 @@
     {
       "ingredient_id": "ing_ufs_frais",
       "group_name": "Principal",
-      "quantity_base": 2,
-      "display_qty": 2,
-      "display_unit": "pièces",
+      "quantity_base": 3,
+      "display_qty": 3,
+      "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_creme_fraiche_liquide_15_ou_30",
+      "ingredient_id": "ing_creme_fraiche_liquide",
       "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
@@ -78,18 +75,28 @@
     {
       "ingredient_id": "ing_emmental_rape",
       "group_name": "Principal",
-      "quantity_base": 0.03,
-      "display_qty": 30,
+      "quantity_base": 0.06,
+      "display_qty": 60,
       "display_unit": "g",
-      "preparation_note": "option gourmande",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_muscade_rapee_et_poivre",
+      "ingredient_id": "ing_noix_de_muscade",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
       "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
@@ -99,33 +106,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe ton four à 190 °C. Fais dorer les 75 g de lardons à sec dans une poêle à feu moyen (160 °C) pendant 4 min jusqu'à légère coloration, puis égoutte le gras rendu.",
-      "timer_minutes": 4
+      "instruction_text": "Préchauffe le four à 190 °C. Déroule la pâte dans un moule et pique le fond.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Fonce ton moule individuel (14–16 cm) avec la demi-pâte brisée et son papier cuisson, puis pique le fond à la fourchette.",
-      "timer_minutes": 2
+      "instruction_text": "Dore les lardons 5 min à la poêle puis égoutte. Bats les œufs avec crème, muscade et poivre.",
+      "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Dans un bol, fouette les 2 œufs avec les 100 ml de crème fraîche, du poivre noir et une pincée de muscade (ne sale presque pas à cause des lardons).",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Répartis les lardons dorés au fond de la pâte, verse l'appareil œuf-crème par-dessus et parsème les 30 g d'emmental râpé.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Enfourne 25 min à 190 °C jusqu'à ce que la garniture soit gonflée, dorée et ne tremble plus au centre. Laisse tiédir 3 min avant de démouler.",
-      "timer_minutes": 25
+      "instruction_text": "Répartis lardons et emmental sur la pâte. Verse les œufs et enfourne 30 min environ. Le centre doit être pris.",
+      "timer_minutes": 30
     }
   ],
   "equipements": [
     {
-      "equipment_id": "eq_petit_moule_a_tarte_14_16_cm_ou_ramequin_large",
+      "equipment_id": "eq_plat_passant_au_four",
       "is_required": true,
       "student_alternative": null
     },

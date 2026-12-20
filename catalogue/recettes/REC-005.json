@@ -2,14 +2,14 @@
   "id": "REC-005",
   "slug": "ufs-brouilles-ultra-cremeux-sur-toast-beurre",
   "title": "Œufs brouillés sur toast",
-  "subtitle": null,
+  "subtitle": "Des œufs tout doux sur du pain grillé pour un brunch improvisé.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 3,
   "cook_time_min": 6,
-  "active_time_min": 5,
+  "active_time_min": 9,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -24,7 +24,7 @@
     "petit_budget",
     "express"
   ],
-  "chef_tip_student": "Cuis toujours tes œufs brouillés sur feu doux en les retirant 10 secondes du feu dès qu'ils commencent à prendre : ils restent baveux et jamais secs.",
+  "chef_tip_student": "Arrête la cuisson avant que les œufs ne sèchent dans la poêle.",
   "emoji": "🍳",
   "allergens": [
     "Œufs",
@@ -32,16 +32,14 @@
     "Gluten"
   ],
   "budget_per_person_eur": 1.15,
-  "equipment_plan_b": [
-    "Sans grille-pain -> Fais dorer le pain de mie à sec 2 min dans la poêle chaude avant de cuire les œufs"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_ufs_frais",
       "group_name": "Principal",
-      "quantity_base": 3,
-      "display_qty": 3,
-      "display_unit": "pièces",
+      "quantity_base": 4,
+      "display_qty": 4,
+      "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -49,28 +47,28 @@
     {
       "ingredient_id": "ing_pain_de_mie_complet_ou_nature",
       "group_name": "Principal",
-      "quantity_base": 0.07,
-      "display_qty": 70,
-      "display_unit": "g",
-      "preparation_note": "2 tranches",
+      "quantity_base": 0.12,
+      "display_qty": 4,
+      "display_unit": "tranche",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_beurre_demi_sel",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.02,
+      "display_qty": 20,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_creme_fraiche_ou_lait",
+      "ingredient_id": "ing_creme_fraiche_liquide",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
+      "quantity_base": 0.03,
+      "display_qty": 30,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
@@ -79,8 +77,8 @@
     {
       "ingredient_id": "ing_ciboulette_surgelee_ou_fraiche",
       "group_name": "Principal",
-      "quantity_base": 0.003,
-      "display_qty": 3,
+      "quantity_base": 0.005,
+      "display_qty": 5,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -90,7 +88,7 @@
       "ingredient_id": "ing_poivre_noir",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
+      "display_qty": 2,
       "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
@@ -100,27 +98,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Casse les 3 œufs dans un bol, ajoute une pincée de sel et de poivre, puis bats-les à la fourchette 20 s juste pour mêler blancs et jaunes sans faire trop mousser.",
-      "timer_minutes": 1
+      "instruction_text": "Dore le pain à la poêle et réserve. Bats les œufs à la fourchette avec la crème et le poivre.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Fais griller les 2 tranches de pain de mie au grille-pain ou dans la poêle sèche à feu moyen (160 °C) 1 min par face jusqu'à ce qu'elles soient bien dorées et croustillantes. Réserve sur ton assiette.",
-      "timer_minutes": 2
+      "instruction_text": "Fais fondre le beurre à feu doux. Ajoute les œufs et remue à la spatule environ 4 min, jusqu’à obtenir des plis souples.",
+      "timer_minutes": 4
     },
     {
       "section_title": null,
-      "instruction_text": "Baisse la poêle sur feu doux (100–110 °C) et fais fondre 10 g de beurre sans le laisser noircir. Garde 5 g de beurre pour tartiner les toasts chauds.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse les œufs battus et remue constamment à la spatule en ramenant les bords vers le centre pendant 2 à 3 min. Dès que de gros caillots brillants se forment mais qu'il reste un peu d'œuf liquide, retire du feu.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Incorpore aussitôt les 20 ml de crème fraîche hors du feu pour stopper la cuisson et lisser la texture. Dépose sur les toasts beurrés et parsème de ciboulette.",
+      "instruction_text": "Retire du feu dès que les œufs sont pris. Dépose sur les toasts et ajoute la ciboulette ciselée.",
       "timer_minutes": null
     }
   ],

@@ -2,14 +2,14 @@
   "id": "REC-055",
   "slug": "salade-cesar-allegee-au-poulet-grille-et-sauce-yaourt-parmes",
   "title": "Salade César au poulet",
-  "subtitle": null,
+  "subtitle": "Du poulet doré, des croûtons maison et une sauce au yaourt citronnée.",
   "culinary_style": "healthy",
-  "region_macro": "Europe",
+  "region_macro": "Amérique",
   "country_origin": "États-Unis",
-  "servings": 1,
-  "prep_time_min": 8,
-  "cook_time_min": 8,
-  "active_time_min": 11,
+  "servings": 2,
+  "prep_time_min": 7,
+  "cook_time_min": 12,
+  "active_time_min": 17,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,85 +23,102 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Remplacer la mayonnaise par du yaourt grec + moutarde + jus de citron + parmesan divise les calories de la sauce par trois tout en gardant le vrai goût César.",
+  "chef_tip_student": "Attends le dernier moment pour mettre les croûtons.",
   "emoji": "🥗",
   "allergens": [
-    "Lait",
     "Gluten",
-    "Moutarde",
-    "Œufs"
+    "Lait",
+    "Moutarde"
   ],
   "budget_per_person_eur": 2.45,
-  "equipment_plan_b": [
-    "Sans œuf mollet -> Remplace l'œuf par 15 g de parmesan supplémentaire et des croûtons maison faits à la poêle"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.13,
-      "display_qty": 130,
-      "display_unit": "g",
-      "preparation_note": "en aiguillettes",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_laitue_romaine_ou_sucrine",
-      "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
-      "display_unit": "g",
-      "preparation_note": "lavée et coupée",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_pain_de_mie_ou_baguette_rassis",
-      "group_name": "Principal",
-      "quantity_base": 0.035,
-      "display_qty": 35,
-      "display_unit": "g",
-      "preparation_note": "en petits croûtons",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_yaourt_grec_ou_nature",
-      "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
+      "quantity_base": 0.26,
+      "display_qty": 260,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_parmesan_rape_ou_copeaux",
+      "ingredient_id": "ing_laitue_romaine_ou_sucrine",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
-      "preparation_note": "10 g dans la sauce + 10 g dessus",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_moutarde_jus_de_citron_ail_en_poudre",
+      "ingredient_id": "ing_baguette_ou_pain_de_campagne",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_yaourt_nature",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "5 g moutarde + 10 ml citron",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.0015,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -110,27 +127,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Coupe le pain (35 g) en dés de 1 cm. Fais-les dorer 3 min dans ta poêle avec 5 ml d'huile d'olive et une pointe d'ail en poudre à feu moyen (160 °C) jusqu'à ce qu'ils soient croquants, puis réserve.",
-      "timer_minutes": 3
+      "instruction_text": "Dore le pain en cubes 4 min à la poêle dans la moitié de l’huile. Réserve.",
+      "timer_minutes": 4
     },
     {
       "section_title": null,
-      "instruction_text": "Dans la même poêle avec les 5 ml d'huile restants à feu vif (180 °C), fais griller les 130 g d'aiguillettes de poulet salées et poivrées pendant 5 min en retournant à mi-cuisson jusqu'à dorure complète et cœur blanc.",
-      "timer_minutes": 5
+      "instruction_text": "Dans le reste d’huile, fais cuire le poulet en lanières environ 8 min. Vérifie que le poulet est cuit à cœur (74 °C).",
+      "timer_minutes": 8
     },
     {
       "section_title": null,
-      "instruction_text": "Dans un petit bol, fouette les 50 g de yaourt grec, les 5 g de moutarde, les 10 ml de jus de citron, 10 g de parmesan râpé, 1 cuillère à soupe d'eau, sel et poivre jusqu'à sauce fluide.",
-      "timer_minutes": 2
+      "instruction_text": "Mélange le yaourt, la moutarde, le jus de citron, l’ail en poudre et la moitié du parmesan.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dépose les 110 g de salade romaine croquante dans une assiette creuse et enrobe-la avec les deux tiers de la sauce.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dispose le poulet grillé tiède et les croûtons croustillants dessus, nappe du reste de sauce et parsème des 10 g de parmesan restants.",
+      "instruction_text": "Enrobe la salade lavée de sauce. Ajoute poulet, croûtons et reste du parmesan.",
       "timer_minutes": null
     }
   ],

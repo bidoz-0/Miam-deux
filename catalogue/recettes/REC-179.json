@@ -2,14 +2,14 @@
   "id": "REC-179",
   "slug": "chicken-burger-croustillant",
   "title": "Crispy chicken burger",
-  "subtitle": null,
+  "subtitle": "Panure dorée, salade fraîche et sauce burger maison.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Amérique",
   "country_origin": "États-Unis",
   "servings": 2,
   "prep_time_min": 10,
   "cook_time_min": 12,
-  "active_time_min": 15,
+  "active_time_min": 20,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -23,24 +23,23 @@
     "sans_porc",
     "riche_en_proteines"
   ],
-  "chef_tip_student": "Toaster légèrement l’intérieur des pains burger empêche la sauce de les ramollir.",
+  "chef_tip_student": "La panure reste en place si tu attends que la première face soit dorée avant de retourner.",
   "emoji": "🍔",
   "allergens": [
     "Gluten",
     "Œufs",
-    "Lait"
+    "Lait",
+    "Moutarde"
   ],
   "budget_per_person_eur": 3.3,
-  "equipment_plan_b": [
-    "À l’airfryer : 12 min à 195 °C avec un spray d’huile pour une panure ultra-légère"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_pain_burger_brioche",
       "group_name": "Principal",
-      "quantity_base": 2,
+      "quantity_base": 0.15,
       "display_qty": 2,
-      "display_unit": "pains",
+      "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -49,9 +48,9 @@
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
       "quantity_base": 0.28,
-      "display_qty": 2,
-      "display_unit": "filets",
-      "preparation_note": "aplatis finement",
+      "display_qty": 280,
+      "display_unit": "g",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -71,7 +70,7 @@
       "quantity_base": 1,
       "display_qty": 1,
       "display_unit": "pièce",
-      "preparation_note": "battu",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -88,9 +87,9 @@
     {
       "ingredient_id": "ing_cheddar_en_tranches",
       "group_name": "Principal",
-      "quantity_base": 2,
+      "quantity_base": 0.04,
       "display_qty": 2,
-      "display_unit": "tranches",
+      "display_unit": "tranche",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -99,17 +98,27 @@
       "ingredient_id": "ing_salade_verte_lavee",
       "group_name": "Principal",
       "quantity_base": 0.04,
-      "display_qty": 2,
-      "display_unit": "feuilles",
+      "display_qty": 40,
+      "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_mayonnaise_ketchup",
+      "ingredient_id": "ing_mayonnaise",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 2,
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ketchup",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
       "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
@@ -118,7 +127,7 @@
     {
       "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
-      "quantity_base": 0.04,
+      "quantity_base": 0.045,
       "display_qty": 3,
       "display_unit": "c. à soupe",
       "preparation_note": null,
@@ -129,33 +138,33 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Aplatis 2 filets de poulet à 1,5 cm d’épaisseur. Passe-les dans la farine, puis l’œuf battu, puis la chapelure salée/poivrée.",
+      "instruction_text": "Mélange mayonnaise et ketchup. Ouvre les pains et dore-les à sec à la poêle. Coupe le poulet en escalopes fines.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Farine les escalopes puis passe-les dans l’œuf battu et la chapelure. Presse pour faire adhérer.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dore-les dans l’huile à feu moyen 4 à 6 min par face. Vérifie que le poulet est cuit à cœur (74 °C). Pose le cheddar dessus et laisse fondre.",
       "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Dore les filets panés dans une poêle avec 3 c. à soupe d’huile chaude, 4 à 5 min par face jusqu’à belle couleur dorée. Pose 1 tranche de cheddar dessus 30 s.",
-      "timer_minutes": 10
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Fais dorer les 2 pains coupés côté mie dans un coin de la poêle ou au grille-pain.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Tartine de sauce, ajoute la salade, le poulet croustillant au cheddar et referme.",
-      "timer_minutes": 1
+      "instruction_text": "Garnis les pains de sauce, de salade et de poulet pané.",
+      "timer_minutes": null
     }
   ],
   "equipements": [
     {
-      "equipment_id": "eq_3_assiettes",
+      "equipment_id": "eq_poele_large",
       "is_required": true,
       "student_alternative": null
     },
     {
-      "equipment_id": "eq_poele_large",
+      "equipment_id": "eq_3_assiettes",
       "is_required": true,
       "student_alternative": null
     }

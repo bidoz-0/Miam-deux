@@ -2,14 +2,14 @@
   "id": "REC-069",
   "slug": "soupe-veloutee-de-carottes-lentilles-corail-et-gingembre",
   "title": "Velouté carottes & lentilles",
-  "subtitle": null,
+  "subtitle": "Les lentilles donnent toute son onctuosité à cette soupe au gingembre.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 6,
-  "cook_time_min": 16,
-  "active_time_min": 12,
+  "cook_time_min": 20,
+  "active_time_min": 16,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -22,74 +22,83 @@
   "dietary_flags": [
     "vegetarien",
     "vegan",
-    "sans_gluten",
     "petit_budget",
     "riche_en_proteines"
   ],
-  "chef_tip_student": "Les lentilles corail remplacent la pomme de terre et la crème dans les soupes d'hiver : elles donnent un velouté super épais avec un vrai apport de protéines végétales.",
+  "chef_tip_student": "Sans mixeur, râpe la carotte avant cuisson et écrase la soupe à la fourchette.",
   "emoji": "🥕",
-  "allergens": [],
-  "budget_per_person_eur": 1.15,
-  "equipment_plan_b": [
-    "Sans mixeur plongeant -> Coupe les carottes en dés de 4 mm et prolonge de 4 min : les lentilles corail s'écrasent totalement à la fourchette pour un velouté rustique"
+  "allergens": [
+    "Céleri"
   ],
+  "budget_per_person_eur": 1.15,
+  "equipment_plan_b": [],
   "ingredients": [
     {
-      "ingredient_id": "ing_carottes",
+      "ingredient_id": "ing_carotte",
       "group_name": "Principal",
-      "quantity_base": 0.2,
-      "display_qty": 200,
+      "quantity_base": 0.4,
+      "display_qty": 400,
       "display_unit": "g",
-      "preparation_note": "pelées et en fines rondelles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_lentilles_corail_seches",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
+      "quantity_base": 0.12,
+      "display_qty": 120,
       "display_unit": "g",
-      "preparation_note": "rincées",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
-      "display_unit": "g",
-      "preparation_note": "1/2 oignon émincé",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_cube_de_bouillon_de_legumes",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
-      "display_unit": "g",
-      "preparation_note": "1/2 cube",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "cube",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_gingembre_moulu_curry_doux",
+      "ingredient_id": "ing_gingembre_moulu",
       "group_name": "Principal",
-      "quantity_base": 0.002,
-      "display_qty": 2,
-      "display_unit": "g",
-      "preparation_note": "1/2 c. à café de chaque",
+      "quantity_base": 0.0015,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_curry_doux_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -98,27 +107,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Pèle les 200 g de carottes et tranche-les en fines rondelles de 3 mm pour accélérer la cuisson. Rince les 60 g de lentilles corail et émince le demi-oignon.",
+      "instruction_text": "Émince l’oignon et coupe les carottes en rondelles fines. Fais revenir dans l’huile avec le curry et le gingembre 4 min.",
       "timer_minutes": 4
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta casserole à feu moyen (150 °C) et fais revenir l'oignon, les carottes, le gingembre et le curry 2 min en remuant.",
-      "timer_minutes": 2
+      "instruction_text": "Ajoute les lentilles rincées, le bouillon et 400 ml d’eau par personne. Laisse frémir 16 min jusqu’à ce que les carottes soient tendres.",
+      "timer_minutes": 16
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute les lentilles corail rincées, 450 ml d'eau et le demi-cube de bouillon. Porte à ébullition (100 °C), couvre et cuis 14 min à feu moyen-doux jusqu'à ce que les rondelles de carottes soient totalement tendres.",
-      "timer_minutes": 14
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Coupe le feu et mixe longuement au mixeur plongeant (ou écrase bien au presse-purée) jusqu'à obtenir un velouté orange brillant et parfaitement lisse.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajuste en sel, poivre et eau chaude selon l'épaisseur souhaitée, verse dans un bol et ajoute une cuillère de yaourt végétal (ou nature) et quelques graines si tu en as.",
+      "instruction_text": "Hors du feu, mixe en gardant la tête du mixeur immergée. Ajoute de l’eau selon la consistance souhaitée.",
       "timer_minutes": null
     }
   ],

@@ -2,14 +2,14 @@
   "id": "REC-016",
   "slug": "nouilles-sautees-express-a-la-sauce-soja-oeuf-et-cacahuetes",
   "title": "Nouilles sautées à l'œuf",
-  "subtitle": null,
+  "subtitle": "Un nid de nouilles au miel et au soja avec des cacahuètes grillées.",
   "culinary_style": "bouffe_flemme",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Chine",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 5,
-  "cook_time_min": 8,
-  "active_time_min": 8,
+  "cook_time_min": 10,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -24,7 +24,7 @@
     "petit_budget",
     "express"
   ],
-  "chef_tip_student": "Mélange la sauce (soja, miel, eau) dans un petit verre avant de lancer la poêle : la cuisson au wok va trop vite pour doser au dernier moment.",
+  "chef_tip_student": "Rince les nouilles égouttées si elles doivent attendre.",
   "emoji": "🥢",
   "allergens": [
     "Gluten",
@@ -33,25 +33,23 @@
     "Arachides"
   ],
   "budget_per_person_eur": 1.35,
-  "equipment_plan_b": [
-    "1 seule plaque -> Fais tremper les nouilles chinoises 4 min dans de l'eau bouillante de la bouilloire pendant que tu chauffes la poêle"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_nouilles_chinoises_aux_oeufs_seches",
       "group_name": "Principal",
-      "quantity_base": 0.085,
-      "display_qty": 85,
+      "quantity_base": 0.17,
+      "display_qty": 170,
       "display_unit": "g",
-      "preparation_note": "1 nid ou bloc",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_uf_frais",
       "group_name": "Principal",
-      "quantity_base": 1,
-      "display_qty": 1,
+      "quantity_base": 2,
+      "display_qty": 2,
       "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
@@ -60,29 +58,29 @@
     {
       "ingredient_id": "ing_carotte",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
-      "display_unit": "g",
-      "preparation_note": "râpée ou en fins bâtonnets",
+      "quantity_base": 0.1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_cacahuetes_grillees_non_salees",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
+      "quantity_base": 0.04,
+      "display_qty": 40,
       "display_unit": "g",
-      "preparation_note": "concassées",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_sauce_soja_salee",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -90,19 +88,19 @@
     {
       "ingredient_id": "ing_miel_liquide",
       "group_name": "Principal",
-      "quantity_base": 0.008,
-      "display_qty": 8,
-      "display_unit": "g",
-      "preparation_note": "1/2 c. à soupe",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -111,27 +109,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Plonge les 85 g de nouilles chinoises dans 800 ml d'eau bouillante (100 °C) pendant 4 min, puis égoutte-les et passe-les 5 s sous l'eau froide pour qu'elles ne collent pas.",
-      "timer_minutes": 4
+      "instruction_text": "Fais cuire puis égoutte les nouilles selon le paquet. Râpe la carotte et concasse les cacahuètes.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dans un verre, mélange les 15 ml de sauce soja, les 8 g de miel et 15 ml d'eau. Râpe grossièrement ou taille en fins bâtonnets les 60 g de carotte.",
-      "timer_minutes": 1
+      "instruction_text": "Fais sauter la carotte 3 min dans l’huile. Pousse-la sur le côté et brouille les œufs jusqu’à ce qu’ils soient pris.",
+      "timer_minutes": 3
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe les 10 ml d'huile dans ta poêle à feu vif (180 °C). Fais sauter la carotte 2 min en remuant : elle doit rester légèrement croquante.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Pousse la carotte sur un côté, casse l'œuf dans le vide et brouille-le 1 min à la spatule jusqu'à ce qu'il soit juste cuit.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute les nouilles égouttées et la sauce préparée. Fais sauter 2 min sur feu vif jusqu'à ce que la sauce nappe brillamment les nouilles, puis parsème des 20 g de cacahuètes concassées.",
+      "instruction_text": "Ajoute les nouilles, la sauce soja et le miel. Mélange 2 min à feu vif et parsème de cacahuètes.",
       "timer_minutes": 2
     }
   ],

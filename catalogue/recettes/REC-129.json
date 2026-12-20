@@ -2,7 +2,7 @@
   "id": "REC-129",
   "slug": "steak-au-poivre",
   "title": "Steak au poivre",
-  "subtitle": null,
+  "subtitle": "Une sauce au poivre avec les sucs de la poêle.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -28,7 +28,8 @@
   "chef_tip_student": "Écrase grossièrement les grains de poivre avec le fond d’une casserole : le goût est 10 fois plus parfumé que du poivre déjà moulu.",
   "emoji": "🥩",
   "allergens": [
-    "Lait"
+    "Lait",
+    "Céleri"
   ],
   "budget_per_person_eur": 5.5,
   "equipment_plan_b": [

@@ -2,14 +2,14 @@
   "id": "REC-046",
   "slug": "penne-cremeuses-au-poulet-lardons-et-sauce-moutarde-a-l-anci",
   "title": "Penne poulet & lardons",
-  "subtitle": null,
+  "subtitle": "Une sauce crémeuse à la moutarde et des petits lardons grillés.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 5,
-  "cook_time_min": 14,
-  "active_time_min": 11,
+  "cook_time_min": 15,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -22,7 +22,7 @@
   "dietary_flags": [
     "riche_en_proteines"
   ],
-  "chef_tip_student": "N'ajoute la moutarde qu'après la crème sur feu doux : trop chauffée à sec, la moutarde devient piquante et amère.",
+  "chef_tip_student": "Si la sauce est trop dense, ajoute un peu d’eau de cuisson.",
   "emoji": "🍝",
   "allergens": [
     "Gluten",
@@ -30,15 +30,13 @@
     "Moutarde"
   ],
   "budget_per_person_eur": 2.45,
-  "equipment_plan_b": [
-    "1 seule plaque -> Cuis les penne, garde 100 ml d'eau de cuisson, puis prépare la garniture dans la casserole essuyée"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_penne_rigate_seches",
       "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -47,28 +45,28 @@
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
-      "display_unit": "g",
-      "preparation_note": "en dés",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_lardons_fumes",
-      "group_name": "Principal",
-      "quantity_base": 0.045,
-      "display_qty": 45,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_creme_fraiche_liquide_15_ou_30",
+      "ingredient_id": "ing_lardons_fumes",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.09,
+      "display_qty": 90,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide_15_mg",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
@@ -78,17 +76,17 @@
       "ingredient_id": "ing_moutarde_a_l_ancienne",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "1 grosse c. à café",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_emmental_rape",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
+      "quantity_base": 0.04,
+      "display_qty": 40,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -98,28 +96,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Porte 1 L d'eau salée à ébullition (100 °C) et cuis les 100 g de penne pendant 10 min jusqu'à cuisson al dente.",
-      "timer_minutes": 10
+      "instruction_text": "Fais cuire les pâtes selon le paquet. Garde une tasse d’eau de cuisson avant de les égoutter.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Pendant ce temps, fais dorer les 45 g de lardons à sec dans ta poêle à feu moyen-vif (165 °C) pendant 2 min, puis ajoute les 100 g de dés de poulet et saisis 3 min jusqu'à belle coloration dorée.",
-      "timer_minutes": 5
+      "instruction_text": "Fais revenir les lardons puis ajoute le poulet en petits dés et dore 8 min en remuant.",
+      "timer_minutes": 8
     },
     {
       "section_title": null,
-      "instruction_text": "Baisse à feu doux (110 °C), verse les 80 ml de crème fraîche et les 15 g de moutarde à l'ancienne. Gratte bien les sucs collés au fond et laisse frémir 2 min.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Égoutte les penne en gardant 2 cuillères à soupe d'eau de cuisson, puis verse les pâtes et cette eau dans la poêle.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Coupe le feu, incorpore les 25 g d'emmental râpé et du poivre noir, mélange 30 s jusqu'à sauce onctueuse qui accroche bien aux rainures des penne.",
-      "timer_minutes": 1
+      "instruction_text": "Ajoute la moutarde et la crème, laisse frémir 3 min. Vérifie que le poulet est cuit à cœur (74 °C). Incorpore les pâtes et l’emmental.",
+      "timer_minutes": 3
     }
   ],
   "equipements": [

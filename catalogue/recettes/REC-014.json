@@ -2,14 +2,14 @@
   "id": "REC-014",
   "slug": "gnocchis-poeles-au-beurre-d-ail-herbes-et-parmesan",
   "title": "Gnocchis beurre d'ail",
-  "subtitle": null,
+  "subtitle": "Croustillants dehors, moelleux dedans et bien beurrés.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "Italie",
-  "servings": 1,
-  "prep_time_min": 2,
-  "cook_time_min": 8,
-  "active_time_min": 5,
+  "servings": 2,
+  "prep_time_min": 3,
+  "cook_time_min": 9,
+  "active_time_min": 12,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -24,22 +24,20 @@
     "petit_budget",
     "express"
   ],
-  "chef_tip_student": "Ne fais surtout pas bouillir les gnocchis avant : poêlés directement à cru dans le beurre, ils deviennent croustillants dehors et fondants dedans en 7 minutes.",
+  "chef_tip_student": "Ne surcharge pas la poêle pour obtenir une jolie croûte.",
   "emoji": "🥔",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 1.6,
-  "equipment_plan_b": [
-    "Airfryer -> Mélange les gnocchis avec 10 ml d'huile et l'ail en poudre, cuis 10 min à 195 °C en secouant à mi-cuisson"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
-      "ingredient_id": "ing_gnocchis_a_poeler_ou_classiques_frais",
+      "ingredient_id": "ing_gnocchis_a_poeler",
       "group_name": "Principal",
-      "quantity_base": 0.2,
-      "display_qty": 200,
+      "quantity_base": 0.4,
+      "display_qty": 400,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -48,8 +46,8 @@
     {
       "ingredient_id": "ing_beurre_demi_sel",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.03,
+      "display_qty": 30,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -58,30 +56,30 @@
     {
       "ingredient_id": "ing_ail",
       "group_name": "Principal",
-      "quantity_base": 1,
-      "display_qty": 1,
+      "quantity_base": 2,
+      "display_qty": 2,
       "display_unit": "gousse",
-      "preparation_note": "hachée finement",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_parmesan_rape",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
+      "quantity_base": 0.04,
+      "display_qty": 40,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_herbes_de_provence_ou_sauge_sechee",
+      "ingredient_id": "ing_herbes_de_provence",
       "group_name": "Principal",
-      "quantity_base": 0.001,
+      "quantity_base": 0.003,
       "display_qty": 1,
-      "display_unit": "g",
-      "preparation_note": "1/2 c. à café",
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -89,7 +87,7 @@
       "ingredient_id": "ing_poivre_noir",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
+      "display_qty": 2,
       "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
@@ -99,27 +97,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Pèle et hache finement la gousse d'ail. Fais chauffer ta poêle à feu moyen (150 °C) puis fais fondre les 15 g de beurre jusqu'à ce qu'il mousse.",
-      "timer_minutes": 1
+      "instruction_text": "Fais dorer les gnocchis à la poêle avec la moitié du beurre selon le paquet, environ 6 min.",
+      "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Verse les 200 g de gnocchis directement dans la poêle en une seule couche. Laisse-les dorer 2 min sans trop remuer puis mélange 2 min jusqu'à obtenir des faces bien blondes.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Baisse à feu moyen-doux (130 °C), ajoute l'ail haché et les herbes, puis fais sauter 2 min : l'ail doit parfumer le beurre noisette sans noircir.",
+      "instruction_text": "Baisse le feu, ajoute le reste du beurre, l’ail haché et les herbes. Remue 2 min sans laisser brunir l’ail.",
       "timer_minutes": 2
     },
     {
       "section_title": null,
-      "instruction_text": "Verse 20 ml d'eau chaude dans la poêle et couvre 1 min pour donner un coup de vapeur qui rend l'intérieur des gnocchis ultra-moelleux.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Coupe le feu, ajoute les 25 g de parmesan râpé et du poivre noir, secoue la poêle pour bien enrober chaque gnocchi et sers aussitôt.",
+      "instruction_text": "Poivre, saupoudre de parmesan et sers sans attendre.",
       "timer_minutes": null
     }
   ],

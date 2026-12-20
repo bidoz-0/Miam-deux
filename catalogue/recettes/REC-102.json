@@ -2,7 +2,7 @@
   "id": "REC-102",
   "slug": "blanquette-de-veau",
   "title": "Blanquette de veau",
-  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "subtitle": "Une sauce veloutée au citron avec des morceaux de veau tendres.\nAdapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -27,7 +27,8 @@
   "allergens": [
     "Lait",
     "Œufs",
-    "Gluten"
+    "Gluten",
+    "Céleri"
   ],
   "budget_per_person_eur": 5.2,
   "equipment_plan_b": [

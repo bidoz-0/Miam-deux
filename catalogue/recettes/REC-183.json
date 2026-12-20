@@ -2,7 +2,7 @@
   "id": "REC-183",
   "slug": "nouilles-sautees-poulet",
   "title": "Nouilles sautées poulet",
-  "subtitle": null,
+  "subtitle": "Des nouilles sautées avec du poulet et des légumes croquants.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Asie",
   "country_origin": "Chine",
@@ -29,7 +29,8 @@
   "allergens": [
     "Gluten",
     "Soja",
-    "Sésame"
+    "Sésame",
+    "Œufs"
   ],
   "budget_per_person_eur": 2.5,
   "equipment_plan_b": [

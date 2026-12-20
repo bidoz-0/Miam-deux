@@ -2,14 +2,14 @@
   "id": "REC-067",
   "slug": "wok-de-tofu-croustillant-haricots-verts-carottes-et-sauce-so",
   "title": "Wok de tofu & légumes",
-  "subtitle": null,
+  "subtitle": "Du tofu doré enrobé de sauce soja au gingembre.",
   "culinary_style": "healthy",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Chine",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 7,
-  "cook_time_min": 12,
-  "active_time_min": 12,
+  "cook_time_min": 16,
+  "active_time_min": 17,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -24,32 +24,30 @@
     "vegan",
     "riche_en_proteines"
   ],
-  "chef_tip_student": "Roule les cubes de tofu dans 1 cuillère à café de fécule de maïs (ou farine) avant de les poêler : ils forment une croûte fine qui retient toute la sauce au gingembre.",
+  "chef_tip_student": "Pour une sauce plus fluide, mélange les condiments avec un peu d’eau avant de les verser.",
   "emoji": "🥢",
   "allergens": [
     "Soja",
-    "Sésame"
+    "Gluten"
   ],
   "budget_per_person_eur": 2.05,
-  "equipment_plan_b": [
-    "1 seule plaque -> Remplace le riz par 75 g de nouilles de riz réhydratées 4 min dans de l'eau bouillante de la bouilloire"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_tofu_ferme_nature",
       "group_name": "Principal",
-      "quantity_base": 0.13,
-      "display_qty": 130,
+      "quantity_base": 0.26,
+      "display_qty": 260,
       "display_unit": "g",
-      "preparation_note": "épongé et en cubes",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_haricots_verts_surgeles",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -58,49 +56,69 @@
     {
       "ingredient_id": "ing_carotte",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
-      "display_unit": "g",
-      "preparation_note": "en fines demi-rondelles",
+      "quantity_base": 0.1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_riz_thai_ou_basmati_sec",
+      "ingredient_id": "ing_riz_basmati_sec",
       "group_name": "Principal",
-      "quantity_base": 0.07,
-      "display_qty": 70,
+      "quantity_base": 0.14,
+      "display_qty": 140,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_fecule_de_mais_ou_farine",
+      "ingredient_id": "ing_farine_de_ble_t55",
       "group_name": "Principal",
-      "quantity_base": 0.008,
-      "display_qty": 8,
+      "quantity_base": 0.015,
+      "display_qty": 15,
       "display_unit": "g",
-      "preparation_note": "1 c. à café bombée",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_sauce_soja_sirop_d_erable_ou_sucre_gingembre_moulu",
+      "ingredient_id": "ing_sauce_soja_salee",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "ml",
-      "preparation_note": "15 ml soja + 5 g sucre + 1/2 c. à café gingembre",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_gingembre_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.0015,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -109,28 +127,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Lance les 70 g de riz dans 130 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min. Prépare la sauce dans un verre en mélangeant sauce soja, sucre (ou sirop), gingembre et 30 ml d'eau.",
-      "timer_minutes": 10
+      "instruction_text": "Cuis le riz selon le paquet. Ajoute les haricots pour le temps conseillé sur le sachet, puis égoutte.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Éponge les 130 g de tofu, coupe-le en cubes de 1,5 cm et enrobe-les avec les 8 g de fécule de maïs dans un bol.",
-      "timer_minutes": 2
+      "instruction_text": "Sèche le tofu et farine légèrement les dés. Dore-les dans l’huile 6 min en les retournant.",
+      "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe les 10 ml d'huile dans ton wok à feu vif (180 °C) et fais dorer les cubes de tofu 5 min en les retournant jusqu'à ce qu'ils soient croustillants sur toutes les faces. Réserve.",
-      "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dans le même wok à feu moyen-vif (165 °C), fais sauter les 80 g de carottes et les 120 g de haricots verts surgelés avec 30 ml d'eau pendant 5 min jusqu'à ce qu'ils soient tendres-croquants.",
-      "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Remets le tofu dans le wok, verse la sauce soja-gingembre et remue 1 min 30 sur feu vif jusqu'à ce que la sauce épaississe en un glaçage brillant. Sers sur le riz chaud.",
-      "timer_minutes": 2
+      "instruction_text": "Ajoute la carotte en fins rubans puis les haricots. Fais sauter 4 min. Remue avec sauce soja, sucre et gingembre et sers sur le riz.",
+      "timer_minutes": 4
     }
   ],
   "equipements": [

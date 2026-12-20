@@ -2,7 +2,7 @@
   "id": "REC-174",
   "slug": "risotto-aux-poireaux",
   "title": "Risotto aux poireaux",
-  "subtitle": null,
+  "subtitle": "Une fondue de poireaux dans un riz crémeux au parmesan.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "Italie",
@@ -28,7 +28,9 @@
   "chef_tip_student": "Une noisette de beurre froid et le parmesan ajoutés HORS du feu donnent le crémeux légendaire (la mantecatura).",
   "emoji": "🍚",
   "allergens": [
-    "Lait"
+    "Lait",
+    "Céleri",
+    "Sulfites"
   ],
   "budget_per_person_eur": 2.1,
   "equipment_plan_b": [

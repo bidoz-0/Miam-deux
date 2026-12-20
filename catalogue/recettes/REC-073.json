@@ -2,14 +2,14 @@
   "id": "REC-073",
   "slug": "galettes-de-flocons-d-avoine-carotte-rapee-et-oeuf-servies-a",
   "title": "Galettes d'avoine & carotte",
-  "subtitle": null,
+  "subtitle": "Des petites galettes à tremper dans le yaourt frais.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 8,
-  "cook_time_min": 8,
-  "active_time_min": 11,
+  "cook_time_min": 12,
+  "active_time_min": 18,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -24,7 +24,7 @@
     "petit_budget",
     "riche_en_proteines"
   ],
-  "chef_tip_student": "Laisse reposer l'appareil 5 minutes avant cuisson : les flocons d'avoine absorbent le jus de carotte et l'œuf, garantissant des galettes qui ne se cassent pas à la poêle.",
+  "chef_tip_student": "Fais de petites galettes pour les retourner sans les casser.",
   "emoji": "🥞",
   "allergens": [
     "Gluten",
@@ -32,15 +32,13 @@
     "Lait"
   ],
   "budget_per_person_eur": 1.15,
-  "equipment_plan_b": [
-    "Sans râpe -> Utilise 80 g de carottes râpées nature déjà prêtes en barquette"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_flocons_d_avoine_fins",
       "group_name": "Principal",
-      "quantity_base": 0.055,
-      "display_qty": 55,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -49,49 +47,69 @@
     {
       "ingredient_id": "ing_carotte",
       "group_name": "Principal",
-      "quantity_base": 0.09,
-      "display_qty": 90,
+      "quantity_base": 0.18,
+      "display_qty": 180,
       "display_unit": "g",
-      "preparation_note": "râpée finement",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_ufs_frais",
       "group_name": "Principal",
-      "quantity_base": 2,
-      "display_qty": 2,
-      "display_unit": "pièces",
+      "quantity_base": 3,
+      "display_qty": 3,
+      "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_emmental_rape_ou_feta",
+      "ingredient_id": "ing_emmental_rape",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
+      "quantity_base": 0.05,
+      "display_qty": 50,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_salade_verte_sauce_yaourt",
+      "ingredient_id": "ing_salade_verte_lavee",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
+      "quantity_base": 0.09,
+      "display_qty": 90,
       "display_unit": "g",
-      "preparation_note": "pour accompagner",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_cumin_ou_curry_huile_d_olive",
+      "ingredient_id": "ing_yaourt_nature",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cumin_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -100,27 +118,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Râpe finement la carotte (90 g). Dans un saladier, mélange les 55 g de flocons d'avoine, la carotte râpée, les 2 œufs, les 25 g de fromage, les épices, du sel et du poivre.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Laisse gonfler la préparation 5 min à température ambiante jusqu'à ce qu'elle forme une pâte souple qui se tient sur la cuillère.",
+      "instruction_text": "Râpe finement les carottes. Mélange avec œufs, flocons, fromage et cumin. Laisse gonfler 5 min.",
       "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe les 10 ml d'huile d'olive dans ta poêle à feu moyen (150 °C). Dépose 3 tas de pâte et aplatis-les au dos de la cuillère en galettes de 1 cm d'épaisseur.",
-      "timer_minutes": 1
+      "instruction_text": "Dépose des cuillerées dans une poêle huilée. Aplatis et cuis 3 à 4 min de chaque côté, jusqu’à ce que le centre soit pris.",
+      "timer_minutes": 4
     },
     {
       "section_title": null,
-      "instruction_text": "Cuis 3 min 30 sur la première face sans les bouger jusqu'à ce que les bords soient bien dorés et fermes, puis retourne délicatement et cuis 3 min 30 sur la seconde face.",
-      "timer_minutes": 7
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Sers les 3 galettes dorées et moelleuses bien chaudes à côté des 60 g de salade fraîche et d'une cuillère de yaourt citronné.",
+      "instruction_text": "Sers les galettes avec la salade et le yaourt battu.",
       "timer_minutes": null
     }
   ],

@@ -2,14 +2,14 @@
   "id": "REC-095",
   "slug": "aubergine-rotie-facon-miso-sesame-sur-riz-blanc-et-oeuf-moll",
   "title": "Aubergine miso-sésame",
-  "subtitle": null,
+  "subtitle": "Une aubergine fondante sous un glaçage au miel et au miso.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Japon",
-  "servings": 1,
-  "prep_time_min": 7,
-  "cook_time_min": 24,
-  "active_time_min": 17,
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 25,
+  "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -22,7 +22,7 @@
   "dietary_flags": [
     "vegetarien"
   ],
-  "chef_tip_student": "Quadrille profondément la chair de l'aubergine en losanges sans percer la peau : la pâte miso-miel pénètre jusqu'au cœur et transforme l'aubergine en fondant caramélisé.",
+  "chef_tip_student": "Le glaçage brunit vite, ajoute-le seulement en fin de cuisson.",
   "emoji": "🍆",
   "allergens": [
     "Soja",
@@ -30,55 +30,63 @@
     "Sésame"
   ],
   "budget_per_person_eur": 2.15,
-  "equipment_plan_b": [
-    "Sans four -> Saisis les demi-aubergines quadrillées côté chair 4 min à la poêle huilée puis couvre 12 min à feu doux avec 30 ml d'eau avant de laquer"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
-      "ingredient_id": "ing_aubergine_moyenne",
+      "ingredient_id": "ing_aubergine",
       "group_name": "Principal",
-      "quantity_base": 0.24,
-      "display_qty": 240,
-      "display_unit": "g",
-      "preparation_note": "coupée en deux dans la longueur",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_pate_miso_blanc_ou_brun",
-      "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
-      "display_unit": "g",
-      "preparation_note": "1 grosse c. à soupe",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_miel_liquide_ou_sucre",
-      "group_name": "Principal",
-      "quantity_base": 0.012,
-      "display_qty": 12,
+      "quantity_base": 0.5,
+      "display_qty": 500,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_vinaigre_de_riz_ou_cidre_huile_de_sesame",
+      "ingredient_id": "ing_pate_miso_blanc_ou_brun",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_miel_liquide",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
-      "preparation_note": "10 ml vinaigre + 5 ml huile",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vinaigre_de_riz",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_sesame",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_riz_blanc_sec",
       "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -87,19 +95,39 @@
     {
       "ingredient_id": "ing_uf_frais",
       "group_name": "Principal",
-      "quantity_base": 1,
-      "display_qty": 1,
+      "quantity_base": 2,
+      "display_qty": 2,
       "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_huile_neutre_graines_de_sesame_ciboule",
+      "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_graines_de_sesame",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ciboule_ou_oignon_nouveau",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 1,
+      "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -108,38 +136,38 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe le four à 205 °C (ou l'airfryer à 195 °C). Coupe l'aubergine en deux dans la longueur, quadrille profondément la chair en losanges sans percer la peau, puis badigeonne de 10 ml d'huile neutre et d'une pincée de sel.",
-      "timer_minutes": 3
+      "instruction_text": "Préchauffe le four à 210 °C. Coupe les aubergines en deux et quadrille la chair sans percer la peau.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Fais rôtir les deux moitiés chair vers le haut 18 min au four à 205 °C (14 min à l'airfryer à 195 °C) jusqu'à ce que la chair soit totalement tendre à la pointe du couteau.",
-      "timer_minutes": 18
+      "instruction_text": "Badigeonne d’huile de tournesol et enfourne 20 min. Pendant ce temps cuis le riz selon le paquet et les œufs 10 min à l’eau bouillante. Écale-les.",
+      "timer_minutes": 20
     },
     {
       "section_title": null,
-      "instruction_text": "Pendant ce temps, cuis les 75 g de riz blanc 11 min à feu doux (95 °C) et cuis l'œuf mollet 6 min dans l'eau bouillante avant de le plonger dans l'eau froide.",
-      "timer_minutes": 11
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Mélange les 20 g de miso, les 12 g de miel, les 10 ml de vinaigre, 5 ml d'huile de sésame et 10 ml d'eau. Étale ce glaçage généreusement sur les aubergines tendres et remets 4 à 5 min au four (205 °C) jusqu'à bulles caramélisées.",
+      "instruction_text": "Mélange miso, miel, vinaigre et huile de sésame. Étale sur les aubergines et enfourne 5 min de plus jusqu’à tendreté.",
       "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Pose les deux demi-aubergines laquées sur un lit de riz blanc, ajoute l'œuf mollet coupé en deux, puis parsème de graines de sésame et de ciboule.",
+      "instruction_text": "Sers sur le riz égoutté avec l’œuf, le sésame et la ciboule ciselée.",
       "timer_minutes": null
     }
   ],
   "equipements": [
     {
-      "equipment_id": "eq_four_ou_airfryer",
+      "equipment_id": "eq_plat_passant_au_four",
       "is_required": true,
       "student_alternative": null
     },
     {
       "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_petite_casserole",
       "is_required": true,
       "student_alternative": null
     },

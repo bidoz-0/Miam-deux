@@ -2,14 +2,14 @@
   "id": "REC-018",
   "slug": "patate-douce-rotie-au-micro-ondes-fromage-blanc-ciboulette-e",
   "title": "Patate douce aux lardons",
-  "subtitle": null,
+  "subtitle": "La patate douce cuite au micro-ondes puis garnie comme une pomme au four.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
-  "prep_time_min": 4,
-  "cook_time_min": 10,
-  "active_time_min": 8,
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 14,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,32 +23,29 @@
     "sans_gluten",
     "express"
   ],
-  "chef_tip_student": "Pique bien la peau de la patate douce sur toute sa surface avant le micro-ondes pour laisser la vapeur s'échapper et éviter qu'elle n'éclate.",
+  "chef_tip_student": "Choisis des patates de même taille pour une cuisson régulière.",
   "emoji": "🍠",
   "allergens": [
     "Lait"
   ],
   "budget_per_person_eur": 1.75,
-  "equipment_plan_b": [
-    "Avec four -> 200 °C pendant 40 min",
-    "Sans lardons -> Remplace par 50 g de feta émiettée ou thon pour une version 100 % T0"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
-      "ingredient_id": "ing_patate_douce_moyenne",
+      "ingredient_id": "ing_patate_douce",
       "group_name": "Principal",
-      "quantity_base": 0.26,
-      "display_qty": 260,
+      "quantity_base": 0.5,
+      "display_qty": 500,
       "display_unit": "g",
-      "preparation_note": "lavée et brossée",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_fromage_blanc_3_ou_yaourt_grec",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.16,
+      "display_qty": 160,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -57,8 +54,8 @@
     {
       "ingredient_id": "ing_lardons_fumes",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
+      "quantity_base": 0.12,
+      "display_qty": 120,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -67,8 +64,8 @@
     {
       "ingredient_id": "ing_ciboulette_surgelee_ou_fraiche",
       "group_name": "Principal",
-      "quantity_base": 0.004,
-      "display_qty": 4,
+      "quantity_base": 0.006,
+      "display_qty": 6,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -77,9 +74,9 @@
     {
       "ingredient_id": "ing_jus_de_citron",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
-      "display_unit": "ml",
+      "quantity_base": 0.01,
+      "display_qty": 2,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -88,7 +85,7 @@
       "ingredient_id": "ing_poivre_noir",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
+      "display_qty": 2,
       "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
@@ -98,43 +95,33 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Lave la patate douce (260 g), essuie-la et pique-la 10 à 12 fois tout autour avec les dents d'une fourchette.",
-      "timer_minutes": 1
+      "instruction_text": "Pique les patates douces lavées avec une fourchette. Passe-les au micro-ondes à 800 W 8 à 12 min, en les retournant à mi-cuisson, jusqu’à ce qu’elles soient tendres.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Pose la patate douce sur une assiette et cuis-la au micro-ondes à 800 W pendant 4 min, retourne-la, puis poursuis 3 à 4 min jusqu'à ce qu'une pointe de couteau s'enfonce sans résistance jusqu'au cœur.",
-      "timer_minutes": 8
+      "instruction_text": "Pendant ce temps dore les lardons à la poêle 5 min. Mélange fromage blanc, citron, poivre et ciboulette.",
+      "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Pendant les 2 dernières minutes, fais dorer les 60 g de lardons à sec dans une petite poêle à feu moyen-vif (160 °C) ou entre 2 feuilles d'essuie-tout au micro-ondes 2 min à 800 W jusqu'à ce qu'ils soient croustillants.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Mélange les 80 g de fromage blanc avec la ciboulette, les 5 ml de jus de citron, une pincée de sel et du poivre noir.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Incise la patate douce brûlante dans la longueur, presse les côtés pour ouvrir la chair orange fumante, garnis de fromage blanc frais et parsème des lardons croustillants.",
+      "instruction_text": "Fends les patates et garnis de sauce fraîche puis de lardons chauds.",
       "timer_minutes": null
     }
   ],
   "equipements": [
     {
-      "equipment_id": "eq_fourchette",
-      "is_required": true,
-      "student_alternative": null
-    },
-    {
-      "equipment_id": "eq_assiette_creuse",
-      "is_required": true,
-      "student_alternative": null
-    },
-    {
       "equipment_id": "eq_micro_ondes",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_fourchette",
       "is_required": true,
       "student_alternative": null
     }

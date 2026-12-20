@@ -2,7 +2,7 @@
   "id": "REC-110",
   "slug": "choucroute-garnie",
   "title": "Choucroute garnie",
-  "subtitle": "Adapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
+  "subtitle": "Une poêlée de chou et de pommes de terre avec des saucisses.\nAdapté de Wikilivres — Livre de cuisine (CC BY-SA 4.0).",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -25,7 +25,8 @@
   "chef_tip_student": "Si ta choucroute crue est très acide, rince-la une fois à l’eau froide et presse-la dans une passoire avant de la cuire dans le vin blanc.",
   "emoji": "🥬",
   "allergens": [
-    "Sulfites"
+    "Sulfites",
+    "Lait"
   ],
   "budget_per_person_eur": 3.9,
   "equipment_plan_b": [

@@ -2,14 +2,14 @@
   "id": "REC-048",
   "slug": "naan-express-a-la-poele-farci-au-fromage-fondant-et-poulet-t",
   "title": "Cheese naan au poulet",
-  "subtitle": null,
+  "subtitle": "Des pains au yaourt farcis au fromage et cuits à la poêle.",
   "culinary_style": "bouffe_de_gros",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Inde",
-  "servings": 1,
-  "prep_time_min": 10,
-  "cook_time_min": 12,
-  "active_time_min": 15,
+  "servings": 2,
+  "prep_time_min": 12,
+  "cook_time_min": 18,
+  "active_time_min": 22,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -23,34 +23,32 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Mélange juste de la farine, du yaourt nature et 1/2 cuillère de levure chimique : aucune attente de pousse, ton cheese naan gonfle direct à la poêle.",
+  "chef_tip_student": "Une bouteille propre peut remplacer le rouleau à pâtisserie.",
   "emoji": "🫓",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 2.35,
-  "equipment_plan_b": [
-    "Sans rouleau à pâtisserie -> Utilise une bouteille en verre propre ou étale simplement la pâte à la main huilée"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_farine_de_ble_t55",
       "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_yaourt_nature_ou_grec",
+      "ingredient_id": "ing_yaourt_nature",
       "group_name": "Principal",
-      "quantity_base": 0.065,
-      "display_qty": 65,
+      "quantity_base": 0.13,
+      "display_qty": 130,
       "display_unit": "g",
-      "preparation_note": "1/2 pot",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -58,47 +56,57 @@
       "ingredient_id": "ing_levure_chimique",
       "group_name": "Principal",
       "quantity_base": 0.003,
-      "display_qty": 3,
-      "display_unit": "g",
-      "preparation_note": "1/2 c. à café",
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_fromage_fondu_en_portions_type_vache_qui_rit",
       "group_name": "Principal",
-      "quantity_base": 0.035,
-      "display_qty": 35,
+      "quantity_base": 0.07,
+      "display_qty": 70,
       "display_unit": "g",
-      "preparation_note": "2 portions",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
+      "quantity_base": 0.22,
+      "display_qty": 220,
       "display_unit": "g",
-      "preparation_note": "en fines lamelles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_epices_tandoori_ou_curry_paprika",
+      "ingredient_id": "ing_curry_doux_en_poudre",
       "group_name": "Principal",
       "quantity_base": 0.003,
-      "display_qty": 3,
-      "display_unit": "g",
-      "preparation_note": "1 c. à café",
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_beurre_fondu_ou_huile",
+      "ingredient_id": "ing_paprika_doux",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.02,
+      "display_qty": 20,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -108,28 +116,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Dans un saladier, mélange les 100 g de farine, les 3 g de levure chimique, une pincée de sel et 50 g de yaourt nature jusqu'à former une boule souple et peu collante.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Aplatis la boule en disque de 15 cm, dépose les 2 portions de fromage fondu au centre, referme la pâte en bourse bien soudée, puis aplatis doucement en galette de 18 cm sans percer.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Cuis le cheese naan à sec dans ta poêle bien chaude à feu moyen (165 °C) pendant 3 min par face sous couvercle : il doit gonfler et se tacheter de belles cloques brunes. Badigeonne d'un peu de beurre fondu et réserve au chaud.",
-      "timer_minutes": 6
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Mélange les 110 g de lamelles de poulet avec les 15 g de yaourt restants, les épices tandoori et du sel. Saisis-les 5 min dans la même poêle huilée à feu vif (180 °C) jusqu'à ce qu'elles soient dorées et cuites à cœur.",
-      "timer_minutes": 5
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Sers le poulet brûlant directement sur le cheese naan plié façon sandwich ou à côté pour saucer.",
+      "instruction_text": "Mélange farine, levure et yaourt. Pétris jusqu’à obtenir une boule souple. Laisse reposer pendant la cuisson du poulet.",
       "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Émince le poulet. Fais-le dorer dans la moitié du beurre avec le curry et le paprika environ 8 min. Vérifie que le poulet est cuit à cœur (74 °C). Réserve sur une assiette propre.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Divise la pâte en une boule par personne. Aplatis, dépose le fromage au centre et pince les bords pour enfermer la farce. Aplatis à nouveau délicatement.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Cuis les naans à la poêle couverte 3 à 4 min par face à feu moyen. Vérifie que le centre est cuit, badigeonne de beurre et garnis de poulet.",
+      "timer_minutes": 3
     }
   ],
   "equipements": [

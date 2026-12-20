@@ -2,7 +2,7 @@
   "id": "REC-132",
   "slug": "poulet-a-l-estragon",
   "title": "Poulet à l’estragon",
-  "subtitle": null,
+  "subtitle": "Une sauce crémeuse à l’estragon dans la poêle du poulet.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
@@ -27,7 +27,8 @@
   "chef_tip_student": "L’estragon séché fonctionne très bien hors saison : ajoute-le dès la crème pour qu’il réhydrate doucement sans devenir amer.",
   "emoji": "🍗",
   "allergens": [
-    "Lait"
+    "Lait",
+    "Sulfites"
   ],
   "budget_per_person_eur": 3.1,
   "equipment_plan_b": [

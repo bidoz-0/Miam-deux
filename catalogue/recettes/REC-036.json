@@ -2,14 +2,14 @@
   "id": "REC-036",
   "slug": "hot-dog-gratine-facon-new-york-aux-oignons-frits-et-cheddar",
   "title": "Hot-dog gratiné",
-  "subtitle": null,
+  "subtitle": "Du cheddar gratiné sur les saucisses et des oignons qui croustillent.",
   "culinary_style": "bouffe_de_gros",
-  "region_macro": "Europe",
+  "region_macro": "Amérique",
   "country_origin": "États-Unis",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 4,
-  "cook_time_min": 8,
-  "active_time_min": 7,
+  "cook_time_min": 10,
+  "active_time_min": 14,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,7 +23,7 @@
     "petit_budget",
     "express"
   ],
-  "chef_tip_student": "Poêle la saucisse avec une micro-incision en croisillons plutôt que de la bouillir : la peau claque sous la dent et prend un goût grillé.",
+  "chef_tip_student": "Attends la sortie du four pour ajouter les oignons et garder leur croquant.",
   "emoji": "🌭",
   "allergens": [
     "Gluten",
@@ -31,35 +31,33 @@
     "Moutarde"
   ],
   "budget_per_person_eur": 1.75,
-  "equipment_plan_b": [
-    "Sans four ni airfryer -> Assemble le hot-dog chaud et passe-le 35 s au micro-ondes à 800 W pour faire fondre le cheddar"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_pains_a_hot_dog_moelleux",
       "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
-      "display_unit": "g",
-      "preparation_note": "2 pains fendus",
+      "quantity_base": 0.22,
+      "display_qty": 4,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_saucisses_de_strasbourg_ou_francfort",
       "group_name": "Principal",
-      "quantity_base": 0.1,
-      "display_qty": 100,
-      "display_unit": "g",
-      "preparation_note": "2 grandes saucisses",
+      "quantity_base": 0.2,
+      "display_qty": 4,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_cheddar_rape",
       "group_name": "Principal",
-      "quantity_base": 0.045,
-      "display_qty": 45,
+      "quantity_base": 0.08,
+      "display_qty": 80,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -68,19 +66,19 @@
     {
       "ingredient_id": "ing_oignons_frits_croustillants",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
+      "quantity_base": 0.025,
+      "display_qty": 25,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_moutarde_douce_americaine_ou_dijon",
+      "ingredient_id": "ing_moutarde_de_dijon",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -88,9 +86,9 @@
     {
       "ingredient_id": "ing_ketchup",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -99,28 +97,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe le four à 200 °C (ou l'airfryer à 190 °C). Entaille très légèrement la peau des 2 saucisses en diagonale.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Fais revenir les saucisses à sec dans une petite poêle à feu moyen (155 °C) pendant 4 min en les roulant régulièrement jusqu'à ce qu'elles soient bien dorées.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ouvre les 2 pains à hot-dog sans les séparer complètement, glisse 1 saucisse dans chaque pain puis répartis les 45 g de cheddar râpé par-dessus.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Passe les hot-dogs 4 min au four à 200 °C (ou 3 min à l'airfryer à 190 °C) jusqu'à ce que le pain soit légèrement croustillant et le cheddar entièrement fondu.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Ajoute un zigzag de moutarde et de ketchup, parsème les 15 g d'oignons frits croustillants et déguste aussitôt.",
+      "instruction_text": "Préchauffe le four à 200 °C. Réchauffe les saucisses selon le paquet.",
       "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fends les pains et garnis de moutarde, de ketchup et de saucisse. Ajoute le cheddar.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Gratine environ 5 min puis parsème d’oignons frits.",
+      "timer_minutes": 5
     }
   ],
   "equipements": [

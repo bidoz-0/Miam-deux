@@ -2,14 +2,14 @@
   "id": "REC-082",
   "slug": "curry-vert-thai-au-poulet-courgettes-et-lait-de-coco",
   "title": "Curry vert au poulet",
-  "subtitle": null,
+  "subtitle": "Une sauce au curry vert et au lait de coco à doser selon ton goût.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Thaïlande",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 7,
-  "cook_time_min": 14,
-  "active_time_min": 13,
+  "cook_time_min": 17,
+  "active_time_min": 17,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -24,31 +24,30 @@
     "sans_gluten",
     "sans_porc"
   ],
-  "chef_tip_student": "Fais revenir la pâte de curry vert 1 minute dans 2 cuillères de la partie épaisse du lait de coco avant de verser le reste : les huiles essentielles des herbes thaïes se libèrent complètement.",
+  "chef_tip_student": "Commence avec la moitié du curry vert et ajuste après cuisson. Certaines pâtes contiennent des crevettes.",
   "emoji": "🥥",
   "allergens": [
-    "Poisson"
+    "Poisson",
+    "Crustacés"
   ],
   "budget_per_person_eur": 2.95,
-  "equipment_plan_b": [
-    "Sans pâte de curry vert -> Mélange 1 c. à café de curry jaune + 10 g de coriandre + zeste de citron vert"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.13,
-      "display_qty": 130,
+      "quantity_base": 0.28,
+      "display_qty": 280,
       "display_unit": "g",
-      "preparation_note": "en fines lamelles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_lait_de_coco_en_brique",
       "group_name": "Principal",
-      "quantity_base": 0.16,
-      "display_qty": 160,
+      "quantity_base": 0.32,
+      "display_qty": 320,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
@@ -57,50 +56,70 @@
     {
       "ingredient_id": "ing_pate_de_curry_vert_thai",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "1 grosse c. à café",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_courgette",
-      "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
-      "display_unit": "g",
-      "preparation_note": "en demi-rondelles",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_poivron_vert_ou_haricots_verts",
-      "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
-      "display_unit": "g",
-      "preparation_note": "en tronçons",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_riz_thai_sec",
-      "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
+      "quantity_base": 0.02,
+      "display_qty": 20,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_nuoc_mam_ou_soja_sucre_citron_vert",
+      "ingredient_id": "ing_courgette",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
-      "display_unit": "ml",
-      "preparation_note": "10 ml nuoc-mâm + 5 g sucre + 10 ml citron vert",
+      "quantity_base": 0.22,
+      "display_qty": 220,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_haricots_verts_surgeles",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_thai_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_nuoc_mam",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sucre_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron_vert",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -108,27 +127,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Rince et cuis les 75 g de riz thaï dans 140 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min. Coupe le poulet en lamelles et les légumes en morceaux.",
-      "timer_minutes": 10
+      "instruction_text": "Fais cuire le riz selon le paquet. Égoutte-le et couvre-le pour le garder chaud.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dans ton wok à feu moyen (150 °C), chauffe 30 ml de lait de coco avec les 15 g de pâte de curry vert pendant 2 min en écrasant bien la pâte jusqu'à ce que l'arôme de citronnelle se dégage.",
+      "instruction_text": "Délaye la pâte de curry dans un fond de lait de coco à feu moyen 2 min. Verse le reste du lait.",
       "timer_minutes": 2
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute les 130 g de lamelles de poulet et fais-les revenir 3 min dans la pâte de curry pour les colorer légèrement.",
-      "timer_minutes": 3
+      "instruction_text": "Ajoute le poulet émincé et la courgette en dés. Laisse frémir 12 min. Ajoute les haricots selon le temps indiqué sur leur paquet. Vérifie que le poulet est cuit à cœur (74 °C).",
+      "timer_minutes": 12
     },
     {
       "section_title": null,
-      "instruction_text": "Verse les 130 ml de lait de coco restants, 40 ml d'eau, les 110 g de courgette et les 60 g de poivron. Laisse mijoter 7 min à feu moyen-doux (95 °C) jusqu'à ce que les légumes soient tendres-croquants et le poulet cuit.",
-      "timer_minutes": 7
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Assaisonne hors du feu avec les 10 ml de nuoc-mâm, les 5 g de sucre et les 10 ml de jus de citron vert, puis sers brûlant avec le riz thaï parfumé.",
+      "instruction_text": "Assaisonne avec le nuoc-mâm, le sucre et le jus de citron vert. Sers avec le riz.",
       "timer_minutes": null
     }
   ],

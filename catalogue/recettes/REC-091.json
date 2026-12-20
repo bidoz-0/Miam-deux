@@ -2,14 +2,14 @@
   "id": "REC-091",
   "slug": "filet-de-poulet-sauce-forestiere-aux-champignons-echalote-et",
   "title": "Poulet sauce forestière",
-  "subtitle": null,
+  "subtitle": "Du poulet aux champignons avec de la purée pour saucer.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 8,
-  "cook_time_min": 18,
-  "active_time_min": 15,
+  "cook_time_min": 22,
+  "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -24,82 +24,101 @@
     "sans_gluten",
     "sans_porc"
   ],
-  "chef_tip_student": "Déglace toujours les sucs bruns collés au fond de la poêle après avoir retiré le poulet : c'est là que se cache tout le goût d'une vraie sauce de brasserie.",
+  "chef_tip_student": "Un peu d’eau de cuisson des pommes de terre remplace le vin blanc.",
   "emoji": "🍄",
   "allergens": [
-    "Lait"
+    "Lait",
+    "Sulfites"
   ],
   "budget_per_person_eur": 2.65,
-  "equipment_plan_b": [
-    "Sans vin blanc -> Déglace avec 40 ml d'eau + 1/4 de cube de bouillon de volaille et 1/2 c. à café de vinaigre de cidre"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.14,
-      "display_qty": 140,
+      "quantity_base": 0.28,
+      "display_qty": 280,
       "display_unit": "g",
-      "preparation_note": "entier ou escalope",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_champignons_de_paris",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
-      "preparation_note": "émincés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_echalote",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "g",
-      "preparation_note": "finement ciselée",
+      "quantity_base": 0.03,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_pommes_de_terre_a_puree",
       "group_name": "Principal",
-      "quantity_base": 0.23,
-      "display_qty": 230,
+      "quantity_base": 0.46,
+      "display_qty": 460,
       "display_unit": "g",
-      "preparation_note": "pelées en cubes",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_creme_fraiche_liquide_30_mg",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
+      "quantity_base": 0.12,
+      "display_qty": 120,
       "display_unit": "ml",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_lait_beurre_demi_sel",
+      "ingredient_id": "ing_lait_demi_ecreme",
       "group_name": "Principal",
-      "quantity_base": 0.065,
-      "display_qty": 65,
-      "display_unit": "g",
-      "preparation_note": "45 ml lait + 20 g beurre",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "ml",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_vin_blanc_sec_ou_bouillon_thym",
+      "ingredient_id": "ing_beurre",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vin_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
       "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -108,28 +127,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Plonge les 230 g de cubes de pommes de terre dans une casserole d'eau froide salée, porte à ébullition (100 °C) et cuis 15 min jusqu'à ce qu'elles soient parfaitement fondantes.",
-      "timer_minutes": 15
+      "instruction_text": "Fais cuire les pommes de terre pelées en dés 16 min à l’eau bouillante.",
+      "timer_minutes": 16
     },
     {
       "section_title": null,
-      "instruction_text": "Pendant ce temps, chauffe 10 g de beurre dans ta poêle à feu moyen-vif (165 °C) et fais dorer le filet de poulet salé-poivré 3 min par face jusqu'à belle croûte dorée. Réserve-le sous une assiette chaude.",
+      "instruction_text": "Dore le poulet en lamelles dans la moitié du beurre 8 min. Vérifie que le poulet est cuit à cœur (74 °C). Réserve sur une assiette propre.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dore les champignons émincés avec l’échalote hachée 6 min. Ajoute vin et thym, laisse réduire de moitié. Verse la crème puis réchauffe le poulet dans la sauce.",
       "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Dans la même poêle sur feu vif (180 °C), fais sauter les 120 g de champignons émincés 3 min, puis baisse à feu moyen, ajoute l'échalote ciselée et le thym et cuis 1 min.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Déglace avec les 40 ml de vin blanc (ou bouillon) en raclant bien le fond, laisse réduire de moitié, puis verse les 60 ml de crème fraîche et remets le poulet 3 min à feu doux pour finir sa cuisson dans la sauce nappante.",
-      "timer_minutes": 4
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Égoutte les pommes de terre, écrase-les avec 10 g de beurre et les 45 ml de lait chaud, puis assaisonne de poivre et de muscade. Dresse la purée, pose le poulet tranché en biais et nappe de sauce forestière.",
-      "timer_minutes": 2
+      "instruction_text": "Égoutte les pommes de terre et écrase-les avec le lait chaud et le beurre restant. Sers avec le poulet.",
+      "timer_minutes": null
     }
   ],
   "equipements": [

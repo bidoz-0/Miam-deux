@@ -2,14 +2,14 @@
   "id": "REC-013",
   "slug": "tartine-chaude-avocat-oeuf-au-plat-et-piment",
   "title": "Tartine avocat & œuf",
-  "subtitle": null,
+  "subtitle": "De l’avocat écrasé au citron et un œuf au plat sur du pain grillé.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 5,
-  "cook_time_min": 5,
-  "active_time_min": 7,
+  "cook_time_min": 6,
+  "active_time_min": 11,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,42 +23,40 @@
     "vegetarien",
     "express"
   ],
-  "chef_tip_student": "Pose un couvercle 45 secondes sur l'œuf au plat en fin de cuisson : le blanc autour du jaune cuit parfaitement sans jamais figer le jaune.",
+  "chef_tip_student": "Utilise une fourchette pour écraser l’avocat directement sur le pain.",
   "emoji": "🥑",
   "allergens": [
     "Gluten",
     "Œufs"
   ],
   "budget_per_person_eur": 1.85,
-  "equipment_plan_b": [
-    "Sans grille-pain -> Grille les tranches de pain à sec 2 min dans la poêle avant de cuire l'œuf"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_pain_de_campagne_ou_complet_tranche",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.16,
+      "display_qty": 160,
       "display_unit": "g",
-      "preparation_note": "2 tranches",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_avocat_mur",
       "group_name": "Principal",
-      "quantity_base": 0.09,
-      "display_qty": 90,
-      "display_unit": "g",
-      "preparation_note": "1/2 gros avocat ou 1 petit",
+      "quantity_base": 0.16,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_uf_frais",
       "group_name": "Principal",
-      "quantity_base": 1,
-      "display_qty": 1,
+      "quantity_base": 2,
+      "display_qty": 2,
       "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
@@ -68,8 +66,8 @@
       "ingredient_id": "ing_jus_de_citron",
       "group_name": "Principal",
       "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "display_qty": 2,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -77,18 +75,18 @@
     {
       "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_piment_en_flocons_ou_paprika_fume",
+      "ingredient_id": "ing_piment_en_flocons",
       "group_name": "Principal",
       "quantity_base": 0.001,
-      "display_qty": 1,
+      "display_qty": 2,
       "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
@@ -98,28 +96,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Fais griller les 80 g de pain au grille-pain ou à la poêle sèche à feu moyen (160 °C) 1 min par face jusqu'à obtenir une croûte bien dorée.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Pendant ce temps, prélève la chair de l'avocat (90 g) dans un bol, ajoute les 10 ml de jus de citron, une pincée de sel et écrase grossièrement à la fourchette.",
-      "timer_minutes": 2
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Chauffe les 5 ml d'huile d'olive dans ta poêle à feu moyen-doux (130 °C) et casse l'œuf délicatement sans percer le jaune.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Laisse cuire 2 min sans toucher jusqu'à ce que le blanc devienne opaque, puis couvre 45 s sur feu doux pour finir de prendre le blanc proche du jaune tout en le gardant coulant.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Tartine généreusement le pain chaud d'avocat écrasé, glisse l'œuf au plat dessus, saupoudre de piment et de poivre noir, puis mange chaud.",
+      "instruction_text": "Grille les tranches de pain dans la poêle puis réserve.",
       "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Écrase la chair de l’avocat avec le jus de citron et tartine le pain.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais cuire les œufs au plat dans l’huile environ 4 min. Dès que le blanc est pris, dépose-les sur les tartines et ajoute le piment.",
+      "timer_minutes": 4
     }
   ],
   "equipements": [

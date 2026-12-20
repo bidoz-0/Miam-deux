@@ -1,0 +1,112 @@
+{
+  "id": "REC-200",
+  "slug": "pates-au-citron-et-parmesan",
+  "title": "Pâtes au citron et parmesan",
+  "subtitle": "Des spaghetti brillants et citronnés, sans crème.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 4,
+  "cook_time_min": 11,
+  "active_time_min": 14,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Si le fromage file, éloigne la casserole du feu et ajoute un peu d’eau tiède.",
+  "emoji": "🍋",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.45,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_spaghetti_secs",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 200,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_citron_jaune_non_traite",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.025,
+      "display_qty": 25,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fais cuire les pâtes selon le paquet. Garde une tasse d’eau de cuisson avant de les égoutter.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Râpe finement le zeste du citron lavé. Fais fondre le beurre avec le zeste dans la casserole encore chaude.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Hors du feu, ajoute les pâtes et le parmesan peu à peu en mélangeant avec un peu d’eau de cuisson. Poivre et ajoute le jus à ton goût.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

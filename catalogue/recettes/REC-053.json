@@ -2,14 +2,14 @@
   "id": "REC-053",
   "slug": "salade-grecque-authentique-a-la-feta-concombre-et-olives-noi",
   "title": "Salade grecque",
-  "subtitle": null,
+  "subtitle": "Concombre croquant, tomates bien mûres et gros morceaux de feta.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
   "country_origin": "Grèce",
-  "servings": 1,
-  "prep_time_min": 8,
+  "servings": 2,
+  "prep_time_min": 10,
   "cook_time_min": 0,
-  "active_time_min": 8,
+  "active_time_min": 10,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -24,51 +24,49 @@
     "sans_gluten",
     "express"
   ],
-  "chef_tip_student": "Pose la feta en une belle tranche entière sur le dessus arrosée d'huile d'olive et d'origan comme en Grèce : elle ne fait pas de bouillie dans la salade.",
+  "chef_tip_student": "Pour adoucir l’oignon cru, rince les lamelles à l’eau froide.",
   "emoji": "🥗",
   "allergens": [
     "Lait"
   ],
   "budget_per_person_eur": 2.15,
-  "equipment_plan_b": [
-    "Version plus rassasiante -> Ajoute 80 g de pois chiches en boîte rincés ou 1 tranche de pain complet grillé"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_tomates_mures",
       "group_name": "Principal",
-      "quantity_base": 0.18,
-      "display_qty": 180,
+      "quantity_base": 0.3,
+      "display_qty": 300,
       "display_unit": "g",
-      "preparation_note": "en quartiers",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_concombre",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
-      "preparation_note": "en demi-rondelles épaisses",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_feta_aop",
+      "ingredient_id": "ing_feta",
       "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
-      "preparation_note": "1 tranche épaisse",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_olives_noires_denoyautees",
       "group_name": "Principal",
-      "quantity_base": 0.03,
-      "display_qty": 30,
+      "quantity_base": 0.06,
+      "display_qty": 60,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -77,30 +75,50 @@
     {
       "ingredient_id": "ing_oignon_rouge",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "g",
-      "preparation_note": "en très fines rondelles",
+      "quantity_base": 0.05,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_poivron_vert_ou_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "g",
-      "preparation_note": "en fines lamelles",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_huile_d_olive_vinaigre_de_vin_rouge_origan",
+      "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
-      "display_unit": "ml",
-      "preparation_note": "15 ml huile + 5 ml vinaigre",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vinaigre_de_vin",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_origan_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -108,27 +126,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Lave tous les légumes. Coupe les 180 g de tomates en gros quartiers, les 120 g de concombre en demi-rondelles de 5 mm, et les 50 g de poivron en lamelles.",
-      "timer_minutes": 3
+      "instruction_text": "Coupe tomates et concombre en morceaux. Retire les graines du poivron puis émince-le avec l’oignon.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Émince les 25 g d'oignon rouge en rondelles ultra-fines (passe-les 30 s sous l'eau froide si tu veux adoucir leur piquant).",
-      "timer_minutes": 2
+      "instruction_text": "Mélange huile, vinaigre et origan dans un saladier. Ajoute légumes et olives.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dispose les tomates, le concombre, le poivron, l'oignon rouge et les 30 g d'olives noires dans ton assiette creuse.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Assaisonne les légumes avec une pincée de sel, du poivre, les 5 ml de vinaigre de vin rouge et 10 ml d'huile d'olive, puis mélange délicatement.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dépose la tranche entière de feta (75 g) par-dessus, arrose-la des 5 ml d'huile d'olive restants, saupoudre généreusement d'origan séché et déguste frais.",
+      "instruction_text": "Dépose la feta en gros morceaux et arrose-la avec le jus du fond.",
       "timer_minutes": null
     }
   ],

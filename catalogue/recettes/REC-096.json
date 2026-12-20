@@ -2,14 +2,14 @@
   "id": "REC-096",
   "slug": "poulet-basquaise-express-aux-poivrons-tomates-et-piment-d-es",
   "title": "Poulet basquaise",
-  "subtitle": null,
+  "subtitle": "Du poulet mijoté dans une sauce tomate aux poivrons.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 8,
-  "cook_time_min": 20,
-  "active_time_min": 16,
+  "cook_time_min": 24,
+  "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -24,37 +24,74 @@
     "sans_gluten",
     "sans_porc"
   ],
-  "chef_tip_student": "Utiliser des poivrons rouge et vert en fines lanières donne le vrai équilibre sucré-végétal du Pays basque en 20 minutes au lieu d'une heure.",
+  "chef_tip_student": "Si la sauce est trop liquide, termine quelques minutes à découvert.",
   "emoji": "🫑",
   "allergens": [],
   "budget_per_person_eur": 2.45,
-  "equipment_plan_b": [
-    "Sans piment d'Espelette -> Remplace par 1/2 c. à café de paprika doux + 1 petite pincée de piment de Cayenne",
-    "Budget ultra-doux -> Utilise 1 cuisse de poulet à 3,99 €/kg et prolonge le mijotage de 10 min"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
-      "ingredient_id": "ing_filet_ou_haut_de_cuisse_de_poulet",
+      "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.14,
-      "display_qty": 140,
+      "quantity_base": 0.28,
+      "display_qty": 280,
       "display_unit": "g",
-      "preparation_note": "en gros morceaux",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_poivrons_rouge_et_vert",
+      "ingredient_id": "ing_poivron_rouge_ou_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivron_vert_ou_jaune",
       "group_name": "Principal",
       "quantity_base": 0.13,
       "display_qty": 130,
       "display_unit": "g",
-      "preparation_note": "en fines lanières",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_tomates_concassees_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.35,
+      "display_qty": 350,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_riz_blanc_sec",
       "group_name": "Principal",
       "quantity_base": 0.15,
       "display_qty": 150,
@@ -64,41 +101,31 @@
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_oignon_jaune_1_gousse_d_ail",
+      "ingredient_id": "ing_paprika_doux",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
-      "display_unit": "g",
-      "preparation_note": "émincés",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_riz_blanc_sec",
-      "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
-      "display_unit": "g",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_piment_d_espelette_ou_paprika_piment",
+      "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.002,
+      "quantity_base": 0.03,
       "display_qty": 2,
-      "display_unit": "g",
-      "preparation_note": "1/2 c. à café",
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_huile_d_olive_thym",
+      "ingredient_id": "ing_thym_seche",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -107,27 +134,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Coupe le poulet en gros morceaux, les 130 g de poivrons en fines lanières et émince l'oignon et l'ail. Chauffe les 10 ml d'huile d'olive dans ta sauteuse à feu vif (180 °C) et fais dorer le poulet salé-poivré 4 min. Réserve.",
+      "instruction_text": "Dore le poulet en morceaux 5 min dans l’huile puis réserve.",
       "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Dans la même sauteuse à feu moyen (150 °C), fais revenir l'oignon, l'ail et les lanières de poivrons 5 min jusqu'à ce qu'ils commencent à fondre et légèrement dorer.",
-      "timer_minutes": 5
+      "instruction_text": "Fais revenir les poivrons en lanières, l’oignon et l’ail émincés 6 min. Ajoute le paprika, le thym et les tomates.",
+      "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute les 150 g de tomates concassées, le thym, le piment d'Espelette et remets le poulet. Couvre et laisse mijoter 10 min à feu doux (95 °C) jusqu'à ce que la sauce soit confite et le poulet bien tendre.",
-      "timer_minutes": 10
+      "instruction_text": "Remets le poulet, couvre et laisse mijoter 13 min. Vérifie que le poulet est cuit à cœur (74 °C). Pendant ce temps cuis le riz selon le paquet et égoutte-le.",
+      "timer_minutes": 13
     },
     {
       "section_title": null,
-      "instruction_text": "En parallèle, cuis les 75 g de riz blanc dans 150 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min.",
-      "timer_minutes": 10
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Rectifie l'assaisonnement de la piperade au poulet et sers bien chaud avec le riz blanc pour recueillir la sauce.",
+      "instruction_text": "Sers le poulet avec le riz et la sauce aux poivrons.",
       "timer_minutes": null
     }
   ],

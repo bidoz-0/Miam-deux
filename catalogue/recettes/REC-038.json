@@ -2,14 +2,14 @@
   "id": "REC-038",
   "slug": "spaghetti-bolognaise-mijotee-express-au-boeuf-et-parmesan",
   "title": "Spaghetti bolognaise",
-  "subtitle": null,
+  "subtitle": "Une bolo rapide pour les soirs où tout le monde a faim.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 6,
-  "cook_time_min": 18,
-  "active_time_min": 13,
+  "cook_time_min": 20,
+  "active_time_min": 16,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,22 +23,20 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Fais caraméliser 1 cuillère à café de concentré de tomate avec la viande avant de verser la pulpe : la sauce a le goût d'un mijotage de 2 heures en 15 minutes.",
+  "chef_tip_student": "Pour une sauce plus douce, ajoute une carotte râpée avec l’oignon.",
   "emoji": "🍝",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 2.75,
-  "equipment_plan_b": [
-    "1 seule plaque -> Prépare la sauce bolognaise en premier, couvre pour garder au chaud, puis cuis les spaghetti"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_spaghetti_secs",
       "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -47,8 +45,8 @@
     {
       "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -57,8 +55,8 @@
     {
       "ingredient_id": "ing_pulpe_ou_coulis_de_tomate",
       "group_name": "Principal",
-      "quantity_base": 0.18,
-      "display_qty": 180,
+      "quantity_base": 0.35,
+      "display_qty": 350,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -67,39 +65,39 @@
     {
       "ingredient_id": "ing_concentre_de_tomate",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "g",
-      "preparation_note": "1 c. à café bombée",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
-      "display_unit": "g",
-      "preparation_note": "1/2 oignon haché",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_parmesan_rape",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
+      "quantity_base": 0.04,
+      "display_qty": 40,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_origan_ou_herbes_de_provence",
+      "ingredient_id": "ing_origan_seche",
       "group_name": "Principal",
-      "quantity_base": 0.002,
-      "display_qty": 2,
-      "display_unit": "g",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -108,28 +106,18 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Hache le demi-oignon (40 g). Chauffe 1 cuillère à café d'huile dans ta sauteuse à feu vif (180 °C), fais revenir l'oignon 1 min puis ajoute les 120 g de bœuf haché et saisis 3 min en l'émiettant jusqu'à belle coloration brune.",
-      "timer_minutes": 4
+      "instruction_text": "Dore l’oignon haché avec le bœuf dans une sauteuse 6 min en écrasant les gros morceaux.",
+      "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute les 10 g de concentré de tomate et les herbes, remue 1 min sur feu moyen pour torréfier légèrement la tomate.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse les 180 g de pulpe de tomate et 30 ml d'eau. Sale, poivre, baisse à feu doux (95 °C) et laisse mijoter 12 min en remuant de temps en temps jusqu'à sauce riche et nappante.",
+      "instruction_text": "Ajoute le concentré, les tomates et l’origan. Laisse mijoter 12 min jusqu’à épaississement et cuisson complète du bœuf.",
       "timer_minutes": 12
     },
     {
       "section_title": null,
-      "instruction_text": "En parallèle, porte 1 L d'eau salée à ébullition (100 °C) et cuis les 110 g de spaghetti 9 min pour les garder al dente, puis égoutte-les.",
-      "timer_minutes": 9
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Mélange les spaghetti chauds directement dans la sauce 30 s pour bien les enrober, dresse en nid dans une assiette creuse et recouvre des 25 g de parmesan râpé.",
-      "timer_minutes": 1
+      "instruction_text": "Pendant ce temps cuis les spaghetti selon le paquet. Égoutte, mélange à la sauce et termine avec le parmesan.",
+      "timer_minutes": null
     }
   ],
   "equipements": [

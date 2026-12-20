@@ -2,14 +2,14 @@
   "id": "REC-011",
   "slug": "mug-omelette-jambon-fromage-au-micro-ondes",
   "title": "Mug omelette jambon-fromage",
-  "subtitle": null,
+  "subtitle": "Un mug et un micro-ondes suffisent pour cette omelette au jambon.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 3,
-  "cook_time_min": 2,
-  "active_time_min": 4,
+  "cook_time_min": 5,
+  "active_time_min": 8,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -24,23 +24,21 @@
     "petit_budget",
     "express"
   ],
-  "chef_tip_student": "Fais toujours deux cuissons courtes séparées d'un coup de fourchette : ça évite que l'œuf ne devienne caoutchouteux sur les bords et cru au milieu.",
+  "chef_tip_student": "Un grand bol fonctionne aussi et limite les débordements.",
   "emoji": "☕",
   "allergens": [
     "Œufs",
     "Lait"
   ],
   "budget_per_person_eur": 1.15,
-  "equipment_plan_b": [
-    "Sans micro-ondes -> Cuis le même mélange 4 min à la poêle sur feu doux"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_ufs_frais",
       "group_name": "Principal",
-      "quantity_base": 2,
-      "display_qty": 2,
-      "display_unit": "pièces",
+      "quantity_base": 4,
+      "display_qty": 4,
+      "display_unit": "pièce",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -48,18 +46,18 @@
     {
       "ingredient_id": "ing_lait_demi_ecreme",
       "group_name": "Principal",
-      "quantity_base": 0.03,
-      "display_qty": 30,
+      "quantity_base": 0.04,
+      "display_qty": 40,
       "display_unit": "ml",
-      "preparation_note": "2 c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_des_de_jambon_blanc",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
+      "quantity_base": 0.08,
+      "display_qty": 80,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -68,29 +66,29 @@
     {
       "ingredient_id": "ing_emmental_rape",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
+      "quantity_base": 0.05,
+      "display_qty": 50,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_huile_de_tournesol_ou_beurre",
+      "ingredient_id": "ing_beurre",
       "group_name": "Principal",
-      "quantity_base": 0.003,
-      "display_qty": 3,
+      "quantity_base": 0.005,
+      "display_qty": 5,
       "display_unit": "g",
-      "preparation_note": "pour graisser le mug",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_ciboulette_ou_poivre",
+      "ingredient_id": "ing_poivre_noir",
       "group_name": "Principal",
-      "quantity_base": 0.002,
+      "quantity_base": 0.001,
       "display_qty": 2,
-      "display_unit": "g",
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -99,33 +97,28 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Graisse l'intérieur d'un grand mug (350 ml minimum) avec les 3 g d'huile ou de beurre à l'aide d'un essuie-tout pour que l'œuf n'accroche pas.",
-      "timer_minutes": 1
+      "instruction_text": "Beurre un grand mug compatible micro-ondes par personne. Bats les œufs avec le lait et le poivre puis ajoute jambon et fromage.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Casse les 2 œufs dans le mug, ajoute les 30 ml de lait, une pincée de sel et du poivre, puis bats vivement 20 s à la fourchette.",
-      "timer_minutes": 1
+      "instruction_text": "Remplis chaque mug à moitié au maximum. Chauffe un mug à la fois 45 secondes à 800 W puis remue.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute les 40 g de dés de jambon et les 25 g d'emmental râpé, mélange brièvement et lance une première cuisson au micro-ondes à 800 W pendant 1 min.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Sors le mug (attention, il est chaud), mélange à la fourchette pour ramener les bords pris vers le centre, puis relance 45 s à 1 min à 800 W.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Laisse reposer 1 min hors du micro-ondes pour que le cœur finisse de figer en douceur : l'omelette doit être gonflée et souple. Parsème de ciboulette et mange directement au mug.",
-      "timer_minutes": 1
+      "instruction_text": "Continue par tranches de 20 secondes en remuant jusqu’à ce que les œufs soient pris à cœur. Laisse reposer une minute avant de sortir le mug avec une manique.",
+      "timer_minutes": null
     }
   ],
   "equipements": [
     {
       "equipment_id": "eq_grand_mug_350_ml",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_micro_ondes",
       "is_required": true,
       "student_alternative": null
     },

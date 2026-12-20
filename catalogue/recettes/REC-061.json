@@ -2,14 +2,14 @@
   "id": "REC-061",
   "slug": "chili-sin-carne-aux-haricots-rouges-mais-et-epices-douces",
   "title": "Chili sin carne",
-  "subtitle": null,
+  "subtitle": "Le chili des fins de mois avec trois boîtes du placard.",
   "culinary_style": "healthy",
-  "region_macro": "Europe",
+  "region_macro": "Amérique",
   "country_origin": "Mexique",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 5,
-  "cook_time_min": 14,
-  "active_time_min": 11,
+  "cook_time_min": 16,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -25,41 +25,39 @@
     "petit_budget",
     "riche_en_proteines"
   ],
-  "chef_tip_student": "Écrase grossièrement un quart des haricots rouges contre la paroi de la casserole en fin de cuisson : la sauce devient épaisse et veloutée sans aucune matière grasse.",
+  "chef_tip_student": "Pour une version douce, laisse le piment de côté.",
   "emoji": "🌶️",
   "allergens": [
     "Lait"
   ],
   "budget_per_person_eur": 1.55,
-  "equipment_plan_b": [
-    "Sans emmental -> Ajoute 1/4 d'avocat en dés pour une version 100 % vegan ultra-onctueuse"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_haricots_rouges_en_boite",
       "group_name": "Principal",
-      "quantity_base": 0.18,
-      "display_qty": 180,
+      "quantity_base": 0.35,
+      "display_qty": 350,
       "display_unit": "g",
-      "preparation_note": "rincés et égouttés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_mais_doux_en_boite",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "g",
-      "preparation_note": "égoutté",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_tomates_concassees_en_boite",
       "group_name": "Principal",
-      "quantity_base": 0.16,
-      "display_qty": 160,
+      "quantity_base": 0.35,
+      "display_qty": 350,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -68,29 +66,49 @@
     {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.045,
-      "display_qty": 45,
-      "display_unit": "g",
-      "preparation_note": "1/2 oignon haché",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_emmental_rape",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
+      "quantity_base": 0.05,
+      "display_qty": 50,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_cumin_paprika_piment_doux",
+      "ingredient_id": "ing_cumin_moulu",
       "group_name": "Principal",
-      "quantity_base": 0.004,
-      "display_qty": 4,
-      "display_unit": "g",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_piment_en_flocons",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -98,9 +116,9 @@
     {
       "ingredient_id": "ing_huile_d_olive",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -109,27 +127,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Hache le demi-oignon (45 g). Chauffe les 5 ml d'huile d'olive dans ta casserole à feu moyen (150 °C) et fais revenir l'oignon 3 min avec le cumin, le paprika et le piment jusqu'à ce qu'il blondisse.",
-      "timer_minutes": 3
+      "instruction_text": "Fais revenir l’oignon émincé 4 min dans l’huile. Ajoute cumin, paprika et piment. Remue 30 secondes.",
+      "timer_minutes": 4
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute les 160 g de tomates concassées, les 180 g de haricots rouges bien rincés et les 50 g de maïs égoutté, puis 30 ml d'eau.",
-      "timer_minutes": 1
+      "instruction_text": "Verse tomates, haricots rincés et maïs égoutté. Laisse mijoter 12 min à feu doux.",
+      "timer_minutes": 12
     },
     {
       "section_title": null,
-      "instruction_text": "Porte à petits bouillons, baisse à feu doux (95 °C) et laisse mijoter 10 min en remuant toutes les 3 min pour éviter que le fond n'attache.",
-      "timer_minutes": 10
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Écrase quelques haricots rouges avec le dos de ta cuillère en bois pour lier la sauce, puis rectifie en sel et poivre.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse dans un grand bol brûlant, parsème les 25 g d'emmental râpé et sers avec une tranche de pain complet si tu as très faim.",
+      "instruction_text": "Écrase quelques haricots pour épaissir et parsème de fromage.",
       "timer_minutes": null
     }
   ],

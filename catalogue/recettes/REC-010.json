@@ -2,14 +2,14 @@
   "id": "REC-010",
   "slug": "croque-monsieur-minute-a-la-poele",
   "title": "Croque-monsieur à la poêle",
-  "subtitle": null,
+  "subtitle": "Pas d’appareil à croque, juste une poêle et du beurre.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
   "country_origin": "France",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 4,
-  "cook_time_min": 6,
-  "active_time_min": 6,
+  "cook_time_min": 7,
+  "active_time_min": 11,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,43 +23,40 @@
     "petit_budget",
     "express"
   ],
-  "chef_tip_student": "Beurre l'extérieur des tranches et pose un couvercle sur la poêle : la chaleur emprisonnée fait fondre l'emmental avant que le pain ne brûle.",
+  "chef_tip_student": "Une casserole posée sur le pain fait office de presse à croque.",
   "emoji": "🥪",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 1.45,
-  "equipment_plan_b": [
-    "Airfryer -> 190 °C pendant 6 min en retournant à mi-cuisson",
-    "Appareil à croque -> 4 min jusqu'à croûte dorée"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_pain_de_mie_grandes_tranches",
       "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
-      "display_unit": "g",
-      "preparation_note": "2 tranches",
+      "quantity_base": 0.14,
+      "display_qty": 4,
+      "display_unit": "tranche",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_jambon_blanc_decouenne",
       "group_name": "Principal",
-      "quantity_base": 0.045,
-      "display_qty": 45,
-      "display_unit": "g",
-      "preparation_note": "1 tranche",
+      "quantity_base": 0.09,
+      "display_qty": 2,
+      "display_unit": "tranche",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_emmental_rape_ou_en_tranches",
+      "ingredient_id": "ing_emmental_rape",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
+      "quantity_base": 0.08,
+      "display_qty": 80,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -68,27 +65,27 @@
     {
       "ingredient_id": "ing_creme_fraiche_epaisse",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "1 c. à soupe",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_beurre_demi_sel_mou",
+      "ingredient_id": "ing_beurre_demi_sel",
       "group_name": "Principal",
-      "quantity_base": 0.012,
-      "display_qty": 12,
+      "quantity_base": 0.02,
+      "display_qty": 20,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_noix_de_muscade_ou_poivre",
+      "ingredient_id": "ing_noix_de_muscade",
       "group_name": "Principal",
-      "quantity_base": 0.001,
+      "quantity_base": 0.0005,
       "display_qty": 1,
       "display_unit": "pincée",
       "preparation_note": null,
@@ -99,27 +96,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Tartine la face intérieure des 2 tranches de pain de mie avec les 15 g de crème fraîche et poivre légèrement. Beurre finement les faces extérieures avec les 12 g de beurre.",
-      "timer_minutes": 2
+      "instruction_text": "Mélange crème et muscade. Tartine l’intérieur des tranches de pain puis garnis de jambon et de fromage.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Sur une tranche côté crème, dépose la moitié de l'emmental (25 g), la tranche de jambon pliée à la taille du pain, puis le reste de l'emmental. Referme avec la seconde tranche, face beurrée vers l'extérieur.",
-      "timer_minutes": 1
+      "instruction_text": "Referme et beurre légèrement les deux faces extérieures.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Préchauffe ta poêle à feu moyen-doux (140–150 °C) à sec.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dépose le croque-monsieur dans la poêle, pose le couvercle et cuis 3 min jusqu'à ce que le dessous soit bien doré et croustillant.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Retourne le croque-monsieur à la spatule, remets le couvercle et poursuis 2 à 3 min sur feu doux jusqu'à ce que la seconde face dore et que le fromage soit totalement fondu au cœur.",
+      "instruction_text": "Dore à la poêle à feu moyen-doux 3 min par face. Couvre la dernière minute pour bien faire fondre le fromage.",
       "timer_minutes": 3
     }
   ],

@@ -2,14 +2,14 @@
   "id": "REC-089",
   "slug": "riz-saute-au-poulet-epice-sauce-huitre-et-oeuf-facon-street-",
   "title": "Riz sauté au poulet",
-  "subtitle": null,
+  "subtitle": "Du riz sauté aux petits morceaux de poulet, carotte et poivron.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Chine",
-  "servings": 1,
+  "servings": 2,
   "prep_time_min": 8,
-  "cook_time_min": 14,
-  "active_time_min": 14,
+  "cook_time_min": 20,
+  "active_time_min": 18,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -23,42 +23,51 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Étale le riz cuit 3 minutes sur une assiette large pour le faire sécher en surface avant le wok : il grille grain par grain comme au restaurant asiatique.",
+  "chef_tip_student": "Tu peux remplacer la sauce huître par un peu plus de soja.",
   "emoji": "🍛",
   "allergens": [
     "Œufs",
     "Soja",
-    "Mollusques"
+    "Mollusques",
+    "Gluten"
   ],
   "budget_per_person_eur": 2.45,
-  "equipment_plan_b": [
-    "Sans sauce huître -> Mélange 10 ml de sauce soja + 5 g de sucre + 1 pincée d'ail en poudre"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_riz_thai_ou_long_sec",
       "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.15,
+      "display_qty": 150,
       "display_unit": "g",
-      "preparation_note": "ou 220 g riz cuit de la veille",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
-      "preparation_note": "en petits dés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_uf_frais",
       "group_name": "Principal",
-      "quantity_base": 1,
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivron_rouge_ou_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
       "display_qty": 1,
       "display_unit": "pièce",
       "preparation_note": null,
@@ -66,41 +75,71 @@
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_poivron_rouge_carotte",
+      "ingredient_id": "ing_carotte",
       "group_name": "Principal",
-      "quantity_base": 0.09,
-      "display_qty": 90,
-      "display_unit": "g",
-      "preparation_note": "en brunoise fine",
+      "quantity_base": 0.1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_ciboule_1_gousse_d_ail",
-      "group_name": "Principal",
-      "quantity_base": 0.02,
-      "display_qty": 20,
-      "display_unit": "g",
-      "preparation_note": "ciselés",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_sauce_huitre_sauce_soja_piment",
+      "ingredient_id": "ing_ciboule_ou_oignon_nouveau",
       "group_name": "Principal",
       "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "ml",
-      "preparation_note": "15 ml sauce huître + 10 ml soja",
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_huitre",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_piment_en_flocons",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -109,28 +148,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Si tu n'as pas de reste de riz froid, cuis les 80 g de riz dans 150 ml d'eau 10 min à feu doux (95 °C), puis étale-le 3 min sur une assiette plate pour évaporer la vapeur.",
-      "timer_minutes": 10
+      "instruction_text": "Cuis le riz selon le paquet. Égoutte et étale pour laisser échapper la vapeur.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe 10 ml d'huile dans ton wok à feu très vif (190 °C). Saisis les 120 g de dés de poulet avec l'ail et les petits dés de carotte et poivron pendant 4 min jusqu'à belle dorure.",
-      "timer_minutes": 4
+      "instruction_text": "Dore le poulet en petits dés dans la moitié de l’huile 8 min. Vérifie que le poulet est cuit à cœur (74 °C). Réserve.",
+      "timer_minutes": 8
     },
     {
       "section_title": null,
-      "instruction_text": "Pousse tout sur un côté, verse 5 ml d'huile, casse l'œuf dans le vide et brouille-le vivement 45 s en petits flocons dorés.",
-      "timer_minutes": 1
+      "instruction_text": "Fais sauter poivron et carotte en fines lanières avec l’huile restante 5 min. Ajoute l’ail haché et le piment. Pousse sur le côté puis brouille les œufs au centre.",
+      "timer_minutes": 5
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute le riz sec et égrené, puis saute énergiquement 3 min à feu vif en laissant le riz accrocher 15 s entre chaque remuage pour développer l'arôme grillé.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse les 15 ml de sauce huître, les 10 ml de sauce soja et le piment, mélange 45 s sur feu vif, ajoute la ciboule ciselée et sers brûlant.",
-      "timer_minutes": 1
+      "instruction_text": "Ajoute riz, poulet, sauce huître et sauce soja. Fais sauter 2 min et parsème de ciboule ciselée.",
+      "timer_minutes": null
     }
   ],
   "equipements": [

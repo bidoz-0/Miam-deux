@@ -2,14 +2,14 @@
   "id": "REC-034",
   "slug": "burrito-genereux-au-boeuf-epice-riz-haricots-rouges-et-chedd",
   "title": "Burrito au bœuf",
-  "subtitle": null,
+  "subtitle": "Du bœuf au cumin et du cheddar dans une tortilla grillée.",
   "culinary_style": "bouffe_de_gros",
-  "region_macro": "Europe",
+  "region_macro": "Amérique",
   "country_origin": "Mexique",
-  "servings": 1,
-  "prep_time_min": 8,
-  "cook_time_min": 14,
-  "active_time_min": 14,
+  "servings": 2,
+  "prep_time_min": 7,
+  "cook_time_min": 16,
+  "active_time_min": 17,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -23,32 +23,30 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Tiédis la tortilla 15 secondes au micro-ondes avant de garnir : elle devient super souple et ne se déchire jamais au pliage.",
+  "chef_tip_student": "Si tu as trop de garniture, sers le reste dans un bol à côté.",
   "emoji": "🌯",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 3.1,
-  "equipment_plan_b": [
-    "1 seule plaque -> Utilise 100 g de riz déjà cuit de la veille ou en sachet micro-ondable pour tout faire dans la poêle"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_grande_tortilla_de_ble",
       "group_name": "Principal",
-      "quantity_base": 0.075,
-      "display_qty": 75,
-      "display_unit": "g",
-      "preparation_note": "1 galette XXL",
+      "quantity_base": 0.13,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_viande_hachee_pur_boeuf_15_mg",
       "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
+      "quantity_base": 0.2,
+      "display_qty": 200,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -57,28 +55,28 @@
     {
       "ingredient_id": "ing_riz_blanc_sec",
       "group_name": "Principal",
-      "quantity_base": 0.05,
-      "display_qty": 50,
+      "quantity_base": 0.08,
+      "display_qty": 80,
       "display_unit": "g",
-      "preparation_note": "soit ~130 g cuit",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_haricots_rouges_en_boite",
       "group_name": "Principal",
-      "quantity_base": 0.07,
-      "display_qty": 70,
+      "quantity_base": 0.1,
+      "display_qty": 100,
       "display_unit": "g",
-      "preparation_note": "rincés et égouttés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_cheddar_rape",
       "group_name": "Principal",
-      "quantity_base": 0.045,
-      "display_qty": 45,
+      "quantity_base": 0.06,
+      "display_qty": 60,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -87,20 +85,30 @@
     {
       "ingredient_id": "ing_creme_fraiche_epaisse",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "g",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_epices_tex_mex_ou_cumin_paprika",
+      "ingredient_id": "ing_cumin_moulu",
       "group_name": "Principal",
       "quantity_base": 0.003,
-      "display_qty": 3,
-      "display_unit": "g",
-      "preparation_note": "1 c. à café",
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -108,27 +116,22 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Fais cuire les 50 g de riz dans 130 ml d'eau salée à couvert sur feu doux (95 °C) pendant 10 min jusqu'à absorption, puis égrène-le.",
-      "timer_minutes": 10
+      "instruction_text": "Fais cuire le riz selon le paquet. Égoutte-le et couvre-le pour le garder chaud.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Dans ta poêle à feu vif (180 °C) avec 1 cuillère à café d'huile, fais revenir les 110 g de bœuf haché 4 min en l'émiettant à la spatule jusqu'à ce qu'il soit bien doré.",
-      "timer_minutes": 5
+      "instruction_text": "Fais revenir le bœuf dans une poêle chaude en l’émiettant 7 min. Ajoute cumin, paprika et haricots égouttés. Cuis la viande à cœur.",
+      "timer_minutes": 7
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute les 70 g de haricots rouges égouttés, les épices tex-mex, 2 cuillères à soupe d'eau et une pincée de sel. Laisse réduire 2 min sur feu moyen pour que la garniture soit juteuse mais pas liquide.",
-      "timer_minutes": 2
+      "instruction_text": "Répartis crème, riz, viande et cheddar au centre des tortillas. Rabats les côtés puis roule.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Réchauffe la tortilla 15 s au micro-ondes. Garnis le centre de riz chaud, du mélange bœuf-haricots, des 45 g de cheddar et des 25 g de crème fraîche, puis replie les bords et roule serré.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Saisis le burrito 1 min par face dans la poêle sèche à feu moyen (150 °C) en commençant par la pliure jusqu'à belle marque grillée.",
+      "instruction_text": "Pose la fermeture dessous et dore 2 min dans la poêle.",
       "timer_minutes": 2
     }
   ],

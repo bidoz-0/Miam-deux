@@ -2,7 +2,7 @@
   "id": "REC-133",
   "slug": "porc-au-caramel",
   "title": "Porc au caramel",
-  "subtitle": null,
+  "subtitle": "Des morceaux de porc laqués au caramel et à la sauce soja.",
   "culinary_style": "plus_recherche",
   "region_macro": "Asie",
   "country_origin": "Vietnam",
@@ -19,13 +19,12 @@
   "equipment_tier": "T2",
   "is_batch_friendly": true,
   "is_pantry_rescue": false,
-  "dietary_flags": [
-    "sans_gluten"
-  ],
+  "dietary_flags": [],
   "chef_tip_student": "Dès que le caramel devient ambré, coupe le feu avant de verser l’eau chaude (attention aux projections !) : tu auras zéro goût de brûlé.",
   "emoji": "🥢",
   "allergens": [
-    "Soja"
+    "Soja",
+    "Gluten"
   ],
   "budget_per_person_eur": 3.1,
   "equipment_plan_b": [

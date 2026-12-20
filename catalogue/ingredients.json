@@ -4442,5 +4442,159 @@
     "protein_per_100g": null,
     "is_pantry_staple": false,
     "created_by_user_id": null
+  },
+  {
+    "id": "ing_garam_masala",
+    "name_fr": "Garam masala",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_gingembre_moulu",
+    "name_fr": "Gingembre moulu",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_mayonnaise",
+    "name_fr": "Mayonnaise",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_nuoc_mam",
+    "name_fr": "Nuoc-mâm",
+    "aisle_category": "Épicerie",
+    "base_unit": "L",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_huile_de_sesame",
+    "name_fr": "Huile de sésame",
+    "aisle_category": "Épicerie",
+    "base_unit": "L",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_vinaigre_de_riz",
+    "name_fr": "Vinaigre de riz",
+    "aisle_category": "Épicerie",
+    "base_unit": "L",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_curcuma_moulu",
+    "name_fr": "Curcuma moulu",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_thym_seche",
+    "name_fr": "Thym séché",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_vodka",
+    "name_fr": "Vodka",
+    "aisle_category": "Boissons",
+    "base_unit": "L",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_jus_de_citron_vert",
+    "name_fr": "Jus de citron vert",
+    "aisle_category": "Épicerie",
+    "base_unit": "L",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_sauce_huitre",
+    "name_fr": "Sauce huître",
+    "aisle_category": "Épicerie",
+    "base_unit": "L",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_beurre_de_cacahuete",
+    "name_fr": "Beurre de cacahuète",
+    "aisle_category": "Épicerie",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_ravioles_du_dauphine",
+    "name_fr": "Ravioles du Dauphiné",
+    "aisle_category": "Frais",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
+  },
+  {
+    "id": "ing_saumon_fume",
+    "name_fr": "Saumon fumé",
+    "aisle_category": "Viandes et poissons",
+    "base_unit": "kg",
+    "ciqual_code": null,
+    "kcal_per_100g": null,
+    "protein_per_100g": null,
+    "is_pantry_staple": false,
+    "created_by_user_id": null
   }
 ]

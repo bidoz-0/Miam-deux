@@ -2,14 +2,14 @@
   "id": "REC-080",
   "slug": "chicken-tikka-masala-maison-au-yaourt-grec-et-riz-parfume",
   "title": "Chicken tikka masala",
-  "subtitle": null,
+  "subtitle": "Une marinade au yaourt et aux épices pour du poulet bien tendre.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Inde",
-  "servings": 1,
-  "prep_time_min": 10,
-  "cook_time_min": 18,
-  "active_time_min": 17,
+  "servings": 2,
+  "prep_time_min": 9,
+  "cook_time_min": 20,
+  "active_time_min": 19,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -24,38 +24,26 @@
     "sans_gluten",
     "sans_porc"
   ],
-  "chef_tip_student": "Contrairement au butter chicken plus doux et beurré, le tikka masala joue sur l'oignon bien doré, le cumin et les tomates concassées un peu rustiques : fais bien brunir l'oignon 5 minutes.",
+  "chef_tip_student": "Délaye le yaourt avec un peu de sauce chaude avant de l’incorporer.",
   "emoji": "🍛",
   "allergens": [
     "Lait"
   ],
   "budget_per_person_eur": 2.95,
-  "equipment_plan_b": [
-    "Airfryer -> Grille les dés de poulet marinés 8 min à 200 °C pendant que la sauce masala mijote à la casserole"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.14,
-      "display_qty": 140,
-      "display_unit": "g",
-      "preparation_note": "en cubes",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_riz_basmati_sec",
-      "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.28,
+      "display_qty": 280,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_tomates_concassees_en_boite",
+      "ingredient_id": "ing_riz_basmati_sec",
       "group_name": "Principal",
       "quantity_base": 0.15,
       "display_qty": 150,
@@ -65,31 +53,61 @@
       "substitutions": []
     },
     {
+      "ingredient_id": "ing_tomates_concassees_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 300,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
       "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
-      "display_unit": "g",
-      "preparation_note": "finement haché",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_yaourt_grec",
       "group_name": "Principal",
-      "quantity_base": 0.06,
-      "display_qty": 60,
+      "quantity_base": 0.12,
+      "display_qty": 120,
       "display_unit": "g",
-      "preparation_note": "30 g marinade + 30 g sauce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_epices_tikka_ou_curry_cumin_paprika",
+      "ingredient_id": "ing_curry_doux_en_poudre",
       "group_name": "Principal",
-      "quantity_base": 0.005,
-      "display_qty": 5,
-      "display_unit": "g",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cumin_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -98,8 +116,18 @@
       "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
       "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "ml",
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -108,28 +136,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Mélange les 140 g de cubes de poulet avec 30 g de yaourt grec, la moitié des épices et du sel. Lance la cuisson des 80 g de riz basmati dans 150 ml d'eau salée (10 min à couvert, feu doux 95 °C).",
-      "timer_minutes": 3
+      "instruction_text": "Mélange la moitié du yaourt avec paprika, curry, cumin et sel. Enrobe le poulet en dés. Lance le riz selon le paquet.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Chauffe 10 ml d'huile dans ta sauteuse à feu vif (185 °C) et fais dorer les cubes de poulet 5 min sur toutes leurs faces jusqu'à légère caramélisation. Réserve.",
-      "timer_minutes": 5
+      "instruction_text": "Fais revenir l’oignon émincé 4 min dans l’huile. Ajoute le poulet avec sa marinade et dore 5 min à feu moyen.",
+      "timer_minutes": 4
     },
     {
       "section_title": null,
-      "instruction_text": "Ajoute les 5 ml d'huile restants, baisse à feu moyen (150 °C) et fais bien dorer les 60 g d'oignon haché pendant 5 min avec une pincée de sel. Ajoute le reste des épices et remue 30 s.",
-      "timer_minutes": 5
+      "instruction_text": "Ajoute les tomates. Laisse mijoter 10 min à découvert. Vérifie que le poulet est cuit à cœur (74 °C).",
+      "timer_minutes": 10
     },
     {
       "section_title": null,
-      "instruction_text": "Verse les 150 g de tomates concassées et 40 ml d'eau. Laisse mijoter 7 min à feu moyen-doux (100 °C) jusqu'à obtenir une sauce épaisse et brillante.",
-      "timer_minutes": 7
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Remets le poulet dans la sauteuse, coupe le feu puis incorpore les 30 g de yaourt grec restants (hors du feu pour qu'il ne tranche jamais) et mélange jusqu'à sauce crémeuse. Sers avec le riz basmati.",
-      "timer_minutes": 2
+      "instruction_text": "Incorpore le yaourt restant hors du feu et sers avec le riz égoutté.",
+      "timer_minutes": null
     }
   ],
   "equipements": [

@@ -2,14 +2,14 @@
   "id": "REC-081",
   "slug": "katsu-curry-japonais-au-poulet-pane-croustillant-et-sauce-cu",
   "title": "Katsu curry au poulet",
-  "subtitle": null,
+  "subtitle": "Du poulet pané à tremper dans une sauce épaisse au curry doux.",
   "culinary_style": "plus_recherche",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Japon",
-  "servings": 1,
-  "prep_time_min": 10,
-  "cook_time_min": 18,
-  "active_time_min": 17,
+  "servings": 2,
+  "prep_time_min": 12,
+  "cook_time_min": 25,
+  "active_time_min": 22,
   "diff_technique": 2,
   "diff_parallelism": 2,
   "diff_active_time": 2,
@@ -23,87 +23,145 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Aplatis le filet de poulet à 1 cm d'épaisseur sous un film alimentaire avec le fond d'une casserole : il cuit vite et uniformément sans brûler la panure.",
+  "chef_tip_student": "Garde la sauce à côté du poulet pour préserver la panure.",
   "emoji": "🍛",
   "allergens": [
     "Gluten",
-    "Œufs",
+    "Lait",
     "Soja",
-    "Lait"
+    "Œufs",
+    "Céleri"
   ],
   "budget_per_person_eur": 2.85,
-  "equipment_plan_b": [
-    "Airfryer -> Vaporise un peu d'huile sur l'escalope panée et cuis 12 min à 200 °C en retournant à mi-cuisson",
-    "Sans panko -> Utilise de la chapelure classique ou des cornflakes nature écrasés"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_filet_de_poulet_aplati",
       "group_name": "Principal",
-      "quantity_base": 0.13,
-      "display_qty": 130,
-      "display_unit": "g",
-      "preparation_note": "épaisseur 1 cm",
-      "is_optional": false,
-      "substitutions": []
-    },
-    {
-      "ingredient_id": "ing_riz_rond_blanc_sec",
-      "group_name": "Principal",
-      "quantity_base": 0.08,
-      "display_qty": 80,
+      "quantity_base": 0.26,
+      "display_qty": 260,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_carotte_oignon_jaune",
+      "ingredient_id": "ing_riz_rond_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
       "group_name": "Principal",
       "quantity_base": 0.1,
-      "display_qty": 100,
-      "display_unit": "g",
-      "preparation_note": "60 g carotte + 40 g oignon en dés",
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_uf_farine_chapelure_panko_ou_classique",
+      "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.065,
-      "display_qty": 65,
-      "display_unit": "g",
-      "preparation_note": "1 œuf + 15 g farine + 30 g chapelure",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_curry_doux_beurre_farine_pour_la_sauce",
+      "ingredient_id": "ing_uf_frais",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "g",
-      "preparation_note": "10 g beurre + 10 g farine + 5 g curry",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_sauce_soja_miel_bouillon",
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 45,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_chapelure",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_curry_doux_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
       "group_name": "Principal",
       "quantity_base": 0.02,
       "display_qty": 20,
-      "display_unit": "ml",
-      "preparation_note": "10 ml soja + 8 g miel + 1/2 cube",
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_miel_liquide",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_volaille",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 0.5,
+      "display_unit": "cube",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "ml",
-      "preparation_note": "pour poêler le katsu",
+      "quantity_base": 0.045,
+      "display_qty": 3,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     }
@@ -111,28 +169,23 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Cuis les 80 g de riz rond dans 150 ml d'eau à couvert sur feu doux (95 °C) pendant 11 min. Coupe la carotte et l'oignon en petits dés.",
-      "timer_minutes": 11
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Dans une casserole à feu moyen (145 °C), fais fondre 10 g de beurre, reviens l'oignon et la carotte 3 min, ajoute 10 g de farine et 5 g de curry, puis verse 230 ml d'eau chaude, le demi-cube de bouillon, 10 ml de soja et 8 g de miel. Laisse épaissir 5 min à feu doux.",
-      "timer_minutes": 8
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Passe le filet de poulet salé-poivré successivement dans la farine (15 g), l'œuf battu, puis la chapelure (30 g) en pressant bien pour qu'elle adhère.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Chauffe les 25 ml d'huile dans ta poêle à feu moyen-vif (170 °C) et fais frire l'escalope panée 3 min par face jusqu'à croûte dorée foncée et cœur blanc cuit. Égoutte sur papier absorbant.",
-      "timer_minutes": 6
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Tranche le poulet katsu en lamelles de 2 cm. Dresse le riz d'un côté d'une assiette creuse, verse la sauce curry brillante de l'autre, et pose les tranches croustillantes à cheval dessus.",
+      "instruction_text": "Cuis le riz selon le paquet puis égoutte-le. Dore l’oignon et la carotte en petits dés dans le beurre 5 min.",
       "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le curry et un tiers de la farine. Remue 1 min. Délaye avec 150 ml d’eau par personne, le bouillon, la sauce soja et le miel. Laisse épaissir 12 min à feu doux.",
+      "timer_minutes": 12
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Passe les escalopes fines dans la farine restante, l’œuf battu puis la chapelure en pressant bien.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais-les dorer dans l’huile 4 à 6 min par face à feu moyen. Vérifie que le poulet est cuit à cœur (74 °C). Tranche et pose sur le riz égoutté. Sers le curry à côté.",
+      "timer_minutes": 5
     }
   ],
   "equipements": [

@@ -2,14 +2,14 @@
   "id": "REC-004",
   "slug": "ramen-instantanes-pimpes-a-l-oeuf-mollet-et-ciboule",
   "title": "Ramen à l'œuf mollet",
-  "subtitle": null,
+  "subtitle": "Un paquet de nouilles transformé en vrai bol de ramen.",
   "culinary_style": "bouffe_flemme",
-  "region_macro": "Europe",
+  "region_macro": "Asie",
   "country_origin": "Japon",
-  "servings": 1,
-  "prep_time_min": 4,
-  "cook_time_min": 9,
-  "active_time_min": 8,
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 11,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,7 +23,7 @@
     "petit_budget",
     "express"
   ],
-  "chef_tip_student": "Une demi-cuillère de beurre de cacahuète ou 10 g de beurre doux fondus dans le bouillon transforme des nouilles à 0,60 € en vrai bouillon riche.",
+  "chef_tip_student": "Si tu aimes les œufs fermes, prolonge leur cuisson de 4 min.",
   "emoji": "🍜",
   "allergens": [
     "Gluten",
@@ -32,35 +32,33 @@
     "Sésame"
   ],
   "budget_per_person_eur": 1.45,
-  "equipment_plan_b": [
-    "Sans plaque -> Utilise une bouilloire pour cuire les nouilles 4 min dans un bol couvert et ajoute un œuf dur déjà cuit"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_nouilles_ramen_instantanees",
       "group_name": "Principal",
-      "quantity_base": 0.085,
-      "display_qty": 85,
+      "quantity_base": 0.17,
+      "display_qty": 170,
       "display_unit": "g",
-      "preparation_note": "1 sachet avec assaisonnement",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_uf_frais",
       "group_name": "Principal",
-      "quantity_base": 1,
-      "display_qty": 1,
+      "quantity_base": 2,
+      "display_qty": 2,
       "display_unit": "pièce",
-      "preparation_note": "température ambiante",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_epinards_frais_ou_surgeles",
+      "ingredient_id": "ing_pousses_d_epinards_frais",
       "group_name": "Principal",
-      "quantity_base": 0.04,
-      "display_qty": 40,
+      "quantity_base": 0.08,
+      "display_qty": 80,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -69,20 +67,20 @@
     {
       "ingredient_id": "ing_mais_doux_en_boite",
       "group_name": "Principal",
-      "quantity_base": 0.03,
-      "display_qty": 30,
+      "quantity_base": 0.06,
+      "display_qty": 60,
       "display_unit": "g",
-      "preparation_note": "égoutté",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_ciboule_ou_oignon_nouveau",
       "group_name": "Principal",
-      "quantity_base": 0.015,
-      "display_qty": 15,
-      "display_unit": "g",
-      "preparation_note": "ciselé finement",
+      "quantity_base": 0.025,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
@@ -90,18 +88,18 @@
       "ingredient_id": "ing_sauce_soja_salee",
       "group_name": "Principal",
       "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "display_qty": 2,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_huile_de_sesame_ou_tournesol",
+      "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
       "quantity_base": 0.005,
-      "display_qty": 5,
-      "display_unit": "ml",
+      "display_qty": 1,
+      "display_unit": "c. à café",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -110,27 +108,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Porte 500 ml d'eau à frémissement (feu moyen-vif, 95–100 °C) dans ta casserole. Dépose délicatement l'œuf entier à la cuillère et cuis-le exactement 6 min pour obtenir un jaune coulant.",
+      "instruction_text": "Plonge les œufs dans l’eau bouillante 6 min. Rafraîchis-les sous l’eau froide puis écale-les.",
       "timer_minutes": 6
     },
     {
       "section_title": null,
-      "instruction_text": "Sors l'œuf avec une écumoire et plonge-le aussitôt dans un bol d'eau très froide 1 min pour stopper la cuisson et faciliter l'écalage. Garde l'eau chaude de la casserole.",
-      "timer_minutes": 1
+      "instruction_text": "Prépare les ramen selon le paquet avec la moitié du sachet d’assaisonnement. Ajoute le maïs égoutté et les épinards la dernière minute.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Remets l'eau à ébullition (feu fort, 100 °C), ajoute les 85 g de nouilles, le sachet d'assaisonnement, les 10 ml de sauce soja et les 40 g d'épinards. Cuis 3 min jusqu'à ce que les nouilles se détachent et soient souples.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Écale l'œuf mollet délicatement sous un filet d'eau froide puis coupe-le en deux dans la longueur.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Verse les nouilles et leur bouillon brûlant dans ton bol profond. Ajoute le maïs égoutté, les deux moitiés d'œuf, la ciboule ciselée et un filet d'huile de sésame.",
+      "instruction_text": "Goûte avant d’ajouter la sauce soja. Répartis dans les bols et termine avec l’œuf coupé en deux, la ciboule émincée et un filet d’huile.",
       "timer_minutes": null
     }
   ],

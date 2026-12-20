@@ -2,7 +2,7 @@
   "id": "REC-123",
   "slug": "osso-buco",
   "title": "Osso buco",
-  "subtitle": null,
+  "subtitle": "Du jarret de veau mijoté à la tomate pour un dîner tranquille.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
   "country_origin": "Italie",
@@ -25,7 +25,8 @@
   "chef_tip_student": "Pratique 2 petites entailles dans la peau tout autour du jarret avant de le saisir : la viande restera bien plate dans la poêle.",
   "emoji": "🍖",
   "allergens": [
-    "Gluten"
+    "Gluten",
+    "Sulfites"
   ],
   "budget_per_person_eur": 5.4,
   "equipment_plan_b": [

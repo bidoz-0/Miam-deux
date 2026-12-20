@@ -2,14 +2,14 @@
   "id": "REC-042",
   "slug": "quesadilla-xxl-au-poulet-grille-double-cheddar-et-sauce-barb",
   "title": "Quesadilla au poulet",
-  "subtitle": null,
+  "subtitle": "Une tortilla dorée avec du poulet barbecue et du cheddar fondu.",
   "culinary_style": "bouffe_de_gros",
-  "region_macro": "Europe",
+  "region_macro": "Amérique",
   "country_origin": "Mexique",
-  "servings": 1,
-  "prep_time_min": 6,
-  "cook_time_min": 10,
-  "active_time_min": 10,
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 14,
+  "active_time_min": 15,
   "diff_technique": 1,
   "diff_parallelism": 1,
   "diff_active_time": 1,
@@ -23,42 +23,40 @@
     "riche_en_proteines",
     "sans_porc"
   ],
-  "chef_tip_student": "Coupe le poulet en tout petits dés de 1 cm : il cuit en 4 minutes chrono et se répartit uniformément dans chaque bouchée de quesadilla.",
+  "chef_tip_student": "Un reste de poulet rôti déjà cuit fonctionne aussi.",
   "emoji": "🌮",
   "allergens": [
     "Gluten",
     "Lait"
   ],
   "budget_per_person_eur": 2.65,
-  "equipment_plan_b": [
-    "Sans poulet cru -> Remplace par 100 g d'émincés de poulet rôti déjà cuits pour réduire la cuisson à 5 min"
-  ],
+  "equipment_plan_b": [],
   "ingredients": [
     {
       "ingredient_id": "ing_tortillas_de_ble_moyennes",
       "group_name": "Principal",
-      "quantity_base": 0.11,
-      "display_qty": 110,
-      "display_unit": "g",
-      "preparation_note": "2 galettes",
+      "quantity_base": 0.18,
+      "display_qty": 4,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_filet_de_poulet",
       "group_name": "Principal",
-      "quantity_base": 0.12,
-      "display_qty": 120,
+      "quantity_base": 0.24,
+      "display_qty": 240,
       "display_unit": "g",
-      "preparation_note": "en petits dés",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_cheddar_rape",
       "group_name": "Principal",
-      "quantity_base": 0.07,
-      "display_qty": 70,
+      "quantity_base": 0.12,
+      "display_qty": 120,
       "display_unit": "g",
       "preparation_note": null,
       "is_optional": false,
@@ -67,29 +65,29 @@
     {
       "ingredient_id": "ing_sauce_barbecue",
       "group_name": "Principal",
-      "quantity_base": 0.025,
-      "display_qty": 25,
-      "display_unit": "g",
-      "preparation_note": "1,5 c. à soupe",
+      "quantity_base": 0.045,
+      "display_qty": 3,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
-      "ingredient_id": "ing_oignon_rouge_ou_jaune",
+      "ingredient_id": "ing_oignon_jaune",
       "group_name": "Principal",
-      "quantity_base": 0.03,
-      "display_qty": 30,
-      "display_unit": "g",
-      "preparation_note": "émincé très fin",
+      "quantity_base": 0.055,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": null,
       "is_optional": false,
       "substitutions": []
     },
     {
       "ingredient_id": "ing_huile_de_tournesol",
       "group_name": "Principal",
-      "quantity_base": 0.01,
-      "display_qty": 10,
-      "display_unit": "ml",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
       "preparation_note": null,
       "is_optional": false,
       "substitutions": []
@@ -98,27 +96,17 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Chauffe 5 ml d'huile dans ta poêle à feu vif (180 °C) et fais sauter les 120 g de dés de poulet salés et poivrés pendant 4 à 5 min jusqu'à belle coloration dorée et cœur cuit.",
-      "timer_minutes": 5
+      "instruction_text": "Dore le poulet en petits dés et l’oignon émincé dans l’huile 8 min. Vérifie que le poulet est cuit à cœur (74 °C).",
+      "timer_minutes": 8
     },
     {
       "section_title": null,
-      "instruction_text": "Coupe le feu, ajoute les 25 g de sauce barbecue directement sur le poulet chaud pour bien le laquer, puis réserve dans une assiette et essuie la poêle.",
-      "timer_minutes": 1
+      "instruction_text": "Mélange avec la sauce barbecue. Répartis sur la moitié des tortillas avec le cheddar, puis replie.",
+      "timer_minutes": null
     },
     {
       "section_title": null,
-      "instruction_text": "Pose une première tortilla dans la poêle froide légèrement huilée (5 ml). Répartis 35 g de cheddar, le poulet barbecue, les 30 g d'oignon fin et les 35 g de cheddar restants, puis pose la seconde tortilla dessus.",
-      "timer_minutes": 1
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Allume à feu moyen (150 °C) et cuis 3 min en appuyant légèrement à la spatule jusqu'à ce que le dessous soit bien doré et que le fromage commence à souder les deux galettes.",
-      "timer_minutes": 3
-    },
-    {
-      "section_title": null,
-      "instruction_text": "Retourne délicatement (aide-toi d'une assiette plate si besoin) et dore la seconde face 2 min. Glisse sur la planche, coupe en 4 triangles et sers brûlant.",
+      "instruction_text": "Grille à sec 2 min par face jusqu’à ce que le fromage fonde. Découpe en triangles.",
       "timer_minutes": 2
     }
   ],
