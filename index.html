@@ -532,7 +532,7 @@ gear:{label:'Mes équipements',hint:'Tes équipements',items:{'Four':'🔥','Pla
 const plain=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 function pickField(k,saved){
 let c=PICK[k];c.list=(Array.isArray(saved)?saved:String(saved||'').split(',')).map(x=>Object.keys(c.items).find(a=>plain(a)==plain(String(x).trim()))).filter((x,i,a)=>x&&a.indexOf(x)==i)
-return '<div class=pick><label for=in_'+k+'>'+c.label+'</label><input id=in_'+k+' placeholder="'+c.hint+'" autocomplete=off role=combobox aria-expanded=false aria-controls=ls_'+k+' oninput="pickSuggest(\''+k+'\')" onfocus="pickSuggest(\''+k+'\')" onkeydown="pickKey(event,\''+k+'\')" onblur="setTimeout(()=>pickSuggest(\''+k+'\',1),150)"><ul id=ls_'+k+' role=listbox hidden></ul><div id=tg_'+k+' class=tags>'+pickTags(k)+'</div></div>'
+return '<div class=pick><label for=in_'+k+'>'+c.label+'</label><input id=in_'+k+' placeholder="'+c.hint+'" autocomplete=off role=combobox aria-expanded=false aria-controls=ls_'+k+' oninput="pickSuggest(\''+k+'\')" onfocus="pickSuggest(\''+k+'\')" onclick="pickSuggest(\''+k+'\')" onkeydown="pickKey(event,\''+k+'\')" onblur="setTimeout(()=>pickSuggest(\''+k+'\',1),150)"><ul id=ls_'+k+' role=listbox hidden></ul><div id=tg_'+k+' class=tags>'+pickTags(k)+'</div></div>'
 }
 function pickDraw(k){let b=document.getElementById('tg_'+k);if(b)b.innerHTML=pickTags(k)}
 function pickTags(k){
@@ -551,7 +551,7 @@ l.hidden=!l.innerHTML;i.setAttribute('aria-expanded',!l.hidden)
 function pickAdd(k,a,rm){
 let c=PICK[k]
 if(rm)c.list.splice(a,1);else if(!c.list.includes(a)){c.list.push(a);document.getElementById('in_'+k).value=''}
-pickDraw(k);pickSuggest(k)
+pickDraw(k);pickSuggest(k,!rm)
 }
 document.addEventListener('pointerdown',e=>{for(const k in PICK){let l=document.getElementById('ls_'+k);if(l&&!l.hidden&&!e.target.closest('#ls_'+k+',#in_'+k))pickSuggest(k,1)}})
 function pickKey(e,k){
