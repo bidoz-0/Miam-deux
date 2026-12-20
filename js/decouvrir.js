@@ -12,6 +12,18 @@ function photoUrl(raw,w=760,h=760){
 if(!raw)return ''
 return /^https?:\/\//.test(raw)?raw:'https://images.unsplash.com/photo-'+raw+'?w='+w+'&fit=crop&h='+h
 }
+// Précharge en arrière-plan les photos des prochaines cartes : un swipe rapide ne tombe plus sur une carte sans photo.
+// Les images restent en mémoire (40 au plus) pour être affichées sans nouveau téléchargement.
+const photoCache=new Map()
+function preloadPhotos(indices){
+for(const i of indices){
+const src=photoUrl(data[i]?.[5],760,760)
+if(!src||photoCache.has(src))continue
+const img=new Image();img.decoding='async';img.src=src;img.decode?.().catch(()=>{})
+photoCache.set(src,img)
+if(photoCache.size>40)photoCache.delete(photoCache.keys().next().value)
+}
+}
 function dishCats(i){
 const d=data[i];if(!d)return []
 const k=key(d[0]),m=d[8],out=new Set(s.cats[k]?[s.cats[k]]:m?.style?[m.style]:[])
