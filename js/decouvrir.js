@@ -125,10 +125,13 @@ s.filters[kind]=[];document.querySelectorAll('.fopts input').forEach(x=>x.checke
 function clearFilters(){s.filters={};render()}
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)')
 function mark(el,yes,amount,sup=false){
-let tag=el.querySelector('.stamp')
+let tag=el.querySelector('.stamp'),mode=sup?'super':yes?'yes':'no'
+if(tag.dataset.mode!==mode){
+tag.dataset.mode=mode
 tag.textContent=sup?'GROSSE ENVIE ★':yes?'CHAUD 🔥':'PAS CE SOIR'
 tag.classList.toggle('no',!yes&&!sup)
 tag.classList.toggle('super',sup)
+}
 tag.style.opacity=amount
 }
 function choose(i,b,sup=false){
@@ -136,48 +139,79 @@ let card=document.querySelector('#card')
 if(!card||card.dataset.busy)return
 card.dataset.busy='1'
 mark(card,b,1,sup)
-card.parentElement.classList.add('leaving')
+const deck=card.parentElement
+deck.classList.remove('moving','settling')
+deck.classList.add('leaving')
+deck.style.setProperty('--p','1')
 if(reducedMotion.matches||!card.animate)return vote(i,b,sup)
-let end=sup?'translateY(-115%) scale(.94)':'translateX('+(b?1:-1)*118+'%) rotate('+(b?1:-1)*14+'deg)'
-card.animate([{transform:getComputedStyle(card).transform,opacity:1},{transform:end,opacity:0}],{duration:190,easing:'cubic-bezier(.3,0,.7,.4)',fill:'forwards'}).onfinish=()=>{if(card.isConnected)vote(i,b,sup)}
+const cx=Number(card.dataset.dx)||0,cy=Number(card.dataset.dy)||0
+const from=card.style.transform||getComputedStyle(card).transform
+const end=sup
+?'translate3d('+Math.round(cx*1.3)+'px,-118%,0) rotate('+(cx/22).toFixed(1)+'deg) scale(.94)'
+:'translate3d('+((b?1:-1)*122)+'%,'+Math.round(Math.max(-140,Math.min(80,cy*.9)))+'px,0) rotate('+((b?1:-1)*15)+'deg)'
+card.animate([{transform:from,opacity:1},{transform:end,opacity:0}],{duration:220,easing:'cubic-bezier(.25,0,.6,.45)',fill:'forwards'}).onfinish=()=>{if(card.isConnected)vote(i,b,sup)}
 }
 function bindSwipe(el,i){
+const deck=el.parentElement
 const stamp=el.querySelector('.stamp')
-let start
+let start,raf=0,lastX=0,lastY=0
+function cancelRaf(){if(raf){cancelAnimationFrame(raf);raf=0}}
+function paint(){
+raf=0
+if(!start)return
+const x=lastX,y=lastY,dy=y>0?y*.45:y
+el.dataset.dx=x;el.dataset.dy=dy
+const rot=reducedMotion.matches?0:x/22
+el.style.transform='translate3d('+x+'px,'+dy+'px,0) rotate('+rot+'deg)'
+deck.style.setProperty('--p',Math.min(1,Math.hypot(x,dy)/140).toFixed(3))
+const up=y<-20&&-y>Math.abs(x)*1.05
+if(up)mark(el,true,Math.min(1,Math.max(0,(-y-18)/70)),true)
+else mark(el,x>0,Math.min(1,Math.max(0,(Math.abs(x)-10)/65)),false)
+}
 el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detail(i)}}
 el.onpointerdown=e=>{
 if(!e.isPrimary||e.button!==0||el.dataset.busy)return
+cancelRaf()
 el.getAnimations().forEach(a=>a.cancel())
-start=[e.clientX,e.clientY,e.timeStamp];el.setPointerCapture(e.pointerId)
+deck.classList.remove('settling')
+start=[e.clientX,e.clientY,e.timeStamp,false];lastX=0;lastY=0
+el.setPointerCapture(e.pointerId)
 }
 function reset(){
-start=null;stamp.style.opacity=0;el.parentElement.classList.remove('moving')
-let from=el.style.transform
+cancelRaf()
+start=null;stamp.style.opacity=0
+el.dataset.dx='';el.dataset.dy=''
+const from=el.style.transform
 el.style.transform=''
-if(from&&!reducedMotion.matches){el.parentElement.classList.add('moving');el.animate([{transform:from},{transform:'none'}],{duration:230,easing:'cubic-bezier(.2,.85,.25,1.12)'}).onfinish=()=>{if(!start&&el.parentElement)el.parentElement.classList.remove('moving')}}
+deck.classList.remove('moving')
+deck.style.setProperty('--p','0')
+if(from&&!reducedMotion.matches){
+deck.classList.add('settling')
+el.animate([{transform:from},{transform:'translate3d(0,0,0) rotate(0deg)'}],{duration:260,easing:'cubic-bezier(.22,.9,.3,1.06)'}).onfinish=()=>{if(!start)deck.classList.remove('settling')}
+}else deck.classList.remove('settling')
 }
 el.onpointermove=e=>{
 if(!start||!e.isPrimary)return
-let x=e.clientX-start[0],y=e.clientY-start[1]
-if(Math.hypot(x,y)>8)start[3]=true
-if(y<-14&&Math.abs(y)>Math.abs(x)){
-el.style.transform='translate3d(0,'+y+'px,0)'
-mark(el,true,Math.min(1,Math.abs(y)/75),true)
-el.parentElement.classList.add('moving')
-return
-}
-if(Math.abs(x)<4){stamp.style.opacity=0;el.style.transform='';el.parentElement.classList.remove('moving');return}
-el.style.transform='translate3d('+x+'px,0,0) rotate('+(reducedMotion.matches?0:x/25)+'deg)'
-mark(el,x>0,Math.min(1,Math.abs(x)/60),false)
-el.parentElement.classList.add('moving')
+lastX=e.clientX-start[0];lastY=e.clientY-start[1]
+const dist=Math.hypot(lastX,lastY)
+if(dist>6)start[3]=true
+if(dist>2&&!deck.classList.contains('moving'))deck.classList.add('moving')
+if(!raf)raf=requestAnimationFrame(paint)
 }
 el.oncontextmenu=e=>e.preventDefault();el.onpointercancel=reset;el.onlostpointercapture=()=>{if(start)reset()}
 el.onpointerup=e=>{
 if(!start||!e.isPrimary)return
-let x=e.clientX-start[0],dt=Math.max(1,e.timeStamp-start[2]),y=e.clientY-start[1]
-if(y<-70&&Math.abs(y)>Math.abs(x)){start=null;choose(i,true,true)}
-else if(Math.abs(x)>Math.abs(y)&&(Math.abs(x)>el.clientWidth*.23||Math.abs(x)>32&&Math.abs(x)/dt>.55)){start=null;choose(i,x>0,false)}
-else{const tap=!start[3]&&dt<350&&Math.hypot(x,y)<8;reset();if(tap)detail(i)}
+cancelRaf()
+const x=e.clientX-start[0],y=e.clientY-start[1],dt=Math.max(1,e.timeStamp-start[2])
+const vx=x/dt,vy=y/dt,wasDrag=start[3]
+const dy=y>0?y*.45:y
+if(wasDrag){
+el.dataset.dx=x;el.dataset.dy=dy
+el.style.transform='translate3d('+x+'px,'+dy+'px,0) rotate('+(reducedMotion.matches?0:x/22)+'deg)'
+}
+if(y<-70&&-y>Math.abs(x)*1.05||vy<-.55&&-y>36&&-y>Math.abs(x)*1.05){start=null;choose(i,true,true)}
+else if(Math.abs(x)>=Math.abs(y)*.8&&(Math.abs(x)>el.clientWidth*.23||Math.abs(x)>32&&Math.abs(vx)>.5)){start=null;choose(i,x>0,false)}
+else{const tap=!wasDrag&&dt<350&&Math.hypot(x,y)<8;reset();if(tap)detail(i)}
 }
 let labels=['Passer','Annuler le dernier vote','Grosse envie','Aimer']
 document.querySelectorAll('.actions button').forEach((b,j)=>b.setAttribute('aria-label',labels[j]||''))
