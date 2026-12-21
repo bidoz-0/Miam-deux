@@ -54,19 +54,27 @@ function withDeadline(request,ms=10000){
   const limit=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Délai dépassé')),ms)})
   return Promise.race([request,limit]).finally(()=>clearTimeout(timer))
 }
-let sdkAttempt=0,connecting
+let connecting
+// Copie officielle servie avec le site : aucun code chargé depuis un autre domaine.
+function loadSdk(){
+  return new Promise((resolve,reject)=>{
+    const el=document.createElement('script')
+    el.src='js/externe/supabase-2.120.1.js'
+    el.onload=()=>window.supabase?resolve(window.supabase):reject(new Error('Module illisible'))
+    el.onerror=()=>{el.remove();reject(new Error('Module indisponible'))}
+    document.head.append(el)
+  })
+}
 async function ensureSupabase(){
   if(cloud.sb)return cloud.sb
   if(!location.protocol.startsWith('http')||!navigator.onLine)return null
   if(!connecting){
-    // Un import échoué est mémorisé par le navigateur. Changer l’URL à la relance.
-    const url='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm'
-    connecting=withDeadline(import(sdkAttempt?url+'?retry='+sdkAttempt:url),6000).then(mod=>{
+    connecting=withDeadline(loadSdk(),6000).then(mod=>{
       const sb=mod.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:8}}})
       cloud.sb=sb
       sb.auth.onAuthStateChange(handleSession)
       return sb
-    }).catch(()=>{sdkAttempt++;return null}).finally(()=>{connecting=null})
+    }).catch(()=>null).finally(()=>{connecting=null})
   }
   return connecting
 }
@@ -110,8 +118,15 @@ async function catalogRows(query){
 }
 let catalogError=false
 async function loadCatalogFromSupabase(){
-const sb=await ensureSupabase()
 try{
+// La copie publiée avec le site suit le dépôt et reste en cache : la base n’est lue qu’en secours.
+if(location.protocol.startsWith('http')){
+  try{
+    const tables=await withDeadline(fetch('recettes.json').then(r=>r.json()),6000)
+    if(tables[0]?.length){applyCatalog(tables);catalogError=false;return}
+  }catch{}
+}
+const sb=await ensureSupabase()
 if(!sb)throw new Error('Connexion indisponible')
 const tables=await withDeadline(Promise.all([
 sb.from('recipes').select('*').order('id',{ascending:true}),
@@ -126,13 +141,6 @@ applyCatalog(tables)
 catalogError=false
 }catch{
   catalogError=true
-  // Au premier démarrage, essayer la copie publique fournie avec le site.
-  if(location.protocol.startsWith('http')&&!data.some(d=>d[8]?.catalog)){
-    try{
-      const tables=await withDeadline(fetch('recettes.json').then(r=>r.json()),3500)
-      if(tables[0]?.length){applyCatalog(tables);catalogError=false}
-    }catch{}
-  }
 }finally{
   catalogLoading=false
   cloud.applying=true
@@ -168,8 +176,9 @@ credit:im?.attribution_text||'',steps:stepsText,stepList,catalog:true,recipeId:r
 }
 nextCatalog.push([r.title,r.emoji||emojiForRecipe(r),null,(r.prep_time_min||0)+(r.cook_time_min||0),names.join(','),im?.image_url_thumb||im?.image_url_full||'',stepsText,names,m])
 }
-const ownOnly=data.filter(d=>d?.[8]?.own)
-replaceDishes([...nextCatalog,...ownOnly])
+const ownOnly=uniqueOwn(data.filter(d=>d?.[8]?.own))
+const edited=new Set(ownOnly.map(d=>key(d[0])))
+replaceDishes([...nextCatalog.filter(d=>!edited.has(key(d[0]))),...ownOnly])
 }
 let startup
 function initCloud(){
@@ -180,7 +189,7 @@ function initCloud(){
   if(!cloud.checkedSession)renderAuthGate()
   if(recoveryLink&&!recovering)authGate.innerHTML='<div role=status>Vérification du lien…</div>'
   startup=loadCatalogFromSupabase().then(async()=>{
-    const sb=cloud.sb
+    const sb=await ensureSupabase()
     if(!sb){
       if(recoveryLink)showExpiredRecovery()
       return
@@ -295,9 +304,12 @@ if(cloud.user?.id!==me)return
 const base=s.syncBase
 if(initial&&base?.pending&&base.user===me){
   if(base.space!==sp){
-    note('Duo modifié. Modifications locales conservées sur cet appareil.')
-    return
-  }
+    // Duo quitté : la copie personnelle est faite plus bas.
+    if(duo){
+      note('Duo modifié. Modifications locales conservées sur cet appareil.')
+      return
+    }
+  }else{
   cloud.duo=duo
   cloud.partner=partner
   cloud.snap={profile:base.profile,pantry:new Set(base.pantry)}
@@ -308,10 +320,11 @@ if(initial&&base?.pending&&base.user===me){
   if(cloud.dirty||cloud.user?.id!==me)return
   if(changedProfile)prof=await cloudData(sb.from('profiles').select('*').eq('id',me).maybeSingle())
   beforePull=lastSaved
+  }
 }
 const [recipes,remoteSwipes,plans,rLists,items,pantryRows]=await Promise.all([
 sb.from('user_recipes').select('*').eq('space_id',sp),
-sb.from('swipes').select('*'),
+sb.from('swipes').select('*').order('updated_at',{ascending:true}),
 sb.from('meal_plans').select('*').eq('space_id',sp),
 sb.from('shopping_lists').select('*').eq('space_id',sp).order('sort_order',{ascending:true}),
 sb.from('shopping_items').select('*').eq('space_id',sp),
@@ -320,7 +333,10 @@ sb.from('pantry_items').select('*').eq('space_id',sp).order('updated_at',{ascend
 
 if(cloud.user?.id!==me)return
 // Un envoi local peut avoir débuté et fini pendant les lectures réseau.
-if(cloud.dirty||cloud.pushing||((!initial||base)&&lastSaved!==beforePull)||s.syncBase?.pending&&s.syncBase.user===me){
+const leftDuo=base&&base.user===me&&base.space!==sp&&!duo&&base.space!==me
+const keepCopy=leftDuo&&![recipes,plans,rLists,pantryRows].some(rows=>rows.length)
+if(leftDuo&&!keepCopy&&base.pending){note('Duo modifié. Modifications locales conservées sur cet appareil.');return}
+if(cloud.dirty||cloud.pushing||((!initial||base)&&lastSaved!==beforePull)||!keepCopy&&s.syncBase?.pending&&s.syncBase.user===me){
   cloud.pullPending=true
   if(manual)note('Données modifiées, relance la synchronisation')
   return
@@ -343,6 +359,24 @@ if(typeof prof.palette==='number')s.palette=prof.palette
 }
 }
 
+// Le duo n’existe plus : ses données deviennent inaccessibles sur le serveur.
+// Copier celles de ce téléphone dans l’espace personnel, sous de nouveaux identifiants.
+if(keepCopy){
+s.v[1]=[]
+for(const entry of s.lists){
+entry[3]=uid('lst')
+for(const row of entry[1])row[3]=uid('itm')
+}
+cloud.snap={profile:cloud.snap.profile,swipes:cloud.snap.swipes,plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set(),recipes:new Map()}
+checkpoint(true)
+cloud.loaded=true
+render()
+cloud.applying=false
+await pushCloudSnapshot(true)
+if(manual&&!cloud.dirty)note('Synchronisé ✓')
+return
+}
+
 // Une recette supprimée sur l’autre appareil ne doit pas revenir à l’envoi suivant.
 const previous=new Map(base?.recipes)
 const incoming=new Set(recipes.map(r=>r.payload?.[0]).filter(Boolean).map(key))
@@ -350,9 +384,9 @@ const kept=data.filter(d=>!d[8]?.own||!previous.has(key(d[0]))||incoming.has(key
 if(kept.length!==data.length)replaceDishes(kept)
 const snapRecipes=new Map()
 for(const r of recipes){
-const p=r.payload;if(!Array.isArray(p)||!p[0])continue
+const p=cleanDish(r.payload);if(!p)continue
 if((s.deleted||[]).includes(key(p[0])))continue
-if(p[8]?.own)snapRecipes.set(key(p[0]),JSON.stringify(p))
+if(p[8]?.own)snapRecipes.set(key(p[0]),JSON.stringify(r.payload))
 const idx=dishIdxByKey(key(p[0]))
 if(idx>=0)data[idx]=p;else data.push(p)
 }
@@ -374,6 +408,7 @@ if(manual)note('Synchronisé ✓')
 return
 }
 
+const trial=initial&&!base?trialData():null
 s.u=0
 const snapSw=new Map(cloud.snap.swipes)
 if(initial||manual){
@@ -425,7 +460,8 @@ s.l=keepIdx>=0?keepIdx:Math.min(s.l,s.lists.length-1)
 const snapPan=new Set()
 s.pantry=pantryRows.map(p=>{snapPan.add(p.item_key);return p.name})
 cloud.snap={profile:profileSignature(),swipes:snapSw,plans:snapPlans,lists:snapLists,items:snapItems,pantry:snapPan,recipes:snapRecipes}
-checkpoint()
+const merged=trial&&mergeTrial(trial)
+checkpoint(merged)
 cloud.loaded=true
 const editingField=document.activeElement?.matches?.('input,textarea,select')
 if(initial||manual||(page!==5&&!editingField)){render()}
@@ -434,6 +470,7 @@ persist()
 renderProfiles()
 }
 cloud.applying=false
+if(merged)scheduleCloudPush()
 if(!initial&&cloud.partner){
 for(const idx of matches())if(!prevMatches.has(idx)){celebrate(idx);break}
 }
@@ -445,6 +482,45 @@ if((manual||initial)&&cloud.user?.id===me)note('Synchro impossible pour le momen
   cloud.pulling=false
   if(cloud.pullPending)scheduleCloudPull()
 }
+}
+// Essai sans compte : proposer d’ajouter au compte ce qui n’y est pas encore.
+function trialData(){
+  const plans=[]
+  for(const [week,w] of Object.entries(s.weeks||{}))for(const [slot,i] of Object.entries(w.plan||{}))
+    plans.push([week,slot,dishKey(i),w.eaten?.[slot]===i])
+  return {votes:(s.v[s.u]||[]).map(([i,...vote])=>[dishKey(i),vote]),plans,pantry:[...s.pantry||[]],
+    lists:s.lists.map(([name,rows,memo],i)=>[name,rows.map(r=>r.slice(0,3)),(i===0?s.memo:memo)||''])}
+}
+function mergeTrial(trial){
+  const jobs=[],voted=new Set(s.v[0].map(a=>a[0])),stock=new Set(s.pantry.map(key))
+  for(const [dk,vote] of trial.votes){
+    const i=dishIdxByKey(dk)
+    if(i>=0&&!voted.has(i))jobs.push(()=>s.v[0].push([i,...vote]))
+  }
+  for(const [week,slot,dk,eaten] of trial.plans){
+    const i=dishIdxByKey(dk)
+    if(i>=0&&s.weeks[week]?.plan[slot]==null)jobs.push(()=>{
+      const w=s.weeks[week]??={plan:{},eaten:{}}
+      w.plan[slot]=i
+      if(eaten)w.eaten[slot]=i
+    })
+  }
+  for(const name of trial.pantry)if(!stock.has(key(name)))jobs.push(()=>s.pantry.push(name))
+  for(const [name,rows,memo] of trial.lists){
+    const target=()=>s.lists.find(l=>key(l[0])===key(name))
+    const known=new Set((target()?.[1]||[]).map(r=>key(r[0]))),add=rows.filter(r=>!known.has(key(r[0])))
+    const at=s.lists.indexOf(target()),there=at===0?s.memo:s.lists[at]?.[2],text=memo&&!there?memo:''
+    if(add.length||text)jobs.push(()=>{
+      if(!target())s.lists.push([name,[],''])
+      const list=target()
+      list[1].push(...add)
+      if(text){list[2]=text;if(list===s.lists[0])s.memo=text}
+    })
+  }
+  if(!jobs.length||!confirm('Ajouter à ton compte les votes, menus et listes déjà présents sur ce téléphone ?\nSi tu refuses, seules les données du compte seront gardées.'))return false
+  jobs.forEach(job=>job())
+  loadWeek()
+  return true
 }
 // Construire toutes les lignes avant le premier await. Une saisie pendant
 // l’envoi sera comparée à cet instantané lors du passage suivant.
@@ -458,6 +534,8 @@ function cloudChanges(me,sp,force){
   function diff(k,table,rows,remove){
     const current=next[k]=new Map(),up=[]
     for(const [id,sig,row] of rows){
+      // Une même clé deux fois dans un envoi le ferait refuser en entier par la base.
+      if(current.has(id))continue
       current.set(id,sig)
       if(force||before[k]?.get(id)!==sig)up.push({...row,updated_at})
     }

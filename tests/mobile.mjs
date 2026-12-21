@@ -12,19 +12,17 @@ export async function mobile(browser) {
     const mime={js:'text/javascript',css:'text/css',html:'text/html',json:'application/json',png:'image/png'}
     res.setHeader('content-type',(mime[path.split('.').pop()]||'application/octet-stream')+'; charset=utf-8')
     // Les requêtes d’un service worker peuvent échapper aux interceptions de page.
-    // Rendre le module indisponible sur le serveur lui-même, sans contacter le CDN.
-    if(path==='js/sync.js')return res.end(readFileSync(path,'utf8').replace(
-      /https:\/\/cdn\.jsdelivr\.net[^']+/, '/Miam-deux/auth-test.js'))
-    if(path==='auth-test.js'){
+    // Rendre le module indisponible sur le serveur lui-même, sans contacter Supabase.
+    if(path.startsWith('js/externe/supabase-')){
       if(!recovery)return res.writeHead(503).end()
-      return res.end(`export function createClient(){
+      return res.end(`window.supabase={createClient(){
         const session={user:{id:'b'}}
         return {auth:{
           onAuthStateChange:fn=>queueMicrotask(()=>fn('PASSWORD_RECOVERY',session)),
           getSession:async()=>({data:{session}}),
           updateUser:async()=>{window.updated=true;return {}}
         }}
-      }`)
+      }}`)
     }
     if(path==='recettes.json'&&fallback)return res.end(JSON.stringify(catalog))
     if(/^(index\.html|manifest\.webmanifest|sw\.js|prix\.json|(css|js|assets\/icons)\/[\w.-]+)$/.test(path)){

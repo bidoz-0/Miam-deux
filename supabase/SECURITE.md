@@ -22,8 +22,10 @@
 ## Points connus
 
 - **Code ami = accord** : quiconque connaît le code d'une personne seule peut former un duo avec elle et récupère alors ses listes, menus, placard et recettes perso (fusionnés dans l'espace du duo). Piste : une demande à accepter, ou un nouveau code après chaque duo.
-- **Quitter un duo** : supprimer le duo rend ses données (listes, menus, placard, recettes) inaccessibles aux deux anciens membres, car elles restent rattachées à l'identifiant du duo supprimé.
+- **Quitter un duo** : supprimer le duo rend ses données (listes, menus, placard, recettes) inaccessibles aux deux anciens membres, car elles restent rattachées à l'identifiant du duo supprimé. L'appli de chacun recopie donc dans son espace personnel ce que son téléphone a en mémoire ; les anciennes lignes du duo restent orphelines dans la base.
 - `generate_friend_code` utilise `random()`, qui n'est pas un générateur cryptographique. Avec 32⁸ codes possibles et des profils non listables, le risque est faible.
+
+- **Recettes reçues du partenaire** : leur contenu vient d'un autre compte. `cleanDish` les contrôle à la réception et tout affichage passe par `esc()`.
 
 ## Règles pour les changements
 

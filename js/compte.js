@@ -87,7 +87,7 @@ note('Duo relié en direct ♥')
 }
 async function leaveCloudDuo(){
 if(!cloud.sb||!cloud.duo)return
-if(!confirm('Quitter ce duo ? Tes swipes et ton profil sont conservés.'))return
+if(!confirm('Quitter ce duo ?\nChacun garde sa copie des listes, menus, placard et recettes. Elles ne seront plus synchronisées entre vous.'))return
 if(!await flushBeforeChange())return
 const {error}=await cloud.sb.from('duos').delete().eq('id',cloud.duo.id)
 if(error){note('Impossible de quitter le duo. Réessaie.');return}

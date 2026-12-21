@@ -35,7 +35,25 @@ jobs:
           node-version: 22
       - run: node scripts/catalogue.mjs plan
 
+  tests:
+    name: Tests avant envoi
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.action == 'envoyer')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
   envoyer:
+    needs: tests
     name: Envoyer dans Supabase
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.action == 'envoyer')
     runs-on: ubuntu-latest

@@ -149,7 +149,7 @@ let d=data[i],m=meta(i)
 let pic=d[5]?'<img alt="" src="'+esc(photoUrl(d[5],900,700))+'" onerror="this.remove()">':''
 let risks=[['gluten',/pate|farine|pain|tortilla|nouille|lasagne/],['lait',/lait(?! de coco)|creme|mozzarella|cheddar|parmesan|feta|bechamel/],['œufs',/oeuf/],['soja',/soja/],['arachides',/arachide|cacahuete/],['fruits à coque',/pesto|amande|noix/]].filter(a=>a[1].test(norm(d[4]))).map(a=>a[0])
 const allergyTxt=Array.isArray(m.allergens)?(m.allergens.join(', ')||'Aucun allergène majeur'):([m.allergy,...risks].filter(Boolean).join(', ')||'Non renseignés')
-const prepMin=Math.max(0,(d[3]||0)-(m.cook||0)),cookMin=m.cook||0,totalMin=d[3]||prepMin+cookMin
+const prepMin=Math.max(0,(d[3]||0)-(m.cook||0)),cookMin=Number(m.cook)||0,totalMin=Number(d[3])||prepMin+cookMin
 const priceVal=m.pricePer?'~'+Number(m.pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/p':(m.price?esc(m.price)+'\u00a0€':'')
 const stats=[
 totalMin?['⏱️ Total',totalMin+'\u00a0min']:null,
@@ -164,10 +164,10 @@ const toolsHtml=m.tools.length?'<h3>🍴 Ustensiles</h3><p class=tags>'+m.tools.
 const tipHtml=(m.tip?'<div class=tipBox><b>💡 Astuce cuisine</b>'+esc(m.tip)+'</div>':'')+(m.plansB?.length?'<div class=tipBox><b>🛠️ Plans B si tu n’as pas le matériel</b>'+m.plansB.map(p=>'<div>'+esc(p)+'</div>').join('')+'</div>':'')
 const steps=parseStepList(d,m)
 const stepsHtml=steps.length
-?'<div class=cookBar><span class=progressTxt id=stepProgress>0 / '+steps.length+' étape'+(steps.length>1?'s':'')+'</span>'+('wakeLock' in navigator?'<button type=button onclick="toggleWakeLock(this)">🔆 Garder l’écran allumé</button>':'')+'</div><ol class=steps>'+steps.map((st,k)=>'<li class=stepCard><div class=stepHead><span class=stepNum>Étape '+st.n+'</span>'+(st.timer?'<button type=button class=stepTimer onclick="toggleTimer('+k+','+st.timer+',this)">⏱️ '+st.timer+'\u00a0min</button>':'')+'<button type=button class=stepCheck aria-label="Valider l’étape '+st.n+'" aria-pressed="false" onclick="toggleStep('+k+','+steps.length+',this)">✓</button></div><p class=stepBody>'+esc(st.text)+'</p></li>').join('')+'</ol>'
+?'<div class=cookBar><span class=progressTxt id=stepProgress>0 / '+steps.length+' étape'+(steps.length>1?'s':'')+'</span>'+('wakeLock' in navigator?'<button type=button onclick="toggleWakeLock(this)">🔆 Garder l’écran allumé</button>':'')+'</div><ol class=steps>'+steps.map((st,k)=>'<li class=stepCard><div class=stepHead><span class=stepNum>Étape '+Number(st.n)+'</span>'+(st.timer?'<button type=button class=stepTimer onclick="toggleTimer('+k+','+Number(st.timer)+',this)">⏱️ '+Number(st.timer)+'\u00a0min</button>':'')+'<button type=button class=stepCheck aria-label="Valider l’étape '+Number(st.n)+'" aria-pressed="false" onclick="toggleStep('+k+','+steps.length+',this)">✓</button></div><p class=stepBody>'+esc(st.text)+'</p></li>').join('')+'</ol>'
 :'<p class=empty>Aucune étape renseignée pour cette recette.</p>'
 const marmitonUrl='https://www.marmiton.org/recettes/recherche.aspx?aqt='+encodeURIComponent(d[0])
-pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+d[1]+pic+'</div>'+statsHtml+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+toolsHtml+tipHtml+'<details><summary>⚠️ Allergènes possibles</summary>'+allergenTags(allergyTxt)+'<small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><p class=ingTotal id=ingTotal hidden></p><h3>Préparation</h3>'+stepsHtml+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<a class=extLink target=_blank rel="noopener noreferrer" href="'+marmitonUrl+'">🔎 Voir des variantes sur Marmiton ↗</a><div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
+pop('<h2>'+esc(d[0])+'</h2><div class=hero>'+esc(d[1])+pic+'</div>'+statsHtml+(studentInfo?'<p><small>'+esc(studentInfo)+'</small></p>':'')+toolsHtml+tipHtml+'<details><summary>⚠️ Allergènes possibles</summary>'+allergenTags(allergyTxt)+'<small>Liste indicative. Vérifie les étiquettes et les traces éventuelles.</small></details><div class=row><h3>Ingrédients</h3><div class=row>'+btn('−','changeSize('+i+',-1)','step')+'<b id=portion></b>'+btn('+','changeSize('+i+',1)','step')+'</div></div><ul id=amounts></ul><p class=ingTotal id=ingTotal hidden></p><h3>Préparation</h3>'+stepsHtml+(m.estimated?'<small>Quantités et durées indicatives.</small>':'')+(m.credit?'<p><small>Photo : '+esc(m.credit)+'</small></p>':'')+'<a class=extLink target=_blank rel="noopener noreferrer" href="'+marmitonUrl+'">🔎 Voir des variantes sur Marmiton ↗</a><div class=row>'+btn('Modifier','custom('+i+')')+'<button aria-label="Planifier" onclick="scheduleMeal('+i+')">📅</button></div>'+btn('Ajouter aux courses','shop(['+i+'],+document.getElementById(&quot;portion&quot;).dataset.n)','primary'))
 serving(i,m.people===1?2:m.people)
 }
 let bookAll=false,bookBin=false
@@ -215,7 +215,7 @@ if(bookBin)return binList(q)
 const mine=data.map((d,i)=>[d,i]).reverse().filter(([d,i])=>bookAll?!likedSet().has(i):!!d[8]?.own||likedSet().has(i))
 const hits=sortBook(mine.filter(([d])=>searchHit(d[0]+' '+d[4]+' '+(d[8]?.country||''),q)))
 const liked=new Set(s.v[s.u].filter(a=>a[1]).map(a=>a[0]))
-document.getElementById('results').innerHTML=hits.map(([d,i])=>'<div class=bookRow>'+btn('<span>'+d[1]+'</span><span>'+esc(d[0])+'<small>'+d[3]+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+d[8].tier:'')+profileFlags(i)+'</small></span>›','detail('+i+')','book')+(bookAll?'<button class="trash heartBtn'+(liked.has(i)?' on':'')+'" aria-pressed="'+liked.has(i)+'" aria-label="'+(liked.has(i)?'Retirer des favoris':'Ajouter aux favoris')+' '+esc(d[0])+'" onclick="'+(liked.has(i)?'askUnfav':'likeDish')+'('+i+')">'+(liked.has(i)?HEART_ON:HEART)+'</button>':'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">'+(d[8]?.own?TRASH:NOFAV)+'</button>')+'</div>').join('')||(mine.length
+document.getElementById('results').innerHTML=hits.map(([d,i])=>'<div class=bookRow>'+btn('<span>'+esc(d[1])+'</span><span>'+esc(d[0])+'<small>'+Number(d[3])+' min'+(d[8]?.pricePer?' · '+Number(d[8].pricePer).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+(d[8]?.tier?' · '+esc(d[8].tier):'')+profileFlags(i)+'</small></span>›','detail('+i+')','book')+(bookAll?'<button class="trash heartBtn'+(liked.has(i)?' on':'')+'" aria-pressed="'+liked.has(i)+'" aria-label="'+(liked.has(i)?'Retirer des favoris':'Ajouter aux favoris')+' '+esc(d[0])+'" onclick="'+(liked.has(i)?'askUnfav':'likeDish')+'('+i+')">'+(liked.has(i)?HEART_ON:HEART)+'</button>':'<button class=trash aria-label="'+(d[8]?.own?'Supprimer':'Retirer des favoris')+' '+esc(d[0])+'" onclick="'+(d[8]?.own?'askDelete':'askUnfav')+'('+i+')">'+(d[8]?.own?TRASH:NOFAV)+'</button>')+'</div>').join('')||(mine.length
 ?'<p class="empty emptyState">Aucune recette pour «\u00a0'+esc(q.trim())+'\u00a0».</p>'
 :bookAll?'<div class=emptyState><b>Tout le catalogue est dans tes favoris</b><p class=empty>Les plats que tu as likés sont dans « Mes favoris ».</p></div>'
 :'<div class=emptyState><b>Ton carnet est vide</b><p class=empty>Les plats que tu aimes et tes propres recettes s’afficheront ici.</p>'+btn('Voir tout le catalogue','bookAll=true;cookbook()','primary')+btn('Découvrir des plats','go(0)')+'</div>')
@@ -228,7 +228,7 @@ return '<div class=part><input aria-label="Ingrédient" placeholder="Ingrédient
 }
 function adjust(id,step){let el=document.getElementById(id);el.value=Math.max(+el.min,Math.min(+el.max,+el.value+step))}
 function stepper(id,label,n,min,max){
-return '<label>'+label+'</label><div class=row><button type=button class=step aria-label="Moins" onclick="adjust(&quot;'+id+'&quot;,-1)">−</button><input id="'+id+'" aria-label="'+label+'" type=number required min='+min+' max='+max+' value='+n+'><button type=button class=step aria-label="Plus" onclick="adjust(&quot;'+id+'&quot;,1)">+</button></div>'
+return '<label>'+label+'</label><div class=row><button type=button class=step aria-label="Moins" onclick="adjust(&quot;'+id+'&quot;,-1)">−</button><input id="'+id+'" aria-label="'+label+'" type=number required min='+min+' max='+max+' value='+Number(n)+'><button type=button class=step aria-label="Plus" onclick="adjust(&quot;'+id+'&quot;,1)">+</button></div>'
 }
 function clock(id,t,n){
 return '<div class=clock><b>'+t+'</b><select aria-label="Heures" name='+id+'h>'+opts(Array.from({length:49},(_,k)=>[k,k+' h']),Math.floor(n/60))+'</select><select aria-label="Minutes" name='+id+'m>'+opts(Array.from({length:60},(_,k)=>[k,k+' min']),n%60)+'</select></div>'
@@ -240,7 +240,7 @@ pop('<h2>'+(i<0?'Nouvelle recette':'Modifier la recette')+'</h2><form class=edit
 function binList(q){
 const rows=s.bin.map((e,n)=>[e,n]).reverse().filter(([e])=>!q.trim()||searchHit(e.t==='own'?e.d[0]:e.name,q))
 const label=e=>e.t==='own'?'Recette supprimée':'Retirée des favoris'
-document.getElementById('results').innerHTML=(s.bin.length?'<div class=binHead><small>'+s.bin.length+' élément'+(s.bin.length>1?'s':'')+'</small>'+btn('Vider la corbeille','askEmptyBin()','danger')+'</div>':'')+(rows.map(([e,n])=>{const name=e.t==='own'?e.d[0]:e.name,em=e.t==='own'?e.d[1]:e.emoji;return '<div class=bookRow><div class=book><span>'+em+'</span><span>'+esc(name)+'<small>'+label(e)+' · '+binAge(e.at)+'</small></span></div><button class=restore aria-label="Récupérer '+esc(name)+'" onclick="restoreBin('+n+')">↩ Récupérer</button><button class="trash" aria-label="Supprimer définitivement '+esc(name)+'" onclick="askBinDel('+n+')">'+TRASH+'</button></div>'}).join('')||'<div class=emptyState><b>'+(q.trim()?'Rien dans la corbeille pour «\u00a0'+esc(q.trim())+'\u00a0»':'La corbeille est vide')+'</b><p class=empty>Les recettes supprimées et les plats retirés des favoris arrivent ici : tu peux les récupérer tant que tu ne vides pas la corbeille.</p></div>')
+document.getElementById('results').innerHTML=(s.bin.length?'<div class=binHead><small>'+s.bin.length+' élément'+(s.bin.length>1?'s':'')+'</small>'+btn('Vider la corbeille','askEmptyBin()','danger')+'</div>':'')+(rows.map(([e,n])=>{const name=e.t==='own'?e.d[0]:e.name,em=e.t==='own'?e.d[1]:e.emoji;return '<div class=bookRow><div class=book><span>'+esc(em)+'</span><span>'+esc(name)+'<small>'+label(e)+' · '+binAge(e.at)+'</small></span></div><button class=restore aria-label="Récupérer '+esc(name)+'" onclick="restoreBin('+n+')">↩ Récupérer</button><button class="trash" aria-label="Supprimer définitivement '+esc(name)+'" onclick="askBinDel('+n+')">'+TRASH+'</button></div>'}).join('')||'<div class=emptyState><b>'+(q.trim()?'Rien dans la corbeille pour «\u00a0'+esc(q.trim())+'\u00a0»':'La corbeille est vide')+'</b><p class=empty>Les recettes supprimées et les plats retirés des favoris arrivent ici : tu peux les récupérer tant que tu ne vides pas la corbeille.</p></div>')
 }
 function binAge(at){
 const m=Math.floor((Date.now()-at)/60000)
@@ -249,9 +249,11 @@ return m<1?'à l’instant':m<60?'il y a '+m+'\u00a0min':m<1440?'il y a '+Math.f
 function restoreBin(n){
 const e=s.bin[n];if(!e)return
 if(e.t==='own'){
-if(dishIdxByKey(e.k)>=0){note('Une recette du même nom existe déjà');return}
-const idx=data.length;data.push(e.d)
-;(e.v||[]).forEach((v,p)=>{if(v&&s.v[p])s.v[p].push([idx,...v])})
+// Une recette modifiée reprend la place du plat d’origine du catalogue.
+const at=dishIdxByKey(e.k),idx=at<0?data.length:at
+if(data[idx]?.[8]?.own){note('Une recette du même nom existe déjà');return}
+data[idx]=e.d
+;(e.v||[]).forEach((v,p)=>{if(v&&s.v[p]&&!s.v[p].some(a=>a[0]===idx))s.v[p].push([idx,...v])})
 s.deleted=(s.deleted||[]).filter(x=>x!==e.k)
 note('Recette récupérée')
 }else{
@@ -296,6 +298,8 @@ function saveDish(f,i){
 let values=new FormData(f),v=k=>String(values.get(k)||'').trim(),minutes=k=>60*Number(v(k+'h'))+Number(v(k+'m'))
 let parts=Array.from(f.querySelectorAll('.part'),row=>Array.from(row.querySelectorAll('input,select'),el=>el.value.trim()))
 if(!v('dishName')||!parts.length||parts.some(a=>!a[0]))return alert('Ajoute un nom et les ingrédients.')
+const same=dishIdxByKey(key(v('dishName')))
+if(same>=0&&same!==i)return alert('Une recette porte déjà ce nom. Choisis-en un autre.')
 let m={parts,people:+f.querySelector('#persons').value,cook:minutes('cook'),allergy:v('allergy'),price:v('price'),tools:values.getAll('gear'),own:true}
 if(i<0)i=data.length
 if(s.deleted)s.deleted=s.deleted.filter(x=>x!==key(v('dishName')))

@@ -2,7 +2,12 @@
 const data=[]
 let catalogLoading=location.protocol.startsWith('http')
 let lastSaved=localStorage.miamEssai
-let s=JSON.parse(lastSaved||localStorage.miamPop||'null')||{u:0,v:[[],[]],lists:[['Lidl',[]],['E.Leclerc',[]],['Maison',[]]],l:0,plan:{},extra:[],catalogVer:2}
+let saved=null
+try{saved=JSON.parse(lastSaved||localStorage.miamPop||'null')}catch{
+  // Sauvegarde illisible : la mettre de côté et repartir, plutôt qu’un écran blanc.
+  try{localStorage.miamEssaiAbime=lastSaved||localStorage.miamPop}catch{}
+}
+let s=saved||{u:0,v:[[],[]],lists:[['Lidl',[]],['E.Leclerc',[]],['Maison',[]]],l:0,plan:{},extra:[],catalogVer:2}
 if(s.catalogVer!==2){
 s.recipes=(s.recipes||[]).filter(d=>d?.[8]?.own)
 s.v=[[],[]];s.plan={};s.eaten={};s.weeks=null;s.cooked={}
@@ -41,10 +46,10 @@ if(!s.cooked){s.cooked={};for(const id of Object.values(s.eaten||{}))s.cooked[id
 // en une fois lors d’une mise à jour du catalogue ou d’une suppression.
 function replaceDishes(next){
   const positions=new Map(next.map((dish,i)=>[dish,i]))
-  const byId=new Map(),byName=new Map()
+  const byId=new Map(),byName=new Map(),ownByName=new Map()
   next.forEach((dish,i)=>{
     const info=dish[8]
-    if(info?.own)return
+    if(info?.own){ownByName.set(key(dish[0]),i);return}
     if(info?.recipeId!=null)byId.set(info.recipeId,i)
     byName.set(key(dish[0]),i)
   })
@@ -52,12 +57,17 @@ function replaceDishes(next){
     // Les recettes personnelles gardent leur objet, même en cas d’homonymie.
     if(positions.has(dish))return positions.get(dish)
     const info=dish[8]
-    if(info?.own)return undefined
-    return info?.recipeId!=null?byId.get(info.recipeId):byName.get(key(dish[0]))
+    // Un plat du catalogue modifié par l’utilisateur est remplacé par sa version.
+    const own=ownByName.get(key(dish[0]))
+    if(info?.own)return own
+    return (info?.recipeId!=null?byId.get(info.recipeId):byName.get(key(dish[0])))??own
   })
 
-  s.v=s.v.map(votes=>votes.filter(([i])=>indexes[i]!=null)
-    .map(([i,...vote])=>[indexes[i],...vote]))
+  s.v=s.v.map(votes=>{
+    const seen=new Set()
+    return votes.filter(([i])=>indexes[i]!=null&&!seen.has(indexes[i])&&seen.add(indexes[i]))
+      .map(([i,...vote])=>[indexes[i],...vote])
+  })
   // La semaine affichée partage ses objets avec s.weeks.
   const slots=new Set([s.plan,s.eaten])
   for(const week of Object.values(s.weeks)){
@@ -72,8 +82,25 @@ function replaceDishes(next){
   }
   const cooked={}
   for(const [i,count] of Object.entries(s.cooked)){
-    if(indexes[i]!=null)cooked[indexes[i]]=count
+    if(indexes[i]!=null)cooked[indexes[i]]=(cooked[indexes[i]]||0)+count
   }
   s.cooked=cooked
   data.splice(0,data.length,...next)
+}
+// Votes, menus et synchro retrouvent un plat par son nom : il doit être unique.
+// Les copies identiques sont fusionnées, les recettes différentes sont renommées.
+function uniqueOwn(dishes){
+  const byName=new Map(),out=[]
+  for(const dish of dishes){
+    const same=byName.get(key(dish[0]))
+    if(same&&JSON.stringify(same)===JSON.stringify(dish))continue
+    if(same){
+      const name=dish[0]
+      let n=2
+      while(byName.has(key(name+' ('+n+')')))n++
+      dish[0]=name+' ('+n+')'
+    }
+    byName.set(key(dish[0]),dish);out.push(dish)
+  }
+  return out
 }
