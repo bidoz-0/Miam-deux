@@ -163,11 +163,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Chili_con_carne_(4431800858).jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-035.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-035.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-SA-2.0",
-    "attribution_text": "cyclonebill / CC-BY-SA-2.0",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
     "source_page_url": null
   }
 }
