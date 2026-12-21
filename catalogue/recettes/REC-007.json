@@ -129,11 +129,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Fried_Rice_1.jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-007.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-007.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-SA-2.0",
-    "attribution_text": "Tzuhsun Hsu / CC-BY-SA-2.0",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
     "source_page_url": null
   }
 }
