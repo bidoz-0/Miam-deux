@@ -148,11 +148,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Flickr_-_cyclonebill_-_Risotto_med_citron_og_gr%C3%B8nne_b%C3%B8nner.jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-174.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-174.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-SA-2.0",
-    "attribution_text": "cyclonebill / CC BY-SA 2.0",
-    "source_page_url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Risotto_med_citron_og_gr%C3%B8nne_b%C3%B8nner.jpg"
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
   }
 }

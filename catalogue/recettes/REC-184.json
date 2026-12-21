@@ -131,11 +131,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Yeung_Chow_Fried_Rice.jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-184.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-184.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-2.0",
-    "attribution_text": "Krista / CC BY 2.0",
-    "source_page_url": "https://commons.wikimedia.org/wiki/File:Yeung_Chow_Fried_Rice.jpg"
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
   }
 }
