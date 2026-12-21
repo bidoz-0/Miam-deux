@@ -6,11 +6,26 @@ import {localCatalog} from '../scripts/catalogue-local.mjs'
 // Deux navigateurs isolés. Le serveur de test ne sert que les ressources de l’appli.
 export async function mobile(browser) {
   const catalog=localCatalog(), errors=[]
-  let fallback=false
+  let fallback=false, recovery=false
   const server=createServer((req,res)=>{
     const path=req.url.split('?')[0].replace(/^\/Miam-deux\//,'')||'index.html'
     const mime={js:'text/javascript',css:'text/css',html:'text/html',json:'application/json',png:'image/png'}
-    res.setHeader('content-type',mime[path.split('.').pop()]||'application/octet-stream')
+    res.setHeader('content-type',(mime[path.split('.').pop()]||'application/octet-stream')+'; charset=utf-8')
+    // Les requêtes d’un service worker peuvent échapper aux interceptions de page.
+    // Rendre le module indisponible sur le serveur lui-même, sans contacter le CDN.
+    if(path==='js/sync.js')return res.end(readFileSync(path,'utf8').replace(
+      /https:\/\/cdn\.jsdelivr\.net[^']+/, '/Miam-deux/auth-test.js'))
+    if(path==='auth-test.js'){
+      if(!recovery)return res.writeHead(503).end()
+      return res.end(`export function createClient(){
+        const session={user:{id:'b'}}
+        return {auth:{
+          onAuthStateChange:fn=>queueMicrotask(()=>fn('PASSWORD_RECOVERY',session)),
+          getSession:async()=>({data:{session}}),
+          updateUser:async()=>{window.updated=true;return {}}
+        }}
+      }`)
+    }
     if(path==='recettes.json'&&fallback)return res.end(JSON.stringify(catalog))
     if(/^(index\.html|manifest\.webmanifest|sw\.js|prix\.json|(css|js|assets\/icons)\/[\w.-]+)$/.test(path)){
       try{return res.end(readFileSync(path==='prix.json'?'catalogue/prix.json':path))}catch{}
@@ -25,14 +40,16 @@ export async function mobile(browser) {
     page.setDefaultTimeout(9000)
     pages.push(page)
     page.on('pageerror',e=>errors.push(e.message))
-    await page.route('https://**',route=>route.abort())
+    await page.context().route('https://**',route=>route.abort())
     return page
   }
   try{
     const a=await phone()
     await a.goto(url)
+    await a.waitForFunction(()=>!catalogLoading&&!document.getElementById('splash'))
     await a.locator('.gateSkip').click()
-    await a.getByText('Réessayer').waitFor()
+    assert.deepEqual(await a.evaluate(()=>[s.guest,catalogError,data.length]),[true,true,0])
+    assert.match(await a.locator('#view').innerText(),/Réessayer/)
     fallback=true
     await a.getByText('Réessayer').click()
     await a.waitForFunction(()=>data.length&&priceDb&&!catalogLoading)
@@ -62,7 +79,7 @@ export async function mobile(browser) {
     console.log('OK : prix magasin calculables pour '+prices[7]+'/'+prices[8]+' lignes, '+prices[9]+' références')
     const b=await phone()
     await b.goto(url)
-    await b.waitForFunction(()=>!catalogLoading)
+    await b.waitForFunction(()=>!catalogLoading&&!document.getElementById('splash'))
     await b.locator('.forgot').click()
     if(process.env.MIAM_CAPTURE)await b.screenshot({animations:'disabled',path:process.env.MIAM_CAPTURE+'/recuperation.png'})
     await b.evaluate(()=>{
@@ -77,20 +94,11 @@ export async function mobile(browser) {
     await b.keyboard.press('Escape')
     await b.goto(url+'?expired=1#error_code=otp_expired')
     await b.getByText('Lien indisponible').waitFor()
-    await b.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({
-      headers:{'Access-Control-Allow-Origin':'*'},contentType:'text/javascript',
-      body:`export function createClient(){
-        const session={user:{id:'b'}}
-        return {auth:{
-          onAuthStateChange:fn=>queueMicrotask(()=>fn('PASSWORD_RECOVERY',session)),
-          getSession:async()=>({data:{session}}),
-          updateUser:async()=>{window.updated=true;return {}}
-        }}
-      }`
-    }))
-    await b.goto(url+'#type=recovery')
+    recovery=true
+    await b.goto(url+'?reset=1#type=recovery')
     await b.getByRole('heading',{name:'Nouveau mot de passe'}).waitFor()
     await b.waitForFunction(()=>!startup)
+    recovery=false
     await b.locator('[name=password]').fill('essai-123')
     await b.locator('[name=confirm]').fill('autre-123')
     await b.getByText('Enregistrer',{exact:true}).click()
