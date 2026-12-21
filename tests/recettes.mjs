@@ -86,7 +86,7 @@ export async function recettes(page) {
   })
   await page.reload()
   await button('Menus').click()
-  await button('Courses de la semaine').click()
+  await button('Ajouter aux courses').click()
   await checkFish()
   const issues = await page.evaluate(() => {
     const errors = []

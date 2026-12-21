@@ -28,7 +28,7 @@ GitHub lance aussi ces tests sur chaque pull request et n’envoie le site en li
 
 1. Balayer les cartes et ouvrir le cœur pour consulter les matchs de démonstration.
 2. Choisir une case du planning hebdomadaire pour y placer un match ou une suggestion.
-3. Utiliser « Courses de la semaine » pour sélectionner les ingrédients.
+3. Toucher « Ajouter » au-dessus du planning pour sélectionner les ingrédients.
 4. Cocher un achat puis ouvrir le placard pour le remettre dans la liste.
 
 Le carnet permet aussi de créer et modifier les recettes. Le profil donne accès au thème clair, sombre ou automatique.
@@ -36,6 +36,7 @@ Le carnet permet aussi de créer et modifier les recettes. Le profil donne accè
 ## État du projet
 
 Décisions produit récentes :
+- **Planning et courses reliés** — Le planning montre la photo de chaque plat et dit s’il est déjà « Dans les courses » ; « Ajouter » ne propose que les repas à venir qui manquent. Toucher un plat permet de voir la recette, le déplacer, le remplacer, le marquer mangé ou le retirer. Dans Courses, les menus de la liste sont en haut : on filtre par menu, on classe par rayon ou par menu, et retirer un menu enlève ses ingrédients (la part des autres menus reste). Le lien est gardé dans `s.shopMenus` et synchronisé par une ligne réservée de `user_recipes` (`<espace>_#courses`, nom vide), que les anciennes versions ignorent.
 - **Quitter un duo** — Chaque téléphone recopie dans son espace personnel les listes, menus, placard et recettes qu’il connaît. Le partenaire fait sa copie à sa prochaine ouverture de l’appli.
 - **Essai puis connexion** — En se connectant à un compte déjà rempli, l’appli propose d’y ajouter les votes, menus, listes et articles du placard créés sans compte.
 - **Allergènes par famille** — « Blé », « Seigle », « Orge » et « Avoine » réagissent aussi à « Gluten », « Lactose » à « Lait », et chaque fruit à coque à « Fruits à coque » : mieux vaut une alerte de trop.

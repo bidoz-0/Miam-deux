@@ -4,6 +4,7 @@ function shift(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,1
 function stampDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function monday(d=new Date()){return shift(d,-((d.getDay()+6)%7))}
 let anchor=monday(),todayKey=stampDate(new Date()),followToday=true
+let moving=null
 s.weeks??={[stampDate(anchor)]:{plan:s.plan,eaten:s.eaten||{}}}
 function loadWeek(){
 let w=s.weeks[stampDate(anchor)]??={plan:{},eaten:{}}
@@ -11,6 +12,7 @@ s.plan=w.plan;s.eaten=w.eaten
 }
 loadWeek()
 function turnWeek(n){
+moving=null
 anchor=n?shift(anchor,7*n):monday()
 followToday=stampDate(anchor)===stampDate(monday())
 loadWeek();render()
@@ -27,19 +29,60 @@ document.addEventListener('visibilitychange',checkDate)
 modal.addEventListener('close',checkDate)
 function shortDate(d){return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
 function rangeText(){let end=shift(anchor,6);return shortDate(anchor)+' – '+shortDate(end)+' '+end.getFullYear()}
+// Petite photo du plat, avec son emoji tant qu’elle n’est pas là.
+function thumb(i){
+const src=photoUrl(data[i][5],200,200)
+return '<span class=thumb>'+esc(data[i][1])+(src?'<img alt="" loading=lazy draggable=false src="'+esc(src)+'" onerror="this.remove()">':'')+'</span>'
+}
+function weekBanner(){
+const line=(text,action='')=>'<div class=weekBanner><span>'+text+'</span>'+action+'</div>'
+if(moving!=null)return line('Touche la nouvelle case pour ce plat.',btn('Annuler','moving=null;render()','primary'))
+const missing=missingMeals()
+if(missing.length)return line(missing.length===1?esc(data[s.plan[missing[0]]][0])+' n’est pas encore dans les courses.':missing.length+' menus ne sont pas encore dans les courses.','<button class=primary aria-label="Ajouter aux courses" onclick="shopWeek()">Ajouter</button>')
+if(Object.values(s.plan).some(i=>data[i]))return line('Rien à ajouter aux courses cette semaine.',btn('Voir la liste','go(3)','primary'))
+return line('Touche une case pour prévoir un plat.')
+}
 function week(){
-view.innerHTML='<div class="tools weekhead"><div class="row weekAction">'+btn('Courses de la semaine','shop(Object.values(s.plan))','primary')+'</div><div class="row dates"><button aria-label="Semaine précédente" onclick="turnWeek(-1)">‹</button><button class=range title="Revenir à cette semaine" onclick="turnWeek(0)">'+rangeText()+(followToday?'':'<small>Revenir à cette semaine</small>')+'</button><button aria-label="Semaine suivante" onclick="turnWeek(1)">›</button></div><div class=weekgrid><span></span><b>Midi</b><b>Soir</b></div></div><div class=weekrows>'+days.map((day,k)=>{
+if(moving!=null&&!data[s.plan[moving]])moving=null
+const top=view.querySelector('.weekrows')?.scrollTop||0
+view.innerHTML='<div class="tools weekhead"><div class="row dates"><button aria-label="Semaine précédente" onclick="turnWeek(-1)">‹</button><button class=range title="Revenir à cette semaine" onclick="turnWeek(0)">'+rangeText()+(followToday?'':'<small>Revenir à cette semaine</small>')+'</button><button aria-label="Semaine suivante" onclick="turnWeek(1)">›</button></div>'+weekBanner()+'</div><div class=weekrows>'+days.map((day,k)=>{
 const date=shift(anchor,k),keyDay=stampDate(date),now=stampDate(new Date())
-return '<div class="weekgrid dayrow '+(keyDay<now?'past':keyDay===now?'today':'')+'"><strong>'+day+'<small>'+shortDate(date)+'</small></strong>'+['midi','soir'].map((t,j)=>{
-const n=k*2+j,a=s.plan[n],ok=a!=null&&!!data[a]
-return '<button class="'+(ok?'filled':'vacant')+'" aria-label="'+day+' '+t+' · '+(ok?esc(data[a][0]):'Choisir un plat')+'" onclick="pickMeal('+n+')">'+(ok?(s.eaten?.[n]===a?'✓ ':'')+title(a):'＋')+'</button>'
-}).join('')+'</div>'}).join('')+'</div>'
+return '<div class="dayrow '+(keyDay<now?'past':keyDay===now?'today':'')+'"><strong>'+day+'<small>'+shortDate(date)+'</small></strong><div class=slots>'+['Midi','Soir'].map((t,j)=>{
+const n=k*2+j,a=s.plan[n],ok=a!=null&&!!data[a],label=day+' '+t.toLowerCase()+' · ',tap=moving==null?ok?'mealSheet('+n+')':'pickMeal('+n+')':'placeMeal('+n+')'
+if(!ok)return '<button class="vacant'+(moving==null?'':' target')+'" aria-label="'+label+(moving==null?'Choisir un plat':'Déplacer ici')+'" onclick="'+tap+'">＋ '+t+'</button>'
+const state=s.eaten?.[n]===a?'✓ Mangé':mealShopped(n)?'Dans les courses':Number(data[a][3])+'\u00a0min'
+return '<button class="filled'+(moving===n?' moving':'')+'" aria-label="'+label+esc(data[a][0])+' · '+state+'" onclick="'+tap+'">'+thumb(a)+'<span><b>'+esc(data[a][0])+'</b><small>'+t+' · '+state+'</small></span></button>'
+}).join('')+'</div></div>'}).join('')+'</div>'
+view.querySelector('.weekrows').scrollTop=top
+}
+const slotName=n=>days[Math.floor(n/2)]+(n%2?' soir':' midi')
+function mealSheet(n){
+const a=s.plan[n],d=data[a];if(!d)return pickMeal(n)
+const eaten=s.eaten?.[n]===a,price=Number(d[8]?.pricePer)
+pop('<h2>'+slotName(n)+'</h2><div class=mealCard>'+thumb(a)+'<div><b>'+esc(d[0])+'</b><small>'+Number(d[3])+'\u00a0min'+(price?' · '+price.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€/pers.':'')+'</small></div></div><div class=mealActions>'+btn('Voir la recette','detail('+a+')','primary')+(mealShopped(n)?btn('Voir ses courses','showMenu('+n+')'):btn('Ajouter aux courses','shop(['+a+'],0,stampDate(anchor))'))+btn('Déplacer','moving='+n+';modal.close();render()')+btn('Remplacer','pickMeal('+n+')')+btn(eaten?'Pas encore mangé':'Repas mangé','markEaten('+n+','+!eaten+')')+btn('Retirer','removeMeal('+n+')')+'</div>')
+}
+function placeMeal(n){
+const from=moving;moving=null
+if(n!==from&&data[s.plan[from]]){
+s.eaten??={}
+// Les deux cases s’échangent, avec leur état « mangé ».
+for(const slots of [s.plan,s.eaten]){
+const a=slots[from],b=slots[n]
+if(a==null)delete slots[n];else slots[n]=a
+if(b==null)delete slots[from];else slots[from]=b
+}
+note('Déplacé à '+slotName(n).toLowerCase())
+}
+render()
+}
+function removeMeal(n){
+const kept=mealShopped(n)
+setMeal(n,null);note(kept?'Retiré · courses inchangées':'Retiré du planning')
 }
 let suggestionMode=false
 function pickMeal(n){
-suggestionMode=false
-const a=s.plan[n],ok=a!=null&&!!data[a]
-pop('<h2>'+days[Math.floor(n/2)]+' '+shortDate(shift(anchor,Math.floor(n/2)))+(n%2?' soir':' midi')+'</h2>'+(!ok?'':'<p><b>'+title(a)+'</b></p><label><input type=checkbox '+(s.eaten?.[n]===a?'checked':'')+' onchange="markEaten('+n+',this.checked)"> Repas mangé</label><h3>Remplacer par</h3>')+'<div class=mealTabs id=mealTabs></div><input id=search placeholder="Rechercher un plat" oninput="mealOptions('+n+',this.value)"><div id=choices></div>'+(!ok?'':btn('Voir la recette','detail('+a+')')+btn('Retirer','setMeal('+n+')')))
+suggestionMode=!matches().some(i=>i!==s.plan[n])
+pop('<h2>'+slotName(n)+' · '+shortDate(shift(anchor,Math.floor(n/2)))+'</h2><div class=mealTabs id=mealTabs></div><input id=search placeholder="Rechercher un plat" oninput="mealOptions('+n+',this.value)"><div id=choices></div>')
 mealOptions(n,'')
 }
 function markEaten(n,b){
@@ -48,7 +91,7 @@ if(b&&s.eaten?.[n]!==id)s.cooked[id]=(s.cooked[id]||0)+1
 if(!b&&s.eaten?.[n]===id)s.cooked[id]=Math.max(0,(s.cooked[id]||0)-1)
 s.eaten??={}
 if(b)s.eaten[n]=s.plan[n];else delete s.eaten[n]
-render();mealOptions(n,document.getElementById('search').value)
+modal.close();render()
 }
 function switchMeals(n,b){
 suggestionMode=b
@@ -76,7 +119,7 @@ let fav=matches().filter(i=>i!==s.plan[n])
 document.getElementById('mealTabs').innerHTML=['Matchs','Suggestions'].map((t,j)=>btn(t,'switchMeals('+n+','+!!j+')',suggestionMode===!!j?'primary':'')).join('')
 let choices=suggestionMode?rankedMeals(n):fav.map(i=>({i}))
 let rows=choices.filter(({i})=>searchHit(data[i][0],q)).slice(0,suggestionMode?6:Infinity)
-document.getElementById('choices').innerHTML=rows.map(({i,why})=>btn('<span class=mealName>'+title(i)+(why?'<small>'+esc(why)+'</small>':'')+'</span>','setMeal('+n+','+i+')','book')).join('')||'<p>'+(q?'Aucun résultat.':suggestionMode?'Aucune autre idée pour cette semaine.':'Aucun autre match pour ce repas. Découvre les suggestions.')+'</p>'
+document.getElementById('choices').innerHTML=rows.map(({i,why})=>btn(thumb(i)+'<span class=mealName>'+esc(data[i][0])+(why?'<small>'+esc(why)+'</small>':'')+'</span>','setMeal('+n+','+i+')','book')).join('')||'<p>'+(q?'Aucun résultat.':suggestionMode?'Aucune autre idée pour cette semaine.':'Aucun autre match pour ce repas. Découvre les suggestions.')+'</p>'
 }
 function setMeal(n,i){if(s.eaten)delete s.eaten[n];if(i==null)delete s.plan[n];else s.plan[n]=i;modal.close();render()}
 function scheduleMeal(i,n=0){pop('<h2>Au menu</h2><p>'+rangeText()+'</p><select id=dish>'+opts(data.map((d,k)=>[k,d[0]]),i)+'</select><p><select id=slot>'+opts(days.flatMap((t,k)=>[[2*k,t+' '+shortDate(shift(anchor,k))+' midi'],[2*k+1,t+' '+shortDate(shift(anchor,k))+' soir']]),n)+'</select></p>'+btn('Enregistrer ce repas','if(s.eaten)delete s.eaten[slot.value];s.plan[slot.value]=+dish.value;go(2)','primary'))}
