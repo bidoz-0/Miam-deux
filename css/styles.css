@@ -527,3 +527,5 @@ main:has(.deck) #bar{z-index:2}
 .resetActions{display:grid;gap:8px;margin-top:10px}
 .resetActions button{width:100%}
 .dark button.danger,.tinted button.danger{background:#b3261e;color:#fff}
+#authGate{justify-content:safe center}
+button.forgot{background:transparent;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px;width:100%}
