@@ -31,8 +31,15 @@ function shortDate(d){return d.toLocaleDateString('fr-FR',{day:'numeric',month:'
 function rangeText(){let end=shift(anchor,6);return shortDate(anchor)+' – '+shortDate(end)+' '+end.getFullYear()}
 // Petite photo du plat, avec son emoji tant qu’elle n’est pas là.
 function thumb(i){
-const src=photoUrl(data[i][5],200,200)
-return '<span class=thumb>'+esc(data[i][1])+(src?'<img alt="" loading=lazy draggable=false src="'+esc(src)+'" onerror="this.remove()">':'')+'</span>'
+const full=photoUrl(data[i][5],320,320),src=smallPhoto(full)
+return '<span class=thumb>'+esc(data[i][1])+(src?'<img alt="" loading=lazy draggable=false src="'+esc(src)+'" data-full="'+esc(full)+'" onerror="thumbFallback(this)">':'')+'</span>'
+}
+// Miniature des photos servies par le site (assets/photos/petites/, créées par scripts/photos.mjs).
+function smallPhoto(url){return url.replace(/^(https:\/\/bidoz-0\.github\.io\/Miam-deux\/assets\/photos\/)(REC-\d+\.webp)$/,'$1petites/$2')}
+// Miniature absente : on prend la grande photo, puis l’emoji.
+function thumbFallback(img){
+const full=img.dataset.full
+if(full&&full!==img.src){delete img.dataset.full;img.src=full}else img.remove()
 }
 function weekBanner(){
 const line=(text,action='')=>'<div class=weekBanner><span>'+text+'</span>'+action+'</div>'

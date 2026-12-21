@@ -3,6 +3,8 @@ const scope = self.registration.scope
 const prefix = 'miam-deux:' + scope + ':'
 const version = new URL(self.location.href).search
 const name = prefix + version
+// Les photos ne changent presque jamais : leur cache survit aux mises à jour de l’appli.
+const photos = prefix + 'photos'
 const root = new URL('index.html', scope).href
 const local = path => new URL(path, scope).href
 
@@ -21,7 +23,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
 })()))
 
 self.addEventListener('activate', event => event.waitUntil((async () => {
-  for (const key of await caches.keys()) if (key.startsWith(prefix) && key !== name) await caches.delete(key)
+  for (const key of await caches.keys()) if (key.startsWith(prefix) && key !== name && key !== photos) await caches.delete(key)
   await self.clients.claim()
 })()))
 
@@ -31,6 +33,17 @@ self.addEventListener('fetch', event => {
   const path = req.url.slice(scope.length)
   const home = req.mode === 'navigate' && ['', 'index.html'].includes(path.split('?')[0])
   if (!home && !/^(?:js\/|css\/|assets\/(?:photos|icons)\/|(?:prix|recettes)\.json$|manifest\.webmanifest$)/.test(path)) return
+  if (path.startsWith('assets/photos/')) {
+    // Photo déjà vue : affichée tout de suite, puis vérifiée en arrière-plan au cas où elle a été remplacée.
+    const fresh = (async () => {
+      const response = await fetch(req)
+      if (response.ok) await (await caches.open(photos)).put(req, response.clone()).catch(()=>{})
+      return response
+    })()
+    event.waitUntil(fresh.catch(()=>{}))
+    event.respondWith(caches.open(photos).then(cache => cache.match(req)).then(cached => cached || fresh))
+    return
+  }
   event.respondWith((async () => {
     const cache = await caches.open(name)
     if (home) {

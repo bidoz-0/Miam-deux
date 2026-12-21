@@ -28,7 +28,7 @@ export async function recettes(page) {
     const photo = 'assets/photos/' + r.id + '.webp'
     if (r.image && existsSync(photo)) tables.recipe_images.push({ ...r.image, recipe_id: r.id, image_url_thumb: 'https://miam.test/'+photo })
   }
-  await page.route('https://miam.test/assets/photos/*', route =>
+  await page.route('https://miam.test/assets/photos/**', route =>
     route.fulfill({ path: new URL(route.request().url()).pathname.slice(1) }))
   await page.evaluate(async tables => {
     cloud.sb = { from(table) {

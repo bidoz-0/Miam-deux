@@ -1,8 +1,9 @@
 // Photos du catalogue : télécharge chaque photo source (image.image_url_full), la réduit
 // (800 px de large, WebP) dans assets/photos/REC-xxx.webp, puis fait pointer
 // image.image_url_thumb vers cette copie servie par le site. Les photos déjà faites sont gardées.
+// Crée aussi la miniature (320 px) du planning et des courses dans assets/photos/petites/.
 // Usage (dans GitHub Actions, avec sharp installé) : node scripts/photos.mjs
-import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import sharp from 'sharp'
 
 const SITE = 'https://bidoz-0.github.io/Miam-deux/'
@@ -21,12 +22,14 @@ async function download(url) {
   throw new Error('trop de refus du serveur')
 }
 
+mkdirSync('assets/photos/petites', { recursive: true })
 let faites = 0, gardees = 0, erreurs = []
 for (const f of readdirSync('catalogue/recettes').sort()) {
   const path = 'catalogue/recettes/' + f, d = JSON.parse(readFileSync(path, 'utf8'))
   if (!d.image?.image_url_full) continue
   const file = `assets/photos/${d.id}.webp`, url = SITE + file
-  if (!existsSync(file)) {
+  const nouvelle = !existsSync(file)
+  if (nouvelle) {
     try {
       const src = await download(d.image.image_url_full)
       await sharp(src).rotate().resize({ width: 800, withoutEnlargement: true }).webp({ quality: 72 }).toFile(file)
@@ -34,6 +37,8 @@ for (const f of readdirSync('catalogue/recettes').sort()) {
       if (d.image.image_url_full.includes('wikimedia')) await sleep(1500)
     } catch (e) { erreurs.push(`${d.id} : ${e.message}`); continue }
   } else gardees++
+  const petite = `assets/photos/petites/${d.id}.webp`
+  if (nouvelle || !existsSync(petite)) await sharp(file).resize({ width: 320, withoutEnlargement: true }).webp({ quality: 70 }).toFile(petite)
   if (d.image.image_url_thumb !== url) {
     d.image.image_url_thumb = url
     writeFileSync(path, JSON.stringify(d, null, 2) + '\n')
