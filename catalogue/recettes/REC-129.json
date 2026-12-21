@@ -132,11 +132,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Steak_Au_Poivre.jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-129.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-129.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-2.0",
-    "attribution_text": "Mark Mitchell / CC BY 2.0",
-    "source_page_url": "https://commons.wikimedia.org/wiki/File:Steak_Au_Poivre.jpg"
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
   }
 }

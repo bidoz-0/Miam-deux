@@ -143,11 +143,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Roast_chicken,_French_fries_%26_Vegetable_Salad.jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-125.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-125.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-SA-4.0",
-    "attribution_text": "Nanciekathini / CC BY-SA 4.0",
-    "source_page_url": "https://commons.wikimedia.org/wiki/File:Roast_chicken,_French_fries_%26_Vegetable_Salad.jpg"
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
   }
 }
