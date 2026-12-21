@@ -34,6 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +47,8 @@ jobs:
         run: mkdir _site && cp -r index.html sw.js manifest.webmanifest css js assets _site/ && ([ -f catalogue/prix.json ] && cp catalogue/prix.json _site/prix.json || true)
       - run: node scripts/catalogue-local.mjs _site/recettes.json
       - name: Générer le changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/changelog.mjs _site/changelog.json
       - uses: actions/upload-pages-artifact@v3
         with:

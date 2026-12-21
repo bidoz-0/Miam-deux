@@ -168,7 +168,7 @@ async function duo(a,b){
     await p.waitForFunction(()=>list().length===4&&!s.syncBase.pending)
     assert.deepEqual(await p.evaluate(()=>list().map(r=>r[0]).sort()),['Kiwi','Oranges','Pommes','Riz'])
   }
-  await a.evaluate(()=>switchAccount('autre'))
+  await Promise.all([a.waitForEvent('domcontentloaded'),a.evaluate(()=>switchAccount('autre'))])
   await a.waitForFunction(()=>!s.syncBase&&list().length===0)
   assert.equal(await a.evaluate(()=>JSON.parse(localStorage.getItem('miamAccount:a')).lists[0][1].length),4)
   console.log('OK : duo, match simultané, menu, panier, échec d’envoi et reprise après redémarrage')
