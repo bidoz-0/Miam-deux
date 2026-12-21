@@ -4,51 +4,78 @@ const fmtEur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractio
 async function loadPriceDb(){
 if(priceDb||!location.protocol.startsWith('http'))return
 try{
-const r=await fetch('prix.json',{cache:'no-cache'})
+let r=await fetch('prix.json',{cache:'no-cache'})
+if(!r.ok)r=await fetch('catalogue/prix.json')
 if(!r.ok)return
-const d=await r.json()
-if(!d?.items)return
-priceDb=d
-priceRules=Object.entries(d.items).map(([id,x])=>({id,x,re:new RegExp(x.match)}))
+setPrices(await r.json())
 if(page===3&&!document.activeElement?.matches?.('input,textarea'))render()
 }catch{}
 }
+function setPrices(db){
+  const rules=[]
+  for(const [id,x] of Object.entries(db?.items||{})){
+    if(!['kg','L','piece'].includes(x?.unit)||!x.match||!x.pack_label)continue
+    if(![x.unit_price_eur,x.pack_price_eur,x.pack_qty].every(n=>Number.isFinite(n)&&n>0))continue
+    try{rules.push({x:{...x,id},re:new RegExp(x.match)})}catch{}
+  }
+  if(rules.length){priceRules=rules;priceDb=db}
+}
 function matchPriceItem(raw){
-if(!priceRules.length)return null
-const n=norm(stripAmount(raw))
-if(!n)return null
-for(const rule of priceRules)if(rule.re.test(n))return rule.x
-return null
+  const n=norm(stripAmount(raw)).replaceAll('’',"'").split(' (')[0]
+  if(!n||/^(sardines?|filets? d'anchois|biere|nems?|pate pimentee|pate de curry|ail en poudre)\b/.test(n))return null
+  // Le produit précède souvent sa saveur (vinaigre de riz, bouillon de volaille).
+  // À position égale, préférer la désignation précise (lait de coco, pâte brisée).
+  let best=null,at=Infinity,size=0
+  for(const {x,re} of priceRules){
+    const hit=re.exec(n)
+    if(!hit||!hit[0]||hit.index>at)continue
+    if(x.id==='pates'&&/^pate (miso|brisee|feuilletee|a pizza)\b/.test(n))continue
+    if(hit.index<at||hit[0].length>size){best=x;at=hit.index;size=hit[0].length}
+  }
+  return best
 }
-function qtyToBase(q,unit,targetUnit){
-const num=Number(q);if(!(num>0))return null
-const u=norm(String(unit||''))
-if(targetUnit==='piece'){
-if(!u||/^(piece|pieces|unite|unites|tranche|tranches|pave|paves|filet|filets|oeuf|oeufs|tete|tetes)$/.test(u))return num
-if(/gousse/.test(u))return num/8
-return null
-}
-if(u==='kg'||u==='l'||u==='litre'||u==='litres')return num
-if(u==='g'||u==='gr'||u==='ml')return num/1000
-if(u==='cl')return num/100
-if(u==='dl')return num/10
-if(/soupe|^cs$/.test(u))return num*0.015
-if(/cafe|^cc$/.test(u))return num*0.005
-if(/pincee/.test(u))return num*0.001
-if(targetUnit==='kg'&&(!u||/^(piece|pieces|unite|unites|moyen|moyenne)$/.test(u)))return num*0.15
-return null
+// Poids approximatifs issus des portions du catalogue (kg par unité).
+const portionKg={jambon:{tranche:.045},cheddar:{tranche:.02},pain_mie:{tranche:.03,piece:.075},
+  baguette:{tranche:.03},tortilla:{piece:.06},mozzarella:{piece:.125,boule:.125},
+  bouillon:{cube:.01},pate_tarte:{rouleau:.23},poulet:{filet:.15,cuisse:.225},
+  boeuf:{steak:.16},chevre:{rondelle:.03},carotte:{piece:.1},oignon:{piece:.12},
+  tomate:{piece:.12},courgette:{piece:.25},aubergine:{piece:.225}}
+function qtyToBase(q,unit,x){
+  const num=Number(q)
+  if(!Number.isFinite(num)||num<=0)return null
+  const u=norm(String(unit||'')).replace(/s$/,'')||'piece'
+  if(x.unit==='piece'){
+    if(/^(piece|unite|oeuf|jaune|tete)$/.test(u))return num
+    if(x.id==='ail'&&u==='gousse')return num/8
+    return null
+  }
+  if(x.unit==='kg'){
+    const weight=portionKg[x.id]?.[u]
+    if(weight)return num*weight
+    if(/^(piece|unite|moyen|moyenne)$/.test(u))return num*.15
+    if(u==='kg')return num
+    if(u==='g'||u==='gr')return num/1000
+  }
+  if(x.unit==='L'){
+    if(u==='l'||u==='litre')return num
+    if(u==='ml'||(x.id==='creme'&&u==='g'))return num/1000
+    if(u==='cl')return num/100
+    if(u==='dl')return num/10
+  }
+  if(/soupe|^cs$/.test(u))return num*.015
+  if(/cafe|^cc$/.test(u))return num*.005
+  if(u==='pincee')return num*.001
+  return null
 }
 function calcIngPrice(name,q,u){
-const x=matchPriceItem(name);if(!x)return null
-const qty=qtyToBase(q,u,x.unit)
-if(!(qty>0))return null
-const eur=qty*x.unit_price_eur
-return eur>=0.01?{eur,item:x}:null
+  const x=matchPriceItem(name)
+  const qty=x&&qtyToBase(q,u,x)
+  return qty>0?{eur:qty*x.unit_price_eur,item:x}:null
 }
 function parseShopQty(raw){
 const parts=String(raw).split(' · ')
 if(parts.length<2)return null
-const m=parts[0].trim().match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/)
+const m=parts[0].replace(/[\u202f\u00a0](?=\d{3})/g,'').trim().match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/)
 if(!m)return null
 const u=parts.length>2?parts[1].trim():m[2].trim()
 return {q:Number(m[1].replace(',','.')),u}
@@ -69,8 +96,11 @@ return v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' '+uLabel
 }
 function estimateShopPrice(raw){
 const x=matchPriceItem(raw);if(!x)return null
-const pq=parseShopQty(raw)
-const base=pq?qtyToBase(pq.q,pq.u,x.unit):null
+return packPrice(x,parseShopQty(raw))
+}
+function packPrice(x,pq){
+const base=pq?qtyToBase(pq.q,pq.u,x):null
+if(pq&&!base)return null
 if(x.vrac&&x.unit==='kg'){
 const kg=base>0?base:x.pack_qty
 const eur=Math.round(kg*x.unit_price_eur*100)/100
@@ -105,7 +135,7 @@ if(!priceDb)return
 const d=priceDb.updated_at?new Date(priceDb.updated_at).toLocaleDateString('fr-FR',{dateStyle:'long'}):''
 const items=Object.values(priceDb.items||{})
 const cnt=s=>items.filter(x=>x.source===s).length
-pop('<h1>Prix estimés</h1><p class=empty>Les montants affichés dans <b>Courses</b> correspondent au <b>format standard en magasin</b> (paquet, boîte, litre…) pour estimer ton passage en caisse. Dans les <b>Recettes</b>, chaque ingrédient est calculé au prorata de la quantité utilisée.</p><article><p><b>Sources</b><br>· INSEE (prix moyens France) : '+cnt('INSEE DS_IPC_PM')+' produits<br>· Open Prices (tickets FR) : '+cnt('Open Prices (FR)')+' produits<br>· Référence France : '+cnt('Référence')+' produits</p>'+(d?'<p><small>Dernière actualisation : '+esc(d)+'</small></p>':'')+'</article><p class=empty>Prix moyens indicatifs : le montant réel dépend de l’enseigne et des promotions.</p>')
+pop('<h1>Prix estimés</h1><p class=empty>Les montants affichés dans <b>Courses</b> correspondent au <b>format standard en magasin</b> (paquet, boîte, litre…) pour estimer ton passage en caisse. Dans les <b>Recettes</b>, chaque ingrédient est calculé au prorata de la quantité utilisée.</p><article><p><b>Sources</b><br>· INSEE (prix moyens France) : '+cnt('INSEE DS_IPC_PM')+' produits<br>· Open Prices (tickets FR) : '+cnt('Open Prices (FR)')+' produits<br>· Référence France : '+cnt('Référence')+' produits</p>'+(d?'<p><small>Dernière actualisation : '+esc(d)+'</small></p>':'')+'</article><p class=empty>Les poids par pièce et par cuillère sont approximatifs. Les articles sans estimation sont exclus du total. Les prix varient selon le magasin et les promotions.</p>')
 }
 function stripAmount(t){
 const parts=String(t).split(' · ')
@@ -122,7 +152,7 @@ const prices=rows.map(a=>estimateShopPrice(a[0]))
 prices.forEach((p,k)=>{if(p){estCount++;totalEur+=p.eur;if(rows[k][1])cartEur+=p.eur}})
 const dt=shopPriceDate()
 const totalSub=estCount+'/'+rows.length+' article'+(rows.length>1?'s':'')+(cartEur>0?' · dont ~'+fmtEur(cartEur)+' dans le panier':'')+(dt?' · '+dt:'')
-const totalBar=estCount?'<button type=button class=shopTotal onclick="openPriceInfo()"><span><b>Total magasin estimé</b><small>'+esc(totalSub)+'</small></span><strong>~'+fmtEur(totalEur)+'</strong></button>':''
+const totalBar=estCount?'<button type=button class=shopTotal onclick="openPriceInfo()"><span><b>'+(estCount<rows.length?'Total partiel estimé':'Total magasin estimé')+'</b><small>'+esc(totalSub)+'</small></span><strong>~'+fmtEur(totalEur)+'</strong></button>':rows.length?'<p class=empty>Prix indisponibles pour cette liste.</p>':''
 const listBar='<div class=listBar>'+s.lists.map(([name,arr],idx)=>btn(esc(name)+' · '+arr.filter(a=>!a[1]).length,'selectList('+idx+')',idx===s.l?'primary':'')).join('')+btn('＋ Liste','openNewList()','secondary')+'</div>'
 view.innerHTML='<div class="row tools">'+listBar+'<button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'+'<article><div class=listTools><h2>'+esc(cur[0])+' · '+rows.filter(a=>!a[1]).length+'</h2>'+btn('Gérer','manageList()','secondary')+'</div><div class=editor><textarea aria-label="Texte libre" rows=2 placeholder="Note libre pour cette liste…" oninput="setListMemo(this.value)">'+esc(listMemo())+'</textarea></div><form class=row onsubmit="event.preventDefault();shopSubmit(this)"><input id=shopIn required autocomplete=off role=combobox aria-expanded=false aria-controls=shopSug aria-label="Ajouter un article" placeholder="Ajouter un article" oninput="shopSuggest()" onfocus="shopSuggest(0,1)" onclick="shopSuggest()"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form><ul id=shopSug class=sugList role=listbox hidden></ul>'+(grouped(ordered(),k=>rows[k][1]?'✓ Dans le panier':rows[k][2]?'★ Priorités':category(rows[k][0]),k=>{const [t,b,star]=rows[k],p=prices[k];const sub=p?'<div class=itemSub><span class=qtyStep><button type=button aria-label="Moins de '+esc(stripAmount(t))+'" '+(p.packs<=1?'disabled':'')+' onclick="stepShopQty('+k+',-1)">−</button><span>À prendre\u00a0: <b>'+esc(p.packLabel)+'</b></span><button type=button aria-label="Plus de '+esc(stripAmount(t))+'" onclick="stepShopQty('+k+',1)">+</button></span><small class=itemPrice>~'+fmtEur(p.eur)+'</small></div>':'';return '<div class="itemWrap'+(b?' done':'')+'"><div class="row item"><input aria-label="Cocher" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><i class=ico>'+itemIcon(t)+'</i><input aria-label="Contenu" style="flex:1;'+(b?'text-decoration:line-through;opacity:.6':'')+'" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist();render()"><button class=fav aria-label="Priorité pour '+esc(t)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button>'+btn('×','list().splice('+k+',1);persist();render();note(&quot;Supprimé\u00a0!&quot;)')+'</div>'+sub+'</div>'})||'<p class=empty>Rien à acheter pour le moment.</p>')+totalBar+(rows.some(a=>a[1])?'<button class="primary finish" onclick="finishShopping()">Terminer les courses ('+rows.filter(a=>a[1]).length+')</button>':'')+'</article>'
 }
@@ -175,7 +205,7 @@ if(!data[i])continue
 const m=meta(i),n=people||(m.people===1?2:m.people)
 for(const [rawName,rawQ,rawU] of m.parts){
 const name=String(rawName||'').trim();if(!name)continue
-const k=key(name)
+const k=key(name)+'|'+normQtyUnit(1,rawU).u
 const scaledQ=rawQ?rawQ*n/(m.people||1):null
 const next=scaledQ?formatQtyUnit(scaledQ,rawU||'')+' · '+name:name
 if(!byName.has(k)){byName.set(k,next);continue}
@@ -213,7 +243,6 @@ note(done.length+' article'+(done.length>1?'s':'')+' rangé'+(done.length>1?'s':
 function queueItem(t){
 if(!key(t))return false
 const clean=t.trim()
-if(list().some(a=>key(a[0])===key(clean)))return false
 if(parseShopQty(clean)){
 const nameKey=key(stripAmount(clean))
 const existing=list().find(a=>!a[1]&&key(stripAmount(a[0]))===nameKey)
@@ -222,6 +251,7 @@ const merged=mergeShopEntry(existing[0],clean)
 if(merged){existing[0]=merged;return true}
 }
 }
+if(list().some(a=>key(a[0])===key(clean)))return false
 list().push([clean,false,false]);return true
 }
 function repeatItem(k,button){queueItem(s.pantry[k]);render();button.outerHTML='<small role=status>✓ Dans la liste</small>'}

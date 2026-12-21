@@ -1,7 +1,7 @@
 // Synchronisation Supabase : catalogue, envoi et réception des données du duo, temps réel.
 const SB_URL='https://pappukfoyvcpgnccvnxg.supabase.co'
 const SB_KEY='sb_publishable_Y3958G22zliBt33o5VjeZg_m8gL-705'
-const cloud={sb:null,user:null,profile:null,partner:null,duo:null,channel:null,applying:false,dirty:false,pushing:false,ignorePullUntil:0,signedInUid:null,pushTimer:null,pullTimer:null,loaded:false,snap:{profile:'',swipes:new Map(),plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set()}}
+const cloud={sb:null,user:null,profile:null,partner:null,duo:null,channel:null,applying:false,dirty:false,pushing:false,pulling:false,pullPending:false,signedInUid:null,pushTimer:null,pullTimer:null,loaded:false,snap:{profile:'',swipes:new Map(),plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set()}}
 function ensureIds(){
 for(const entry of s.lists){
 if(!entry[3])entry[3]=uid('lst')
@@ -11,27 +11,64 @@ for(const row of entry[1])if(!row[3])row[3]=uid('itm')
 function spaceId(){return cloud.duo?cloud.duo.id:cloud.user?.id}
 function dishKey(i){return data[i]?key(data[i][0]):''}
 function dishIdxByKey(dk){return data.findIndex(d=>key(d[0])===dk)}
-function scheduleCloudPush(){
-if(!cloud.user||!cloud.loaded||cloud.applying)return
-cloud.dirty=true
-clearTimeout(cloud.pushTimer)
-cloud.pushTimer=setTimeout(()=>pushCloudSnapshot(),320)
+function scheduleCloudPush(delay=320){
+  if(!cloud.user||!cloud.loaded||cloud.applying)return
+  cloud.dirty=true
+  clearTimeout(cloud.pushTimer)
+  if(navigator.onLine)cloud.pushTimer=setTimeout(()=>pushCloudSnapshot(),delay)
 }
-function scheduleCloudPull(defer=false){
-if(!cloud.user)return
-const wait=Math.max(0,cloud.ignorePullUntil-Date.now())
-if(!defer&&(cloud.dirty||cloud.pushing||wait>0))return
-clearTimeout(cloud.pullTimer)
-cloud.pullTimer=setTimeout(()=>pullCloudState(false,false),Math.max(260,wait+120))
+function scheduleCloudPull(){
+  if(!cloud.user)return
+  cloud.pullPending=true
+  if(cloud.dirty||cloud.pushing||cloud.pulling||!navigator.onLine)return
+  clearTimeout(cloud.pullTimer)
+  cloud.pullTimer=setTimeout(()=>pullCloudState(),300)
 }
+// Conserver la dernière base confirmée, afin de rejouer seulement les écarts
+// de ce compte et de cet espace après un redémarrage sans réseau.
+function checkpoint(pending=false){
+  const base={user:cloud.user.id,space:spaceId(),pending}
+  for(const [k,v] of Object.entries(cloud.snap))base[k]=typeof v==='string'?v:[...v]
+  s.syncBase=base
+}
+async function resumeSync(manual=false){
+  if(!cloud.user||recovering||catalogLoading)return
+  if(!data.some(d=>d[8]?.catalog)&&catalogError){
+    if(manual)initCloud()
+    return
+  }
+  if(!navigator.onLine){if(manual)note('Hors connexion. Modifications conservées ici.');return}
+  if(cloud.pushing||cloud.pulling){scheduleCloudPull();return}
+  if(cloud.loaded&&(cloud.dirty||s.syncBase?.pending)){
+    await pushCloudSnapshot()
+    if(cloud.dirty)return
+  }
+  await pullCloudState(manual,!cloud.loaded)
+  if(cloud.user&&!cloud.channel)subscribeCloud()
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&cloud.user)resumeSync()
+})
+function withDeadline(request,ms=10000){
+  let timer
+  const limit=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Délai dépassé')),ms)})
+  return Promise.race([request,limit]).finally(()=>clearTimeout(timer))
+}
+let sdkAttempt=0,connecting
 async function ensureSupabase(){
-if(cloud.sb)return cloud.sb
-if(!location.protocol.startsWith('http'))return null
-try{
-const mod=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm')
-cloud.sb=mod.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:8}}})
-return cloud.sb
-}catch{return null}
+  if(cloud.sb)return cloud.sb
+  if(!location.protocol.startsWith('http')||!navigator.onLine)return null
+  if(!connecting){
+    // Un import échoué est mémorisé par le navigateur. Changer l’URL à la relance.
+    const url='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm'
+    connecting=withDeadline(import(sdkAttempt?url+'?retry='+sdkAttempt:url),6000).then(mod=>{
+      const sb=mod.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:8}}})
+      cloud.sb=sb
+      sb.auth.onAuthStateChange(handleSession)
+      return sb
+    }).catch(()=>{sdkAttempt++;return null}).finally(()=>{connecting=null})
+  }
+  return connecting
 }
 const STYLE_TO_CAT={bouffe_de_gros:'gros',bouffe_flemme:'flemme',healthy:'healthy',plus_recherche:'recherche'}
 function emojiForRecipe(r){
@@ -52,7 +89,7 @@ return r.culinary_style==='healthy'?'🥗':r.culinary_style==='bouffe_de_gros'?'
 // Supabase peut résoudre une requête avec { data: null, error }.
 // Une erreur de lecture ne doit jamais être interprétée comme une liste vide.
 async function cloudData(query){
-  const {data,error}=await query
+  const {data,error}=await withDeadline(query,15000)
   if(error)throw error
   return data
 }
@@ -71,26 +108,44 @@ async function catalogRows(query){
     if(rows.length<size)return all
   }
 }
+let catalogError=false
 async function loadCatalogFromSupabase(){
 const sb=await ensureSupabase()
-if(!sb){catalogLoading=false;render();return}
 try{
-const [rows,costs,ingredientsRows,stepsRows,equipmentRows,images]=await Promise.all([
+if(!sb)throw new Error('Connexion indisponible')
+const tables=await withDeadline(Promise.all([
 sb.from('recipes').select('*').order('id',{ascending:true}),
 sb.from('v_recipe_student_cost').select('*').order('recipe_id'),
 sb.from('recipe_ingredients').select('recipe_id,display_qty,display_unit,preparation_note,sort_order,ingredients(name_fr)').order('recipe_id').order('sort_order').order('id'),
 sb.from('recipe_steps').select('recipe_id,step_number,instruction_text,timer_minutes').order('recipe_id').order('step_number'),
 sb.from('recipe_equipment').select('recipe_id,student_alternative,equipment(name_fr)').order('recipe_id').order('equipment_id'),
 sb.from('recipe_images').select('recipe_id,image_url_full,image_url_thumb,attribution_text').order('recipe_id')
-].map(catalogRows))
-if(!rows.length){catalogLoading=false;render();return}
+].map(catalogRows)))
+if(!tables[0].length)throw new Error('Catalogue vide')
+applyCatalog(tables)
+catalogError=false
+}catch{
+  catalogError=true
+  // Au premier démarrage, essayer la copie publique fournie avec le site.
+  if(location.protocol.startsWith('http')&&!data.some(d=>d[8]?.catalog)){
+    try{
+      const tables=await withDeadline(fetch('recettes.json').then(r=>r.json()),3500)
+      if(tables[0]?.length){applyCatalog(tables);catalogError=false}
+    }catch{}
+  }
+}finally{
+  catalogLoading=false
+  cloud.applying=true
+  try{render()}finally{cloud.applying=false}
+}
+}
+function applyCatalog([rows,costs,ingredientsRows,stepsRows,equipmentRows,images]){
 const costBy=new Map(costs.map(c=>[c.recipe_id,c]))
 const imgBy=new Map(images.map(im=>[im.recipe_id,im]))
 const ingBy=new Map(),stepBy=new Map(),eqBy=new Map()
 for(const x of ingredientsRows){if(!ingBy.has(x.recipe_id))ingBy.set(x.recipe_id,[]);ingBy.get(x.recipe_id).push(x)}
 for(const x of stepsRows){if(!stepBy.has(x.recipe_id))stepBy.set(x.recipe_id,[]);stepBy.get(x.recipe_id).push(x)}
 for(const x of equipmentRows){if(!eqBy.has(x.recipe_id))eqBy.set(x.recipe_id,[]);eqBy.get(x.recipe_id).push(x)}
-cloud.applying=true
 const nextCatalog=[]
 for(const r of rows){
 const ings=ingBy.get(r.id)||[],steps=stepBy.get(r.id)||[],eqs=eqBy.get(r.id)||[],cost=costBy.get(r.id),im=imgBy.get(r.id)
@@ -115,41 +170,73 @@ nextCatalog.push([r.title,r.emoji||emojiForRecipe(r),null,(r.prep_time_min||0)+(
 }
 const ownOnly=data.filter(d=>d?.[8]?.own)
 replaceDishes([...nextCatalog,...ownOnly])
-catalogLoading=false
-render()
-cloud.applying=false
-}catch{catalogLoading=false;cloud.applying=false;render()}
 }
-async function initCloud(){
-renderAuthGate()
-const sb=await ensureSupabase()
-if(!sb){cloud.checkedSession=true;return}
-await loadCatalogFromSupabase()
-sb.auth.onAuthStateChange((_ev,session)=>{
-const nextUser=session?.user||null
-if(nextUser&&nextUser.id!==cloud.signedInUid){
-cloud.user=nextUser;cloud.signedInUid=nextUser.id
-s.guest=false;renderAuthGate();onCloudSignedIn()
-}else if(!nextUser&&cloud.signedInUid){
-cloud.user=null;cloud.signedInUid=null
-onCloudSignedOut();renderAuthGate()
+let startup
+function initCloud(){
+  if(!location.protocol.startsWith('http'))return
+  if(startup)return startup
+  catalogLoading=true
+  if(!data.length)render()
+  if(!cloud.checkedSession)renderAuthGate()
+  if(recoveryLink&&!recovering)authGate.innerHTML='<div role=status>Vérification du lien…</div>'
+  startup=loadCatalogFromSupabase().then(async()=>{
+    const sb=cloud.sb
+    if(!sb){
+      if(recoveryLink)showExpiredRecovery()
+      return
+    }
+    try{
+      const {data:sessionData,error}=await withDeadline(sb.auth.getSession())
+      if(error)throw error
+      handleSession('INITIAL_SESSION',sessionData.session)
+      if(recoveryLink&&!recovering)showExpiredRecovery()
+      if(cloud.user&&!recovering)await resumeSync()
+    }catch{if(recoveryLink&&!recovering)showExpiredRecovery();else note('Connexion indisponible. Réessaie dans un instant.')}
+  }).finally(()=>{startup=null})
+  return startup
 }
+// Garder les envois hors ligne avec le bon compte sur les appareils partagés.
+function switchAccount(id,guest=!id){
+  const previous=s.syncBase?.user
+  if(previous===id)return false
+  const saved=id&&localStorage.getItem('miamAccount:'+id)
+  if(!previous&&!saved)return false
+  if(previous)localStorage.setItem('miamAccount:'+previous,JSON.stringify(s))
+  if(saved)localStorage.miamEssai=saved
+  else localStorage.miamEssai=JSON.stringify({guest,u:0,v:[[],[]],lists:[['Courses',[]]],l:0,plan:{},catalogVer:2,recipes:data.filter(d=>d[8]?.catalog)})
+  location.reload()
+  return true
+}
+function handleSession(event,session){
+  const next=session?.user
+  if(event==='PASSWORD_RECOVERY'&&next){
+    recovering=true
+    showNewPassword()
+  }
+  if(recoveryLink&&!recovering)return
+  cloud.checkedSession=true
+  if(next&&next.id!==cloud.signedInUid){
+    if(cloud.signedInUid)onCloudSignedOut()
+    if(!recovering&&switchAccount(next.id))return
+    cloud.user=next;cloud.signedInUid=next.id
+    s.guest=false
+    renderAuthGate()
+    // Ne jamais attendre une requête Supabase dans son rappel d’authentification.
+    if(!catalogLoading&&!recovering&&!startup)setTimeout(()=>resumeSync(),0)
+  }else if(!next&&cloud.signedInUid){
+    cloud.user=null;cloud.signedInUid=null
+    onCloudSignedOut();renderAuthGate()
+  }else if(!next&&!s.guest&&!authGate.children.length)renderAuthGate()
+}
+window.addEventListener('online',()=>{
+  loadPriceDb()
+  if(!cloud.sb||catalogError||!cloud.checkedSession)initCloud()
+  else if(cloud.user)resumeSync()
 })
-const {data:res}=await sb.auth.getSession()
-cloud.checkedSession=true
-if(res?.session?.user){
-if(res.session.user.id!==cloud.signedInUid){
-cloud.user=res.session.user;cloud.signedInUid=res.session.user.id
-s.guest=false;renderAuthGate();await onCloudSignedIn()
-}
-}else{renderAuthGate()}
-}
-async function onCloudSignedIn(){
-cloud.loaded=false;cloud.dirty=false;cloud.pushing=false
-await pullCloudState(false,true)
-subscribeCloud()
-}
 function onCloudSignedOut(){
+clearTimeout(cloud.pushTimer);clearTimeout(cloud.pullTimer)
+cloud.pullPending=false
+cloud.retry=0
 if(cloud.channel&&cloud.sb){cloud.sb.removeChannel(cloud.channel);cloud.channel=null}
 cloud.profile=null;cloud.partner=null;cloud.duo=null;cloud.loaded=false;cloud.dirty=false;cloud.pushing=false
 cloud.snap={profile:'',swipes:new Map(),plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set()}
@@ -166,25 +253,29 @@ const row=payload.eventType==='DELETE'?(payload.old||{}):(payload.new||payload.o
 if(tbl==='profiles'&&row.id===me)return
 if(tbl==='swipes'&&row.user_id===me)return
 if(tbl==='meal_plans'&&payload.eventType!=='DELETE'&&row.updated_by===me)return
-scheduleCloudPull(tbl!=='profiles'&&tbl!=='swipes')
+scheduleCloudPull()
 })
 }
-ch.subscribe()
 cloud.channel=ch
+ch.subscribe(status=>{if(status==='SUBSCRIBED'&&cloud.channel===ch)scheduleCloudPull()})
 }
 function profileSignature(){
 return JSON.stringify([s.profileName||'Moi',s.avatar||null,s.favorite||'',s.allergies||'',Array.isArray(s.gear)?s.gear:[],s.theme||'auto',s.palette||0])
 }
 async function pullCloudState(manual=false,initial=false){
-if(!cloud.sb||!cloud.user)return
+if(!cloud.sb||!cloud.user||recovering)return
 initial=initial||!cloud.loaded
-if(!initial&&(cloud.dirty||cloud.pushing)){
+if(cloud.pulling||cloud.dirty||cloud.pushing){
+  cloud.pullPending=true
   if(manual)note('Enregistrement en cours, réessaie dans un instant')
   return
 }
 const sb=cloud.sb,me=cloud.user.id
 const prevMatches=new Set(matches())
-const beforePull=lastSaved
+let beforePull=lastSaved
+cloud.pulling=true
+cloud.pullPending=false
+clearTimeout(cloud.pullTimer)
 try{
 let prof=await cloudData(sb.from('profiles').select('*').eq('id',me).maybeSingle())
 if(!prof){
@@ -200,6 +291,24 @@ partner=await cloudData(sb.from('profiles').select('*').eq('id',pid).maybeSingle
 }
 
 const sp=duo?.id??me
+if(cloud.user?.id!==me)return
+const base=s.syncBase
+if(initial&&base?.pending&&base.user===me){
+  if(base.space!==sp){
+    note('Duo modifié. Modifications locales conservées sur cet appareil.')
+    return
+  }
+  cloud.duo=duo
+  cloud.partner=partner
+  cloud.snap={profile:base.profile,pantry:new Set(base.pantry)}
+  for(const k of ['swipes','plans','lists','items','recipes'])cloud.snap[k]=new Map(base[k])
+  cloud.loaded=true
+  const changedProfile=profileSignature()!==base.profile
+  await pushCloudSnapshot()
+  if(cloud.dirty||cloud.user?.id!==me)return
+  if(changedProfile)prof=await cloudData(sb.from('profiles').select('*').eq('id',me).maybeSingle())
+  beforePull=lastSaved
+}
 const [recipes,remoteSwipes,plans,rLists,items,pantryRows]=await Promise.all([
 sb.from('user_recipes').select('*').eq('space_id',sp),
 sb.from('swipes').select('*'),
@@ -211,7 +320,8 @@ sb.from('pantry_items').select('*').eq('space_id',sp).order('updated_at',{ascend
 
 if(cloud.user?.id!==me)return
 // Un envoi local peut avoir débuté et fini pendant les lectures réseau.
-if(cloud.dirty||cloud.pushing||(!initial&&lastSaved!==beforePull)){
+if(cloud.dirty||cloud.pushing||((!initial||base)&&lastSaved!==beforePull)||s.syncBase?.pending&&s.syncBase.user===me){
+  cloud.pullPending=true
   if(manual)note('Données modifiées, relance la synchronisation')
   return
 }
@@ -233,23 +343,32 @@ if(typeof prof.palette==='number')s.palette=prof.palette
 }
 }
 
+// Une recette supprimée sur l’autre appareil ne doit pas revenir à l’envoi suivant.
+const previous=new Map(base?.recipes)
+const incoming=new Set(recipes.map(r=>r.payload?.[0]).filter(Boolean).map(key))
+const kept=data.filter(d=>!d[8]?.own||!previous.has(key(d[0]))||incoming.has(key(d[0])))
+if(kept.length!==data.length)replaceDishes(kept)
+const snapRecipes=new Map()
 for(const r of recipes){
 const p=r.payload;if(!Array.isArray(p)||!p[0])continue
 if((s.deleted||[]).includes(key(p[0])))continue
+if(p[8]?.own)snapRecipes.set(key(p[0]),JSON.stringify(p))
 const idx=dishIdxByKey(key(p[0]))
 if(idx>=0)data[idx]=p;else data.push(p)
 }
 
 const mySwipes=remoteSwipes.filter(r=>r.user_id===me)
 const partnerSwipes=cloud.partner?remoteSwipes.filter(r=>r.user_id===cloud.partner.id):[]
-const hasRemoteData=mySwipes.length||rLists.length||plans.length||pantryRows.length
+const hasRemoteData=remoteSwipes.length||rLists.length||plans.length||pantryRows.length||recipes.length
 
-if(initial&&!hasRemoteData){
+if(initial&&!hasRemoteData&&!base){
 ensureIds()
+checkpoint(true)
 persist()
 cloud.loaded=true
 cloud.applying=false
 await pushCloudSnapshot(true)
+if(cloud.dirty)return
 render()
 if(manual)note('Synchronisé ✓')
 return
@@ -289,6 +408,9 @@ if(!itemsByList.has(it.list_id))itemsByList.set(it.list_id,[])
 itemsByList.get(it.list_id).push([it.name,!!it.checked,!!it.starred,it.id])
 snapItems.set(it.id,it.list_id+'|'+it.name+'|'+(it.checked?1:0)+'|'+(it.starred?1:0))
 }
+if(!rLists.length&&base&&base.space!==sp){
+  s.lists=[['Courses',[]]];s.l=0;s.memo=''
+}
 if(rLists.length){
 const prevActiveId=s.lists[s.l]?.[3]
 s.lists=rLists.map((l,idx)=>{
@@ -302,7 +424,8 @@ s.l=keepIdx>=0?keepIdx:Math.min(s.l,s.lists.length-1)
 
 const snapPan=new Set()
 s.pantry=pantryRows.map(p=>{snapPan.add(p.item_key);return p.name})
-cloud.snap={profile:profileSignature(),swipes:snapSw,plans:snapPlans,lists:snapLists,items:snapItems,pantry:snapPan}
+cloud.snap={profile:profileSignature(),swipes:snapSw,plans:snapPlans,lists:snapLists,items:snapItems,pantry:snapPan,recipes:snapRecipes}
+checkpoint()
 cloud.loaded=true
 const editingField=document.activeElement?.matches?.('input,textarea,select')
 if(initial||manual||(page!==5&&!editingField)){render()}
@@ -318,115 +441,107 @@ if(manual)note('Synchronisé ✓')
 }catch(e){
 cloud.applying=false
 if((manual||initial)&&cloud.user?.id===me)note('Synchro impossible pour le moment')
+}finally{
+  cloud.pulling=false
+  if(cloud.pullPending)scheduleCloudPull()
 }
+}
+// Construire toutes les lignes avant le premier await. Une saisie pendant
+// l’envoi sera comparée à cet instantané lors du passage suivant.
+function cloudChanges(me,sp,force){
+  const before=cloud.snap, next={profile:profileSignature()},writes=[]
+  const updated_at=new Date().toISOString()
+  if(force||next.profile!==before.profile){
+    const [display_name,avatar_url,favorite_dish,allergies,gear,theme,palette]=JSON.parse(next.profile)
+    writes.push(sb=>sb.from('profiles').update({display_name,avatar_url,favorite_dish,allergies,gear,theme,palette,updated_at}).eq('id',me))
+  }
+  function diff(k,table,rows,remove){
+    const current=next[k]=new Map(),up=[]
+    for(const [id,sig,row] of rows){
+      current.set(id,sig)
+      if(force||before[k]?.get(id)!==sig)up.push({...row,updated_at})
+    }
+    if(up.length)writes.push(sb=>sb.from(table).upsert(up))
+    const gone=[...(before[k]?.keys()||[])].filter(id=>!current.has(id))
+    for(let i=0;i<gone.length;i+=40)remove(gone.slice(i,i+40))
+  }
+  const swipes=[]
+  for(const [idx,liked,sup] of s.v[0]){
+    const dk=dishKey(idx)
+    if(dk)swipes.push([dk,(liked?'1':'0')+(sup?'1':'0'),{user_id:me,dish_key:dk,liked:!!liked,super_like:!!sup}])
+  }
+  diff('swipes','swipes',swipes,ids=>writes.push(sb=>sb.from('swipes').delete().eq('user_id',me).in('dish_key',ids)))
+  const plans=[]
+  for(const [week_start,w] of Object.entries(s.weeks)){
+    for(const [slot,idx] of Object.entries(w.plan||{})){
+      const dk=dishKey(idx),eaten=w.eaten?.[slot]===idx
+      if(dk)plans.push([week_start+'|'+slot,dk+'|'+Number(eaten),
+        {space_id:sp,week_start,slot:+slot,dish_key:dk,eaten,updated_by:me}])
+    }
+  }
+  diff('plans','meal_plans',plans,ids=>{
+    for(const id of ids){
+      const [week,slot]=id.split('|')
+      writes.push(sb=>sb.from('meal_plans').delete().eq('space_id',sp).eq('week_start',week).eq('slot',+slot))
+    }
+  })
+  const lists=[],items=[],removeLists=[]
+  s.lists.forEach(([name,rows,text,id],i)=>{
+    const memo=(i===0?s.memo:text)||''
+    lists.push([id,name+'|'+memo+'|'+i,{id,space_id:sp,name,memo,sort_order:i}])
+    for(const [item,checked,starred,iid] of rows){
+      items.push([iid,id+'|'+item+'|'+Number(!!checked)+'|'+Number(!!starred),
+        {id:iid,list_id:id,space_id:sp,name:item,checked:!!checked,starred:!!starred}])
+    }
+  })
+  const remove=(table,ids)=>sb=>sb.from(table).delete().eq('space_id',sp).in('id',ids)
+  diff('lists','shopping_lists',lists,ids=>removeLists.push(remove('shopping_lists',ids)))
+  diff('items','shopping_items',items,ids=>writes.push(remove('shopping_items',ids)))
+  writes.push(...removeLists)
+  const pantry=[],seen=next.pantry=new Set()
+  for(const name of s.pantry||[]){
+    const id=key(name)
+    if(!id||seen.has(id))continue
+    seen.add(id)
+    if(force||!before.pantry.has(id))pantry.push({space_id:sp,item_key:id,name,updated_at})
+  }
+  if(pantry.length)writes.push(sb=>sb.from('pantry_items').upsert(pantry))
+  const own=data.filter(d=>d[8]?.own).map(d=>{
+    const id=key(d[0])
+    return [id,JSON.stringify(d),{id:sp+'_'+id,owner_id:me,space_id:sp,title:d[0],payload:d}]
+  })
+  diff('recipes','user_recipes',own,ids=>writes.push(remove('user_recipes',ids.map(id=>sp+'_'+id))))
+  return {next,writes}
 }
 async function pushCloudSnapshot(force=false){
-if(!cloud.sb||!cloud.user||cloud.applying)return
-if(cloud.pushing){cloud.dirty=true;return}
-cloud.pushing=true
-cloud.dirty=false
-ensureIds()
-const sb=cloud.sb,me=cloud.user.id,sp=spaceId()
-let wrote=false
-try{
-const profSig=profileSignature()
-if(force||profSig!==cloud.snap.profile){
-const {error}=await sb.from('profiles').update({
-display_name:s.profileName||'Moi',
-avatar_url:s.avatar||null,
-favorite_dish:s.favorite||'',
-allergies:s.allergies||'',
-gear:Array.isArray(s.gear)?s.gear:[],
-theme:s.theme||'auto',
-palette:s.palette||0,
-updated_at:new Date().toISOString()
-}).eq('id',me)
-if(!error){cloud.snap.profile=profSig;wrote=true}
-}
-
-const curSw=new Map(),swUp=[]
-for(const a of s.v[0]||[]){
-const dk=dishKey(a[0]);if(!dk)continue
-const sig=(a[1]?'1':'0')+(a[2]?'1':'0')
-curSw.set(dk,sig)
-if(force||cloud.snap.swipes.get(dk)!==sig){
-swUp.push({user_id:me,dish_key:dk,liked:!!a[1],super_like:!!a[2],updated_at:new Date().toISOString()})
-}
-}
-const swDel=[...cloud.snap.swipes.keys()].filter(dk=>!curSw.has(dk))
-let swOk=true
-if(swUp.length){const {error}=await sb.from('swipes').upsert(swUp);if(error)swOk=false;else wrote=true}
-if(swDel.length){const {error}=await sb.from('swipes').delete().eq('user_id',me).in('dish_key',swDel);if(error)swOk=false;else wrote=true}
-if(swOk)cloud.snap.swipes=curSw
-
-const curPlans=new Map(),plUp=[],plDel=[]
-for(const [wk,obj] of Object.entries(s.weeks||{})){
-for(const [sl,idx] of Object.entries(obj?.plan||{})){
-const dk=dishKey(idx);if(!dk)continue
-const eaten=obj.eaten?.[sl]===idx
-const pk=wk+'|'+sl,sig=dk+'|'+(eaten?1:0)
-curPlans.set(pk,sig)
-if(force||cloud.snap.plans.get(pk)!==sig){
-plUp.push({space_id:sp,week_start:wk,slot:+sl,dish_key:dk,eaten,updated_by:me,updated_at:new Date().toISOString()})
-}
-}
-}
-for(const pk of cloud.snap.plans.keys())if(!curPlans.has(pk))plDel.push(pk.split('|'))
-let plOk=true
-if(plUp.length){const {error}=await sb.from('meal_plans').upsert(plUp);if(error)plOk=false;else wrote=true}
-for(const [wk,sl] of plDel){const {error}=await sb.from('meal_plans').delete().eq('space_id',sp).eq('week_start',wk).eq('slot',+sl);if(error)plOk=false;else wrote=true}
-if(plOk)cloud.snap.plans=curPlans
-
-const curLists=new Map(),curItems=new Map(),lUp=[],iUp=[]
-s.lists.forEach((entry,idx)=>{
-const id=entry[3],memo=idx===0?(s.memo||''):(entry[2]||'')
-const sig=entry[0]+'|'+memo+'|'+idx
-curLists.set(id,sig)
-if(force||cloud.snap.lists.get(id)!==sig){
-lUp.push({id,space_id:sp,name:entry[0],memo,sort_order:idx,updated_at:new Date().toISOString()})
-}
-for(const row of entry[1]){
-const iid=row[3],isig=id+'|'+row[0]+'|'+(row[1]?1:0)+'|'+(row[2]?1:0)
-curItems.set(iid,isig)
-if(force||cloud.snap.items.get(iid)!==isig){
-iUp.push({id:iid,list_id:id,space_id:sp,name:row[0],checked:!!row[1],starred:!!row[2],updated_at:new Date().toISOString()})
-}
-}
-})
-const lDel=[...cloud.snap.lists.keys()].filter(id=>!curLists.has(id))
-const iDel=[...cloud.snap.items.keys()].filter(id=>!curItems.has(id))
-let listOk=true
-if(lUp.length){const {error}=await sb.from('shopping_lists').upsert(lUp);if(error)listOk=false;else wrote=true}
-if(iUp.length){const {error}=await sb.from('shopping_items').upsert(iUp);if(error)listOk=false;else wrote=true}
-if(iDel.length){const {error}=await sb.from('shopping_items').delete().eq('space_id',sp).in('id',iDel);if(error)listOk=false;else wrote=true}
-if(lDel.length){const {error}=await sb.from('shopping_lists').delete().eq('space_id',sp).in('id',lDel);if(error)listOk=false;else wrote=true}
-if(listOk){cloud.snap.lists=curLists;cloud.snap.items=curItems}
-
-const curPan=new Set(),panUp=[]
-for(const name of s.pantry||[]){
-const ik=key(name);if(!ik||curPan.has(ik))continue
-curPan.add(ik)
-if(force||!cloud.snap.pantry.has(ik))panUp.push({space_id:sp,item_key:ik,name,updated_at:new Date().toISOString()})
-}
-if(panUp.length){const {error}=await sb.from('pantry_items').upsert(panUp);if(!error){cloud.snap.pantry=curPan;wrote=true}}
-else cloud.snap.pantry=curPan
-
-const ownRecs=data.map((d,i)=>[d,i]).filter(([d])=>!!d[8]?.own)
-if(ownRecs.length){
-const {error}=await sb.from('user_recipes').upsert(ownRecs.map(([d])=>({
-id:sp+'_'+key(d[0]),
-owner_id:me,
-space_id:sp,
-title:d[0],
-payload:d,
-updated_at:new Date().toISOString()
-})))
-if(!error)wrote=true
-}
-}catch{}
-finally{
-cloud.pushing=false
-if(wrote)cloud.ignorePullUntil=Date.now()+1200
-if(cloud.dirty)scheduleCloudPush()
-}
+  if(!cloud.sb||!cloud.user||cloud.applying||cloud.pushing||!cloud.loaded)return
+  const me=cloud.user.id,sp=spaceId()
+  clearTimeout(cloud.pushTimer)
+  cloud.pushing=true
+  cloud.dirty=false
+  try{
+    ensureIds()
+    const {next,writes}=cloudChanges(me,sp,force)
+    for(const write of writes){
+      if(cloud.user?.id!==me||spaceId()!==sp)return
+      await cloudData(write(cloud.sb))
+    }
+    if(cloud.user?.id!==me||spaceId()!==sp)return
+    if(cloud.retry)cloud.pullPending=true
+    cloud.snap=next
+    cloud.retry=0
+    checkpoint(cloud.dirty)
+    cloud.applying=true
+    try{persist()}finally{cloud.applying=false}
+    if(cloud.dirty)scheduleCloudPush()
+  }catch{
+    if(cloud.user?.id!==me)return
+    if(!cloud.retry)note('Envoi en attente. Modifications conservées ici.')
+    cloud.pullPending=true
+    cloud.retry=Math.min(60000,(cloud.retry||1500)*2)
+    scheduleCloudPush(cloud.retry)
+  }finally{
+    cloud.pushing=false
+    if(cloud.pullPending)scheduleCloudPull()
+  }
 }

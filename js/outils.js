@@ -1,9 +1,15 @@
 // Petits outils partagés : échappement HTML, boutons, navigation entre pages, fenêtre modale, sauvegarde.
 function persist(){
   s.recipes=data
-  const serialized=JSON.stringify(s)
+  if(s.syncBase)ensureIds()
+  let serialized=JSON.stringify(s)
   // Chaque rendu passe ici. Éviter les écritures et les envois sans modification.
   if(serialized===lastSaved)return
+  if(!cloud.applying&&s.syncBase&&!s.syncBase.pending&&
+    (cloud.user?.id===s.syncBase.user||(!cloud.user&&hasSavedSession()))){
+    s.syncBase.pending=true
+    serialized=JSON.stringify(s)
+  }
   localStorage.setItem('miamEssai',serialized)
   lastSaved=serialized
   scheduleCloudPush()

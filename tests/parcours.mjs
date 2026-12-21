@@ -5,10 +5,23 @@ export async function parcours(page) {
   const button = name => page.getByRole('button', { name, exact: true })
   await page.evaluate(() => {
     data.push(['Soupe', '🥣', null, 20, 'Carottes', '', '', ['Carottes'],
-      { catalog: true, recipeId: 42, people: 2, parts: [['Carottes', 300, 'g']] }])
+      { catalog: true, recipeId: 42, tools: [], allergens: ['Céleri'], people: 2, parts: [['Carottes', 300, 'g']] }])
     s.v[1] = [[0, true]]
     render()
   })
+  const badge = page.locator('#card .allergenBadge')
+  assert.equal(await badge.count(), 0)
+  await page.evaluate(() => { s.allergies = 'Céleri, Lait'; render() })
+  assert.equal(await badge.innerText(), 'Céleri')
+  assert.match(await page.locator('#card').getAttribute('aria-label'), /Soupe.*Attention.*Céleri/)
+  await page.waitForSelector('#splash', { state: 'detached' })
+  const box = await badge.boundingBox()
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await page.locator('#modal[open]').waitFor()
+  await page.keyboard.press('Escape')
+  await page.evaluate(() => { s.allergies = 'Lait'; render() })
+  assert.equal(await badge.count(), 0)
+  await page.evaluate(() => { delete s.allergies; render() })
   await button('Aimer').click()
   await button('Nos matchs (1)').waitFor()
   await button('Menus').click()
@@ -129,4 +142,24 @@ export async function parcours(page) {
   await page.reload()
   assert.deepEqual((await snapshot()).plan, { 1: 0, 2: 1 })
   console.log('OK : lecture partielle refusée, reprise et synchronisation des modifications')
+
+  // Vérifier la réinitialisation des swipes dans Paramètres (matchs + passés, puis remise à zéro).
+  await page.evaluate(() => {
+    cloud.user = null
+    s.v[0] = [[0, true], [1, true], [2, false]]
+    s.v[1] = [[0, true]]
+    render()
+    go(5)
+  })
+  page.once('dialog', d => d.accept())
+  await page.locator('.cats details summary').filter({ hasText: 'Réinitialiser' }).click()
+  await page.getByRole('button', { name: 'Retirer matchs & plats passés' }).click()
+  assert.deepEqual(await page.evaluate(() => s.v[0]), [[1, true]])
+  page.once('dialog', d => d.accept())
+  await page.locator('.cats details summary').filter({ hasText: 'Réinitialiser' }).click()
+  await page.getByRole('button', { name: 'Tout remettre à zéro' }).click()
+  assert.deepEqual(await page.evaluate(() => [s.v[0], s.plan]), [[], { 1: 0, 2: 1 }])
+  await page.reload()
+  assert.deepEqual(await page.evaluate(() => [s.v[0], s.plan]), [[], { 1: 0, 2: 1 }])
+  console.log('OK : réinitialisation des swipes (partielle et totale) persistée')
 }

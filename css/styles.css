@@ -468,6 +468,9 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webk
 /* Carte Découvrir : hauteur fixe pour que les boutons (♥, ✕, ★, ↶) ne bougent jamais */
 .deck #card,.deck .behind{display:flex;flex-direction:column}
 .deck .art{flex:none}
+.allergenBadge{position:absolute;bottom:12px;left:12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:20px;background:#fff1bc;color:#5a3500;box-shadow:0 1px 5px #0003;font-size:14px;font-weight:700;line-height:1.25;pointer-events:none}
+.allergenBadge svg{flex:none;width:18px;height:18px}
+.allergenBadge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .deck .caption{flex:none;height:142px;padding:16px 20px 18px;align-items:flex-start;overflow:hidden}
 .deck .caption>div{width:100%;min-width:0}
 .deck .caption small{display:block;line-height:1.2}
@@ -521,3 +524,8 @@ main:has(.deck) header,main:has(.deck) .catBar,main:has(.deck) .actions{position
 main:has(.deck):after{z-index:1}
 main:has(.deck) #bar{z-index:2}
 .deck{z-index:4;transform:translateZ(0)}
+.resetActions{display:grid;gap:8px;margin-top:10px}
+.resetActions button{width:100%}
+.dark button.danger,.tinted button.danger{background:#b3261e;color:#fff}
+#authGate{justify-content:safe center}
+button.forgot{background:transparent;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px;width:100%}
