@@ -42,6 +42,25 @@ export async function photos(browser) {
     assert.match(small, /\/assets\/photos\/petites\/REC-001\.webp$/)
     assert.match(full, /\/assets\/photos\/REC-001\.webp$/)
 
+    // Après un vote, la carte du dessous passe devant sans être recréée : sinon sa photo clignote.
+    await page.evaluate(() => {
+      authGate.innerHTML = ''
+      for (const d of data) d[5] = d[5].replace('https://bidoz-0.github.io', location.origin)
+      render()
+    })
+    await page.waitForSelector('#splash', { state: 'detached' })
+    for (const name of ['Aimer', 'Passer', 'Grosse envie']) {
+      await page.evaluate(() => { window.nextPhoto = document.querySelector('.behind img'); window.votes = s.v[s.u].length })
+      await page.getByRole('button', { name, exact: true }).click()
+      await page.waitForFunction(() => s.v[s.u].length > votes)
+      assert.deepEqual(await page.evaluate(() => [document.querySelector('#card img') === nextPhoto,
+        document.querySelectorAll('#card').length, document.querySelectorAll('.behind').length,
+        document.querySelector('#card').getAttribute('aria-hidden'), document.querySelector('.deck').className,
+        [...view.children].map(x => x.className)]), [true, 1, 1, null, 'deck stacked', ['catBar', 'deck stacked', 'actions']])
+    }
+    assert.ok(await page.evaluate(() => { const card = document.querySelector('#card'); render(); return card === document.querySelector('#card') }),
+      'un rendu dû à la synchro garde la carte')
+
     // fetch plutôt qu’une balise img : la page garde les images en mémoire et ne redemande rien.
     const width = () => page.evaluate(async () => {
       const response = await fetch('assets/photos/REC-001.webp')
