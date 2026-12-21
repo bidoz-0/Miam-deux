@@ -61,6 +61,23 @@ export async function photos(browser) {
     assert.ok(await page.evaluate(() => { const card = document.querySelector('#card'); render(); return card === document.querySelector('#card') }),
       'un rendu dû à la synchro garde la carte')
 
+    // Changer d’onglet remet les mêmes images, au lieu d’en recréer qui passeraient par l’emoji.
+    const same = await page.evaluate(async () => {
+      const wait = () => new Promise(r => setTimeout(r, 300)), images = () => [...view.querySelectorAll('.thumb img, .food img')]
+      const dish = data.findIndex(d => d[5].endsWith('/REC-001.webp'))
+      s.plan[0] = dish; s.plan[1] = dish
+      const card = images(), result = []
+      go(2); await wait()
+      const week = images()
+      go(0); await wait()
+      result.push(images().every(x => card.includes(x)))
+      go(2); await wait()
+      result.push(week.length === 2 && images().length === 2 && images().every(x => week.includes(x)))
+      go(0)
+      return result
+    })
+    assert.deepEqual(same, [true, true])
+
     // fetch plutôt qu’une balise img : la page garde les images en mémoire et ne redemande rien.
     const width = () => page.evaluate(async () => {
       const response = await fetch('assets/photos/REC-001.webp')

@@ -24,6 +24,22 @@ photoCache.set(src,img)
 if(photoCache.size>40)photoCache.delete(photoCache.keys().next().value)
 }
 }
+// Safari affiche l’emoji un instant quand une photo est recréée, même déjà chargée.
+// On remet donc à l’écran les images déjà affichées, au lieu des nouvelles identiques.
+const photoPool=new Map()
+function poolPhotos(root){
+for(const img of root.querySelectorAll('.food img,.thumb img')){
+const k=img.outerHTML,known=photoPool.get(k)||[]
+if(known.includes(img))continue
+const ready=known.find(x=>!x.isConnected&&!root.contains(x)&&x.complete&&x.naturalWidth)
+if(ready)img.replaceWith(ready);else known.push(img)
+// Les plus anciennes photos sortent en premier.
+photoPool.delete(k);photoPool.set(k,known.filter(x=>x===img||x.isConnected||x.naturalWidth||!x.complete).slice(-4))
+}
+while(photoPool.size>60)photoPool.delete(photoPool.keys().next().value)
+}
+// Appelé après chaque changement de l’écran, avant qu’il ne soit dessiné.
+new MutationObserver(()=>{poolPhotos(view);poolPhotos(modal)}).observe(document.body,{childList:true,subtree:true})
 function dishCats(i){
 const d=data[i];if(!d)return []
 const k=key(d[0]),m=d[8],out=new Set(s.cats[k]?[s.cats[k]]:m?.style?[m.style]:[])

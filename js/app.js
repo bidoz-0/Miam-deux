@@ -34,6 +34,7 @@ if(d)bindSwipe(document.querySelector('#card'),i)
 preloadPhotos(queue.slice(1,7))
 }
 
+if(page!==2)warmWeek()
 if(page==2)week()
 if(page==3)renderGroceries()
 }
