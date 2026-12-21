@@ -169,11 +169,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Choucroute.jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-110.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-110.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "Public domain",
-    "attribution_text": "Arnaud 25 / Domaine public",
-    "source_page_url": "https://commons.wikimedia.org/wiki/File:Choucroute.jpg"
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
   }
 }

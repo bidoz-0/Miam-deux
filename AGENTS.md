@@ -45,7 +45,7 @@ Ouvre la page dans Chromium, vérifie que chaque fichier CSS/JS se charge, cliqu
 - Ordre de chargement : celui des balises `<script>` de `index.html`. Une fonction peut appeler une fonction d'un autre fichier, mais le code qui s'exécute dès le chargement (hors fonction) ne peut utiliser que ce qui est défini dans les fichiers précédents. Ce qui lance l'appli va dans `js/demarrage.js`.
 - Nouveau fichier : ajoute sa balise dans `index.html`, avant `demarrage.js`, avec `?v=dev`. Ne remplace jamais `?v=dev` : la mise en ligne y met le numéro de version, pour que les téléphones chargent les nouveaux fichiers.
 - La version de `supabase-js` est figée dans `js/sync.js` (`@supabase/supabase-js@2.120.1`). Pour la changer, fais-le dans une PR à part et teste la connexion.
-- Le partenaire, le code ami et l'import/export sont simulés. Ne les présente pas comme fonctionnels.
+- En mode local hors-ligne, le partenaire et le code ami sont simulés (la synchro à deux passe par un compte Supabase et `join_duo_by_code`). L’import/export reste simulé (boutons désactivés). Ne les présente pas comme fonctionnels hors compte / pour l’import-export.
 
 ## Règles
 

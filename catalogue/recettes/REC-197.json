@@ -106,5 +106,12 @@
       "student_alternative": null
     }
   ],
-  "image": null
+  "image": {
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-197.webp",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-197.webp",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
 }

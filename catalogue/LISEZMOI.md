@@ -35,8 +35,8 @@ Avec une IA, il suffit de demander : « Ajoute la recette … au catalogue en su
 ## Bon à savoir
 
 - **Photo d'une nouvelle recette** : mets l'adresse de la photo d'origine dans `image.image_url_full` (et la même dans `image_url_thumb`), avec son crédit dans `attribution_text`. Puis, dans l'onglet **Actions** de GitHub → **Photos** → **Run workflow**, choisis la branche de ta pull request : GitHub réduit la photo (800 px, WebP), la range dans `assets/photos/` et met `image_url_thumb` à jour sur la branche. Les photos servies par le site sont bien plus rapides et fiables que les liens Wikimedia.
-- **Supprimer une recette** : retirer son fichier ne la supprime pas de Supabase (pour ne pas casser les votes et menus déjà enregistrés). La vérification le signale ; la suppression se fait à la main dans Supabase.
-- **Prix** : le coût total affiché est calculé dans Supabase à partir des prix des ingrédients, qui ne sont pas encore dans ce dossier. Un nouvel ingrédient n’a donc pas de prix : renseigne `budget_per_person_eur` dans la recette pour que l’appli affiche un budget juste.
+- **Supprimer une recette** : retirer son fichier ne la supprime pas automatiquement de Supabase (pour ne pas casser les votes et menus déjà enregistrés). La vérification le signale ; pour retirer ensuite les recettes absentes de Supabase, lance **Actions → Catalogue → Run workflow** avec `supprimer_absentes` depuis `main` (`node scripts/catalogue.mjs supprimer-absentes`).
+- **Prix** : côté appli, les prix estimés viennent de `catalogue/prix.json` (et `catalogue/prix-sources.json`), actualisé chaque mois par `.github/workflows/prix.yml`. Côté Supabase, `v_recipe_student_cost` s’appuie sur la table `ingredient_prices_fr` : pour un nouvel ingrédient absent de ces sources, renseigne `budget_per_person_eur` dans la recette pour que l’appli affiche un budget juste.
 - **Vérifier en local** (facultatif) : `node scripts/catalogue.mjs verifier`, puis `node scripts/catalogue.mjs plan` pour voir ce qui changera dans Supabase.
 
 ## Rédiger une recette pour deux

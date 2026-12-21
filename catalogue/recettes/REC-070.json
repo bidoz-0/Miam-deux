@@ -158,11 +158,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Del_Pueblo_Fajitas_-_Flickr_-_pinemikey.jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-070.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-070.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-SA-2.0",
-    "attribution_text": "Michael Martin / CC-BY-SA-2.0",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
     "source_page_url": null
   }
 }

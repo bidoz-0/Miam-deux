@@ -155,11 +155,11 @@
     }
   ],
   "image": {
-    "image_url_full": "https://commons.wikimedia.org/wiki/Special:FilePath/Vegan_patties_with_potatoes_and_salad.jpg",
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-073.webp",
     "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-073.webp",
-    "source_provider": "wikimedia_commons",
-    "license_code": "CC-BY-SA",
-    "attribution_text": "Wikimedia Commons (Vegan_patties_with_potatoes_and_salad.jpg)",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
     "source_page_url": null
   }
 }
