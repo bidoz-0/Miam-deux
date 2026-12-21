@@ -30,9 +30,9 @@ modal.addEventListener('close',checkDate)
 function shortDate(d){return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
 function rangeText(){let end=shift(anchor,6);return shortDate(anchor)+' – '+shortDate(end)+' '+end.getFullYear()}
 // Petite photo du plat, avec son emoji tant qu’elle n’est pas là.
-function thumb(i){
+function thumb(i,lazy=false){
 const full=photoUrl(data[i][5],320,320),src=smallPhoto(full)
-return '<span class=thumb>'+esc(data[i][1])+(src?'<img alt="" loading=lazy draggable=false src="'+esc(src)+'" data-full="'+esc(full)+'" onerror="thumbFallback(this)">':'')+'</span>'
+return '<span class=thumb>'+esc(data[i][1])+(src?'<img alt="" '+(lazy?'loading=lazy ':'')+'decoding=sync draggable=false src="'+esc(src)+'" data-full="'+esc(full)+'" onerror="thumbFallback(this)">':'')+'</span>'
 }
 // Miniature des photos servies par le site (assets/photos/petites/, créées par scripts/photos.mjs).
 function smallPhoto(url){return url.replace(/^(https:\/\/bidoz-0\.github\.io\/Miam-deux\/assets\/photos\/)(REC-\d+\.webp)$/,'$1petites/$2')}
@@ -40,6 +40,12 @@ function smallPhoto(url){return url.replace(/^(https:\/\/bidoz-0\.github\.io\/Mi
 function thumbFallback(img){
 const full=img.dataset.full
 if(full&&full!==img.src){delete img.dataset.full;img.src=full}else img.remove()
+}
+// Prépare les vignettes de la semaine : elles sont déjà là quand on ouvre Menus ou Courses.
+function warmWeek(){
+const box=document.createElement('div')
+box.innerHTML=Object.values(s.plan).filter(i=>data[i]).map(i=>thumb(i)).join('')
+poolPhotos(box)
 }
 function weekBanner(){
 const line=(text,action='')=>'<div class=weekBanner><span>'+text+'</span>'+action+'</div>'
@@ -126,7 +132,7 @@ let fav=matches().filter(i=>i!==s.plan[n])
 document.getElementById('mealTabs').innerHTML=['Matchs','Suggestions'].map((t,j)=>btn(t,'switchMeals('+n+','+!!j+')',suggestionMode===!!j?'primary':'')).join('')
 let choices=suggestionMode?rankedMeals(n):fav.map(i=>({i}))
 let rows=choices.filter(({i})=>searchHit(data[i][0],q)).slice(0,suggestionMode?6:Infinity)
-document.getElementById('choices').innerHTML=rows.map(({i,why})=>btn(thumb(i)+'<span class=mealName>'+esc(data[i][0])+(why?'<small>'+esc(why)+'</small>':'')+'</span>','setMeal('+n+','+i+')','book')).join('')||'<p>'+(q?'Aucun résultat.':suggestionMode?'Aucune autre idée pour cette semaine.':'Aucun autre match pour ce repas. Découvre les suggestions.')+'</p>'
+document.getElementById('choices').innerHTML=rows.map(({i,why})=>btn(thumb(i,true)+'<span class=mealName>'+esc(data[i][0])+(why?'<small>'+esc(why)+'</small>':'')+'</span>','setMeal('+n+','+i+')','book')).join('')||'<p>'+(q?'Aucun résultat.':suggestionMode?'Aucune autre idée pour cette semaine.':'Aucun autre match pour ce repas. Découvre les suggestions.')+'</p>'
 }
 function setMeal(n,i){if(s.eaten)delete s.eaten[n];if(i==null)delete s.plan[n];else s.plan[n]=i;modal.close();render()}
 function scheduleMeal(i,n=0){pop('<h2>Au menu</h2><p>'+rangeText()+'</p><select id=dish>'+opts(data.map((d,k)=>[k,d[0]]),i)+'</select><p><select id=slot>'+opts(days.flatMap((t,k)=>[[2*k,t+' '+shortDate(shift(anchor,k))+' midi'],[2*k+1,t+' '+shortDate(shift(anchor,k))+' soir']]),n)+'</select></p>'+btn('Enregistrer ce repas','if(s.eaten)delete s.eaten[slot.value];s.plan[slot.value]=+dish.value;go(2)','primary'))}
