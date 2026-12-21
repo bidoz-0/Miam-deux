@@ -22,6 +22,7 @@ Appli mobile en français : swipe de plats en couple, planning hebdo, carnet de 
 | `js/compte.js` | Connexion, inscription, duo en ligne |
 | `js/app.js` | `render()`, écran de démarrage, clavier mobile, mise à jour auto, barre du bas |
 | `js/demarrage.js` | Lance l'appli, chargé en dernier |
+| `js/externe/` | Bibliothèque Supabase, copie officielle à ne pas modifier |
 
 En ligne : https://bidoz-0.github.io/Miam-deux/ (GitHub Pages, publié par `.github/workflows/ci.yml` après chaque fusion dans `main`, seulement si les tests passent ; l'appli se recharge seule quand une nouvelle version sort).
 
@@ -44,7 +45,8 @@ Ouvre la page dans Chromium, vérifie que chaque fichier CSS/JS se charge, cliqu
 - Les scripts sont des scripts classiques, pas des modules : tout est global et partagé entre fichiers (les `onclick="…"` du HTML en dépendent). Ne mets pas `type=module` et n'utilise pas `import`/`export`.
 - Ordre de chargement : celui des balises `<script>` de `index.html`. Une fonction peut appeler une fonction d'un autre fichier, mais le code qui s'exécute dès le chargement (hors fonction) ne peut utiliser que ce qui est défini dans les fichiers précédents. Ce qui lance l'appli va dans `js/demarrage.js`.
 - Nouveau fichier : ajoute sa balise dans `index.html`, avant `demarrage.js`, avec `?v=dev`. Ne remplace jamais `?v=dev` : la mise en ligne y met le numéro de version, pour que les téléphones chargent les nouveaux fichiers.
-- La version de `supabase-js` est figée dans `js/sync.js` (`@supabase/supabase-js@2.120.1`). Pour la changer, fais-le dans une PR à part et teste la connexion.
+- `supabase-js` est servi avec le site : `js/externe/supabase-2.120.1.js` est la copie exacte de `dist/umd/supabase.js` du paquet npm `@supabase/supabase-js@2.120.1`, chargée par `js/sync.js`. Ne la modifie pas. Pour changer de version, fais-le dans une PR à part (nouveau nom de fichier) et teste la connexion.
+- Le nom d’une recette est unique : votes, menus et synchro s’en servent comme clé. Une recette perso qui porte le nom d’un plat du catalogue le remplace.
 - En mode local hors-ligne, le partenaire et le code ami sont simulés (la synchro à deux passe par un compte Supabase et `join_duo_by_code`). L’import/export reste simulé (boutons désactivés). Ne les présente pas comme fonctionnels hors compte / pour l’import-export.
 
 ## Règles

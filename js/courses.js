@@ -221,12 +221,16 @@ const row=(t,checked)=>{const p=estimateShopPrice(t);return '<label class=shopPi
 pop('<h2>À acheter</h2>'+targetSel+regular.map(t=>row(t,true)).join('')+(staples.length?'<div class=stapleTitle>Basiques du placard (pré-décochés)</div>'+staples.map(t=>row(t,false)).join(''):'')+btn('Ajouter la sélection','transfer()','primary'))
 }
 function remember(t){
+t=stripAmount(t)
 if(!key(t))return
 s.pantry=s.pantry.filter(x=>key(x)!==key(t))
-s.pantry.unshift(t.trim())
+s.pantry.unshift(t)
 }
 function migrate(){
 s.pantry??=[]
+// Le placard retient l’article, pas la quantité achetée.
+const seen=new Set()
+s.pantry=s.pantry.map(stripAmount).filter(t=>key(t)&&!seen.has(key(t))&&seen.add(key(t)))
 for(const entry of s.lists){
 const rows=entry[1]
 rows.forEach(a=>{a[1]=!!a[1]})
@@ -353,7 +357,7 @@ const hit=shopPool().find(t=>norm(t)===norm(v))
 addItem(hit||capital(v))
 }
 function pantry(){
-let active=new Set(list().map(a=>key(a[0])))
+let active=new Set(list().map(a=>key(stripAmount(a[0]))))
 return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=empty>Déjà achetés</p>'+(grouped(s.pantry.map((_,k)=>k),k=>category(s.pantry[k]),k=>{let t=s.pantry[k];return '<div class="row item"><span>'+esc(t)+'</span>'+(active.has(key(t))?'<small>✓ Dans la liste</small>':'<button aria-label="Ajouter '+esc(t)+' à la liste" onclick="repeatItem('+k+',this)">＋</button>')+'</div>'})||'<p class=empty>Les articles cochés apparaîtront ici.</p>')+'</article>'
 }
 function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value;modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value));go(3)}

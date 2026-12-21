@@ -94,14 +94,16 @@ function matchesFilters(i,except){
 return Object.entries(s.filters).every(([kind,ids])=>kind===except||!ids?.length||ids.some(id=>passFilter(kind,id,i)))
 }
 // Profil (allergènes et équipement) : les plats qui ne conviennent pas ne sont jamais retirés, ils passent seulement en fin de pile
-const ALLERGEN_RX=[[/gluten|ble|seigle|orge|avoine/,/pate|farine|pain|tortilla|nouille|lasagne|semoule|boulgour|couscous|chapelure|panko|gnocchi|brioche|pita|naan|ravioli|wrap/],[/sarrasin/,/sarrasin|galette/],[/crustace/,/crevette|gambas|crabe|homard|langoustine/],[/mollusque/,/moule|calamar|poulpe|huitre|escargot/],[/oeuf/,/oeuf|mayonnaise/],[/poisson/,/saumon|thon|cabillaud|poisson|sardine|colin|truite|anchois/],[/arachide/,/arachide|cacahuete/],[/soja/,/soja|tofu|edamame|miso/],[/lait|lactose/,/lait(?! de coco)|creme|fromage|mozzarella|cheddar|parmesan|feta|beurre(?! de cacahu)|yaourt|bechamel|raclette|skyr/],[/coque/,/noix|amande|noisette|pistache|cajou|pesto/],[/sesame/,/sesame|tahini/],[/celeri/,/celeri/],[/moutarde/,/moutarde/]]
+const ALLERGEN_RX=[[/gluten|ble|seigle|orge|avoine/,/pate|farine|pain|tortilla|nouille|lasagne|spaghetti|coquillette|macaroni|penne|rigatoni|fusilli|tagliatelle|linguine|semoule|boulgour|couscous|chapelure|panko|gnocchi|brioche|pita|naan|ravioli|wrap/],[/sarrasin/,/sarrasin|galette/],[/crustace/,/crevette|gambas|crabe|homard|langoustine/],[/mollusque/,/moule|calamar|poulpe|huitre|escargot/],[/oeuf/,/oeuf|mayonnaise/],[/poisson/,/saumon|thon|cabillaud|poisson|sardine|colin|truite|anchois/],[/arachide/,/arachide|cacahuete/],[/soja/,/soja|tofu|edamame|miso/],[/lait|lactose/,/lait(?! de coco)|creme|fromage|mozzarella|cheddar|parmesan|feta|beurre(?! de cacahu)|yaourt|bechamel|raclette|skyr|emmental|gruyere|comte\b|ricotta|mascarpone|pecorino|reblochon|burrata/],[/coque/,/noix|amande|noisette|pistache|cajou|pesto/],[/sesame/,/sesame|tahini/],[/celeri/,/celeri/],[/moutarde/,/moutarde/]]
+// Précisions du profil → famille déclarée dans le catalogue (« Blé » doit réagir à « Gluten »).
+const ALLERGEN_FAMILY=[[/^(ble|seigle|orge|avoine)s?$/,'gluten'],[/^lactose$/,'lait'],[/^(amande|noisette|noix|pistache)/,'fruits a coque']]
 const myAllergens=()=>String(s.allergies||'').split(',').map(x=>x.trim()).filter(Boolean)
 function dishAllergenHits(i){
 const d=data[i];if(!d)return []
-const listed=(Array.isArray(d[8]?.allergens)?d[8].allergens:[]).map(norm),text=dishText(i)
+const listed=(Array.isArray(d[8]?.allergens)?d[8].allergens:String(d[8]?.allergy||'').split(',')).map(norm).filter(Boolean),text=dishText(i)
 return myAllergens().filter(a=>{
-const n=norm(a)
-return listed.some(x=>x.includes(n)||n.includes(x))||ALLERGEN_RX.some(([name,rx])=>name.test(n)&&rx.test(text))||(n.length>3&&text.includes(n))
+const n=norm(a),family=ALLERGEN_FAMILY.find(([rx])=>rx.test(n))?.[1],names=family?[n,family]:[n]
+return names.some(n=>listed.some(x=>x.includes(n)||n.includes(x))||ALLERGEN_RX.some(([name,rx])=>name.test(n)&&rx.test(text)))||(n.length>3&&text.includes(n))
 })
 }
 function dishMissingGear(i){
