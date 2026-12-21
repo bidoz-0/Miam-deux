@@ -538,6 +538,8 @@ article .manage{width:100%;min-height:44px;margin-top:4px;font-size:14px}
 .deck .behind{transform:scale(calc(.95 + var(--p,0) * .05));opacity:calc(.75 + var(--p,0) * .25);transition:transform 260ms var(--ease),opacity 260ms var(--ease)}
 .deck.moving .behind{transition:none}
 .deck.leaving .behind{transform:scale(1);opacity:1}
+/* Même ombre que la carte du dessus : rien ne saute quand elle prend sa place. */
+.deck .behind{box-shadow:0 1px 3px #2323240a,0 12px 30px #23232410,inset 0 0 0 1px var(--edge)}
 
 
 .sortRow{display:flex;align-items:center;gap:10px;margin:4px 2px 2px;font-size:13px;font-weight:700;color:var(--hint)}.sortRow select{flex:1;min-width:0;font-size:13px;padding:7px 10px;border-radius:999px}

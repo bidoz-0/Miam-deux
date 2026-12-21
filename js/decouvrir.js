@@ -234,6 +234,22 @@ else{const tap=!wasDrag&&dt<350&&Math.hypot(x,y)<8;reset();if(tap)detail(i)}
 let labels=['Passer','Annuler le dernier vote','Grosse envie','Aimer']
 document.querySelectorAll('.actions button').forEach((b,j)=>b.setAttribute('aria-label',labels[j]||''))
 }
+// Garde la carte déjà affichée : la recréer ferait clignoter sa photo, le temps que le téléphone la redécode.
+function showDeck(html){
+const box=document.createElement('template');box.innerHTML=html
+const card=box.content.querySelector('#card'),deck=view.querySelector('.deck')
+const kept=card&&deck&&[...deck.children].find(el=>el.innerHTML===card.innerHTML)
+if(!kept){view.innerHTML=html;return}
+for(const {name} of [...kept.attributes])kept.removeAttribute(name)
+for(const {name,value} of card.attributes)kept.setAttribute(name,value)
+for(const el of [...deck.children])if(el!==kept)el.remove()
+const fresh=card.parentElement,behind=fresh.querySelector('.behind')
+if(behind)kept.before(behind)
+deck.className=fresh.className;deck.removeAttribute('style')
+for(const el of [...view.children])if(el!==deck)el.remove()
+let before=true
+for(const el of [...box.content.children])if(el===fresh)before=false;else if(before)deck.before(el);else view.append(el)
+}
 function vote(i,b,sup=false){s.v[s.u].push(sup?[i,true,true]:[i,b]);render();if(matches().includes(i))celebrate(i);else note(sup?'Grosse envie ★ (prioritaire pour ton duo)':b?'Coup de cœur ♥':'Passé')}
 function undoVote(){if(document.querySelector("#card")?.dataset.busy)return;if(s.v[s.u].pop()){render();note('Vote annulé')}else note('Aucun vote à annuler')}
 let matchTimer
