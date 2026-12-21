@@ -524,3 +524,6 @@ main:has(.deck) header,main:has(.deck) .catBar,main:has(.deck) .actions{position
 main:has(.deck):after{z-index:1}
 main:has(.deck) #bar{z-index:2}
 .deck{z-index:4;transform:translateZ(0)}
+.resetActions{display:grid;gap:8px;margin-top:10px}
+.resetActions button{width:100%}
+.dark button.danger,.tinted button.danger{background:#b3261e;color:#fff}

@@ -142,4 +142,24 @@ export async function parcours(page) {
   await page.reload()
   assert.deepEqual((await snapshot()).plan, { 1: 0, 2: 1 })
   console.log('OK : lecture partielle refusée, reprise et synchronisation des modifications')
+
+  // Vérifier la réinitialisation des swipes dans Paramètres (matchs + passés, puis remise à zéro).
+  await page.evaluate(() => {
+    cloud.user = null
+    s.v[0] = [[0, true], [1, true], [2, false]]
+    s.v[1] = [[0, true]]
+    render()
+    go(5)
+  })
+  page.once('dialog', d => d.accept())
+  await page.locator('.cats details summary').filter({ hasText: 'Réinitialiser' }).click()
+  await page.getByRole('button', { name: 'Retirer matchs & plats passés' }).click()
+  assert.deepEqual(await page.evaluate(() => s.v[0]), [[1, true]])
+  page.once('dialog', d => d.accept())
+  await page.locator('.cats details summary').filter({ hasText: 'Réinitialiser' }).click()
+  await page.getByRole('button', { name: 'Tout remettre à zéro' }).click()
+  assert.deepEqual(await page.evaluate(() => [s.v[0], s.plan]), [[], { 1: 0, 2: 1 }])
+  await page.reload()
+  assert.deepEqual(await page.evaluate(() => [s.v[0], s.plan]), [[], { 1: 0, 2: 1 }])
+  console.log('OK : réinitialisation des swipes (partielle et totale) persistée')
 }

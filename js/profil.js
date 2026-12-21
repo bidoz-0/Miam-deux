@@ -132,9 +132,37 @@ const ts=meta&&meta!=='dev'?Date.parse(meta):Date.parse(document.lastModified)
 if(!Number.isFinite(ts))return ''
 return 'Dernière mise à jour\u00a0: '+new Date(ts).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})
 }
+function swipeStats(){
+const my=s.v[s.u]||[],pl=new Set((s.v[1-s.u]||[]).filter(a=>a[1]).map(a=>a[0]))
+let matched=0,passed=0,solo=0
+for(const a of my){if(!a[1])passed++;else if(pl.has(a[0]))matched++;else solo++}
+return {total:my.length,matched,passed,solo,pl}
+}
+function resetCard(){
+const st=swipeStats()
+const parts=[st.matched+' match'+(st.matched>1?'s':''),st.solo+' favori'+(st.solo>1?'s':'')+' seul'+(st.solo>1?'s':''),st.passed+' passé'+(st.passed>1?'s':'')].join(' · ')
+return '<details><summary><span>Réinitialiser</span><small>'+st.total+' swipe'+(st.total>1?'s':'')+'</small></summary><p class=empty>'+parts+'.<br>Les plats retirés réapparaissent dans Découvrir. Ton profil, tes menus, tes listes et le placard sont conservés.</p><div class=resetActions>'+btn('Retirer matchs &amp; plats passés','resetSwipes(false)','secondary')+btn('Tout remettre à zéro','resetSwipes(true)','danger')+'</div></details>'
+}
+function resetSwipes(all){
+const st=swipeStats()
+const partnerNote=cloud.partner?'\nLes votes de ton partenaire restent inchangés.':''
+if(all){
+if(!st.total){note('Aucun swipe à effacer');return}
+if(!confirm('Tout remettre à zéro ?\nTes '+st.total+' swipe'+(st.total>1?'s':'')+' (likes, matchs et plats passés) seront effacés pour repartir de 0 dans Découvrir.'+partnerNote))return
+s.v[s.u]=[]
+render();note('Swipes remis à zéro ('+st.total+')')
+return
+}
+const rm=st.matched+st.passed
+if(!rm){note('Aucun match ni plat passé à retirer');return}
+const keep=st.solo?'Tes '+st.solo+' favori'+(st.solo>1?'s':'')+' sans match '+(st.solo>1?'seront conservés':'sera conservé')+'.':'Aucun favori sans match à conserver.'
+if(!confirm('Retirer '+st.matched+' match'+(st.matched>1?'s':'')+' et '+st.passed+' plat'+(st.passed>1?'s':'')+' passé'+(st.passed>1?'s':'')+' ?\n'+keep+partnerNote))return
+s.v[s.u]=(s.v[s.u]||[]).filter(a=>a[1]&&!st.pl.has(a[0]))
+render();note('Matchs et plats passés retirés ('+rm+')')
+}
 function preferences(){
 const upd=lastUpdateLabel()
-view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+'<div class=center>'+btn('Enregistrer','','primary')+'</div>'+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article class=cats><details><summary><span>Thème</span><small>'+({auto:'Système',light:'Clair',dark:'Sombre'}[s.theme]||'')+'</small></summary>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();this.closest(\'details\').querySelector(\'summary small\').textContent=({auto:\'Système\',light:\'Clair\',dark:\'Sombre\'})[this.value]||\'\';persist()"></label>').join('')+'</details>'+paletteSettings()+accountCard()+'</article>'+(upd?'<button type=button class=lastUpdate onclick="openChangelog()">'+esc(upd)+' · <u>Nouveautés</u></button>':'')
+view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+'<div class=center>'+btn('Enregistrer','','primary')+'</div>'+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article class=cats><details><summary><span>Thème</span><small>'+({auto:'Système',light:'Clair',dark:'Sombre'}[s.theme]||'')+'</small></summary>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();this.closest(\'details\').querySelector(\'summary small\').textContent=({auto:\'Système\',light:\'Clair\',dark:\'Sombre\'})[this.value]||\'\';persist()"></label>').join('')+'</details>'+paletteSettings()+accountCard()+resetCard()+'</article>'+(upd?'<button type=button class=lastUpdate onclick="openChangelog()">'+esc(upd)+' · <u>Nouveautés</u></button>':'')
 }
 function saveProfile(f){
 if(!f[0].value.trim())return

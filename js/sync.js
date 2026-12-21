@@ -356,7 +356,13 @@ swUp.push({user_id:me,dish_key:dk,liked:!!a[1],super_like:!!a[2],updated_at:new 
 const swDel=[...cloud.snap.swipes.keys()].filter(dk=>!curSw.has(dk))
 let swOk=true
 if(swUp.length){const {error}=await sb.from('swipes').upsert(swUp);if(error)swOk=false;else wrote=true}
-if(swDel.length){const {error}=await sb.from('swipes').delete().eq('user_id',me).in('dish_key',swDel);if(error)swOk=false;else wrote=true}
+if(swDel.length){
+for(let k=0;k<swDel.length;k+=40){
+const {error}=await sb.from('swipes').delete().eq('user_id',me).in('dish_key',swDel.slice(k,k+40))
+if(error){swOk=false;break}
+wrote=true
+}
+}
 if(swOk)cloud.snap.swipes=curSw
 
 const curPlans=new Map(),plUp=[],plDel=[]
