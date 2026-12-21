@@ -112,22 +112,20 @@ const qty=scaledQ?Number(scaledQ.toFixed(2)).toLocaleString('fr-FR')+(u?'\u00a0'
 const est=scaledQ?calcIngPrice(name,scaledQ,u):null
 if(est){sum+=est.eur;cnt++}
 const px=matchPriceItem(name)
-if(px){
-const base=scaledQ?qtyToBase(scaledQ,u,px.unit):null
-const packEur=px.vrac&&px.unit==='kg'
-?Math.round((base>0?base:px.pack_qty)*px.unit_price_eur*100)/100
-:Math.max(1,base>0?Math.ceil(base/px.pack_qty-1e-9):1)*px.pack_price_eur
+const pack=px&&packPrice(px,scaledQ?{q:scaledQ,u}:null)
+if(pack){
+const packEur=pack.eur
 storeSum+=packEur;storeCnt++
 if(isPantryStaple(name))hasStaple=true;else storeNoStaple+=packEur
 }
-return '<li><label class="ingCheck'+(done?' done':'')+'"><input type=checkbox '+(done?'checked':'')+' onchange="toggleIng('+k+',this)"><span>'+(qty?'<b class=ingQty>'+esc(qty)+'</b> · ':'')+'<i class=ico>'+itemIcon(name)+'</i> '+esc(name)+'</span>'+(est?'<small class=ingCost>~'+fmtEur(est.eur)+'</small>':'')+'</label></li>'
+return '<li><label class="ingCheck'+(done?' done':'')+'"><input type=checkbox '+(done?'checked':'')+' onchange="toggleIng('+k+',this)"><span>'+(qty?'<b class=ingQty>'+esc(qty)+'</b> · ':'')+'<i class=ico>'+itemIcon(name)+'</i> '+esc(name)+'</span>'+(est&&est.eur>=.005?'<small class=ingCost>~'+fmtEur(est.eur)+'</small>':'')+'</label></li>'
 }).join('')
 const tot=document.getElementById('ingTotal')
 if(tot){
 if(cnt||storeCnt){
 tot.hidden=false
 const line1=cnt?'<div>Coût utilisé ('+n+'\u00a0pers.)&nbsp;: <b>~'+fmtEur(sum)+'</b> · <b>~'+fmtEur(sum/n)+'</b>/pers.'+(cnt<m.parts.length?' <small>('+cnt+'/'+m.parts.length+')</small>':'')+'</div>':''
-const line2=storeCnt?'<div class=storeLine>Tout acheter en magasin&nbsp;: <b>~'+fmtEur(storeSum)+'</b>'+(hasStaple&&storeNoStaple>0?' <small>(hors placard&nbsp;: ~'+fmtEur(storeNoStaple)+')</small>':'')+'</div>':''
+const line2=storeCnt?'<div class=storeLine>'+(storeCnt<m.parts.length?'Magasin ('+storeCnt+'/'+m.parts.length+' ingrédients)':'Tout acheter en magasin')+'&nbsp;: <b>~'+fmtEur(storeSum)+'</b>'+(hasStaple&&storeNoStaple>0?' <small>(hors placard&nbsp;: ~'+fmtEur(storeNoStaple)+')</small>':'')+'</div>':''
 tot.innerHTML=line1+line2
 }else{tot.hidden=true;tot.textContent=''}
 }
@@ -292,7 +290,6 @@ let d=data[i];if(!d||!d[8]?.own)return
 const k=key(d[0]);(s.deleted??=[]).includes(k)||s.deleted.push(k)
 s.bin.push({t:'own',k,d:JSON.parse(JSON.stringify(d)),v:(s.v||[]).map(v=>{const a=v.find(x=>x[0]===i);return a?a.slice(1):null}),at:Date.now()})
 replaceDishes(data.filter((_,index)=>index!==i))
-if(cloud.user&&cloud.sb)cloud.sb.from('user_recipes').delete().eq('id',spaceId()+'_'+k).then(()=>{},()=>{})
 persist();modal.close();render();note('Recette supprimée')
 }
 function saveDish(f,i){

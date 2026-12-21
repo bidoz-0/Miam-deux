@@ -43,7 +43,8 @@ jobs:
       # Date de la dernière mise en ligne affichée en bas de Paramètres
       - run: sed -i "s/name=\"app-updated\" content=\"dev\"/name=\"app-updated\" content=\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"/" index.html
       - name: Préparer le site
-        run: mkdir _site && cp -r index.html manifest.webmanifest css js assets _site/ && ([ -f catalogue/prix.json ] && cp catalogue/prix.json _site/prix.json || true)
+        run: mkdir _site && cp -r index.html sw.js manifest.webmanifest css js assets _site/ && ([ -f catalogue/prix.json ] && cp catalogue/prix.json _site/prix.json || true)
+      - run: node scripts/catalogue-local.mjs _site/recettes.json
       - name: Générer le changelog
         run: node scripts/changelog.mjs _site/changelog.json
       - uses: actions/upload-pages-artifact@v3

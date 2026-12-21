@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { parcours } from './parcours.mjs'
 import { recettes } from './recettes.mjs'
+import { mobile } from './mobile.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
@@ -31,6 +32,7 @@ await page.waitForSelector('nav button')
 
 await parcours(page)
 await recettes(page)
+await mobile(browser)
 await browser.close()
 if (errors.length) { console.error('ÉCHEC\n' + errors.join('\n')); process.exit(1) }
 console.log(`OK : ${tabs} onglets parcourus, aucune erreur JS`)

@@ -29,7 +29,7 @@ const warning=hits.length?'<span class=allergenBadge aria-hidden=true><svg viewB
 const label='Voir la recette '+dish[0]+(hits.length?' — Attention, allergènes possibles : '+hits.join(', '):'')
 return '<div id=card role=button tabindex=0 aria-label="'+esc(label)+'"><div class=art><div class=food>'+dish[1]+(src?'<img draggable=false alt="" onerror="this.remove()" src="'+esc(src)+'">':'')+'</div>'+warning+'<div class=stamp></div></div><div class=caption><div><small'+(hi?' class=superHint':'')+'>'+(hi?'★ GROSSE ENVIE DE TON DUO':'À DÉCOUVRIR')+'</small><h1>'+esc(dish[0])+'</h1>'+(metaBits?'<div class=cardMeta>'+esc(metaBits)+'</div>':'')+'</div></div></div>'
 }
-view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(catalogLoading&&!data.length?'Chargement des recettes…':filtersCount()?'Plus aucun plat à découvrir avec ces filtres.':'Tu as vu tous les plats. Ajoute un plat dans Recettes.')+(filtersCount()?'<p>'+btn('Effacer les filtres','clearFilters()','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
+view.innerHTML=catBar+(d?'<div class="deck'+(next?' stacked':'')+'">'+(next?face(next,nextIdx).replace('id=card role=button tabindex=0','class=behind aria-hidden=true'):'')+face(d,i)+'</div>':'<article>'+(catalogLoading&&!data.length?'Chargement des recettes…':catalogError&&!data.some(d=>d[8]?.catalog)?'Recettes indisponibles pour le moment.<p>'+btn('Réessayer','initCloud()','primary')+'</p>':filtersCount()?'Plus aucun plat à découvrir avec ces filtres.':'Tu as vu tous les plats. Ajoute un plat dans Recettes.')+(filtersCount()?'<p>'+btn('Effacer les filtres','clearFilters()','primary')+'</p>':'')+'</article>')+'<div class=actions>'+(d?btn('✕','choose('+i+',false)','primary'):'')+btn('↶','undoVote()','secondary')+(d?btn('★','choose('+i+',true,true)','superBtn'):'')+(d?btn('♥','choose('+i+',true)','primary'):'')+'</div>'
 if(d)bindSwipe(document.querySelector('#card'),i)
 preloadPhotos(queue.slice(1,7))
 }
@@ -59,7 +59,7 @@ window.addEventListener('focusout',()=>setTimeout(restoreScroll,120))
 window.visualViewport?.addEventListener('resize',()=>{if(window.visualViewport.height>window.innerHeight*.85)restoreScroll()})
 // Mise à jour auto : si GitHub Pages sert une version plus récente que celle en cache, on recharge.
 async function checkUpdate(){
-if(!location.protocol.startsWith('http'))return
+if(!location.protocol.startsWith('http')||recovering||recoveryLink||s.syncBase?.pending)return
 try{
 const r=await fetch(location.pathname,{cache:'reload'})
 const fresh=Date.parse(r.headers.get('last-modified')),mine=Date.parse(document.lastModified)
