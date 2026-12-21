@@ -8,7 +8,7 @@ const catalog = localCatalog()
 const url = pathToFileURL(resolve('index.html')).href
 const KEYS = { swipes: ['user_id', 'dish_key'], meal_plans: ['space_id', 'week_start', 'slot'], pantry_items: ['space_id', 'item_key'] }
 
-async function phone(browser, tables, me = 'a') {
+export async function phone(browser, tables, me = 'a') {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
   page.setDefaultTimeout(9000)
   page.refused = []; page.dialogs = []; page.errors = []
@@ -54,7 +54,7 @@ async function phone(browser, tables, me = 'a') {
   }, [name, part])
   return page
 }
-const duo = () => ({ profiles: [{ id: 'a', display_name: 'A' }, { id: 'b', display_name: 'B' }],
+export const duo = () => ({ profiles: [{ id: 'a', display_name: 'A' }, { id: 'b', display_name: 'B' }],
   duos: [{ id: 'ab', user_a: 'a', user_b: 'b' }], user_recipes: [], swipes: [], meal_plans: [], pantry_items: [],
   shopping_lists: [{ id: 'l', space_id: 'ab', name: 'Courses', sort_order: 0 }],
   shopping_items: [{ id: 'i', list_id: 'l', space_id: 'ab', name: 'Lait' }] })

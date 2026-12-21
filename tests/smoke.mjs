@@ -8,6 +8,7 @@ import { parcours } from './parcours.mjs'
 import { recettes } from './recettes.mjs'
 import { mobile } from './mobile.mjs'
 import { regressions } from './regressions.mjs'
+import { menusCourses } from './menus-courses.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
@@ -15,6 +16,8 @@ const { chromium } = require('playwright')
 const errors = []
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+// Un lundi : les tests planifient ce jour-là, et le planning ne réclame pas les courses des jours passés.
+await page.clock.setFixedTime('2026-12-21T12:00:00')
 page.on('pageerror', e => errors.push('pageerror: ' + e.message))
 page.on('requestfailed', r => { if (r.url().startsWith('file:')) errors.push('fichier introuvable : ' + r.url()) })
 page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push('console: ' + m.text()) })
@@ -35,6 +38,7 @@ await parcours(page)
 await recettes(page)
 await mobile(browser)
 await regressions(browser)
+await menusCourses(browser)
 await browser.close()
 if (errors.length) { console.error('ÉCHEC\n' + errors.join('\n')); process.exit(1) }
 console.log(`OK : ${tabs} onglets parcourus, aucune erreur JS`)

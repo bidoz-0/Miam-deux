@@ -364,7 +364,9 @@ if(typeof prof.palette==='number')s.palette=prof.palette
 if(keepCopy){
 s.v[1]=[]
 for(const entry of s.lists){
+const old=entry[3]
 entry[3]=uid('lst')
+for(const m of s.shopMenus)if(m[0]===old)m[0]=entry[3]
 for(const row of entry[1])row[3]=uid('itm')
 }
 cloud.snap={profile:cloud.snap.profile,swipes:cloud.snap.swipes,plans:new Map(),lists:new Map(),items:new Map(),pantry:new Set(),recipes:new Map()}
@@ -377,13 +379,21 @@ if(manual&&!cloud.dirty)note('Synchronisé ✓')
 return
 }
 
+const hasRemoteData=remoteSwipes.length||rLists.length||plans.length||pantryRows.length||recipes.length
 // Une recette supprimée sur l’autre appareil ne doit pas revenir à l’envoi suivant.
 const previous=new Map(base?.recipes)
 const incoming=new Set(recipes.map(r=>r.payload?.[0]).filter(Boolean).map(key))
 const kept=data.filter(d=>!d[8]?.own||!previous.has(key(d[0]))||incoming.has(key(d[0])))
 if(kept.length!==data.length)replaceDishes(kept)
+const trial=initial&&!base&&hasRemoteData?trialData():null
 const snapRecipes=new Map()
+s.shopMenus=[]
 for(const r of recipes){
+if(r.id===sp+'_'+MENUS_ROW){
+s.shopMenus=cleanMenus(r.payload?.[1])
+snapRecipes.set(MENUS_ROW,JSON.stringify(r.payload))
+continue
+}
 const p=cleanDish(r.payload);if(!p)continue
 if((s.deleted||[]).includes(key(p[0])))continue
 if(p[8]?.own)snapRecipes.set(key(p[0]),JSON.stringify(r.payload))
@@ -393,7 +403,6 @@ if(idx>=0)data[idx]=p;else data.push(p)
 
 const mySwipes=remoteSwipes.filter(r=>r.user_id===me)
 const partnerSwipes=cloud.partner?remoteSwipes.filter(r=>r.user_id===cloud.partner.id):[]
-const hasRemoteData=remoteSwipes.length||rLists.length||plans.length||pantryRows.length||recipes.length
 
 if(initial&&!hasRemoteData&&!base){
 ensureIds()
@@ -408,7 +417,6 @@ if(manual)note('Synchronisé ✓')
 return
 }
 
-const trial=initial&&!base?trialData():null
 s.u=0
 const snapSw=new Map(cloud.snap.swipes)
 if(initial||manual){
@@ -489,7 +497,8 @@ function trialData(){
   for(const [week,w] of Object.entries(s.weeks||{}))for(const [slot,i] of Object.entries(w.plan||{}))
     plans.push([week,slot,dishKey(i),w.eaten?.[slot]===i])
   return {votes:(s.v[s.u]||[]).map(([i,...vote])=>[dishKey(i),vote]),plans,pantry:[...s.pantry||[]],
-    lists:s.lists.map(([name,rows,memo],i)=>[name,rows.map(r=>r.slice(0,3)),(i===0?s.memo:memo)||''])}
+    lists:s.lists.map(([name,rows,memo],i)=>[name,rows.map(r=>r.slice(0,3)),(i===0?s.memo:memo)||'']),
+    menus:s.shopMenus.map(([id,...m])=>[s.lists.find(l=>l[3]===id)?.[0],...m]).filter(m=>m[0])}
 }
 function mergeTrial(trial){
   const jobs=[],voted=new Set(s.v[0].map(a=>a[0])),stock=new Set(s.pantry.map(key))
@@ -519,6 +528,11 @@ function mergeTrial(trial){
   }
   if(!jobs.length||!confirm('Ajouter à ton compte les votes, menus et listes déjà présents sur ce téléphone ?\nSi tu refuses, seules les données du compte seront gardées.'))return false
   jobs.forEach(job=>job())
+  ensureIds()
+  for(const [name,...m] of trial.menus){
+    const list=s.lists.find(l=>key(l[0])===key(name))
+    if(list&&!s.shopMenus.some(x=>x[0]===list[3]&&x[1]===m[0]&&x[2]===m[1]))s.shopMenus.push([list[3],...m])
+  }
   loadWeek()
   return true
 }
@@ -588,6 +602,11 @@ function cloudChanges(me,sp,force){
     const id=key(d[0])
     return [id,JSON.stringify(d),{id:sp+'_'+id,owner_id:me,space_id:sp,title:d[0],payload:d}]
   })
+  // Les menus des courses voyagent dans une ligne à part. Son nom vide la fait ignorer comme recette.
+  if(s.shopMenus.length){
+    const payload=['',s.shopMenus]
+    own.push([MENUS_ROW,JSON.stringify(payload),{id:sp+'_'+MENUS_ROW,owner_id:me,space_id:sp,title:'Menus des courses',payload}])
+  }
   diff('recipes','user_recipes',own,ids=>writes.push(remove('user_recipes',ids.map(id=>sp+'_'+id))))
   return {next,writes}
 }

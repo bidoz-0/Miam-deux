@@ -154,9 +154,50 @@ const dt=shopPriceDate()
 const totalSub=estCount+'/'+rows.length+' article'+(rows.length>1?'s':'')+(cartEur>0?' · dont ~'+fmtEur(cartEur)+' dans le panier':'')+(dt?' · '+dt:'')
 const totalBar=estCount?'<button type=button class=shopTotal onclick="openPriceInfo()"><span><b>'+(estCount<rows.length?'Total partiel estimé':'Total magasin estimé')+'</b><small>'+esc(totalSub)+'</small></span><strong>~'+fmtEur(totalEur)+'</strong></button>':rows.length?'<p class=empty>Prix indisponibles pour cette liste.</p>':''
 const listBar='<div class=listBar>'+s.lists.map(([name,arr],idx)=>btn(esc(name)+' · '+arr.filter(a=>!a[1]).length,'selectList('+idx+')',idx===s.l?'primary':'')).join('')+btn('＋ Liste','openNewList()','secondary')+'</div>'
-view.innerHTML='<div class="row tools">'+listBar+'<button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'+'<article><div class=listTools><h2>'+esc(cur[0])+' · '+rows.filter(a=>!a[1]).length+'</h2>'+btn('Gérer','manageList()','secondary')+'</div><div class=editor><textarea aria-label="Texte libre" rows=2 placeholder="Note libre pour cette liste…" oninput="setListMemo(this.value)">'+esc(listMemo())+'</textarea></div><form class=row onsubmit="event.preventDefault();shopSubmit(this)"><input id=shopIn required autocomplete=off role=combobox aria-expanded=false aria-controls=shopSug aria-label="Ajouter un article" placeholder="Ajouter un article" oninput="shopSuggest()" onfocus="shopSuggest(0,1)" onclick="shopSuggest()"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form><ul id=shopSug class=sugList role=listbox hidden></ul>'+(grouped(ordered(),k=>rows[k][1]?'✓ Dans le panier':rows[k][2]?'★ Priorités':category(rows[k][0]),k=>{const [t,b,star]=rows[k],p=prices[k];const sub=p?'<div class=itemSub><span class=qtyStep><button type=button aria-label="Moins de '+esc(stripAmount(t))+'" '+(p.packs<=1?'disabled':'')+' onclick="stepShopQty('+k+',-1)">−</button><span>À prendre\u00a0: <b>'+esc(p.packLabel)+'</b></span><button type=button aria-label="Plus de '+esc(stripAmount(t))+'" onclick="stepShopQty('+k+',1)">+</button></span><small class=itemPrice>~'+fmtEur(p.eur)+'</small></div>':'';return '<div class="itemWrap'+(b?' done':'')+'"><div class="row item"><input aria-label="Cocher" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><i class=ico>'+itemIcon(t)+'</i><input aria-label="Contenu" style="flex:1;'+(b?'text-decoration:line-through;opacity:.6':'')+'" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist();render()"><button class=fav aria-label="Priorité pour '+esc(t)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button>'+btn('×','list().splice('+k+',1);persist();render();note(&quot;Supprimé\u00a0!&quot;)')+'</div>'+sub+'</div>'})||'<p class=empty>Rien à acheter pour le moment.</p>')+totalBar+(rows.some(a=>a[1])?'<button class="primary finish" onclick="finishShopping()">Terminer les courses ('+rows.filter(a=>a[1]).length+')</button>':'')+'</article>'
+const menus=listMenus(),parts=menus.map(menuParts),picked=menus.findIndex(m=>menuId(m)===shopPick)
+if(picked<0)shopPick=null
+const names=menus.map(m=>data[dishIdxByKey(m[2])][0]),has=(j,k)=>parts[j].has(itemKey(rows[k][0]))
+const shown=ordered().filter(k=>picked<0||has(picked,k))
+const line=(k,g)=>itemLine(k,g,prices[k],menus.map((_,j)=>j).filter(j=>j!==g&&has(j,k)).map(j=>names[j]),g>=0?parts[g].get(itemKey(rows[k][0])):null)
+let body
+if(shopMode==='menu'){
+const section=(label,ks,g)=>ks.length?'<h3 class=group>'+label+'</h3>'+ks.map(k=>line(k,g)).join(''):''
+body=menus.map((_,j)=>picked<0||picked===j?section(esc(names[j]),shown.filter(k=>has(j,k)),j):'').join('')+(picked<0?section('Hors menus',shown.filter(k=>!menus.some((_,j)=>has(j,k))),-1):'')
+}else body=grouped(shown,k=>rows[k][1]?'✓ Dans le panier':rows[k][2]?'★ Priorités':category(rows[k][0]),k=>line(k,-1))
+const memo=listMemo(),done=rows.filter(a=>a[1]).length
+const seg=(mode,label)=>'<button aria-pressed="'+(shopMode===mode)+'" class="'+(shopMode===mode?'primary':'')+'" onclick="shopMode=\''+mode+'\';openItem=null;render()">'+label+'</button>'
+const strip=view.querySelector('.menuTiles')?.scrollLeft||0
+view.innerHTML='<div class="row tools">'+listBar+'<button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'
++(menus.length?'<div class=menuHead><h2>Menus de cette liste</h2><small>'+(picked<0?'Touche pour filtrer':'Filtre actif')+'</small></div><div class=menuTiles>'+menus.map((m,j)=>menuTile(m,j,parts[j],j===picked)).join('')+'<button class=addMenu onclick="go(2)">＋ Menu du planning</button></div>'+(picked<0?'':'<div class=menuActions>'+btn('Tout voir','pickMenu('+picked+')','primary')+btn('Retirer ce menu','dropMenu()')+'</div>'):'<button class="addMenu wide" onclick="go(2)">＋ Ajouter les menus du planning</button>')
++'<article><form class=row onsubmit="event.preventDefault();shopSubmit(this)"><input id=shopIn required autocomplete=off role=combobox aria-expanded=false aria-controls=shopSug aria-label="Ajouter un article" placeholder="Ajouter un article" oninput="shopSuggest()" onfocus="shopSuggest(0,1)" onclick="shopSuggest()"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form><ul id=shopSug class=sugList role=listbox hidden></ul>'
++(menus.length?'<div class=segs role=group aria-label="Classer la liste">'+seg('rayon','Par rayon')+seg('menu','Par menu')+'</div>':'')
++(body||'<p class=empty>Rien à acheter pour le moment.</p>')+totalBar+(done?'<button class="primary finish" onclick="finishShopping()">Terminer les courses ('+done+')</button>':'')
++'<details class=listNote '+(memo?'open':'')+'><summary>Note libre</summary><div class=editor><textarea aria-label="Texte libre" rows=2 placeholder="Note libre pour cette liste…" oninput="setListMemo(this.value)">'+esc(memo)+'</textarea></div></details><button class=manage onclick="manageList()">Gérer la liste</button></article>'
+if(strip)view.querySelector('.menuTiles')?.scrollTo({left:strip,behavior:'instant'})
 }
-function selectList(idx){s.l=idx;render()}
+function menuTile(m,j,parts,on){
+const i=dishIdxByKey(m[2]),rows=list(),inList=new Set(rows.map(a=>itemKey(a[0]))),stock=new Set(s.pantry.map(key))
+let total=0,done=0
+for(const k of parts.keys()){
+if(inList.has(k)){total++;if(rows.every(a=>a[1]||itemKey(a[0])!==k))done++}
+else if(stock.has(k)&&!isPantryStaple(k)){total++;done++}
+}
+const w=s.weeks[m[1]],slots=menuSlots(m),n=slots.find(n=>w.eaten?.[n]!==w.plan[n])??slots[0]
+const sub=(n==null?'':days[Math.floor(n/2)].slice(0,3)+'. · ')+(done===total?'Complet ✓':done+' sur '+total)
+return '<button class=menuTile aria-pressed="'+on+'" onclick="pickMenu('+j+')">'+thumb(i)+'<b>'+esc(data[i][0])+'</b><small>'+sub+'</small></button>'
+}
+// Les quantités fusionnées perdent leurs accents (« 2 pieces ») : les remettre à l’affichage.
+function prettyQty(t){
+return t.replace(/\bpi[eè]ces?\b/,parseFloat(t.replace(',','.'))>1?'pièces':'pièce').replace(/\bpincee/,'pincée').replace(/^(.*)c\. a /,'$1c. à ').replace(/cafe\b/,'café')
+}
+function itemLine(k,g,p,uses,amounts){
+const row=list()[k],[t,b,star]=row,name=stripAmount(t),id=(row[3]||k)+'|'+g,open=openItem===id
+const qty=amounts?amounts.map(a=>prettyQty(formatQtyUnit(a.q,a.u))).join(' + '):prettyQty(t.split(' · ').slice(0,-1).join(' '))
+const sub=[qty,uses.length?(g>=0?'aussi pour ':'')+uses.join(', '):''].filter(Boolean).join(' · ')
+return '<div class="itemWrap'+(b?' done':'')+'"><div class=itemMain><input aria-label="Cocher '+esc(name)+'" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><button class=itemOpen aria-expanded="'+open+'" onclick="openItem='+(open?'null':'\''+esc(id)+'\'')+';render()"><span><b><i class=ico>'+itemIcon(t)+'</i> '+esc(name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+(star?'<i class=starred aria-label="Priorité">★</i>':'')+(p?'<small class=itemPrice>~'+fmtEur(p.eur)+'</small>':'')+'</button></div>'
++(open?'<div class=itemEdit><input aria-label="Contenu" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist();render()"><div class=itemTools>'+(p?'<button aria-label="Moins de '+esc(name)+'" '+(p.packs<=1?'disabled':'')+' onclick="stepShopQty('+k+',-1)">−</button><span><b>'+esc(p.packLabel)+'</b></span><button aria-label="Plus de '+esc(name)+'" onclick="stepShopQty('+k+',1)">+</button>':'<span></span>')+'<button class=fav aria-label="Priorité pour '+esc(name)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button><button aria-label="Supprimer '+esc(name)+'" onclick="list().splice('+k+',1);openItem=null;render();note(&quot;Supprimé\u00a0!&quot;)">×</button></div></div>':'')+'</div>'
+}
+function selectList(idx){s.l=idx;shopPick=openItem=null;render()}
 function openNewList(){
 pop('<h2>Nouvelle liste de courses</h2><form class=editor onsubmit="event.preventDefault();createList(this)">'+field('Nom de la liste','',0,'required maxlength=30 placeholder="Ex. Lidl, Appart, Soirée…"')+btn('Créer la liste','','primary')+'</form>')
 }
@@ -176,6 +217,7 @@ function deleteCurrentList(){
 if(s.lists.length<=1)return
 const removed=s.lists.splice(s.l,1)[0][0]
 if(s.l>=s.lists.length)s.l=0
+pruneMenus();shopPick=openItem=null
 modal.close();render();note('Liste « '+removed+' » supprimée')
 }
 function normQtyUnit(q,u){
@@ -197,12 +239,18 @@ const na=normQtyUnit(a.q,a.u),nb=normQtyUnit(b.q,b.u)
 if(na.u===nb.u)return formatQtyUnit(na.q+nb.q,na.u)+' · '+name
 return null
 }
-function shop(ids,people){
+function shop(ids,people,week){
 if(!ids.length)return note('Menu vide')
+shopAdding=[]
+const missing=week==null?missingMeals().map(n=>s.plan[n]):[]
 const byName=new Map()
 for(const i of ids){
 if(!data[i])continue
 const m=meta(i),n=people||(m.people===1?2:m.people)
+const w=week??(missing.includes(i)?stampDate(anchor):'')
+// Un repas passé jamais acheté ne doit pas prendre la place de celui qu’on ajoute.
+const skipped=w&&!shopAdding.some(x=>x[2]===dishKey(i))?skippedMeals(i):0
+addMenu(shopAdding,['',w,dishKey(i),1+skipped,n])
 for(const [rawName,rawQ,rawU] of m.parts){
 const name=String(rawName||'').trim();if(!name)continue
 const k=key(name)+'|'+normQtyUnit(1,rawU).u
@@ -239,9 +287,84 @@ rows.forEach(a=>{a[1]=!!a[1]})
 function bought(k){
 list()[k][1]=!list()[k][1];persist();render()
 }
+// Menus ajoutés aux courses : [liste, lundi de la semaine ('' hors planning), plat, nombre de repas, personnes en tout].
+const MENUS_ROW='#courses'
+let shopAdding=[],shopMode='rayon',shopPick=null,openItem=null
+function cleanMenus(rows){
+return (Array.isArray(rows)?rows:[]).filter(m=>Array.isArray(m)&&m.slice(0,3).every(x=>typeof x==='string')&&m[3]>0&&m[4]>0).map(m=>[m[0],m[1],m[2],Number(m[3]),Number(m[4])])
+}
+function addMenu(menus,m){
+const same=menus.find(x=>x[0]===m[0]&&x[1]===m[1]&&x[2]===m[2])
+if(same){same[3]+=m[3];same[4]+=m[4]}else menus.push(m)
+}
+const itemKey=t=>key(stripAmount(t))
+const menuId=m=>m[1]+'|'+m[2]
+// Ingrédients d’un menu : article → quantités pour le nombre de personnes prévu.
+function menuParts(m){
+const out=new Map(),i=dishIdxByKey(m[2]);if(i<0)return out
+const info=meta(i)
+for(const [name,q,u] of info.parts){
+const k=itemKey(String(name||''));if(!k)continue
+if(!out.has(k))out.set(k,[])
+if(q)out.get(k).push(normQtyUnit(q*m[4]/(info.people||1),u))
+}
+return out
+}
+function menuSlots(m){
+const w=s.weeks[m[1]],i=dishIdxByKey(m[2])
+return w?Object.keys(w.plan).filter(n=>w.plan[n]===i).map(Number).sort((a,b)=>a-b):[]
+}
+// Un menu reste affiché tant qu’il a des articles à acheter ou qu’il est à venir.
+function menuActive(m){
+const l=s.lists.find(l=>l[3]===m[0]);if(!l||dishIdxByKey(m[2])<0)return false
+const parts=menuParts(m);if(l[1].some(a=>parts.has(itemKey(a[0]))))return true
+if(!m[1]||m[1]<stampDate(monday()))return false
+const slots=menuSlots(m),w=s.weeks[m[1]]
+return !slots.length||slots.some(n=>w.eaten?.[n]!==w.plan[n])
+}
+const listMenus=()=>s.shopMenus.filter(m=>m[0]===s.lists[s.l][3]&&menuActive(m))
+function pruneMenus(){s.shopMenus=s.shopMenus.filter(menuActive)}
+// Le même plat prévu deux fois compte pour deux repas.
+function mealShopped(n){
+const i=s.plan[n],dk=dishKey(i),week=stampDate(anchor)
+const rank=Object.keys(s.plan).map(Number).filter(k=>s.plan[k]===i).sort((a,b)=>a-b).indexOf(n)
+return rank<s.shopMenus.filter(m=>m[2]===dk&&(m[1]===week||!m[1]&&menuActive(m))).reduce((sum,m)=>sum+m[3],0)
+}
+function missingMeals(){
+const now=stampDate(new Date())
+return Object.keys(s.plan).map(Number).filter(n=>data[s.plan[n]]&&s.eaten?.[n]!==s.plan[n]&&stampDate(shift(anchor,Math.floor(n/2)))>=now&&!mealShopped(n))
+}
+function skippedMeals(i){
+const missing=missingMeals()
+return Object.keys(s.plan).map(Number).filter(n=>s.plan[n]===i&&!mealShopped(n)&&!missing.includes(n)).length
+}
+function shopWeek(){shop(missingMeals().map(n=>s.plan[n]),0,stampDate(anchor))}
+function showMenu(n){
+const dk=dishKey(s.plan[n]),week=stampDate(anchor)
+const m=s.shopMenus.find(m=>m[2]===dk&&m[1]===week)||s.shopMenus.find(m=>m[2]===dk&&!m[1])
+if(m){s.l=Math.max(0,s.lists.findIndex(l=>l[3]===m[0]));shopPick=menuActive(m)?menuId(m):null}
+go(3)
+}
+function pickMenu(k){const id=menuId(listMenus()[k]);shopPick=shopPick===id?null:id;openItem=null;render()}
+function dropMenu(){
+const m=listMenus().find(m=>menuId(m)===shopPick);if(!m)return
+const others=listMenus().filter(x=>x!==m).map(menuParts)
+for(const [k,amounts] of menuParts(m)){
+if(!others.some(p=>p.has(k))){s.lists[s.l][1]=list().filter(a=>itemKey(a[0])!==k);continue}
+for(const b of amounts){
+for(const row of list()){
+if(itemKey(row[0])!==k)continue
+const pq=parseShopQty(row[0]),a=pq&&normQtyUnit(pq.q,pq.u)
+if(a&&a.u===b.u&&a.q-b.q>1e-6){row[0]=formatQtyUnit(a.q-b.q,a.u)+' · '+stripAmount(row[0]);break}
+}
+}
+}
+s.shopMenus=s.shopMenus.filter(x=>x!==m);shopPick=openItem=null
+render();note('Menu et ingrédients retirés')
+}
 function finishShopping(){
 const done=list().filter(a=>a[1]);if(!done.length)return
-done.forEach(a=>remember(a[0]));s.lists[s.l][1]=list().filter(a=>!a[1]);persist();render()
+done.forEach(a=>remember(a[0]));s.lists[s.l][1]=list().filter(a=>!a[1]);pruneMenus();openItem=null;persist();render()
 note(done.length+' article'+(done.length>1?'s':'')+' rangé'+(done.length>1?'s':'')+' au placard')
 }
 function queueItem(t){
@@ -360,7 +483,9 @@ function pantry(){
 let active=new Set(list().map(a=>key(stripAmount(a[0]))))
 return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=empty>Déjà achetés</p>'+(grouped(s.pantry.map((_,k)=>k),k=>category(s.pantry[k]),k=>{let t=s.pantry[k];return '<div class="row item"><span>'+esc(t)+'</span>'+(active.has(key(t))?'<small>✓ Dans la liste</small>':'<button aria-label="Ajouter '+esc(t)+' à la liste" onclick="repeatItem('+k+',this)">＋</button>')+'</div>'})||'<p class=empty>Les articles cochés apparaîtront ici.</p>')+'</article>'
 }
-function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value;modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value));go(3)}
+function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value;modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value))
+ensureIds();for(const m of shopAdding)addMenu(s.shopMenus,[s.lists[s.l][3],...m.slice(1)])
+shopAdding=[];shopPick=openItem=null;pruneMenus();go(3)}
 function ordered(){return list().map((_,k)=>k).sort((a,b)=>Number(!!list()[a][1])-Number(!!list()[b][1])||Number(!!list()[b][2])-Number(!!list()[a][2]))}
 function addItem(t){if(queueItem(t))note('Ajouté\u00a0!');else if(key(t))note('Déjà dans la liste');render();const i=document.getElementById('shopIn');if(i){shopHold=true;i.focus();shopHold=false}}
 function ingredients(i){return data[i]?(data[i][7]||data[i][4].split(',').map(t=>t.trim()).filter(Boolean)):[]}
