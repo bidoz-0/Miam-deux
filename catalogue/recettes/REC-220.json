@@ -1,7 +1,7 @@
 {
   "id": "REC-220",
   "slug": "pates-poulet-et-pesto-rosso",
-  "title": "Pâtes poulet & pesto rosso",
+  "title": "Pâtes poulet et pesto rosso",
   "subtitle": "Un pot de pesto rouge et le dîner est prêt.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
@@ -140,7 +140,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

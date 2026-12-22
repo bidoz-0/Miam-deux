@@ -1,7 +1,7 @@
 {
   "id": "REC-231",
   "slug": "pates-ricotta-et-citron",
-  "title": "Pâtes ricotta & citron",
+  "title": "Pâtes ricotta et citron",
   "subtitle": "Une sauce crue qui se fait dans le plat.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
@@ -145,7 +145,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     },
     {

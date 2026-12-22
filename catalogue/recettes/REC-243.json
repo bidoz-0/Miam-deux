@@ -1,7 +1,7 @@
 {
   "id": "REC-243",
   "slug": "riz-saute-legumes-et-cacahuetes",
-  "title": "Riz sauté légumes & cacahuètes",
+  "title": "Riz sauté légumes et cacahuètes",
   "subtitle": "Un sachet de légumes surgelés suffit.",
   "culinary_style": "healthy",
   "region_macro": "Asie",
@@ -151,7 +151,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

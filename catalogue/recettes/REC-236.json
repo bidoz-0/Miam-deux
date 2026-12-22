@@ -1,7 +1,7 @@
 {
   "id": "REC-236",
   "slug": "riz-saute-jambon-et-ananas",
-  "title": "Riz sauté jambon & ananas",
+  "title": "Riz sauté jambon et ananas",
   "subtitle": "Sucré, salé et prêt en vingt minutes.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Asie",
@@ -148,7 +148,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

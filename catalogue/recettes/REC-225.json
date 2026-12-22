@@ -1,7 +1,7 @@
 {
   "id": "REC-225",
   "slug": "pates-saucisse-et-tomate",
-  "title": "Pâtes saucisse & tomate",
+  "title": "Pâtes saucisse et tomate",
   "subtitle": "Une fausse bolognaise avec deux saucisses.",
   "culinary_style": "bouffe_de_gros",
   "region_macro": "Europe",
@@ -150,7 +150,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

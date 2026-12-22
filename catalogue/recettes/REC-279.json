@@ -1,7 +1,7 @@
 {
   "id": "REC-279",
   "slug": "porc-moutarde-et-haricots-verts",
-  "title": "Porc moutarde & haricots verts",
+  "title": "Porc moutarde et haricots verts",
   "subtitle": "Une sauce minute qui sauve un morceau tout simple.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
@@ -148,7 +148,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

@@ -1,7 +1,7 @@
 {
   "id": "REC-230",
   "slug": "pates-sardines-et-citron",
-  "title": "Pâtes sardines & citron",
+  "title": "Pâtes sardines et citron",
   "subtitle": "Deux boîtes du placard et un citron.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
@@ -159,7 +159,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

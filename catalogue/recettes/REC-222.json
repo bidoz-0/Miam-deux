@@ -1,7 +1,7 @@
 {
   "id": "REC-222",
   "slug": "pates-petits-pois-et-lardons",
-  "title": "Pâtes petits pois & lardons",
+  "title": "Pâtes petits pois et lardons",
   "subtitle": "Tout vient du congélateur et du placard.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
@@ -138,7 +138,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

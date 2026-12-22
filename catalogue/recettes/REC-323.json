@@ -1,7 +1,7 @@
 {
   "id": "REC-323",
   "slug": "gratin-de-brocolis-et-jambon",
-  "title": "Gratin de brocolis & jambon",
+  "title": "Gratin de brocolis et jambon",
   "subtitle": "Une sauce au fromage frais, sans béchamel à surveiller.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
@@ -161,7 +161,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

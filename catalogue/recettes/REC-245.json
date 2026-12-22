@@ -1,7 +1,7 @@
 {
   "id": "REC-245",
   "slug": "riz-crevettes-et-petits-pois",
-  "title": "Riz crevettes & petits pois",
+  "title": "Riz crevettes et petits pois",
   "subtitle": "Léger, rapide et presque tout surgelé.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
@@ -150,7 +150,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

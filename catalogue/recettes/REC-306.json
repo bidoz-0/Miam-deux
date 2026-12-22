@@ -1,7 +1,7 @@
 {
   "id": "REC-306",
   "slug": "soupe-poireaux-et-pommes-de-terre",
-  "title": "Soupe poireaux & pommes de terre",
+  "title": "Soupe poireaux et pommes de terre",
   "subtitle": "La soupe la plus simple du monde, avec du croustillant.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
@@ -145,7 +145,7 @@
     },
     {
       "equipment_id": "eq_mixeur_plongeant",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

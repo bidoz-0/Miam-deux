@@ -1,7 +1,7 @@
 {
   "id": "REC-224",
   "slug": "pates-chevre-et-epinards",
-  "title": "Pâtes chèvre & épinards",
+  "title": "Pâtes chèvre et épinards",
   "subtitle": "Le chèvre fond et fait une sauce crémeuse.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
@@ -150,7 +150,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

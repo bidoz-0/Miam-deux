@@ -1,7 +1,7 @@
 {
   "id": "REC-226",
   "slug": "pates-poireaux-et-lardons",
-  "title": "Pâtes poireaux & lardons",
+  "title": "Pâtes poireaux et lardons",
   "subtitle": "Des poireaux fondants pour changer de la carbonara.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
@@ -138,7 +138,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

@@ -1,7 +1,7 @@
 {
   "id": "REC-227",
   "slug": "pates-crevettes-et-citron",
-  "title": "Pâtes crevettes & citron",
+  "title": "Pâtes crevettes et citron",
   "subtitle": "Un plat de restaurant en vingt minutes.",
   "culinary_style": "plus_recherche",
   "region_macro": "Europe",
@@ -160,7 +160,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

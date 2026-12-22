@@ -1,7 +1,7 @@
 {
   "id": "REC-307",
   "slug": "soupe-potiron-et-pois-chiches",
-  "title": "Soupe potiron & pois chiches",
+  "title": "Soupe potiron et pois chiches",
   "subtitle": "Une soupe épaisse qui fait un repas.",
   "culinary_style": "healthy",
   "region_macro": "Afrique",
@@ -155,7 +155,7 @@
     },
     {
       "equipment_id": "eq_mixeur_plongeant",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

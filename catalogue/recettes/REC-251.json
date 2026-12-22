@@ -1,7 +1,7 @@
 {
   "id": "REC-251",
   "slug": "quinoa-avocat-et-haricots-rouges",
-  "title": "Quinoa, avocat & haricots rouges",
+  "title": "Quinoa, avocat et haricots rouges",
   "subtitle": "Un bowl végétal qui tient au ventre.",
   "culinary_style": "healthy",
   "region_macro": "Amérique",
@@ -159,7 +159,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

@@ -1,7 +1,7 @@
 {
   "id": "REC-221",
   "slug": "pates-aux-brocolis-et-ail",
-  "title": "Pâtes aux brocolis & ail",
+  "title": "Pâtes aux brocolis et ail",
   "subtitle": "Les brocolis cuisent avec les pâtes et deviennent la sauce.",
   "culinary_style": "healthy",
   "region_macro": "Europe",
@@ -140,7 +140,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

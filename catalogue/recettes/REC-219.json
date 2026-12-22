@@ -1,7 +1,7 @@
 {
   "id": "REC-219",
   "slug": "pates-au-chorizo-et-tomate",
-  "title": "Pâtes au chorizo & tomate",
+  "title": "Pâtes au chorizo et tomate",
   "subtitle": "Le chorizo parfume toute la sauce.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Europe",
@@ -138,7 +138,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

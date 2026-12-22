@@ -1,7 +1,7 @@
 {
   "id": "REC-241",
   "slug": "riz-lentilles-et-oignons-dores",
-  "title": "Riz, lentilles & oignons dorés",
+  "title": "Riz, lentilles et oignons dorés",
   "subtitle": "Un plat libanais qui ne coûte presque rien.",
   "culinary_style": "healthy",
   "region_macro": "Asie",
@@ -149,7 +149,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],

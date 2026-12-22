@@ -1,7 +1,7 @@
 {
   "id": "REC-280",
   "slug": "nouilles-sautees-porc-et-chou",
-  "title": "Nouilles sautées porc & chou",
+  "title": "Nouilles sautées porc et chou",
   "subtitle": "Le yakisoba des soirs pressés.",
   "culinary_style": "bouffe_flemme",
   "region_macro": "Asie",
@@ -149,7 +149,7 @@
     },
     {
       "equipment_id": "eq_passoire",
-      "is_required": false,
+      "is_required": true,
       "student_alternative": null
     }
   ],
