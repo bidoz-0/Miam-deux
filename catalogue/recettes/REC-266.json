@@ -1,0 +1,127 @@
+{
+  "id": "REC-266",
+  "slug": "poulet-barbecue-et-frites",
+  "title": "Poulet barbecue & frites",
+  "subtitle": "Le combo fast-food, sans friture.",
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Amérique",
+  "country_origin": "États-Unis",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 30,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc"
+  ],
+  "chef_tip_student": "Prends des hauts de cuisse plutôt que des cuisses entières : ils cuisent plus vite.",
+  "emoji": "🍟",
+  "allergens": [],
+  "budget_per_person_eur": 2.95,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_cuisse_de_poulet_entiere_ou_haut_de_cuisse",
+      "group_name": "Principal",
+      "quantity_base": 0.4,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_frites_surgelees",
+      "group_name": "Principal",
+      "quantity_base": 0.35,
+      "display_qty": 350,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_barbecue",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 4,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 210 °C. Enrobe le poulet avec l’huile, le paprika et le sel.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne le poulet 10 min dans un grand plat.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les frites autour, sans les superposer. Poursuis 20 min en les remuant à mi-cuisson.",
+      "timer_minutes": 20
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Badigeonne le poulet de sauce 5 min avant la fin. Vérifie qu’il est cuit à cœur (74 °C).",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

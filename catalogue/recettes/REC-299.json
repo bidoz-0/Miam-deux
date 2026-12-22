@@ -1,0 +1,182 @@
+{
+  "id": "REC-299",
+  "slug": "falafels-au-four",
+  "title": "Falafels au four",
+  "subtitle": "Sans friture et sans mixeur.",
+  "culinary_style": "healthy",
+  "region_macro": "Asie",
+  "country_origin": "Liban",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 25,
+  "active_time_min": 20,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Laisse quelques morceaux dans la pâte : c’est plus croustillant.",
+  "emoji": "🧆",
+  "allergens": [
+    "Gluten",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.4,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pois_chiches_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.265,
+      "display_qty": 265,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.055,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "gousse",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cumin_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_persil_plat_surgele_ou_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pita_pain",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_yaourt_nature",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.0025,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 200 °C. Rince, éponge puis écrase les pois chiches à la fourchette.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Hache finement l’oignon, l’ail et le persil. Mélange-les avec les pois chiches, la farine, le cumin et la moitié du sel.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Forme de petits palets et pose-les sur du papier cuisson. Badigeonne-les d’huile.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 25 min en les retournant à mi-cuisson, jusqu’à ce qu’ils soient dorés.",
+      "timer_minutes": 25
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange le yaourt et le reste du sel. Sers dans les pitas avec les falafels.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_papier_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_presse_puree_ou_fourchette",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

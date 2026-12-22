@@ -1,0 +1,148 @@
+{
+  "id": "REC-308",
+  "slug": "patates-douces-garnies-aux-haricots-rouges",
+  "title": "Patates douces garnies aux haricots rouges",
+  "subtitle": "Tout au micro-ondes, idéal en studio.",
+  "culinary_style": "healthy",
+  "region_macro": "Amérique",
+  "country_origin": "États-Unis",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 15,
+  "active_time_min": 20,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T0",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "sans_gluten",
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Choisis des patates douces de même taille pour qu’elles cuisent en même temps.",
+  "emoji": "🍠",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.65,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_patate_douce",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 500,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_haricots_rouges_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 200,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_mais_doux_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cheddar_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_yaourt_nature",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron_vert",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.0015,
+      "display_qty": 3,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Lave les patates douces et pique-les à la fourchette. Fais-les cuire 8 à 12 min au micro-ondes à puissance maximale, en les retournant à mi-cuisson, jusqu’à ce qu’elles soient tendres.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange les haricots rincés, le maïs égoutté, le paprika et la moitié du sel. Réchauffe 2 min au micro-ondes.",
+      "timer_minutes": 2
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fends les patates douces et garnis-les de haricots et de cheddar.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange le yaourt, le jus de citron vert et le reste du sel, puis verse dessus.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_micro_ondes",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

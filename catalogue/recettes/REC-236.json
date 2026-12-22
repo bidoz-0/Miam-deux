@@ -1,0 +1,156 @@
+{
+  "id": "REC-236",
+  "slug": "riz-saute-jambon-et-ananas",
+  "title": "Riz sauté jambon & ananas",
+  "subtitle": "Sucré, salé et prêt en vingt minutes.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Asie",
+  "country_origin": "Thaïlande",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 15,
+  "active_time_min": 20,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "express"
+  ],
+  "chef_tip_student": "Avec du riz cuit de la veille, le résultat est encore meilleur.",
+  "emoji": "🍍",
+  "allergens": [
+    "Œufs",
+    "Soja",
+    "Gluten"
+  ],
+  "budget_per_person_eur": 2.05,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_long_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.135,
+      "display_qty": 3,
+      "display_unit": "tranche",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ananas_au_jus_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_petits_pois_surgeles",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_curry_doux_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fais cuire le riz selon le paquet. Ajoute les petits pois 4 min avant la fin, puis égoutte bien le tout.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, coupe le jambon et l’ananas égoutté en morceaux.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Brouille les œufs dans la moitié de l’huile 1 min à feu vif, puis réserve-les. Dore l’ananas et le jambon 3 min dans le reste d’huile avec le curry.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le riz, les petits pois et la sauce soja. Fais sauter 3 min, puis remets les œufs.",
+      "timer_minutes": 3
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": false,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

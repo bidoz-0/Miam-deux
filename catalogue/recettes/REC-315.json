@@ -1,0 +1,157 @@
+{
+  "id": "REC-315",
+  "slug": "welsh-express",
+  "title": "Welsh express",
+  "subtitle": "Le monument du Nord : pain, bière et cheddar.",
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 15,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "express"
+  ],
+  "chef_tip_student": "Une salade verte bien vinaigrée à côté aide à finir l’assiette.",
+  "emoji": "🍺",
+  "allergens": [
+    "Gluten",
+    "Lait",
+    "Moutarde",
+    "Œufs"
+  ],
+  "budget_per_person_eur": 2.75,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pain_de_campagne_ou_complet_tranche",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 4,
+      "display_unit": "tranche",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cheddar_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 200,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_biere_blonde_ou_brune",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.09,
+      "display_qty": 2,
+      "display_unit": "tranche",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 2,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 10,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 220 °C. Toaste le pain et tartine-le de moutarde. Pose-le dans un plat avec le jambon.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais fondre le cheddar dans la bière à feu doux, en remuant sans arrêt, jusqu’à ce que la sauce soit lisse. Poivre.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse sur le pain et enfourne 6 à 8 min, jusqu’à ce que le dessus bouillonne.",
+      "timer_minutes": 7
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, fais cuire les œufs au plat dans le beurre 3 min. Pose-les sur le welsh.",
+      "timer_minutes": 3
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

@@ -1,0 +1,151 @@
+{
+  "id": "REC-319",
+  "slug": "feuillete-jambon-et-fromage",
+  "title": "Feuilleté jambon & fromage",
+  "subtitle": "Une pâte, du jambon, du fromage : le four fait le reste.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 7,
+  "cook_time_min": 28,
+  "active_time_min": 17,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [],
+  "chef_tip_student": "Laisse tiédir 5 min avant de couper, le fromage coulera moins.",
+  "emoji": "🥐",
+  "allergens": [
+    "Gluten",
+    "Lait",
+    "Moutarde",
+    "Œufs",
+    "Sulfites"
+  ],
+  "budget_per_person_eur": 2.4,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_feuilletee",
+      "group_name": "Principal",
+      "quantity_base": 0.23,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.135,
+      "display_qty": 3,
+      "display_unit": "tranche",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_salade_verte_lavee",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vinaigre_de_vin",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 200 °C. Déroule la pâte et étale la moutarde sur une moitié, sans aller jusqu’au bord.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le jambon et l’emmental. Replie la pâte et soude les bords à la fourchette.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Bats l’œuf et badigeonne le dessus. Fais deux petites entailles pour la vapeur.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 25 à 28 min, jusqu’à ce que la pâte soit gonflée et dorée. Sers avec la salade, l’huile et le vinaigre.",
+      "timer_minutes": 27
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_papier_cuisson",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}
