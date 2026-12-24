@@ -70,7 +70,7 @@ export async function recettes(page) {
   assert.match(await amounts.innerText(), /Haricots verts/i)
   assert.match(await page.locator('.tipBox').first().innerText(), /pommes de terre/i)
   assert.doesNotMatch(await page.locator('.steps').innerText(), /pommes de terre/i)
-  await button('+').click()
+  await button('Plus de personnes').click()
   assert.match(await amounts.innerText(), /180\s*g/)
   await button('Ajouter aux courses').click()
   const checkFish = async () => {

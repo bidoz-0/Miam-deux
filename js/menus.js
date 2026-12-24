@@ -58,13 +58,13 @@ return line('Touche une case pour prévoir un plat.')
 function week(){
 if(moving!=null&&!data[s.plan[moving]])moving=null
 const top=view.querySelector('.weekrows')?.scrollTop||0
-view.innerHTML='<div class="tools weekhead"><div class="row dates"><button aria-label="Semaine précédente" onclick="turnWeek(-1)">‹</button><button class=range title="Revenir à cette semaine" onclick="turnWeek(0)">'+rangeText()+(followToday?'':'<small>Revenir à cette semaine</small>')+'</button><button aria-label="Semaine suivante" onclick="turnWeek(1)">›</button></div>'+weekBanner()+'</div><div class=weekrows>'+days.map((day,k)=>{
+view.innerHTML='<div class="tools weekhead"><div class="row dates"><button aria-label="Semaine précédente" onclick="turnWeek(-1)">'+picto('caret-left')+'</button><button class=range title="Revenir à cette semaine" onclick="turnWeek(0)">'+rangeText()+(followToday?'':'<small>Revenir à cette semaine</small>')+'</button><button aria-label="Semaine suivante" onclick="turnWeek(1)">'+picto('caret-right')+'</button></div>'+weekBanner()+'</div><div class=weekrows>'+days.map((day,k)=>{
 const date=shift(anchor,k),keyDay=stampDate(date),now=stampDate(new Date())
 return '<div class="dayrow '+(keyDay<now?'past':keyDay===now?'today':'')+'"><strong>'+day+'<small>'+shortDate(date)+'</small></strong><div class=slots>'+['Midi','Soir'].map((t,j)=>{
 const n=k*2+j,a=s.plan[n],ok=a!=null&&!!data[a],label=day+' '+t.toLowerCase()+' · ',tap=moving==null?ok?'mealSheet('+n+')':'pickMeal('+n+')':'placeMeal('+n+')'
-if(!ok)return '<button class="vacant'+(moving==null?'':' target')+'" aria-label="'+label+(moving==null?'Choisir un plat':'Déplacer ici')+'" onclick="'+tap+'">＋ '+t+'</button>'
-const state=s.eaten?.[n]===a?'✓ Mangé':mealShopped(n)?'Dans les courses':Number(data[a][3])+'\u00a0min'
-return '<button class="filled'+(moving===n?' moving':'')+'" aria-label="'+label+esc(data[a][0])+' · '+state+'" onclick="'+tap+'">'+thumb(a)+'<span><b>'+esc(data[a][0])+'</b><small>'+t+' · '+state+'</small></span></button>'
+if(!ok)return '<button class="vacant'+(moving==null?'':' target')+'" aria-label="'+label+(moving==null?'Choisir un plat':'Déplacer ici')+'" onclick="'+tap+'">'+picto('plus')+' '+t+'</button>'
+const state=s.eaten?.[n]===a?'Mangé':mealShopped(n)?'Dans les courses':Number(data[a][3])+'\u00a0min'
+return '<button class="filled'+(moving===n?' moving':'')+'" aria-label="'+label+esc(data[a][0])+' · '+state+'" onclick="'+tap+'">'+thumb(a)+'<span><b>'+esc(data[a][0])+'</b><small>'+t+' · '+(state==='Mangé'?picto('check')+' ':'')+state+'</small></span></button>'
 }).join('')+'</div></div>'}).join('')+'</div>'
 view.querySelector('.weekrows').scrollTop=top
 }
@@ -123,7 +123,7 @@ if(i===s.plan[n]||planned.includes(i)||mutual.has(i)||rejected.has(i))return []
 let items=keys(i),common=items.filter(t=>favorites.has(t)),repeat=items.filter(t=>recent.has(t)).length
 let cooked=s.cooked[i]>0,solo=liked.has(i),w=pv.get(i),sup=w==='super',pLike=w==='like'
 let score=(sup?18:pLike?8:0)+(cooked||solo?14:0)+Math.min(3,common.length)-Math.min(4,repeat*2)-Math.min(2,items.filter(t=>week.has(t)).length)-(eaten.includes(i)?3:0)+(deckNoiseFor(i)/25)
-let why=[sup?'Grosse envie de ton duo ★':'',pLike?'Liké par ton duo ♥':'',cooked?(eaten.includes(i)?'Déjà cuisiné cette semaine':'Déjà cuisiné'):'',solo&&!sup&&!pLike?'Liké par un seul de vous':''].filter(Boolean).join(' · ')||(common.length?'Dans vos likes · '+common[0]:'Pour varier')
+let why=[sup?'Grosse envie de ton duo '+picto('star-fill'):'',pLike?'Liké par ton duo '+picto('heart-fill'):'',cooked?(eaten.includes(i)?'Déjà cuisiné cette semaine':'Déjà cuisiné'):'',solo&&!sup&&!pLike?'Liké par un seul de vous':''].filter(Boolean).join(' · ')||(common.length?'Dans vos likes · '+esc(common[0]):'Pour varier')
 return [{i,score,why}]
 }).sort((a,b)=>b.score-a.score)
 }
@@ -132,7 +132,7 @@ let fav=matches().filter(i=>i!==s.plan[n])
 document.getElementById('mealTabs').innerHTML=['Matchs','Suggestions'].map((t,j)=>btn(t,'switchMeals('+n+','+!!j+')',suggestionMode===!!j?'primary':'')).join('')
 let choices=suggestionMode?rankedMeals(n):fav.map(i=>({i}))
 let rows=choices.filter(({i})=>searchHit(data[i][0],q)).slice(0,suggestionMode?6:Infinity)
-document.getElementById('choices').innerHTML=rows.map(({i,why})=>btn(thumb(i,true)+'<span class=mealName>'+esc(data[i][0])+(why?'<small>'+esc(why)+'</small>':'')+'</span>','setMeal('+n+','+i+')','book')).join('')||'<p>'+(q?'Aucun résultat.':suggestionMode?'Aucune autre idée pour cette semaine.':'Aucun autre match pour ce repas. Découvre les suggestions.')+'</p>'
+document.getElementById('choices').innerHTML=rows.map(({i,why})=>btn(thumb(i,true)+'<span class=mealName>'+esc(data[i][0])+(why?'<small>'+why+'</small>':'')+'</span>','setMeal('+n+','+i+')','book')).join('')||'<p>'+(q?'Aucun résultat.':suggestionMode?'Aucune autre idée pour cette semaine.':'Aucun autre match pour ce repas. Découvre les suggestions.')+'</p>'
 }
 function setMeal(n,i){if(s.eaten)delete s.eaten[n];if(i==null)delete s.plan[n];else s.plan[n]=i;modal.close();render()}
 function scheduleMeal(i,n=0){pop('<h2>Au menu</h2><p>'+rangeText()+'</p><select id=dish>'+opts(data.map((d,k)=>[k,d[0]]),i)+'</select><p><select id=slot>'+opts(days.flatMap((t,k)=>[[2*k,t+' '+shortDate(shift(anchor,k))+' midi'],[2*k+1,t+' '+shortDate(shift(anchor,k))+' soir']]),n)+'</select></p>'+btn('Enregistrer ce repas','if(s.eaten)delete s.eaten[slot.value];s.plan[slot.value]=+dish.value;go(2)','primary'))}
