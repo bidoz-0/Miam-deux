@@ -610,6 +610,32 @@ function cloudChanges(me,sp,force){
   diff('recipes','user_recipes',own,ids=>writes.push(remove('user_recipes',ids.map(id=>sp+'_'+id))))
   return {next,writes}
 }
+// Les menus des courses tiennent dans une seule ligne : y ajouter les changements d’ici
+// sans effacer ceux envoyés entre-temps par l’autre téléphone.
+async function mergeShopMenus(me,sp){
+  const sent=cloud.snap.recipes?.get(MENUS_ROW)
+  const mine=()=>s.shopMenus.length?JSON.stringify(['',s.shopMenus]):undefined
+  if(mine()===sent)return
+  const row=await cloudData(cloud.sb.from('user_recipes').select('*').eq('id',sp+'_'+MENUS_ROW).maybeSingle())
+  if(cloud.user?.id!==me||spaceId()!==sp)return
+  const remote=row?JSON.stringify(row.payload):undefined
+  if(remote===sent||remote===mine())return
+  const id=m=>JSON.stringify(m.slice(0,3)),read=text=>new Map(cleanMenus(text&&JSON.parse(text)[1]).map(m=>[id(m),m]))
+  const base=read(sent),here=new Map(s.shopMenus.map(m=>[id(m),m])),merged=read(remote)
+  for(const k of new Set([...base.keys(),...here.keys()])){
+    const b=base.get(k),h=here.get(k),r=merged.get(k),[list,week,dish]=h||b
+    const count=n=>(r?.[n]||0)+(h?.[n]||0)-(b?.[n]||0),own=[...new Set([...(r?.[5]||[]),...(h?.[5]||[])])]
+    if(count(3)>0&&count(4)>0)merged.set(k,[list,week,dish,count(3),count(4),...(own.length?[own]:[])])
+    else merged.delete(k)
+  }
+  s.shopMenus=[...merged.values()]
+  // Nouvelle base confirmée : un envoi raté puis rejoué ne doit pas recompter ces menus.
+  cloud.snap.recipes??=new Map()
+  if(remote)cloud.snap.recipes.set(MENUS_ROW,remote);else cloud.snap.recipes.delete(MENUS_ROW)
+  checkpoint(true)
+  cloud.applying=true
+  try{persist()}finally{cloud.applying=false}
+}
 async function pushCloudSnapshot(force=false){
   if(!cloud.sb||!cloud.user||cloud.applying||cloud.pushing||!cloud.loaded)return
   const me=cloud.user.id,sp=spaceId()
@@ -617,6 +643,8 @@ async function pushCloudSnapshot(force=false){
   cloud.pushing=true
   cloud.dirty=false
   try{
+    await mergeShopMenus(me,sp)
+    if(cloud.user?.id!==me||spaceId()!==sp)return
     ensureIds()
     const {next,writes}=cloudChanges(me,sp,force)
     for(const write of writes){
