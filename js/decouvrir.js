@@ -1,11 +1,11 @@
 // Découvrir : swipe des plats, filtres, votes, matchs.
 const CATS=[
-['all','Toutes','🍽️','Tout le catalogue'],
-['gros','Bouffe de gros','🔥','Généreux & réconfort'],
-['flemme','Flemme','⚡','Express & sans prise de tête'],
-['healthy','Healthy','🥗','Équilibré & léger'],
-['recherche','Plus recherché','✨','Plats du monde & mijotés'],
-['vege','Végé','🌿','Sans viande ni poisson']
+['all','Toutes','fork-knife','Tout le catalogue'],
+['gros','Bouffe de gros','fire','Généreux & réconfort'],
+['flemme','Flemme','lightning','Express & sans prise de tête'],
+['healthy','Healthy','bowl-food','Équilibré & léger'],
+['recherche','Plus recherché','sparkle','Plats du monde & mijotés'],
+['vege','Végé','plant','Sans viande ni poisson']
 ]
 const MEAT_RE=/poulet|bœuf|boeuf|porc|steak|viande|lardon|jambon|saumon|thon|cabillaud|crevette|poisson|saucisse|chorizo|bacon|dinde|canard|agneau|veau/i
 function photoUrl(raw,w=760,h=760){
@@ -79,10 +79,10 @@ let src=d[8]?.country||''
 return [...new Set(String(src).split(/\s*[\/,;]\s*/).map(x=>x.trim()).filter(Boolean))]
 }
 const FILTER_KINDS={
-envie:{label:'Envie',emoji:'🍽️',title:'Envie du moment'},
-region:{label:'Région',emoji:'🌍',title:'Région du monde'},
-viande:{label:'Viandes',emoji:'🥩',title:'Viandes et poissons'},
-legume:{label:'Légumes',emoji:'🥕',title:'Légumes'}
+envie:{label:'Envie',icon:'fork-knife',title:'Envie du moment'},
+region:{label:'Région',icon:'globe-hemisphere-west',title:'Région du monde'},
+viande:{label:'Viandes',icon:'cow',title:'Viandes et poissons'},
+legume:{label:'Légumes',icon:'carrot',title:'Légumes'}
 }
 const FILTER_OPTS={
 viande:[['Volaille','🐔',/poulet|dinde|canard|volaille/],['Bœuf','🐄',/boeuf|steak|veau/],['Porc & charcuterie','🐖',/porc|jambon|lardon|bacon|saucisse|chorizo|charcut/],['Agneau','🐑',/agneau|merguez/],['Poisson','🐟',/saumon|thon|cabillaud|poisson|sardine|colin|truite/],['Fruits de mer','🦐',/crevette|moule|calamar|poulpe|fruits de mer|gambas/]],
@@ -97,7 +97,7 @@ function filterOptions(kind){
 const v=s.v[s.u]||[],pool=data.map((_,i)=>i).filter(i=>!v.some(a=>a[0]===i)&&matchesFilters(i,kind))
 const cnt=(id)=>pool.filter(i=>passFilter(kind,id,i)).length
 let ids
-if(kind==='envie')return CATS.filter(c=>c[0]!=='all').map(([id,label,em,desc])=>({id,label,emoji:em,desc,n:cnt(id)}))
+if(kind==='envie')return CATS.filter(c=>c[0]!=='all').map(([id,label,em,desc])=>({id,label,emoji:picto(em),desc,n:cnt(id)}))
 if(kind==='region'){const m=new Set();data.forEach((_,i)=>dishCountries(i).forEach(c=>m.add(c)));ids=[...m].sort((a,b)=>a.localeCompare(b,'fr')).map(c=>[c,flagOf(c)])}
 else ids=FILTER_OPTS[kind].filter(o=>data.some((_,i)=>dishHas(kind,o[0],i))).map(o=>[o[0],o[1]])
 return ids.map(([id,em])=>({id,label:id,emoji:em,n:cnt(id)}))
@@ -139,11 +139,11 @@ return data.map((_,i)=>i)
 }
 function showMatches(){
 const sorted=matches().sort((a,b)=>Number(isSuper(b))-Number(isSuper(a)))
-pop('<h1>Nos matchs</h1>'+(sorted.map(i=>'<article><h2>'+title(i)+(isSuper(i)?'<span class=matchBadge>★ Grosse envie</span>':'')+'</h2>'+btn('Recette','detail('+i+')')+' '+btn('📅','scheduleMeal('+i+')','primary')+'</article>').join('')||'<p>Les plats que vous aimez tous les deux apparaîtront ici.</p>'+btn('Découvrir des plats','go(0)','primary')))
+pop('<h1>Nos matchs</h1>'+(sorted.map(i=>'<article><h2>'+title(i)+(isSuper(i)?'<span class=matchBadge>'+picto('star-fill')+' Grosse envie</span>':'')+'</h2>'+btn('Recette','detail('+i+')')+' '+btn(picto('calendar-plus','Planifier'),'scheduleMeal('+i+')','primary')+'</article>').join('')||'<p>Les plats que vous aimez tous les deux apparaîtront ici.</p>'+btn('Découvrir des plats','go(0)','primary')))
 }
 function openFilter(kind){
 const f=FILTER_KINDS[kind],on=s.filters[kind]||[]
-pop('<h1>'+f.emoji+' '+esc(f.title)+'</h1><p class=hint>Coche autant de choix que tu veux.</p><div class=fopts>'+filterOptions(kind).map(o=>'<label class=fopt><input type=checkbox '+(on.includes(o.id)?'checked ':(o.n?'':'disabled '))+'data-id="'+esc(o.id)+'" onchange="toggleFilter(\''+kind+'\',this.dataset.id,this.checked)"><span><i class=ico>'+o.emoji+'</i> '+esc(o.label)+' <em>'+o.n+'</em>'+(o.desc?'<small>'+esc(o.desc)+'</small>':'')+'</span></label>').join('')+'</div><div class=authRow>'+btn('Tout décocher','clearFilter(\''+kind+'\')','secondary')+'<button class=primary id=fCount onclick="modal.close()"></button></div>')
+pop('<h1>'+picto(f.icon)+' '+esc(f.title)+'</h1><p class=hint>Coche autant de choix que tu veux.</p><div class=fopts>'+filterOptions(kind).map(o=>'<label class=fopt><input type=checkbox '+(on.includes(o.id)?'checked ':(o.n?'':'disabled '))+'data-id="'+esc(o.id)+'" onchange="toggleFilter(\''+kind+'\',this.dataset.id,this.checked)"><span><i class=ico>'+o.emoji+'</i> '+esc(o.label)+' <em>'+o.n+'</em>'+(o.desc?'<small>'+esc(o.desc)+'</small>':'')+'</span></label>').join('')+'</div><div class=authRow>'+btn('Tout décocher','clearFilter(\''+kind+'\')','secondary')+'<button class=primary id=fCount onclick="modal.close()"></button></div>')
 fCountUpdate()
 }
 function fCountUpdate(){
@@ -162,7 +162,7 @@ function mark(el,yes,amount,sup=false){
 let tag=el.querySelector('.stamp'),mode=sup?'super':yes?'yes':'no'
 if(tag.dataset.mode!==mode){
 tag.dataset.mode=mode
-tag.textContent=sup?'GROSSE ENVIE ★':yes?'CHAUD 🔥':'PAS CE SOIR'
+tag.innerHTML=sup?'GROSSE ENVIE '+picto('star-fill'):yes?'CHAUD '+picto('fire-fill'):'PAS CE SOIR'
 tag.classList.toggle('no',!yes&&!sup)
 tag.classList.toggle('super',sup)
 }
@@ -266,16 +266,16 @@ for(const el of [...view.children])if(el!==deck)el.remove()
 let before=true
 for(const el of [...box.content.children])if(el===fresh)before=false;else if(before)deck.before(el);else view.append(el)
 }
-function vote(i,b,sup=false){s.v[s.u].push(sup?[i,true,true]:[i,b]);render();if(matches().includes(i))celebrate(i);else note(sup?'Grosse envie ★ (prioritaire pour ton duo)':b?'Coup de cœur ♥':'Passé')}
+function vote(i,b,sup=false){s.v[s.u].push(sup?[i,true,true]:[i,b]);render();if(matches().includes(i))celebrate(i);else note(sup?'Grosse envie (prioritaire pour ton duo)':b?'Coup de cœur':'Passé',sup?'star-fill':b?'heart-fill':'')}
 function undoVote(){if(document.querySelector("#card")?.dataset.busy)return;if(s.v[s.u].pop()){render();note('Vote annulé')}else note('Aucun vote à annuler')}
 let matchTimer
 function celebrate(i){
 clearTimeout(matchTimer)
 let stars=Array.from({length:10},(_,k)=>{
 let a=k*Math.PI/5
-return '<i style="--x:'+Math.round(Math.cos(a)*78)+'px;--y:'+Math.round(Math.sin(a)*54)+'px">'+(k%2?'✦':'♥')+'</i>'
+return '<i style="--x:'+Math.round(Math.cos(a)*78)+'px;--y:'+Math.round(Math.sin(a)*54)+'px">'+picto(k%2?'sparkle-fill':'heart-fill')+'</i>'
 }).join('')
-matchFx.innerHTML='<div class=matchToast>'+stars+'<strong>♥</strong><span>Ça matche !<small>'+title(i)+'</small></span></div>'
+matchFx.innerHTML='<div class=matchToast>'+stars+'<strong>'+picto('heart-fill')+'</strong><span>Ça matche !<small>'+title(i)+'</small></span></div>'
 const heartBtn=profiles.querySelector('.heart')
 if(heartBtn){heartBtn.classList.remove('pop');void heartBtn.offsetWidth;heartBtn.classList.add('pop')}
 matchTimer=setTimeout(()=>matchFx.innerHTML='',1700)

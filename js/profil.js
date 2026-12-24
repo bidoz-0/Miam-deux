@@ -2,7 +2,7 @@
 function activeFriendCode(){return (cloud.profile?.friend_code||s.friendCode||'').toUpperCase()}
 async function copyCode(el){
 const code=activeFriendCode()
-try{await navigator.clipboard.writeText(code);el.textContent='Copié ✓'}catch{el.textContent='Sélectionne le code à gauche'}}
+try{await navigator.clipboard.writeText(code);el.innerHTML='Copié '+picto('check')}catch{el.textContent='Sélectionne le code à gauche'}}
 function previewInvite(f){
 const code=f.elements[0].value.toUpperCase().replace(/[- ]/g,'')
 f.querySelector('output').textContent=code===s.friendCode?'C’est ton propre code.':!/^[A-Z2-9]{8}$/.test(code)?'Saisis les 8 caractères du code.':'';if(!f.querySelector('output').textContent){s.demoPartner=s.u===1?'G':'L';modal.close();render();note('Duo simulé sur cet appareil')}
@@ -11,7 +11,7 @@ function partnerAvatar(){
 if(cloud.partner){
 return cloud.partner.avatar_url?'<img class=photo src="'+esc(cloud.partner.avatar_url)+'" alt="">':esc(Array.from(cloud.partner.display_name||'P')[0].toUpperCase())
 }
-return (!cloud.user&&s.demoPartner)?esc(s.demoPartner):'＋'
+return (!cloud.user&&s.demoPartner)?esc(s.demoPartner):picto('plus')
 }
 function duoSettings(){
 const code=activeFriendCode(),pretty=code.slice(0,4)+'-'+code.slice(4)
@@ -25,7 +25,7 @@ pop('<h1>Mon duo</h1><article class=invite><div class=row><small>Mon code ami (r
 return
 }
 if(s.demoPartner){
-pop('<h1>Mon duo</h1><article><h2>'+esc(s.profileName)+' &amp; '+esc(s.demoPartner)+'</h2><div class=row><span class=portrait>👤</span><strong>Partenaire de démonstration</strong></div><p>Plat préféré · Pizza maison<br>Allergènes · Non renseignés</p><p>Simulation locale · Connecte-toi dans Paramètres pour relier vos deux téléphones.</p></article>'+btn('Se connecter','go(5)','primary')+btn('Quitter la simulation','s.demoPartner=null;modal.close();render()'))
+pop('<h1>Mon duo</h1><article><h2>'+esc(s.profileName)+' &amp; '+esc(s.demoPartner)+'</h2><div class=row><span class=portrait>'+picto('user-fill')+'</span><strong>Partenaire de démonstration</strong></div><p>Plat préféré · Pizza maison<br>Allergènes · Non renseignés</p><p>Simulation locale · Connecte-toi dans Paramètres pour relier vos deux téléphones.</p></article>'+btn('Se connecter','go(5)','primary')+btn('Quitter la simulation','s.demoPartner=null;modal.close();render()'))
 return
 }
 pop('<h1>Mon duo</h1><article><h2>Synchroniser à deux</h2><p class=empty>Crée un compte gratuit ou connecte-toi pour obtenir un vrai code ami et synchroniser vos deux téléphones en direct.</p>'+btn('Connexion / Inscription','modal.close();openAuthGate(\'login\')','primary')+'</article><article class=invite><small>Mode essai local · Code démo</small><div class=row><strong>'+pretty+'</strong><button onclick="copyCode(this)">Copier</button></div><form onsubmit="event.preventDefault();previewInvite(this)"><label for=friend>Tester un duo simulé</label><div class=row><input required id=friend maxlength=10 autocomplete=off placeholder="ABCD-2345"><button>Simuler</button></div><output aria-live=polite>Démo locale · Non synchronisé entre téléphones.</output></form></article>')
@@ -43,7 +43,7 @@ let f=el.files[0];if(!f)return
 try{let img=await createImageBitmap(f),c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=160;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);img.close();s.avatar=c.toDataURL('image/jpeg',.82);persist();document.querySelector('.duo span').innerHTML=avatar();document.getElementById('portrait').innerHTML=avatar()}catch{alert('Photo non enregistrée. Essaie une image JPEG.')}}
 const PICK={
 allergy:{label:'Allergènes',hint:'Tes allergènes',items:{'Gluten':'🌾','Blé':'🌾','Seigle':'🌾','Orge':'🍺','Avoine':'🌾','Sarrasin':'🥞','Crustacés':'🦐','Mollusques':'🐚','Œufs':'🥚','Poisson':'🐟','Arachides':'🥜','Soja':'🫘','Lait':'🥛','Lactose':'🧀','Fruits à coque':'🌰','Amandes':'🌰','Noisettes':'🌰','Noix':'🌰','Noix de cajou':'🥜','Pistaches':'🌱','Céleri':'🥬','Moutarde':'🟡','Sésame':'🥯','Sulfites':'🍷','Lupin':'🌼','Maïs':'🌽','Kiwi':'🥝'},list:[]},
-gear:{label:'Mes équipements',hint:'Tes équipements',items:{'Four':'🔥','Plaques':'🍳','Airfryer':'🍟','Cuiseur à riz':'🍚','Micro-ondes':'⚡','Mixeur':'🥤','Robot':'🤖','Cocotte':'🥘'},list:[]}
+gear:{label:'Mes équipements',hint:'Tes équipements',items:{'Four':picto('oven'),'Plaques':picto('flame'),'Airfryer':picto('fan'),'Cuiseur à riz':picto('bowl-steam'),'Micro-ondes':picto('lightning'),'Mixeur':picto('pint-glass'),'Robot':picto('robot'),'Cocotte':picto('cooking-pot')},list:[]}
 }
 const plain=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const pickSort=(a,b)=>a.localeCompare(b,'fr')
@@ -53,7 +53,7 @@ return '<div class=pick><label>'+c.label+'</label><div class=pickIn><input id=in
 }
 function pickDraw(k){let b=document.getElementById('tg_'+k);if(b)b.innerHTML=pickTags(k)}
 function pickTags(k){
-let c=PICK[k];return c.list.map((a,i)=>'<span class=tag><i class=ico>'+c.items[a]+'</i> '+esc(a)+' <button type=button aria-label="Retirer '+esc(a)+'" onclick="pickAdd(\''+k+'\','+i+',1)">×</button></span>').join('')
+let c=PICK[k];return c.list.map((a,i)=>'<span class=tag><i class=ico>'+c.items[a]+'</i> '+esc(a)+' <button type=button aria-label="Retirer '+esc(a)+'" onclick="pickAdd(\''+k+'\','+i+',1)">'+picto('x')+'</button></span>').join('')
 }
 function pickMatches(k){
 let c=PICK[k],q=plain(document.getElementById('in_'+k).value.trim())
@@ -162,7 +162,7 @@ render();note('Matchs et plats passés retirés ('+rm+')')
 }
 function preferences(){
 const upd=lastUpdateLabel()
-view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+'<div class=center>'+btn('Enregistrer','','primary')+'</div>'+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Exporter</button><button disabled><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>Importer</button></div></article><article class=cats><details><summary><span>Thème</span><small>'+({auto:'Système',light:'Clair',dark:'Sombre'}[s.theme]||'')+'</small></summary>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();this.closest(\'details\').querySelector(\'summary small\').textContent=({auto:\'Système\',light:\'Clair\',dark:\'Sombre\'})[this.value]||\'\';persist()"></label>').join('')+'</details>'+paletteSettings()+accountCard()+resetCard()+'</article>'+(upd?'<button type=button class=lastUpdate onclick="openChangelog()">'+esc(upd)+' · <u>Nouveautés</u></button>':'')
+view.innerHTML='<article><h2>Mon profil</h2><label class=row><span class=portrait id=portrait>'+avatar()+'</span><span class=photoBtn>Changer ma photo</span><input class=srOnly type=file accept="image/*" onchange="uploadPhoto(this)"></label><form class=editor onsubmit="event.preventDefault();saveProfile(this)">'+field('Prénom ou pseudo',s.profileName,0,'required maxlength=30 autocomplete=nickname')+field('Plat préféré',s.favorite||'')+pickField('allergy',s.allergies)+pickField('gear',s.gear)+'<div class=center>'+btn('Enregistrer','','primary')+'</div>'+'</form></article><article class=sharing><h2>Partage de recettes</h2><p class=empty>Bientôt disponible</p><div class=row><button disabled>'+picto('upload-simple')+'Exporter</button><button disabled>'+picto('download-simple')+'Importer</button></div></article><article class=cats><details><summary><span>Thème</span><small>'+({auto:'Système',light:'Clair',dark:'Sombre'}[s.theme]||'')+'</small></summary>'+[['auto','Suivre le système'],['light','Clair'],['dark','Sombre']].map(([value,label])=>'<label class=choice><span>'+label+'</span><input type=radio name=appearance value="'+value+'" '+(s.theme===value?'checked':'')+' onchange="s.theme=this.value;applyTheme();this.closest(\'details\').querySelector(\'summary small\').textContent=({auto:\'Système\',light:\'Clair\',dark:\'Sombre\'})[this.value]||\'\';persist()"></label>').join('')+'</details>'+paletteSettings()+accountCard()+resetCard()+'</article>'+(upd?'<button type=button class=lastUpdate onclick="openChangelog()">'+esc(upd)+' · <u>Nouveautés</u></button>':'')
 }
 function saveProfile(f){
 if(!f[0].value.trim())return

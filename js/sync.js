@@ -375,7 +375,7 @@ cloud.loaded=true
 render()
 cloud.applying=false
 await pushCloudSnapshot(true)
-if(manual&&!cloud.dirty)note('Synchronisé ✓')
+if(manual&&!cloud.dirty)note('Synchronisé','check')
 return
 }
 
@@ -413,7 +413,7 @@ cloud.applying=false
 await pushCloudSnapshot(true)
 if(cloud.dirty)return
 render()
-if(manual)note('Synchronisé ✓')
+if(manual)note('Synchronisé','check')
 return
 }
 
@@ -482,7 +482,7 @@ if(merged)scheduleCloudPush()
 if(!initial&&cloud.partner){
 for(const idx of matches())if(!prevMatches.has(idx)){celebrate(idx);break}
 }
-if(manual)note('Synchronisé ✓')
+if(manual)note('Synchronisé','check')
 }catch(e){
 cloud.applying=false
 if((manual||initial)&&cloud.user?.id===me)note('Synchro impossible pour le moment')

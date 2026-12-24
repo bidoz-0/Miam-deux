@@ -36,6 +36,7 @@ Le carnet permet aussi de créer et modifier les recettes. Le profil donne accè
 ## État du projet
 
 Décisions produit récentes :
+- **Icônes Phosphor** — Toutes les icônes de l’interface viennent de [Phosphor](https://phosphoricons.com) (licence MIT), en duotone teinté avec la couleur de la palette et en version pleine pour l’onglet actif. Elles sont copiées dans `js/icones.js`, sans dépendance. Les emojis restent pour les aliments, les plats, les allergènes, les drapeaux et le logo.
 - **Planning et courses reliés** — Le planning montre la photo de chaque plat et dit s’il est déjà « Dans les courses » ; « Ajouter » ne propose que les repas à venir qui manquent. Toucher un plat permet de voir la recette, le déplacer, le remplacer, le marquer mangé ou le retirer. Dans Courses, les menus de la liste sont en haut : on filtre par menu, on classe par rayon ou par menu, et retirer un menu enlève ses ingrédients (la part des autres menus reste). Le lien est gardé dans `s.shopMenus` et synchronisé par une ligne réservée de `user_recipes` (`<espace>_#courses`, nom vide), que les anciennes versions ignorent.
 - **Quitter un duo** — Chaque téléphone recopie dans son espace personnel les listes, menus, placard et recettes qu’il connaît. Le partenaire fait sa copie à sa prochaine ouverture de l’appli.
 - **Essai puis connexion** — En se connectant à un compte déjà rempli, l’appli propose d’y ajouter les votes, menus, listes et articles du placard créés sans compte.

@@ -153,7 +153,7 @@ prices.forEach((p,k)=>{if(p){estCount++;totalEur+=p.eur;if(rows[k][1])cartEur+=p
 const dt=shopPriceDate()
 const totalSub=estCount+'/'+rows.length+' article'+(rows.length>1?'s':'')+(cartEur>0?' · dont ~'+fmtEur(cartEur)+' dans le panier':'')+(dt?' · '+dt:'')
 const totalBar=estCount?'<button type=button class=shopTotal onclick="openPriceInfo()"><span><b>'+(estCount<rows.length?'Total partiel estimé':'Total magasin estimé')+'</b><small>'+esc(totalSub)+'</small></span><strong>~'+fmtEur(totalEur)+'</strong></button>':rows.length?'<p class=empty>Prix indisponibles pour cette liste.</p>':''
-const listBar='<div class=listBar>'+s.lists.map(([name,arr],idx)=>btn(esc(name)+' · '+arr.filter(a=>!a[1]).length,'selectList('+idx+')',idx===s.l?'primary':'')).join('')+btn('＋ Liste','openNewList()','secondary')+'</div>'
+const listBar='<div class=listBar>'+s.lists.map(([name,arr],idx)=>btn(esc(name)+' · '+arr.filter(a=>!a[1]).length,'selectList('+idx+')',idx===s.l?'primary':'')).join('')+btn(picto('plus')+' Liste','openNewList()','secondary')+'</div>'
 const menus=listMenus(),parts=menus.map(menuParts),picked=menus.findIndex(m=>menuId(m)===shopPick)
 if(picked<0)shopPick=null
 const names=menus.map(m=>data[dishIdxByKey(m[2])][0]),has=(j,k)=>parts[j].has(itemKey(rows[k][0]))
@@ -163,13 +163,13 @@ let body
 if(shopMode==='menu'){
 const section=(label,ks,g)=>ks.length?'<h3 class=group>'+label+'</h3>'+ks.map(k=>line(k,g)).join(''):''
 body=menus.map((_,j)=>picked<0||picked===j?section(esc(names[j]),shown.filter(k=>has(j,k)),j):'').join('')+(picked<0?section('Hors menus',shown.filter(k=>!menus.some((_,j)=>has(j,k))),-1):'')
-}else body=grouped(shown,k=>rows[k][1]?'✓ Dans le panier':rows[k][2]?'★ Priorités':category(rows[k][0]),k=>line(k,-1))
+}else body=grouped(shown,k=>rows[k][1]?picto('check')+' Dans le panier':rows[k][2]?picto('star-fill')+' Priorités':category(rows[k][0]),k=>line(k,-1))
 const memo=listMemo(),done=rows.filter(a=>a[1]).length
 const seg=(mode,label)=>'<button aria-pressed="'+(shopMode===mode)+'" class="'+(shopMode===mode?'primary':'')+'" onclick="shopMode=\''+mode+'\';openItem=null;render()">'+label+'</button>'
 const strip=view.querySelector('.menuTiles')?.scrollLeft||0
-view.innerHTML='<div class="row tools">'+listBar+'<button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="18" height="19" rx="3"/><path d="M12 2V21M9 10V13M15 10V13M6 21V22M18 21V22"/></svg></button></div>'
-+(menus.length?'<div class=menuHead><h2>Menus de cette liste</h2><small>'+(picked<0?'Touche pour filtrer':'Filtre actif')+'</small></div><div class=menuTiles>'+menus.map((m,j)=>menuTile(m,j,parts[j],j===picked)).join('')+'<button class=addMenu onclick="go(2)">＋ Menu du planning</button></div>'+(picked<0?'':'<div class=menuActions>'+btn('Tout voir','pickMenu('+picked+')','primary')+btn('Retirer ce menu','dropMenu()')+'</div>'):'<button class="addMenu wide" onclick="go(2)">＋ Ajouter les menus du planning</button>')
-+'<article><form class=row onsubmit="event.preventDefault();shopSubmit(this)"><input id=shopIn required autocomplete=off role=combobox aria-expanded=false aria-controls=shopSug aria-label="Ajouter un article" placeholder="Ajouter un article" oninput="shopSuggest()" onfocus="shopSuggest(0,1)" onclick="shopSuggest()"><button class=primary type=submit aria-label="Ajouter"><svg viewBox="0 0 24 24" aria-hidden=true stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></form><ul id=shopSug class=sugList role=listbox hidden></ul>'
+view.innerHTML='<div class="row tools">'+listBar+'<button class=cupboard aria-label="Ouvrir le placard" title="Placard" onclick="pop(pantry())">'+picto('dresser')+'</button></div>'
++(menus.length?'<div class=menuHead><h2>Menus de cette liste</h2><small>'+(picked<0?'Touche pour filtrer':'Filtre actif')+'</small></div><div class=menuTiles>'+menus.map((m,j)=>menuTile(m,j,parts[j],j===picked)).join('')+'<button class=addMenu onclick="go(2)">'+picto('plus')+' Menu du planning</button></div>'+(picked<0?'':'<div class=menuActions>'+btn('Tout voir','pickMenu('+picked+')','primary')+btn('Retirer ce menu','dropMenu()')+'</div>'):'<button class="addMenu wide" onclick="go(2)">'+picto('plus')+' Ajouter les menus du planning</button>')
++'<article><form class=row onsubmit="event.preventDefault();shopSubmit(this)"><input id=shopIn required autocomplete=off role=combobox aria-expanded=false aria-controls=shopSug aria-label="Ajouter un article" placeholder="Ajouter un article" oninput="shopSuggest()" onfocus="shopSuggest(0,1)" onclick="shopSuggest()"><button class=primary type=submit aria-label="Ajouter">'+picto('plus')+'</button></form><ul id=shopSug class=sugList role=listbox hidden></ul>'
 +(menus.length?'<div class=segs role=group aria-label="Classer la liste">'+seg('rayon','Par rayon')+seg('menu','Par menu')+'</div>':'')
 +(body||'<p class=empty>Rien à acheter pour le moment.</p>')+totalBar+(done?'<button class="primary finish" onclick="finishShopping()">Terminer les courses ('+done+')</button>':'')
 +'<details class=listNote '+(memo?'open':'')+'><summary>Note libre</summary><div class=editor><textarea aria-label="Texte libre" rows=2 placeholder="Note libre pour cette liste…" oninput="setListMemo(this.value)">'+esc(memo)+'</textarea></div></details><button class=manage onclick="manageList()">Gérer la liste</button></article>'
@@ -183,7 +183,7 @@ if(inList.has(k)){total++;if(rows.every(a=>a[1]||itemKey(a[0])!==k))done++}
 else if(stock.has(k)&&!isPantryStaple(k)){total++;done++}
 }
 const w=s.weeks[m[1]],slots=menuSlots(m),n=slots.find(n=>w.eaten?.[n]!==w.plan[n])??slots[0]
-const sub=(n==null?'':days[Math.floor(n/2)].slice(0,3)+'. · ')+(done===total?'Complet ✓':done+' sur '+total)
+const sub=(n==null?'':days[Math.floor(n/2)].slice(0,3)+'. · ')+(done===total?'Complet '+picto('check'):done+' sur '+total)
 return '<button class=menuTile aria-pressed="'+on+'" onclick="pickMenu('+j+')">'+thumb(i)+'<b>'+esc(data[i][0])+'</b><small>'+sub+'</small></button>'
 }
 // Les quantités fusionnées perdent leurs accents (« 2 pieces ») : les remettre à l’affichage.
@@ -194,8 +194,8 @@ function itemLine(k,g,p,uses,amounts){
 const row=list()[k],[t,b,star]=row,name=stripAmount(t),id=(row[3]||k)+'|'+g,open=openItem===id
 const qty=amounts?amounts.map(a=>prettyQty(formatQtyUnit(a.q,a.u))).join(' + '):prettyQty(t.split(' · ').slice(0,-1).join(' '))
 const sub=[qty,uses.length?(g>=0?'aussi pour ':'')+uses.join(', '):''].filter(Boolean).join(' · ')
-return '<div class="itemWrap'+(b?' done':'')+'"><div class=itemMain><input aria-label="Cocher '+esc(name)+'" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><button class=itemOpen aria-expanded="'+open+'" onclick="openItem='+(open?'null':'\''+esc(id)+'\'')+';render()"><span><b><i class=ico>'+itemIcon(t)+'</i> '+esc(name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+(star?'<i class=starred aria-label="Priorité">★</i>':'')+(p?'<small class=itemPrice>~'+fmtEur(p.eur)+'</small>':'')+'</button></div>'
-+(open?'<div class=itemEdit><input aria-label="Contenu" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist();render()"><div class=itemTools>'+(p?'<button aria-label="Moins de '+esc(name)+'" '+(p.packs<=1?'disabled':'')+' onclick="stepShopQty('+k+',-1)">−</button><span><b>'+esc(p.packLabel)+'</b></span><button aria-label="Plus de '+esc(name)+'" onclick="stepShopQty('+k+',1)">+</button>':'<span></span>')+'<button class=fav aria-label="Priorité pour '+esc(name)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+(star?'★':'☆')+'</button><button aria-label="Supprimer '+esc(name)+'" onclick="list().splice('+k+',1);openItem=null;render();note(&quot;Supprimé\u00a0!&quot;)">×</button></div></div>':'')+'</div>'
+return '<div class="itemWrap'+(b?' done':'')+'"><div class=itemMain><input aria-label="Cocher '+esc(name)+'" type=checkbox '+(b?'checked':'')+' onchange="bought('+k+')"><button class=itemOpen aria-expanded="'+open+'" onclick="openItem='+(open?'null':'\''+esc(id)+'\'')+';render()"><span><b><i class=ico>'+itemIcon(t)+'</i> '+esc(name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+(star?'<i class=starred aria-label="Priorité">'+picto('star-fill')+'</i>':'')+(p?'<small class=itemPrice>~'+fmtEur(p.eur)+'</small>':'')+'</button></div>'
++(open?'<div class=itemEdit><input aria-label="Contenu" value="'+esc(t)+'" onchange="list()['+k+'][0]=this.value;persist();render()"><div class=itemTools>'+(p?'<button aria-label="Moins de '+esc(name)+'" '+(p.packs<=1?'disabled':'')+' onclick="stepShopQty('+k+',-1)">'+picto('minus')+'</button><span><b>'+esc(p.packLabel)+'</b></span><button aria-label="Plus de '+esc(name)+'" onclick="stepShopQty('+k+',1)">'+picto('plus')+'</button>':'<span></span>')+'<button class=fav aria-label="Priorité pour '+esc(name)+'" aria-pressed="'+!!star+'" onclick="list()['+k+'][2]=!list()['+k+'][2];render()">'+picto(star?'star-fill':'star')+'</button><button aria-label="Supprimer '+esc(name)+'" onclick="list().splice('+k+',1);openItem=null;render();note(&quot;Supprimé\u00a0!&quot;)">'+picto('x')+'</button></div></div>':'')+'</div>'
 }
 function selectList(idx){s.l=idx;shopPick=openItem=null;render()}
 function openNewList(){
@@ -381,17 +381,17 @@ if(merged){existing[0]=merged;return true}
 if(list().some(a=>key(a[0])===key(clean)))return false
 list().push([clean,false,false]);return true
 }
-function repeatItem(k,button){queueItem(s.pantry[k]);render();button.outerHTML='<small role=status>✓ Dans la liste</small>'}
+function repeatItem(k,button){queueItem(s.pantry[k]);render();button.outerHTML='<small role=status>'+picto('check')+' Dans la liste</small>'}
 function category(t){
 let v=norm(stripAmount(t))
-for(let [icon,rx] of [
-['🍗 Viandes et poissons',/poulet|steak|porc|boeuf|jambon|saumon|thon|poisson|cabillaud|crevette|lardon|saucisse|chorizo|bacon|dinde/],
-['🥛 Frais',/lait(?! de coco)|creme|oeuf|beurre(?! de cacahu)|fromage|mozzarella|feta|parmesan|cheddar|yaourt|skyr|tofu|pate a |pate feuilletee|pate brisee|ravioli|gnocchi|bechamel/],
-['🥕 Fruits et légumes',/tomate|pomme|carotte|chou|basilic|ail|salade|courgette|avocat|champignon|banane|concombre|oignon|fruit|citron|poivron|epinard|brocoli|patate|gingembre|coriandre|persil|thym|roquette/],
-['🥖 Boulangerie',/pain|baguette|tortilla|naan|pita|brioche|bagel|galette/],
-['❄️ Surgelés',/surgele|frite|edamame|glace/],
-['🥫 Épicerie',/pate|pesto|riz|farine|curry|sauce|bouillon|huile|lentille|sel|sucre|nouille|levure|pois chiche|haricot|mais|olive|cornichon|mayonnaise|moutarde|tahini|cacahuete|lasagne|gochujang|sesame|chapelure|panko|miel|vinaigre|poivre|epice|cumin|paprika|curcuma/]])if(rx.test(v))return icon
-return '🛍️ Autres'
+for(let [ic,label,rx] of [
+['fish','Viandes et poissons',/poulet|steak|porc|boeuf|jambon|saumon|thon|poisson|cabillaud|crevette|lardon|saucisse|chorizo|bacon|dinde/],
+['cheese','Frais',/lait(?! de coco)|creme|oeuf|beurre(?! de cacahu)|fromage|mozzarella|feta|parmesan|cheddar|yaourt|skyr|tofu|pate a |pate feuilletee|pate brisee|ravioli|gnocchi|bechamel/],
+['carrot','Fruits et légumes',/tomate|pomme|carotte|chou|basilic|ail|salade|courgette|avocat|champignon|banane|concombre|oignon|fruit|citron|poivron|epinard|brocoli|patate|gingembre|coriandre|persil|thym|roquette/],
+['bread','Boulangerie',/pain|baguette|tortilla|naan|pita|brioche|bagel|galette/],
+['snowflake','Surgelés',/surgele|frite|edamame|glace/],
+['jar-label','Épicerie',/pate|pesto|riz|farine|curry|sauce|bouillon|huile|lentille|sel|sucre|nouille|levure|pois chiche|haricot|mais|olive|cornichon|mayonnaise|moutarde|tahini|cacahuete|lasagne|gochujang|sesame|chapelure|panko|miel|vinaigre|poivre|epice|cumin|paprika|curcuma/]])if(rx.test(v))return picto(ic)+' '+label
+return picto('shopping-bag')+' Autres'
 }
 function grouped(indices,get,draw){
 let groups=new Map()
@@ -469,7 +469,7 @@ if(!m.length)m=KNOWN_ITEMS.map(x=>x[0]).filter(t=>!active.has(key(t))).slice(0,2
 head='<li class=head><span>'+lbl+'</span><button type=button aria-label="Fermer la liste" onclick="shopSuggest(1)">Fermer</button></li>'
 }
 const exact=q&&(m.some(t=>norm(t)===q)||active.has(key(i.value)))
-const add=q&&!exact?'<li role=option data-v="'+esc(capital(i.value))+'" onmousedown="event.preventDefault();addItem(this.dataset.v)"><i class=ico>＋</i> Ajouter «\u00a0'+esc(i.value.trim())+'\u00a0»</li>':''
+const add=q&&!exact?'<li role=option data-v="'+esc(capital(i.value))+'" onmousedown="event.preventDefault();addItem(this.dataset.v)"><i class=ico>'+picto('plus')+'</i> Ajouter «\u00a0'+esc(i.value.trim())+'\u00a0»</li>':''
 l.innerHTML=head+m.map(t=>'<li role=option data-v="'+esc(t)+'" onmousedown="event.preventDefault();addItem(this.dataset.v)"><i class=ico>'+itemIcon(t)+'</i> '+esc(t)+'</li>').join('')+add
 l.hidden=!m.length&&!add;i.setAttribute('aria-expanded',!l.hidden)
 }
@@ -481,7 +481,7 @@ addItem(hit||capital(v))
 }
 function pantry(){
 let active=new Set(list().map(a=>key(stripAmount(a[0]))))
-return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=empty>Déjà achetés</p>'+(grouped(s.pantry.map((_,k)=>k),k=>category(s.pantry[k]),k=>{let t=s.pantry[k];return '<div class="row item"><span>'+esc(t)+'</span>'+(active.has(key(t))?'<small>✓ Dans la liste</small>':'<button aria-label="Ajouter '+esc(t)+' à la liste" onclick="repeatItem('+k+',this)">＋</button>')+'</div>'})||'<p class=empty>Les articles cochés apparaîtront ici.</p>')+'</article>'
+return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=empty>Déjà achetés</p>'+(grouped(s.pantry.map((_,k)=>k),k=>category(s.pantry[k]),k=>{let t=s.pantry[k];return '<div class="row item"><span>'+esc(t)+'</span>'+(active.has(key(t))?'<small>'+picto('check')+' Dans la liste</small>':'<button aria-label="Ajouter '+esc(t)+' à la liste" onclick="repeatItem('+k+',this)">'+picto('plus')+'</button>')+'</div>'})||'<p class=empty>Les articles cochés apparaîtront ici.</p>')+'</article>'
 }
 function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value;modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value))
 ensureIds();for(const m of shopAdding)addMenu(s.shopMenus,[s.lists[s.l][3],...m.slice(1)])
