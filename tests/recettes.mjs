@@ -80,6 +80,35 @@ export async function recettes(page) {
     await page.keyboard.press('Escape')
   }
   await checkFish()
+  // Les quantités écrites dans les étapes suivent le nombre de personnes, pas les durées ni les tailles.
+  const scaled = await page.evaluate(() => [
+    ['Coupe 400 g de bœuf en cubes de 4 cm, cuis 3 min à 190 °C.', 2],
+    ['Verse 1,2 L d’eau et ½ c. à café de sel (30 à 40 g).', 2],
+    ['Ajoute 1 pincée de sel et 2 cuillères à soupe d’huile.', 2],
+    ['Ajoute 200 g de riz et 350 ml d’eau par personne.', 2],
+    ['Ouvre une boîte de 400 g, garde 1/2 c. à soupe et 1 ½ c. à café.', 2],
+    ['Ajoute 25 g de beurre et 2 cuillères à soupe d’huile.', .5]
+  ].map(([text, ratio]) => scaleStep(text, ratio)))
+  assert.deepEqual(scaled, [
+    'Coupe 800 g de bœuf en cubes de 4 cm, cuis 3 min à 190 °C.',
+    'Verse 2,4 L d’eau et 1 c. à café de sel (60 à 80 g).',
+    'Ajoute 2 pincées de sel et 4 cuillères à soupe d’huile.',
+    'Ajoute 400 g de riz et 350 ml d’eau par personne.',
+    'Ouvre une boîte de 400 g, garde 1 c. à soupe et 3 c. à café.',
+    'Ajoute 12,5 g de beurre et 1 cuillère à soupe d’huile.'
+  ])
+  await choose('Bœuf bourguignon')
+  const steps = page.locator('.steps')
+  assert.match(await steps.innerText(), /Coupe 400 g de bœuf en cubes de 4 cm/)
+  await button('+').click()
+  await button('+').click()
+  assert.match(await steps.innerText(), /Coupe 800 g de bœuf en cubes de 4 cm/)
+  assert.match(await steps.innerText(), /600 ml de vin rouge/)
+  if (process.env.MIAM_CAPTURE) {
+    await steps.scrollIntoViewIfNeeded()
+    await page.screenshot({ path: process.env.MIAM_CAPTURE + '/etapes-4-personnes.png' })
+  }
+  await page.keyboard.press('Escape')
   await page.evaluate(() => {
     const fish = data.findIndex(d => d[8]?.recipeId === 'REC-186')
     setMeal(0,fish)

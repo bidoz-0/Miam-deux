@@ -43,6 +43,6 @@ Avec une IA, il suffit de demander : « Ajoute la recette … au catalogue en su
 
 - Écris pour deux personnes, indique un budget estimé par personne et résume le plat en une phrase dans `subtitle`. Les éventuels crédits de la recette restent sur la ligne suivante.
 - Prévois une ligne par ingrédient avec sa propre dose, y compris pour chaque épice. Mets les gestes de découpe dans les étapes. Utilise `group_name` pour séparer par exemple l’assaisonnement du reste.
-- Indique quand utiliser chaque ingrédient et comment reconnaître la fin de la cuisson. Les quantités de la liste suivent le nombre de personnes. Dans les étapes, préfère « la moitié du beurre » à un poids fixe.
+- Indique quand utiliser chaque ingrédient et comment reconnaître la fin de la cuisson. Les quantités de la liste suivent le nombre de personnes. Dans les étapes, préfère « la moitié du beurre » à un poids fixe. Si tu en écris un quand même, l’appli recalcule les g, ml, cuillères et pincées, mais pas les nombres de pièces : écris « coupe les carottes », pas « coupe 2 carottes ».
 - Décris les variantes dans `chef_tip_student`. Seul l’accompagnement prévu par défaut doit figurer dans les ingrédients et les étapes pour éviter les doublons dans les courses. Voir `REC-186.json`.
 - Vérifie les ingrédients des produits composés et les allergènes possibles. Lance aussi `npm test` pour tester les fiches et les courses à partir des fichiers du dépôt.

@@ -119,7 +119,7 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Préchauffe le four à 190 °C. Lave et émince finement 2 poireaux. Fais-les fondre 10 min dans 15 g de beurre à feu moyen avec une pincée de sel.",
+      "instruction_text": "Préchauffe le four à 190 °C. Lave et émince finement les poireaux. Fais-les fondre 10 min dans 15 g de beurre à feu moyen avec une pincée de sel.",
       "timer_minutes": 10
     },
     {
@@ -129,7 +129,7 @@
     },
     {
       "section_title": null,
-      "instruction_text": "Bats 3 œufs avec 200 ml de crème liquide, 1 pincée de muscade, sel et poivre. Verse sur les poireaux.",
+      "instruction_text": "Bats les œufs avec 200 ml de crème liquide, 1 pincée de muscade, sel et poivre. Verse sur les poireaux.",
       "timer_minutes": 2
     },
     {
