@@ -1,0 +1,169 @@
+{
+  "id": "REC-323",
+  "slug": "gratin-de-brocolis-et-jambon",
+  "title": "Gratin de brocolis et jambon",
+  "subtitle": "Une sauce au fromage frais, sans béchamel à surveiller.",
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 30,
+  "active_time_min": 15,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten"
+  ],
+  "chef_tip_student": "Égoutte vraiment bien les brocolis, sinon le gratin rend de l’eau.",
+  "emoji": "🥦",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 3.1,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_brocolis_surgeles_ou_frais",
+      "group_name": "Principal",
+      "quantity_base": 0.45,
+      "display_qty": 450,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jambon_blanc",
+      "group_name": "Principal",
+      "quantity_base": 0.135,
+      "display_qty": 3,
+      "display_unit": "tranche",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_fromage_frais_nature_type_carre_frais_ou_mdd",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.25,
+      "display_qty": 250,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.0025,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_noix_de_muscade",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 210 °C. Coupe les pommes de terre en petits dés. Fais-les cuire 5 min dans l’eau bouillante salée, puis ajoute les brocolis 5 min. Égoutte bien.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange le fromage frais, le lait, la muscade et le poivre.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mets les légumes et le jambon en morceaux dans un plat. Verse la sauce et parsème d’emmental.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 15 à 18 min, jusqu’à ce que le dessus soit doré.",
+      "timer_minutes": 17
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

@@ -1,0 +1,157 @@
+{
+  "id": "REC-252",
+  "slug": "risotto-petits-pois-et-lardons",
+  "title": "Risotto petits pois et lardons",
+  "subtitle": "Un risotto simple, sans bouillon à surveiller à part.",
+  "culinary_style": "plus_recherche",
+  "region_macro": "Europe",
+  "country_origin": "Italie",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 25,
+  "active_time_min": 30,
+  "diff_technique": 2,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "petit_budget"
+  ],
+  "chef_tip_student": "Garde une bouilloire d’eau chaude à côté : l’eau froide ralentit la cuisson.",
+  "emoji": "🫛",
+  "allergens": [
+    "Céleri",
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.4,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_a_risotto_arborio_ou_carnaroli",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_petits_pois_surgeles",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lardons_fumes",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_legumes",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "cube",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_parmesan_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Émince l’oignon. Fais-le revenir avec les lardons 5 min dans la casserole.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute le riz et le bouillon émietté, puis remue 1 min.",
+      "timer_minutes": 1
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Verse 100 ml d’eau chaude par personne et remue jusqu’à ce qu’elle soit absorbée. Recommence trois fois, pendant environ 16 min.",
+      "timer_minutes": 16
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les petits pois et poursuis 3 min, jusqu’à ce que le riz soit tendre.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Hors du feu, ajoute le beurre, le parmesan et le poivre. Mélange vivement.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-252.webp",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-252.webp",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

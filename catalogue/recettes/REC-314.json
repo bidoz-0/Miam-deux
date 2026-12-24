@@ -1,0 +1,154 @@
+{
+  "id": "REC-314",
+  "slug": "croziflette",
+  "title": "Croziflette",
+  "subtitle": "La tartiflette, version petites pâtes de Savoie.",
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 35,
+  "active_time_min": 20,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [],
+  "chef_tip_student": "Pas de crozets ? Prends des coquillettes et raccourcis la cuisson selon le paquet.",
+  "emoji": "🧀",
+  "allergens": [
+    "Gluten",
+    "Œufs",
+    "Lait"
+  ],
+  "budget_per_person_eur": 2.9,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_crozets",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 160,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lardons_fumes",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_reblochon_ou_fromage_a_tartiflette",
+      "group_name": "Principal",
+      "quantity_base": 0.2,
+      "display_qty": 200,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_epaisse",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 200 °C. Fais cuire les crozets dans l’eau bouillante salée selon le paquet, puis égoutte-les.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, émince l’oignon. Fais-le revenir avec les lardons 8 min à feu moyen, sans matière grasse, jusqu’à ce qu’ils soient dorés.",
+      "timer_minutes": 8
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Hors du feu, mélange les crozets, les lardons, l’oignon, la crème et le poivre. Verse dans un plat à gratin.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le reblochon en tranches et pose-les dessus, croûte vers le haut. Enfourne 12 à 15 min, jusqu’à ce que le fromage soit fondu et doré.",
+      "timer_minutes": 14
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

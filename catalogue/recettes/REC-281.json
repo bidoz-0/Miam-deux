@@ -1,0 +1,155 @@
+{
+  "id": "REC-281",
+  "slug": "cotes-de-porc-pommes-et-puree",
+  "title": "Côtes de porc, pommes et purée",
+  "subtitle": "Le salé-sucré à la normande, très bon marché.",
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 22,
+  "active_time_min": 30,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten"
+  ],
+  "chef_tip_student": "Sors la viande du frigo 10 min avant : elle restera plus tendre.",
+  "emoji": "🍎",
+  "allergens": [
+    "Lait",
+    "Moutarde"
+  ],
+  "budget_per_person_eur": 3.2,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_cote_de_porc",
+      "group_name": "Principal",
+      "quantity_base": 0.34,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 500,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_croquante_granny_ou_gala",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lait_demi_ecreme",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.0025,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Épluche les pommes de terre et coupe-les en petits morceaux. Fais-les cuire 15 min dans l’eau bouillante avec la moitié du sel.",
+      "timer_minutes": 15
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, dore les côtes de porc dans un tiers du beurre 5 min par face, jusqu’à ce qu’elles soient bien cuites. Ajoute le reste du sel et réserve.",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe la pomme en tranches. Dore-la 5 min dans la même poêle avec un autre tiers du beurre.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Écrase les pommes de terre avec le lait, la moutarde, le poivre et le reste du beurre. Sers avec le porc et les pommes.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_presse_puree_ou_fourchette",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

@@ -1,0 +1,167 @@
+{
+  "id": "REC-302",
+  "slug": "quiche-courgettes-et-chevre",
+  "title": "Quiche courgettes et chèvre",
+  "subtitle": "Douce, estivale et bonne froide aussi.",
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 35,
+  "active_time_min": 20,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc"
+  ],
+  "chef_tip_student": "Fais bien évaporer l’eau des courgettes, la pâte restera croustillante.",
+  "emoji": "🥧",
+  "allergens": [
+    "Gluten",
+    "Lait",
+    "Œufs"
+  ],
+  "budget_per_person_eur": 2.9,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_brisee_prete_a_derouler",
+      "group_name": "Principal",
+      "quantity_base": 0.23,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_courgette",
+      "group_name": "Principal",
+      "quantity_base": 0.35,
+      "display_qty": 350,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_buche_de_fromage_de_chevre",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 3,
+      "display_qty": 3,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thym_seche",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.0015,
+      "display_qty": 3,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 200 °C. Coupe les courgettes en fines rondelles. Fais-les sauter dans l’huile avec la moitié du sel 6 min à feu vif.",
+      "timer_minutes": 6
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Déroule la pâte dans un moule et pique-la. Répartis les courgettes et le chèvre en rondelles.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Bats les œufs avec la crème, le thym, le poivre et le reste du sel. Verse sur la garniture.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 28 min, jusqu’à ce que la quiche soit dorée et prise au centre.",
+      "timer_minutes": 28
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

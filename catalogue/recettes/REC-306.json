@@ -1,0 +1,153 @@
+{
+  "id": "REC-306",
+  "slug": "soupe-poireaux-et-pommes-de-terre",
+  "title": "Soupe poireaux et pommes de terre",
+  "subtitle": "La soupe la plus simple du monde, avec du croustillant.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 22,
+  "active_time_min": 30,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T2",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Sans mixeur, écrase les légumes à la fourchette : la soupe sera plus rustique.",
+  "emoji": "🥣",
+  "allergens": [
+    "Céleri",
+    "Lait",
+    "Gluten"
+  ],
+  "budget_per_person_eur": 1.35,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_poireau",
+      "group_name": "Principal",
+      "quantity_base": 0.32,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.35,
+      "display_qty": 350,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cube_de_bouillon_de_legumes",
+      "group_name": "Principal",
+      "quantity_base": 0.01,
+      "display_qty": 1,
+      "display_unit": "cube",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_epaisse",
+      "group_name": "Principal",
+      "quantity_base": 0.04,
+      "display_qty": 40,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_baguette_ou_pain_de_campagne",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_beurre",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 15,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fends les poireaux, rince-les bien puis émince-les. Épluche les pommes de terre et coupe-les en petits dés.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais revenir les poireaux dans le beurre 5 min.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les pommes de terre, le bouillon émietté et 350 ml d’eau par personne. Couvre et laisse cuire 16 min, jusqu’à ce que tout soit tendre.",
+      "timer_minutes": 16
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mixe avec la crème et le poivre. Sers avec le pain grillé et l’emmental.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole_avec_couvercle",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_mixeur_plongeant",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

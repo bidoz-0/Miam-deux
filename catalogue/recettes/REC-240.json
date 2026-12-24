@@ -1,0 +1,162 @@
+{
+  "id": "REC-240",
+  "slug": "bowl-riz-oeuf-et-avocat",
+  "title": "Bowl riz, œuf et avocat",
+  "subtitle": "Un bol complet avec une sauce toute simple.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Asie",
+  "country_origin": "Japon",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 15,
+  "active_time_min": 20,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "petit_budget",
+    "express"
+  ],
+  "chef_tip_student": "Perce le jaune et mélange : il fait la sauce.",
+  "emoji": "🍳",
+  "allergens": [
+    "Œufs",
+    "Soja",
+    "Gluten",
+    "Sésame"
+  ],
+  "budget_per_person_eur": 1.8,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_long_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 4,
+      "display_qty": 4,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_avocat_mur",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_carotte",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sauce_soja_salee",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_sesame",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_graines_de_sesame",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fais cuire le riz selon le paquet.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Râpe la carotte et coupe l’avocat en tranches.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Fais cuire les œufs au plat dans l’huile de tournesol 3 min, jusqu’à ce que le blanc soit pris.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Sers le riz avec la carotte, l’avocat et les œufs. Arrose de sauce soja et d’huile de sésame, puis parsème de sésame.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-240.webp",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-240.webp",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

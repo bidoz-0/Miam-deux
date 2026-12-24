@@ -1,0 +1,163 @@
+{
+  "id": "REC-295",
+  "slug": "quiche-thon-et-tomate",
+  "title": "Quiche thon et tomate",
+  "subtitle": "La quiche des fins de mois.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 7,
+  "cook_time_min": 38,
+  "active_time_min": 17,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc"
+  ],
+  "chef_tip_student": "Laisse égoutter les rondelles de tomate sur du papier absorbant, la pâte restera croustillante.",
+  "emoji": "🥧",
+  "allergens": [
+    "Gluten",
+    "Lait",
+    "Poisson",
+    "Œufs",
+    "Moutarde"
+  ],
+  "budget_per_person_eur": 3.0,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_pate_brisee_prete_a_derouler",
+      "group_name": "Principal",
+      "quantity_base": 0.23,
+      "display_qty": 1,
+      "display_unit": "rouleau",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thon_au_naturel_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 140,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomate_mure",
+      "group_name": "Principal",
+      "quantity_base": 0.24,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 3,
+      "display_qty": 3,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_liquide",
+      "group_name": "Principal",
+      "quantity_base": 0.15,
+      "display_qty": 150,
+      "display_unit": "ml",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_emmental_rape",
+      "group_name": "Principal",
+      "quantity_base": 0.05,
+      "display_qty": 50,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 190 °C. Déroule la pâte dans un moule, pique-la et étale la moutarde.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Répartis le thon bien égoutté et les tomates en rondelles.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Bats les œufs avec la crème, le sel et le poivre. Verse sur la garniture et parsème d’emmental.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Enfourne 35 à 38 min, jusqu’à ce que la quiche soit dorée et prise au centre.",
+      "timer_minutes": 37
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

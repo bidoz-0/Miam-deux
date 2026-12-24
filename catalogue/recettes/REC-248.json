@@ -1,0 +1,163 @@
+{
+  "id": "REC-248",
+  "slug": "semoule-thon-et-tomates",
+  "title": "Semoule thon et tomates",
+  "subtitle": "Zéro cuisson : une bouilloire et un saladier.",
+  "culinary_style": "bouffe_flemme",
+  "region_macro": "Afrique",
+  "country_origin": "Maroc",
+  "servings": 2,
+  "prep_time_min": 10,
+  "cook_time_min": 0,
+  "active_time_min": 10,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T0",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "express"
+  ],
+  "chef_tip_student": "Encore meilleure après une heure au frigo.",
+  "emoji": "🐟",
+  "allergens": [
+    "Gluten",
+    "Poisson"
+  ],
+  "budget_per_person_eur": 2.25,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_semoule_de_couscous_moyenne",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 140,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_thon_au_naturel_en_boite",
+      "group_name": "Principal",
+      "quantity_base": 0.14,
+      "display_qty": 140,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_tomate_mure",
+      "group_name": "Principal",
+      "quantity_base": 0.24,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_concombre",
+      "group_name": "Principal",
+      "quantity_base": 0.16,
+      "display_qty": 0.5,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_jus_de_citron",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_menthe_fraiche",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 5,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Verse sur la semoule son volume d’eau bouillante. Ajoute le sel, couvre et laisse gonfler 5 min.",
+      "timer_minutes": 5
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Coupe les tomates et le concombre en petits dés. Égoutte et émiette le thon.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Égrène la semoule avec l’huile et le jus de citron. Ajoute le reste, le poivre et la menthe ciselée, puis mélange.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_bouilloire",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_saladier",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-248.webp",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-248.webp",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

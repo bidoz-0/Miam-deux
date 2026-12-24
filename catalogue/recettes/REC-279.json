@@ -1,0 +1,156 @@
+{
+  "id": "REC-279",
+  "slug": "porc-moutarde-et-haricots-verts",
+  "title": "Porc moutarde et haricots verts",
+  "subtitle": "Une sauce minute qui sauve un morceau tout simple.",
+  "culinary_style": "healthy",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 20,
+  "active_time_min": 25,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_gluten",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "De la moutarde à l’ancienne rend la sauce plus douce.",
+  "emoji": "🫛",
+  "allergens": [
+    "Lait",
+    "Moutarde"
+  ],
+  "budget_per_person_eur": 3.2,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_emince_de_porc",
+      "group_name": "Principal",
+      "quantity_base": 0.26,
+      "display_qty": 260,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_haricots_verts_surgeles",
+      "group_name": "Principal",
+      "quantity_base": 0.3,
+      "display_qty": 300,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_creme_fraiche_epaisse",
+      "group_name": "Principal",
+      "quantity_base": 0.08,
+      "display_qty": 80,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_moutarde_de_dijon",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_echalote",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.0005,
+      "display_qty": 1,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Fais cuire les haricots verts dans l’eau bouillante salée selon le paquet, puis égoutte-les.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Émince l’échalote. Dore le porc dans l’huile 7 min à feu vif. Ajoute l’échalote et poursuis 2 min.",
+      "timer_minutes": 9
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Baisse le feu. Ajoute la crème, la moutarde et le poivre. Laisse épaissir 3 min, jusqu’à ce que le porc soit bien cuit.",
+      "timer_minutes": 3
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Ajoute les haricots verts et enrobe-les de sauce.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

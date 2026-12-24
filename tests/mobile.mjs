@@ -74,6 +74,10 @@ export async function mobile(browser) {
     assert.deepEqual(prices.slice(0,7),[['vinaigre','bouillon','pate_tarte','miso','lait_coco','huile_olive',null],2,3,1,null,1.15/4,true])
     assert.equal(prices[9],Object.keys(JSON.parse(readFileSync('catalogue/prix.json')).items).length)
     assert.ok(prices[7]>prices[8]*.85)
+    // Une saucisse ou une merguez pèse 50 g, une Montbéliard 120 g ; le colin surgelé a son propre tarif.
+    assert.deepEqual(await a.evaluate(()=>['4 pièces · Merguez','10 pièces · Saucisses de Strasbourg ou Francfort','4 pièces · Saucisses fumées (Montbéliard)','250 g · Filet de colin d’Alaska surgelé','250 g · Filet de cabillaud']
+      .map(t=>{const p=estimateShopPrice(t);return [p.item.id,p.packs]})),
+      [['saucisse',1],['saucisse',2],['saucisse_fumee',2],['colin_surgele',1],['poisson_blanc',1]])
     console.log('OK : prix magasin calculables pour '+prices[7]+'/'+prices[8]+' lignes, '+prices[9]+' références')
     const b=await phone()
     await b.goto(url)

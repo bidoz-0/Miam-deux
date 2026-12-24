@@ -1,0 +1,148 @@
+{
+  "id": "REC-259",
+  "slug": "poulet-paprika-et-pommes-de-terre",
+  "title": "Poulet paprika et pommes de terre",
+  "subtitle": "Tout sur la même plaque, le four fait le reste.",
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Europe",
+  "country_origin": "France",
+  "servings": 2,
+  "prep_time_min": 8,
+  "cook_time_min": 37,
+  "active_time_min": 18,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T3",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "sans_gluten"
+  ],
+  "chef_tip_student": "Ne serre pas trop les morceaux, sinon ils cuisent à la vapeur au lieu de dorer.",
+  "emoji": "🍗",
+  "allergens": [],
+  "budget_per_person_eur": 3.2,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_cuisse_de_poulet_entiere_ou_haut_de_cuisse",
+      "group_name": "Principal",
+      "quantity_base": 0.4,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_pomme_de_terre",
+      "group_name": "Principal",
+      "quantity_base": 0.5,
+      "display_qty": 500,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.11,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.006,
+      "display_qty": 2,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ail_en_poudre",
+      "group_name": "Principal",
+      "quantity_base": 0.0015,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_herbes_de_provence",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 2,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.0025,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Préchauffe le four à 210 °C. Coupe les pommes de terre en petits quartiers et l’oignon en gros morceaux.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange l’huile, le paprika, l’ail en poudre, les herbes et le sel. Enrobe les légumes et le poulet.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Étale le tout dans un grand plat, le poulet peau vers le haut. Enfourne 35 à 37 min en remuant les légumes à mi-cuisson.",
+      "timer_minutes": 36
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Vérifie que le poulet est cuit à cœur (74 °C) : le jus doit être clair et la peau dorée.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_airfryer_ou_four",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_plat_passant_au_four",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}

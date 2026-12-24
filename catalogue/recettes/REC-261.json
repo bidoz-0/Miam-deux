@@ -1,0 +1,167 @@
+{
+  "id": "REC-261",
+  "slug": "nuggets-maison-et-salade",
+  "title": "Nuggets maison et salade",
+  "subtitle": "Plus croustillants que ceux du commerce.",
+  "culinary_style": "bouffe_de_gros",
+  "region_macro": "Amérique",
+  "country_origin": "États-Unis",
+  "servings": 2,
+  "prep_time_min": 12,
+  "cook_time_min": 13,
+  "active_time_min": 25,
+  "diff_technique": 2,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 1,
+  "difficulty_score": 2,
+  "difficulty_level": 2,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "sans_porc",
+    "riche_en_proteines"
+  ],
+  "chef_tip_student": "Des céréales nature écrasées remplacent très bien la chapelure.",
+  "emoji": "🍗",
+  "allergens": [
+    "Œufs",
+    "Gluten",
+    "Sulfites"
+  ],
+  "budget_per_person_eur": 2.35,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_filet_de_poulet",
+      "group_name": "Principal",
+      "quantity_base": 0.28,
+      "display_qty": 280,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_ufs_frais",
+      "group_name": "Principal",
+      "quantity_base": 1,
+      "display_qty": 1,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_farine_de_ble_t55",
+      "group_name": "Principal",
+      "quantity_base": 0.03,
+      "display_qty": 30,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_chapelure",
+      "group_name": "Principal",
+      "quantity_base": 0.06,
+      "display_qty": 60,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_paprika_doux",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_de_tournesol",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 3,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_salade_verte_lavee",
+      "group_name": "Principal",
+      "quantity_base": 0.1,
+      "display_qty": 100,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.015,
+      "display_qty": 1,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_vinaigre_de_vin",
+      "group_name": "Principal",
+      "quantity_base": 0.005,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.0025,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Coupe le poulet en bouchées. Prépare trois assiettes : la farine avec le paprika et le sel, l’œuf battu, puis la chapelure.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Passe chaque morceau dans la farine, l’œuf puis la chapelure en appuyant bien.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Dore les nuggets dans l’huile de tournesol 4 à 5 min par face à feu moyen, jusqu’à ce qu’ils soient cuits à cœur (74 °C).",
+      "timer_minutes": 10
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Assaisonne la salade avec l’huile d’olive et le vinaigre. Sers avec les nuggets.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": null
+}
