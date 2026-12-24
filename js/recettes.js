@@ -55,15 +55,18 @@ setTimeout(()=>ctx.close().catch(()=>{}),500)
 function toggleTimer(k,mins,el){
 let st=cookState.timers.get(k)
 if(st?.running){
+st.tick();if(!st.running)return
 clearInterval(st.id);st.id=null;st.running=false
 el.classList.remove('running');el.textContent='▶ '+fmtClock(st.rem)
 return
 }
 if(!st||st.rem<=0)st={rem:mins*60,running:false,id:null}
 st.running=true
+// Compter d’après l’heure de fin : le téléphone suspend les minuteries en arrière-plan.
+const end=Date.now()+st.rem*1000
 el.classList.add('running');el.textContent='⏸ '+fmtClock(st.rem)
-st.id=setInterval(()=>{
-st.rem--
+st.tick=()=>{
+st.rem=Math.max(0,Math.ceil((end-Date.now())/1000))
 if(!el.isConnected){clearInterval(st.id);st.id=null;st.running=false;return}
 if(st.rem<=0){
 clearInterval(st.id);st.id=null;st.running=false
@@ -72,9 +75,13 @@ beepDone();note('Minuteur étape '+(k+1)+' terminé ⏱️')
 return
 }
 el.textContent='⏸ '+fmtClock(st.rem)
-},1000)
+}
+st.id=setInterval(st.tick,1000)
 cookState.timers.set(k,st)
 }
+document.addEventListener('visibilitychange',()=>{
+if(document.visibilityState==='visible')for(const st of cookState.timers.values())if(st.running)st.tick()
+})
 async function toggleWakeLock(el){
 if(!('wakeLock' in navigator)){note('Non supporté sur ce navigateur');return}
 if(cookState.wakeLock){

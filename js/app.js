@@ -60,11 +60,11 @@ window.addEventListener('focusout',()=>setTimeout(restoreScroll,120))
 window.visualViewport?.addEventListener('resize',()=>{if(window.visualViewport.height>window.innerHeight*.85)restoreScroll()})
 // Mise à jour auto : si GitHub Pages sert une version plus récente que celle en cache, on recharge.
 async function checkUpdate(){
-if(!location.protocol.startsWith('http')||recovering||recoveryLink||s.syncBase?.pending)return
+if(!location.protocol.startsWith('http')||recovering||recoveryLink||s.syncBase?.pending||cookState.timers.size)return
 try{
 const r=await fetch(location.pathname,{cache:'reload'})
 const fresh=Date.parse(r.headers.get('last-modified')),mine=Date.parse(document.lastModified)
-if(fresh-mine>2000&&sessionStorage.miamReload!==String(fresh)){sessionStorage.miamReload=fresh
+if(fresh-mine>2000&&!cookState.timers.size&&sessionStorage.miamReload!==String(fresh)){sessionStorage.miamReload=fresh
 // Rafraîchit aussi les fichiers CSS et JS en cache, pour ne pas mélanger ancienne et nouvelle version
 await Promise.all([...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>fetch(e.src||e.href,{cache:'reload'}).catch(()=>{})))
 location.reload()}
