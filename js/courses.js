@@ -38,7 +38,7 @@ function matchPriceItem(raw){
 const portionKg={jambon:{tranche:.045},cheddar:{tranche:.02},pain_mie:{tranche:.03,piece:.075},
   baguette:{tranche:.03},tortilla:{piece:.06},mozzarella:{piece:.125,boule:.125},
   bouillon:{cube:.01},pate_tarte:{rouleau:.23},poulet:{filet:.15,cuisse:.225},
-  boeuf:{steak:.16},chevre:{rondelle:.03},carotte:{piece:.1},oignon:{piece:.12},
+  saucisse:{piece:.05},saucisse_fumee:{piece:.12},boeuf:{steak:.16},chevre:{rondelle:.03},carotte:{piece:.1},oignon:{piece:.12},
   tomate:{piece:.12},courgette:{piece:.25},aubergine:{piece:.225}}
 function qtyToBase(q,unit,x){
   const num=Number(q)

@@ -159,7 +159,7 @@
   "etapes": [
     {
       "section_title": null,
-      "instruction_text": "Plonge 2 œufs dans une casserole d’eau frémissante pendant 9 min, puis passe-les sous l’eau froide, écale-les et coupe-les en quartiers.",
+      "instruction_text": "Plonge les œufs dans une casserole d’eau frémissante pendant 9 min, puis passe-les sous l’eau froide, écale-les et coupe-les en quartiers.",
       "timer_minutes": 9
     },
     {
@@ -169,7 +169,7 @@
     },
     {
       "section_title": null,
-      "instruction_text": "Coupe 3 tomates en quartiers et sale-les légèrement sur la planche. Tranche finement le demi-concombre, le demi-poivron et le petit oignon.",
+      "instruction_text": "Coupe les tomates en quartiers et sale-les légèrement sur la planche. Tranche finement le concombre, le poivron et le petit oignon.",
       "timer_minutes": 6
     },
     {
