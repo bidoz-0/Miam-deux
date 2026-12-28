@@ -35,6 +35,7 @@ s.filters??={}
 s.deleted??=[]
 s.bin??=[]
 s.bookSort??='recent'
+s.pantryQty??={}
 s.shopMenus??=[]
 if(s.cat&&s.cat!=='all'&&!s.filters.envie)s.filters.envie=[s.cat]
 s.cat='all'

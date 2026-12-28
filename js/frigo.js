@@ -14,10 +14,42 @@ function inStock(name,norms=stockNorms()){
 const n=singKey(String(name).replace(/\(.*?\)/g,'')).trim()
 return !!n&&norms.some(k=>stockSame(n,k))
 }
+// Quantités du stock : g, kg, mL, cl, L, pièces. On compare en unité de base (g, mL, pièces).
+const STOCK_UNITS=[['g','g'],['kg','kg'],['mL','mL'],['L','L'],['pce','pièces']]
+function unitBase(u){
+const x=String(u||'').trim().toLowerCase().replace(/\./g,'')
+if(x==='g'||x==='gr'||x==='gramme'||x==='grammes')return ['m',1]
+if(x==='kg')return ['m',1000]
+if(x==='ml')return ['v',1]
+if(x==='cl')return ['v',10]
+if(x==='dl')return ['v',100]
+if(x==='l'||x==='litre'||x==='litres')return ['v',1000]
+if(x==='pce'||x==='pièce'||x==='pièces'||x==='piece'||x==='pieces'||x==='')return ['p',1]
+return null
+}
+function stockQtyOf(name){
+const k=key(stripAmount(name));const q=s.pantryQty[k]
+if(!q||!(q[0]>0))return null
+const b=unitBase(q[1]);return b?{dim:b[0],val:q[0]*b[1],q:q[0],u:q[1]}:null
+}
+function stockQtyLabel(q,u){return Number(q).toLocaleString('fr-FR',{maximumFractionDigits:2})+'\u00a0'+(STOCK_UNITS.find(x=>x[0]===u)?.[1]||u)}
+function stockShort(missing,dim){
+if(dim==='m')return missing>=1000?Math.round(missing/10)/100+'\u00a0kg':Math.round(missing)+'\u00a0g'
+if(dim==='v')return missing>=1000?Math.round(missing/10)/100+'\u00a0L':Math.round(missing)+'\u00a0mL'
+return Math.round(missing*10)/10+'\u00a0pièce(s)'
+}
+// Pour deux personnes (le couple) : la recette est ramenée à 2 portions avant de comparer
 function recipeStock(i,norms=stockNorms()){
-const need=ingredients(i).map(t=>stripAmount(t)).filter(t=>key(t)&&!isPantryStaple(t))
-const have=need.filter(t=>inStock(t,norms))
-return {have:have.length,total:need.length,missing:need.filter(t=>!have.includes(t))}
+const m=meta(i),scale=2/(m.people||2)
+const need=m.parts.map(([name,q,u])=>({name:stripAmount(name),q:Number(q)||0,u})).filter(p=>key(p.name)&&!isPantryStaple(p.name))
+const missing=[];let have=0
+for(const p of need){
+if(!inStock(p.name,norms)){missing.push(p.name);continue}
+const owned=s.pantry.find(t=>stockSame(singKey(p.name),singKey(stripAmount(t)))),sq=owned&&stockQtyOf(owned),nb=p.q&&unitBase(p.u)
+if(sq&&nb&&sq.dim===nb[0]&&sq.val<p.q*scale*nb[1]){missing.push(p.name+' (il manque '+stockShort(p.q*scale*nb[1]-sq.val,sq.dim)+')');continue}
+have++
+}
+return {have,total:need.length,missing}
 }
 // Rangement : le moins d'ingrédients manquants d'abord, puis le plus d'ingrédients déjà là
 function stockRank(r){return r.total?r.missing.length*100-r.have:9999}
@@ -49,7 +81,12 @@ t=capital(stripAmount(t));if(!key(t))return
 if(s.pantry.some(x=>key(x)===key(t))){note('Déjà dans ton stock');return}
 remember(t);persist();note('Ajouté\u00a0!');stockRefresh()
 }
-function stockRemove(k){s.pantry.splice(k,1);persist();note('Supprimé\u00a0!');stockRefresh()}
+function stockQty(k,box){
+const row=box.closest('.qtyEdit'),v=Number(String(row.querySelector('input').value).replace(',','.')),u=row.querySelector('select').value,t=key(stripAmount(s.pantry[k]))
+if(v>0)s.pantryQty[t]=[v,u];else delete s.pantryQty[t]
+persist();stockRefresh()
+}
+function stockRemove(k){delete s.pantryQty[key(stripAmount(s.pantry[k]))];s.pantry.splice(k,1);persist();note('Supprimé\u00a0!');stockRefresh()}
 function stockSubmit(f){
 const v=f.elements[0].value.trim();if(!v)return
 stockAdd(shopPool().find(t=>norm(t)===norm(v))||v)
