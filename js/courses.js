@@ -287,15 +287,21 @@ rows.forEach(a=>{a[1]=!!a[1]})
 function bought(k){
 list()[k][1]=!list()[k][1];persist();render()
 }
-// Menus ajoutés aux courses : [liste, lundi de la semaine ('' hors planning), plat, nombre de repas, personnes en tout].
+// Menus ajoutés aux courses : [liste, lundi de la semaine ('' hors planning), plat, nombre de repas, personnes en tout,
+// articles déjà dans la liste avant le menu (facultatif)].
 const MENUS_ROW='#courses'
 let shopAdding=[],shopMode='rayon',shopPick=null,openItem=null
 function cleanMenus(rows){
-return (Array.isArray(rows)?rows:[]).filter(m=>Array.isArray(m)&&m.slice(0,3).every(x=>typeof x==='string')&&m[3]>0&&m[4]>0).map(m=>[m[0],m[1],m[2],Number(m[3]),Number(m[4])])
+return (Array.isArray(rows)?rows:[]).filter(m=>Array.isArray(m)&&m.slice(0,3).every(x=>typeof x==='string')&&m[3]>0&&m[4]>0).map(m=>{
+const own=(Array.isArray(m[5])?m[5]:[]).filter(x=>typeof x==='string')
+return [m[0],m[1],m[2],Number(m[3]),Number(m[4]),...(own.length?[own]:[])]
+})
 }
 function addMenu(menus,m){
 const same=menus.find(x=>x[0]===m[0]&&x[1]===m[1]&&x[2]===m[2])
-if(same){same[3]+=m[3];same[4]+=m[4]}else menus.push(m)
+if(!same){menus.push(m);return}
+same[3]+=m[3];same[4]+=m[4]
+if(m[5])same[5]=[...new Set([...(same[5]||[]),...m[5]])]
 }
 const itemKey=t=>key(stripAmount(t))
 const menuId=m=>m[1]+'|'+m[2]
@@ -346,21 +352,42 @@ if(m){s.l=Math.max(0,s.lists.findIndex(l=>l[3]===m[0]));shopPick=menuActive(m)?m
 go(3)
 }
 function pickMenu(k){const id=menuId(listMenus()[k]);shopPick=shopPick===id?null:id;openItem=null;render()}
+// Retire la part du menu. Ce qui a été ajouté à la main sous le même nom reste.
 function dropMenu(){
 const m=listMenus().find(m=>menuId(m)===shopPick);if(!m)return
 const others=listMenus().filter(x=>x!==m).map(menuParts)
 for(const [k,amounts] of menuParts(m)){
-if(!others.some(p=>p.has(k))){s.lists[s.l][1]=list().filter(a=>itemKey(a[0])!==k);continue}
+const shared=others.some(p=>p.has(k)),gone=new Set()
+const rows=list().filter(a=>itemKey(a[0])===k).sort((a,b)=>a[1]-b[1])
+if(!amounts.length&&!shared)rows.filter(a=>!parseShopQty(a[0])).forEach(a=>gone.add(a))
 for(const b of amounts){
-for(const row of list()){
-if(itemKey(row[0])!==k)continue
+let left=b.q
+for(const row of rows){
+if(gone.has(row))continue
 const pq=parseShopQty(row[0]),a=pq&&normQtyUnit(pq.q,pq.u)
-if(a&&a.u===b.u&&a.q-b.q>1e-6){row[0]=formatQtyUnit(a.q-b.q,a.u)+' · '+stripAmount(row[0]);break}
+if(!a||a.u!==b.u)continue
+// Les quantités affichées sont arrondies : un écart infime n’est pas un reste.
+const slack=/^(kg|L)$/.test(a.u)&&a.q<1?.0015:.011
+if(a.q-left>slack){row[0]=formatQtyUnit(a.q-left,a.u)+' · '+stripAmount(row[0]);break}
+if(shared)continue
+gone.add(row);left-=a.q
+if(left<=slack)break
 }
 }
+if(m[5]?.includes(k)&&gone.size===rows.length&&gone.size){rows[0][0]=stripAmount(rows[0][0]);gone.delete(rows[0])}
+s.lists[s.l][1]=list().filter(a=>!gone.has(a))
 }
 s.shopMenus=s.shopMenus.filter(x=>x!==m);shopPick=openItem=null
 render();note('Menu et ingrédients retirés')
+}
+// Articles du menu déjà dans la liste sans lui : sans quantité à additionner, ou décochés à l’ajout.
+function ownItems(m,picked){
+const menus=listMenus()
+return [...menuParts(m).keys()].filter(k=>{
+const from=menus.filter(x=>menuParts(x).has(k))
+if(from.length)return from.some(x=>x[5]?.includes(k))
+return list().some(a=>itemKey(a[0])===k&&(!parseShopQty(a[0])||!picked.has(k)))
+})
 }
 function finishShopping(){
 const done=list().filter(a=>a[1]);if(!done.length)return
@@ -483,7 +510,10 @@ function pantry(){
 let active=new Set(list().map(a=>key(stripAmount(a[0]))))
 return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=empty>Déjà achetés</p>'+(grouped(s.pantry.map((_,k)=>k),k=>category(s.pantry[k]),k=>{let t=s.pantry[k];return '<div class="row item"><span>'+esc(t)+'</span>'+(active.has(key(t))?'<small>✓ Dans la liste</small>':'<button aria-label="Ajouter '+esc(t)+' à la liste" onclick="repeatItem('+k+',this)">＋</button>')+'</div>'})||'<p class=empty>Les articles cochés apparaîtront ici.</p>')+'</article>'
 }
-function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value;modal.querySelectorAll('input:checked').forEach(e=>queueItem(e.value))
+function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value
+const adding=[...modal.querySelectorAll('input:checked')].map(e=>e.value),picked=new Set(adding.map(itemKey))
+for(const m of shopAdding){const own=ownItems(m,picked);if(own.length)m[5]=own}
+adding.forEach(queueItem)
 ensureIds();for(const m of shopAdding)addMenu(s.shopMenus,[s.lists[s.l][3],...m.slice(1)])
 shopAdding=[];shopPick=openItem=null;pruneMenus();go(3)}
 function ordered(){return list().map((_,k)=>k).sort((a,b)=>Number(!!list()[a][1])-Number(!!list()[b][1])||Number(!!list()[b][2])-Number(!!list()[a][2]))}

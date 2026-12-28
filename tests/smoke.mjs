@@ -10,6 +10,7 @@ import { mobile } from './mobile.mjs'
 import { regressions } from './regressions.mjs'
 import { menusCourses } from './menus-courses.mjs'
 import { photos } from './photos.mjs'
+import { fiabilite } from './fiabilite.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
@@ -41,6 +42,7 @@ await mobile(browser)
 await regressions(browser)
 await menusCourses(browser)
 await photos(browser)
+await fiabilite(browser)
 await browser.close()
 if (errors.length) { console.error('ÉCHEC\n' + errors.join('\n')); process.exit(1) }
 console.log(`OK : ${tabs} onglets parcourus, aucune erreur JS`)
