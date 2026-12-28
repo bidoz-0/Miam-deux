@@ -64,11 +64,22 @@ function stockFlag(i){
 if(s.bookSort!=='stock'||!s.pantry.length)return ''
 const r=recipeStock(i);return r.total?' · '+r.have+'/'+r.total+' ingrédients':''
 }
-function stockPanel(){
-const ideas=stockIdeas()
-return '<form class=row onsubmit="event.preventDefault();stockSubmit(this)"><input id=stockIn required autocomplete=off role=combobox aria-expanded=false aria-controls=stockSug aria-label="Ajouter un aliment" placeholder="Ajouter un aliment (frigo, placard…)" oninput="stockSuggest()" onfocus="stockSuggest(0,1)" onclick="stockSuggest()"><button class=primary type=submit aria-label="Ajouter">'+picto('plus')+'</button></form><ul id=stockSug class=sugList role=listbox hidden></ul>'
-+(ideas.length?'<h3>Avec ce que tu as</h3><div class=stockIdeas>'+ideas.map(([i,r])=>'<button type=button onclick="detail('+i+')"><span>'+data[i][1]+' '+esc(data[i][0])+'</span><small>'+r.have+'/'+r.total+' ingrédients'+(r.missing.length?' · manque\u00a0: '+esc(r.missing.slice(0,3).join(', '))+(r.missing.length>3?'…':''):' · tout est là')+'</small></button>').join('')+'</div>'+btn('Voir toutes les recettes','stockAllRecipes()','secondary'):s.pantry.length?'<p class=empty>Ajoute quelques aliments de plus pour voir des recettes.</p>':'<p class=empty>Ajoute ce que tu as dans le frigo et le placard : l’appli te propose des recettes à faire avec.</p>')
+let stockTab='stock'
+function stockSetTab(n){stockTab=n;stockRefresh()}
+function stockTabs(){
+const n=stockIdeas(30).length
+return '<div class=stockTabs role=tablist>'+[['stock','Mon stock'],['ideas','Suggestions'+(n?' · '+n:'')]].map(([k,l])=>'<button type=button role=tab aria-selected='+(stockTab===k)+' class="'+(stockTab===k?'primary':'')+'" onclick="stockSetTab(\''+k+'\')">'+l+'</button>').join('')+'</div>'
 }
+function stockAddForm(){
+return '<form class=row onsubmit="event.preventDefault();stockSubmit(this)"><input id=stockIn required autocomplete=off role=combobox aria-expanded=false aria-controls=stockSug aria-label="Ajouter un aliment" placeholder="Ajouter un aliment (frigo, placard…)" oninput="stockSuggest()" onfocus="stockSuggest(0,1)" onclick="stockSuggest()"><button class=primary type=submit aria-label="Ajouter">'+picto('plus')+'</button></form><ul id=stockSug class=sugList role=listbox hidden></ul>'
+}
+function stockIdeasList(){
+const ideas=stockIdeas(30)
+if(!s.pantry.length)return '<p class=empty>Ajoute d’abord ce que tu as dans le frigo et le placard (onglet « Mon stock »).</p>'
+if(!ideas.length)return '<p class=empty>Aucune recette ne ressemble à ton stock pour l’instant. Ajoute quelques aliments de plus.</p>'
+return '<p class=empty>Classées de la plus complète à la moins complète, pour 2 personnes.</p><div class=stockIdeas>'+ideas.map(([i,r])=>'<button type=button onclick="detail('+i+')"><span>'+data[i][1]+' '+esc(data[i][0])+'</span><small>'+r.have+'/'+r.total+' ingrédients'+(r.missing.length?' · manque\u00a0: '+esc(r.missing.slice(0,3).join(', '))+(r.missing.length>3?'…':''):' · tout est là')+'</small></button>').join('')+'</div>'+btn('Voir toutes les recettes','stockAllRecipes()','secondary')
+}
+function stockPanel(){return stockTabs()+(stockTab==='ideas'?stockIdeasList():stockAddForm())}
 function stockAllRecipes(){modal.close();s.bookSort='stock';persist();bookAll=true;bookBin=false;go(4)}
 function stockRefresh(){
 const a=modal.querySelector('article.pantry');if(!a)return
