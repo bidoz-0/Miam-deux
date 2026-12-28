@@ -417,6 +417,16 @@
     "off_category": null,
     "match": "\\b(saucisses?|chorizo|merguez|knacki)\\b"
   },
+  "saucisse_fumee": {
+    "label": "Saucisses à cuire",
+    "unit": "kg",
+    "pack_qty": 0.4,
+    "pack_label": "400 g",
+    "ref_price_eur": 10.5,
+    "insee_item": null,
+    "off_category": null,
+    "match": "\\bsaucisses? (fumees?|de (toulouse|montbeliard|morteau))\\b"
+  },
   "porc": {
     "label": "Porc",
     "unit": "kg",
@@ -456,6 +466,16 @@
     "insee_item": "8904",
     "off_category": null,
     "match": "cabillaud|colin|merlan|lieu|poisson blanc"
+  },
+  "colin_surgele": {
+    "label": "Poisson blanc surgelé",
+    "unit": "kg",
+    "pack_qty": 0.4,
+    "pack_label": "400 g",
+    "ref_price_eur": 15,
+    "insee_item": null,
+    "off_category": null,
+    "match": "colin d'alaska|\\b(cabillaud|colin|merlan|lieu|poisson blanc)\\b.* surgele"
   },
   "crevettes": {
     "label": "Crevettes",
