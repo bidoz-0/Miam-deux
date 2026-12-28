@@ -565,3 +565,5 @@ svg.ph{display:inline-block;margin:0}
 .pick .tag button .ph{width:12px;height:12px;vertical-align:-.05em}
 .stepTimer .ph,.cookBar .ph{margin-right:2px}
 .heartBtn:not(.on) .ph [opacity]{opacity:.1}
+
+.stockIdeas{display:grid;gap:8px;margin:8px 0 12px}.stockIdeas button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:14px;padding:10px 14px;font-weight:700}.stockIdeas small{font-weight:600;color:var(--hint);white-space:normal;overflow-wrap:anywhere}.stockIdeas button{width:100%;min-width:0;white-space:normal}.stockTag{margin-left:8px;color:var(--accent);font-weight:700;white-space:nowrap}.stockTag svg{width:.9em;height:.9em}.pantry .item .trash{width:36px;height:34px}

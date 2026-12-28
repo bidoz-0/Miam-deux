@@ -508,7 +508,7 @@ addItem(hit||capital(v))
 }
 function pantry(){
 let active=new Set(list().map(a=>key(stripAmount(a[0]))))
-return '<article class=pantry><h2>Placard · '+s.pantry.length+'</h2><p class=empty>Déjà achetés</p>'+(grouped(s.pantry.map((_,k)=>k),k=>category(s.pantry[k]),k=>{let t=s.pantry[k];return '<div class="row item"><span>'+esc(t)+'</span>'+(active.has(key(t))?'<small>'+picto('check')+' Dans la liste</small>':'<button aria-label="Ajouter '+esc(t)+' à la liste" onclick="repeatItem('+k+',this)">'+picto('plus')+'</button>')+'</div>'})||'<p class=empty>Les articles cochés apparaîtront ici.</p>')+'</article>'
+return '<article class=pantry><h2>Frigo & placard · '+s.pantry.length+'</h2>'+stockPanel()+(s.pantry.length?'<h3>Mes aliments</h3>':'')+(grouped(s.pantry.map((_,k)=>k),k=>category(s.pantry[k]),k=>{let t=s.pantry[k];return '<div class="row item"><span><i class=ico>'+itemIcon(t)+'</i> '+esc(t)+'</span>'+(active.has(key(t))?'<small>'+picto('check')+' Dans la liste</small>':'<button aria-label="Ajouter '+esc(t)+' à la liste" onclick="repeatItem('+k+',this)">'+picto('plus')+'</button>')+'<button class=trash aria-label="Retirer '+esc(t)+' du stock" onclick="stockRemove('+k+')">'+picto('x')+'</button></div>'})||'')+'</article>'
 }
 function transfer(){const sel=modal.querySelector('#shopList');if(sel)s.l=+sel.value
 const adding=[...modal.querySelectorAll('input:checked')].map(e=>e.value),picked=new Set(adding.map(itemKey))
