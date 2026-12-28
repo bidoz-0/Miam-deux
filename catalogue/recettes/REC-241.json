@@ -1,0 +1,164 @@
+{
+  "id": "REC-241",
+  "slug": "riz-lentilles-et-oignons-dores",
+  "title": "Riz, lentilles et oignons dorés",
+  "subtitle": "Un plat libanais qui ne coûte presque rien.",
+  "culinary_style": "healthy",
+  "region_macro": "Asie",
+  "country_origin": "Liban",
+  "servings": 2,
+  "prep_time_min": 5,
+  "cook_time_min": 25,
+  "active_time_min": 30,
+  "diff_technique": 1,
+  "diff_parallelism": 1,
+  "diff_active_time": 1,
+  "diff_dishwashing": 2,
+  "difficulty_score": 1,
+  "difficulty_level": 1,
+  "equipment_tier": "T1",
+  "is_batch_friendly": false,
+  "is_pantry_rescue": false,
+  "dietary_flags": [
+    "vegetarien",
+    "sans_porc",
+    "sans_gluten",
+    "petit_budget"
+  ],
+  "chef_tip_student": "Des oignons bien bruns font tout le goût : ne les sors pas trop tôt.",
+  "emoji": "🧅",
+  "allergens": [
+    "Lait"
+  ],
+  "budget_per_person_eur": 1.35,
+  "equipment_plan_b": [],
+  "ingredients": [
+    {
+      "ingredient_id": "ing_riz_long_blanc_sec",
+      "group_name": "Principal",
+      "quantity_base": 0.13,
+      "display_qty": 130,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_lentilles_vertes_cuites_en_boite_ou_bocal",
+      "group_name": "Principal",
+      "quantity_base": 0.24,
+      "display_qty": 240,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_oignon_jaune",
+      "group_name": "Principal",
+      "quantity_base": 0.22,
+      "display_qty": 2,
+      "display_unit": "pièce",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_cumin_moulu",
+      "group_name": "Principal",
+      "quantity_base": 0.003,
+      "display_qty": 1,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_yaourt_nature",
+      "group_name": "Principal",
+      "quantity_base": 0.12,
+      "display_qty": 120,
+      "display_unit": "g",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_huile_d_olive",
+      "group_name": "Principal",
+      "quantity_base": 0.045,
+      "display_qty": 3,
+      "display_unit": "c. à soupe",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_sel_fin",
+      "group_name": "Principal",
+      "quantity_base": 0.0025,
+      "display_qty": 0.5,
+      "display_unit": "c. à café",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    },
+    {
+      "ingredient_id": "ing_poivre_noir",
+      "group_name": "Principal",
+      "quantity_base": 0.001,
+      "display_qty": 2,
+      "display_unit": "pincée",
+      "preparation_note": null,
+      "is_optional": false,
+      "substitutions": []
+    }
+  ],
+  "etapes": [
+    {
+      "section_title": null,
+      "instruction_text": "Émince les oignons. Fais-les dorer dans l’huile 20 min à feu moyen avec la moitié du sel, en remuant souvent.",
+      "timer_minutes": 20
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pendant ce temps, fais cuire le riz selon le paquet. Ajoute les lentilles rincées 2 min avant la fin, puis égoutte.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Mélange le riz et les lentilles avec le cumin, le poivre, le reste du sel et la moitié des oignons.",
+      "timer_minutes": null
+    },
+    {
+      "section_title": null,
+      "instruction_text": "Pose le reste des oignons dessus et sers avec le yaourt.",
+      "timer_minutes": null
+    }
+  ],
+  "equipements": [
+    {
+      "equipment_id": "eq_casserole",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_poele",
+      "is_required": true,
+      "student_alternative": null
+    },
+    {
+      "equipment_id": "eq_passoire",
+      "is_required": true,
+      "student_alternative": null
+    }
+  ],
+  "image": {
+    "image_url_full": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-241.webp",
+    "image_url_thumb": "https://bidoz-0.github.io/Miam-deux/assets/photos/REC-241.webp",
+    "source_provider": "supabase_storage",
+    "license_code": "Proprietary",
+    "attribution_text": "Miam à deux",
+    "source_page_url": null
+  }
+}

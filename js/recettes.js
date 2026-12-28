@@ -29,6 +29,30 @@ const clean=line.replace(/^(?:étape\s*)?\d+\s*[\.\):\-–]\s*/i,'').trim()
 return {n:idx+1,text:clean||line,timer:detectMinutes(clean||line)}
 })
 }
+// Une quantité écrite dans une étape : nombre (ou intervalle), puis g, ml, cuillères ou pincées.
+const NB='\\d{1,3}(?:[ \\u00a0\\u202f]\\d{3})+|(?:\\d+\\s+)?\\d+\\s*/\\s*\\d+|(?:\\d+\\s*)?[½¼¾⅓⅔]|\\d+(?:[.,]\\d+)?'
+const STEP_QTY=new RegExp('('+NB+')(?:(\\s*(?:à|ou|-|–)\\s*)('+NB+'))?(\\s*)(kg|mg|g|grammes?|ml|cl|dl|l|litres?|c\\.?\\s*à\\s*(?:soupe|café|s|c)|cuill[eè]res?|pincées?)(?![\\p{L}\\d])','giu')
+function parseNb(t){
+const glyph={'½':1/2,'¼':1/4,'¾':3/4,'⅓':1/3,'⅔':2/3}[t.slice(-1)]
+if(glyph)return (parseInt(t)||0)+glyph
+const frac=t.match(/^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/)
+if(frac)return +(frac[1]||0)+frac[2]/frac[3]
+return +t.replace(/\s/g,'').replace(',','.')
+}
+// Le texte est écrit pour m.people personnes ; ratio = personnes affichées / m.people.
+function scaleStep(text,ratio){
+if(ratio===1||!Number.isFinite(ratio))return text
+const fmt=q=>Number((q*ratio).toFixed(2)).toLocaleString('fr-FR')
+return text.replace(STEP_QTY,(all,a,sep,b,space,unit,at)=>{
+const before=text.slice(0,at),after=text.slice(at+all.length)
+if(/[\p{L}\d.,/]$/u.test(before))return all
+// « 350 ml d’eau par personne » et « une boîte de 400 g » ne dépendent pas du nombre de personnes.
+if(/^[^.,;!?\d]{0,50}\spar (?:personne|pers|convive|part|portion|assiette|bol|burger|verre)/i.test(after))return all
+if(/(?:boîte|paquet|sachet|pot|brique|bocal|bocaux)[sx]? de $/i.test(before))return all
+const u=/^(gramme|litre|cuill|pincée)/i.test(unit)?unit.replace(/s$/i,'')+(parseNb(b||a)*ratio>=2?'s':''):unit
+return fmt(parseNb(a))+(b?sep+fmt(parseNb(b)):'')+space+u
+})
+}
 function hasUserGear(tool){
 const mine=(Array.isArray(s.gear)?s.gear:[]).map(norm)
 if(!mine.length)return false
@@ -55,15 +79,18 @@ setTimeout(()=>ctx.close().catch(()=>{}),500)
 function toggleTimer(k,mins,el){
 let st=cookState.timers.get(k)
 if(st?.running){
+st.tick();if(!st.running)return
 clearInterval(st.id);st.id=null;st.running=false
 el.classList.remove('running');el.innerHTML=picto('play-fill')+' '+fmtClock(st.rem)
 return
 }
 if(!st||st.rem<=0)st={rem:mins*60,running:false,id:null}
 st.running=true
+// Compter d’après l’heure de fin : le téléphone suspend les minuteries en arrière-plan.
+const end=Date.now()+st.rem*1000
 el.classList.add('running');el.innerHTML=picto('pause-fill')+' '+fmtClock(st.rem)
-st.id=setInterval(()=>{
-st.rem--
+st.tick=()=>{
+st.rem=Math.max(0,Math.ceil((end-Date.now())/1000))
 if(!el.isConnected){clearInterval(st.id);st.id=null;st.running=false;return}
 if(st.rem<=0){
 clearInterval(st.id);st.id=null;st.running=false
@@ -72,9 +99,13 @@ beepDone();note('Minuteur étape '+(k+1)+' terminé','timer')
 return
 }
 el.innerHTML=picto('pause-fill')+' '+fmtClock(st.rem)
-},1000)
+}
+st.id=setInterval(st.tick,1000)
 cookState.timers.set(k,st)
 }
+document.addEventListener('visibilitychange',()=>{
+if(document.visibilityState==='visible')for(const st of cookState.timers.values())if(st.running)st.tick()
+})
 async function toggleWakeLock(el){
 if(!('wakeLock' in navigator)){note('Non supporté sur ce navigateur');return}
 if(cookState.wakeLock){
@@ -103,7 +134,8 @@ if(p)p.textContent=cookState.stepDone.size+' / '+total+' étape'+(total>1?'s':''
 function amountsFor(i,n){let m=meta(i);return m.parts.map(([name,q,u])=>q?Number((q*n/m.people).toFixed(2)).toLocaleString('fr-FR')+' '+(u?u+' · ':'')+name:name)}
 function serving(i,n){
 let b=document.getElementById('portion');b.textContent=n+' pers.';b.dataset.n=n
-const m=meta(i)
+const m=meta(i),steps=parseStepList(data[i],m)
+document.querySelectorAll('.stepBody').forEach((el,k)=>{el.textContent=scaleStep(steps[k].text,n/m.people)})
 let sum=0,cnt=0,storeSum=0,storeNoStaple=0,storeCnt=0,hasStaple=false
 document.getElementById('amounts').innerHTML=m.parts.map(([name,q,u],k)=>{
 const done=cookState.ingDone.has(k)
