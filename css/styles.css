@@ -565,3 +565,7 @@ svg.ph{display:inline-block;margin:0}
 .pick .tag button .ph{width:12px;height:12px;vertical-align:-.05em}
 .stepTimer .ph,.cookBar .ph{margin-right:2px}
 .heartBtn:not(.on) .ph [opacity]{opacity:.1}
+
+.stockIdeas{display:grid;gap:8px;margin:8px 0 12px}.stockIdeas button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:14px;padding:10px 14px;font-weight:700}.stockIdeas small{font-weight:600;color:var(--hint);white-space:normal;overflow-wrap:anywhere}.stockIdeas button{width:100%;min-width:0;white-space:normal}.stockTag{margin-left:8px;color:var(--accent);font-weight:700;white-space:nowrap}.stockTag svg{width:.9em;height:.9em}.pantry .item .trash{width:36px;height:34px}
+.pantry .item{flex-wrap:wrap;align-items:center;gap:6px 8px}.pantry .item>span:first-child{flex:1 1 100%}.qtyEdit{display:flex;gap:6px;flex:0 1 auto;margin:0 auto 0 0}.qtyEdit input{width:72px;background:var(--soft,#f2f2f2);border:0;min-width:0;padding:4px 10px;border-radius:12px;min-height:34px}.qtyEdit select{padding:4px 6px;border-radius:12px;min-height:34px;width:76px}
+.stockTabs{display:flex;gap:8px;margin:6px 0 12px}.stockTabs button{flex:1;white-space:nowrap;padding-left:8px;padding-right:8px}
