@@ -70,7 +70,7 @@ export async function recettes(page) {
   assert.match(await amounts.innerText(), /Haricots verts/i)
   assert.match(await page.locator('.tipBox').first().innerText(), /pommes de terre/i)
   assert.doesNotMatch(await page.locator('.steps').innerText(), /pommes de terre/i)
-  await button('+').click()
+  await button('Plus de personnes').click()
   assert.match(await amounts.innerText(), /180\s*g/)
   await button('Ajouter aux courses').click()
   const checkFish = async () => {
@@ -100,8 +100,8 @@ export async function recettes(page) {
   await choose('Bœuf bourguignon')
   const steps = page.locator('.steps')
   assert.match(await steps.innerText(), /Coupe 400 g de bœuf en cubes de 4 cm/)
-  await button('+').click()
-  await button('+').click()
+  await button('Plus de personnes').click()
+  await button('Plus de personnes').click()
   assert.match(await steps.innerText(), /Coupe 800 g de bœuf en cubes de 4 cm/)
   assert.match(await steps.innerText(), /600 ml de vin rouge/)
   if (process.env.MIAM_CAPTURE) {

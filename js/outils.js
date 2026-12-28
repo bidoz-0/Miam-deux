@@ -23,7 +23,7 @@ function persist(){
 }
 let storageFull=false
 let page=0,timer
-const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),matches=()=>data.map((_,i)=>i).filter(i=>s.v.every(v=>v.some(([j,b])=>j===i&&b))),title=i=>data[i]?esc(data[i][1])+' '+esc(data[i][0]):'',list=()=>s.lists[s.l][1],btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',go=n=>{document.querySelector('main').scrollTop=0;window.scrollTo(0,0);page=n;modal.close();render()},note=t=>{msg.textContent=t;msg.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>{msg.classList.remove('show');timer=setTimeout(()=>msg.textContent='',350)},1800)},pop=h=>{
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),matches=()=>data.map((_,i)=>i).filter(i=>s.v.every(v=>v.some(([j,b])=>j===i&&b))),title=i=>data[i]?esc(data[i][1])+' '+esc(data[i][0]):'',list=()=>s.lists[s.l][1],btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',go=n=>{document.querySelector('main').scrollTop=0;window.scrollTo(0,0);page=n;modal.close();render()},note=(t,ic='')=>{msg.textContent=t;if(ic)msg.insertAdjacentHTML('beforeend',' '+picto(ic));msg.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>{msg.classList.remove('show');timer=setTimeout(()=>msg.textContent='',350)},1800)},pop=h=>{
 modal.innerHTML='<div class=dialogHead></div><div class=scrollBody>'+h+'</div><footer></footer>'
 const [head,body,foot]=modal.children
 const heading=body.querySelector(':scope > h1,:scope > h2')

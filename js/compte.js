@@ -7,7 +7,7 @@ const nameInput=form.elements.displayName?.value?.trim()
 if(email.toLowerCase()==='djimti'||(nameInput&&nameInput.toLowerCase()==='djimti')){
 s.admin=true;s.guest=true;s.profileName='djimti';s.demoPartner=s.demoPartner||'Duo test'
 authGate.innerHTML='';persist();render()
-note('Mode test admin activé (local) 🛠️')
+note('Mode test admin activé (local)','wrench')
 return
 }
 if(nameInput){s.profileName=nameInput;persist()}
@@ -18,12 +18,12 @@ if(out)out.textContent=mode==='signup'?'Création du compte…':'Connexion…'
 if(mode==='signup'){
 const {data:res,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{display_name:nameInput||s.profileName||'Moi'}}})
 if(error){if(out)out.textContent=/rate limit/i.test(error.message)?'Trop de demandes. Réessaie dans quelques minutes.':error.message;return}
-if(res.session){s.guest=false;s.admin=false;renderAuthGate();note('Compte créé et connecté ✓')}
+if(res.session){s.guest=false;s.admin=false;renderAuthGate();note('Compte créé et connecté','check')}
 else if(out){out.textContent='Compte créé ! Vérifie ta boîte mail pour confirmer, puis connecte-toi.'}
 }else{
 const {error}=await sb.auth.signInWithPassword({email,password})
 if(error){if(out)out.textContent=error.message==='Invalid login credentials'?'Email ou mot de passe incorrect.':/not confirmed/i.test(error.message)?'Compte pas encore confirmé. Clique sur le lien reçu par e-mail.':error.message;return}
-s.guest=false;s.admin=false;renderAuthGate();note('Connecté ✓')
+s.guest=false;s.admin=false;renderAuthGate();note('Connecté','check')
 }
 }
 function exitAdminTest(){
@@ -83,7 +83,7 @@ const {error}=await cloud.sb.rpc('join_duo_by_code',{p_code:code})
 if(error){out.textContent=error.message;return}
 modal.close()
 await pullCloudState(false,true)
-note('Duo relié en direct ♥')
+note('Duo relié en direct','heart-fill')
 }
 async function leaveCloudDuo(){
 if(!cloud.sb||!cloud.duo)return
@@ -160,7 +160,7 @@ async function saveNewPassword(form){
     form.reset()
     if(switchAccount(cloud.user.id))return
     renderAuthGate()
-    note('Mot de passe modifié ✓')
+    note('Mot de passe modifié','check')
     if(!catalogLoading)resumeSync()
   }catch(e){
     button.disabled=false

@@ -12,6 +12,7 @@ Appli mobile en français : swipe de plats en couple, planning hebdo, carnet de 
 | `css/styles.css` | Tous les styles |
 | `js/etat.js` | Objet `s` (sauvegardé dans le navigateur), valeurs par défaut et migrations |
 | `js/outils.js` | `esc`, `btn`, `go`, `pop`, `note`, `persist`… partagés partout |
+| `js/icones.js` | Icônes Phosphor : `picto('nom')`, ou `picto('nom', 'libellé')` pour un bouton sans texte |
 | `js/theme.js` | Clair/sombre, palettes |
 | `js/decouvrir.js` | Swipe, filtres, votes, matchs |
 | `js/courses.js` | Listes de courses, rayons, placard |
@@ -46,6 +47,7 @@ Ouvre la page dans Chromium, vérifie que chaque fichier CSS/JS se charge, cliqu
 - Ordre de chargement : celui des balises `<script>` de `index.html`. Une fonction peut appeler une fonction d'un autre fichier, mais le code qui s'exécute dès le chargement (hors fonction) ne peut utiliser que ce qui est défini dans les fichiers précédents. Ce qui lance l'appli va dans `js/demarrage.js`.
 - Nouveau fichier : ajoute sa balise dans `index.html`, avant `demarrage.js`, avec `?v=dev`. Ne remplace jamais `?v=dev` : la mise en ligne y met le numéro de version, pour que les téléphones chargent les nouveaux fichiers.
 - `supabase-js` est servi avec le site : `js/externe/supabase-2.120.1.js` est la copie exacte de `dist/umd/supabase.js` du paquet npm `@supabase/supabase-js@2.120.1`, chargée par `js/sync.js`. Ne la modifie pas. Pour changer de version, fais-le dans une PR à part (nouveau nom de fichier) et teste la connexion.
+- Icônes : toujours `picto(…)` de `js/icones.js` (Phosphor, duotone par défaut, `-fill` pour l’état actif). Ne dessine pas de SVG à la main et n’utilise pas d’emoji comme icône d’interface. Les emojis restent réservés aux aliments, plats, allergènes et drapeaux.
 - Le nom d’une recette est unique : votes, menus et synchro s’en servent comme clé. Une recette perso qui porte le nom d’un plat du catalogue le remplace.
 - En mode local hors-ligne, le partenaire et le code ami sont simulés (la synchro à deux passe par un compte Supabase et `join_duo_by_code`). L’import/export reste simulé (boutons désactivés). Ne les présente pas comme fonctionnels hors compte / pour l’import-export.
 
