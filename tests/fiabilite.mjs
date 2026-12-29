@@ -61,6 +61,36 @@ const checks = {
     assert.match(await read(), /Terminé/)
     return [p]
   },
+  async 'frigo partagé : ajouter, retirer et synchroniser entre deux téléphones'(browser) {
+    const t = duo(), a = await phone(browser, t), b = await phone(browser, t, 'b')
+    // Même clé dans un autre espace : elle ne doit jamais être supprimée.
+    t.pantry_items.push({ space_id: 'a', item_key: 'feta', name: 'Feta' })
+    for (const p of [a, b]) await p.open()
+    const stock = p => p.evaluate(() => [...s.pantry].sort())
+    await a.evaluate(() => { stockAdd('Feta'); stockAdd('Riz'); s.pantryQty.feta = [200, 'g']; persist() })
+    await a.sent(); await b.evaluate(() => resumeSync())
+    assert.deepEqual(await stock(b), ['Feta', 'Riz'])
+    // Les quantités d’un aliment restent propres à chaque appareil.
+    assert.equal(await b.evaluate(() => s.pantryQty.feta), undefined)
+    await b.evaluate(() => stockRemove(s.pantry.indexOf('Feta')))
+    await b.sent(); await a.evaluate(() => resumeSync())
+    for (const p of [a, b]) {
+      assert.deepEqual(await stock(p), ['Riz'])
+      await p.open(); assert.deepEqual(await stock(p), ['Riz'])
+    }
+    assert.equal(await a.evaluate(() => s.pantryQty.feta), undefined)
+    assert.deepEqual(t.pantry_items.filter(r => r.space_id === 'a').map(r => r.item_key), ['feta'])
+    await a.evaluate(() => stockAdd('Feta')); await a.sent()
+    await b.evaluate(() => resumeSync()); assert.deepEqual(await stock(b), ['Feta', 'Riz'])
+    // Retrait hors ligne, réouverture puis envoi : ne pas écraser l’ajout de l’autre téléphone.
+    await b.evaluate(() => { Object.defineProperty(navigator, 'onLine', { value: false, configurable: true }); stockRemove(s.pantry.indexOf('Feta')) })
+    await a.evaluate(() => stockAdd('Carottes')); await a.sent()
+    await b.open(); await b.sent()
+    await a.evaluate(() => resumeSync())
+    for (const p of [a, b]) assert.deepEqual(await stock(p), ['Carottes', 'Riz'])
+    assert.deepEqual(t.pantry_items.map(r => [r.space_id, r.item_key]).sort(), [['a', 'feta'], ['ab', 'carottes'], ['ab', 'riz']])
+    return [a, b]
+  },
   async 'menus ajoutés aux courses hors ligne des deux côtés'(browser) {
     const t = duo(), a = await phone(browser, t), b = await phone(browser, t, 'b')
     for (const p of [a, b]) { await p.clock.setFixedTime(at); await p.open() }

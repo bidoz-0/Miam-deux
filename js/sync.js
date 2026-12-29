@@ -467,6 +467,8 @@ s.l=keepIdx>=0?keepIdx:Math.min(s.l,s.lists.length-1)
 
 const snapPan=new Set()
 s.pantry=pantryRows.map(p=>{snapPan.add(p.item_key);return p.name})
+// Les quantités restent locales, mais ne doivent pas survivre au retrait d’un aliment partagé.
+if(base?.user===me&&base.space===sp)for(const id of base.pantry||[])if(!snapPan.has(id))delete s.pantryQty[id]
 cloud.snap={profile:profileSignature(),swipes:snapSw,plans:snapPlans,lists:snapLists,items:snapItems,pantry:snapPan,recipes:snapRecipes}
 const merged=trial&&mergeTrial(trial)
 checkpoint(merged)
@@ -598,6 +600,12 @@ function cloudChanges(me,sp,force){
     if(force||!before.pantry.has(id))pantry.push({space_id:sp,item_key:id,name,updated_at})
   }
   if(pantry.length)writes.push(sb=>sb.from('pantry_items').upsert(pantry))
+  // Supprimer seulement les aliments de cet espace connus lors du dernier envoi.
+  const removedPantry=[...before.pantry].filter(id=>!seen.has(id))
+  for(let i=0;i<removedPantry.length;i+=40){
+    const ids=removedPantry.slice(i,i+40)
+    writes.push(sb=>sb.from('pantry_items').delete().eq('space_id',sp).in('item_key',ids))
+  }
   const own=data.filter(d=>d[8]?.own).map(d=>{
     const id=key(d[0])
     return [id,JSON.stringify(d),{id:sp+'_'+id,owner_id:me,space_id:sp,title:d[0],payload:d}]
