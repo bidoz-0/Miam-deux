@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T13:40:50.961Z",
+  "updated_at": "2027-01-01T14:18:00.786Z",
   "sources": [
     "INSEE DS_IPC_PM",
     "Open Prices (FR)",
@@ -14,7 +14,7 @@
       "pack_label": "1 tête",
       "pack_price_eur": 0.6,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bail\\b"
     },
@@ -25,11 +25,11 @@
       "pack_qty": 0.25,
       "pack_label": "250 g",
       "pack_price_eur": 0.71,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\boignons?\\b|echalotes?",
-      "vrac": true
+      "match": "\\boignons?\\b|echalotes?"
     },
     "carotte": {
       "label": "Carottes",
@@ -38,11 +38,11 @@
       "pack_qty": 0.25,
       "pack_label": "250 g",
       "pack_price_eur": 0.47,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\bcarottes?\\b",
-      "vrac": true
+      "match": "\\bcarottes?\\b"
     },
     "patate_douce": {
       "label": "Patate douce",
@@ -51,11 +51,11 @@
       "pack_qty": 0.35,
       "pack_label": "350 g",
       "pack_price_eur": 1.05,
+      "vrac": true,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
-      "match": "patates? douces?",
-      "vrac": true
+      "match": "patates? douces?"
     },
     "pomme_de_terre": {
       "label": "Pommes de terre",
@@ -64,11 +64,11 @@
       "pack_qty": 0.5,
       "pack_label": "500 g",
       "pack_price_eur": 0.85,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "pommes? de terre|\\bpatates?\\b(?! douces?)",
-      "vrac": true
+      "match": "pommes? de terre|\\bpatates?\\b(?! douces?)"
     },
     "tomates_conserve": {
       "label": "Tomates concassées / coulis",
@@ -78,7 +78,7 @@
       "pack_label": "400 g",
       "pack_price_eur": 0.88,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "tomates? concassees|tomates? pelees|coulis de tomate|concentre de tomate|pulpe de tomate|sauce tomate"
     },
@@ -89,11 +89,11 @@
       "pack_qty": 0.25,
       "pack_label": "250 g",
       "pack_price_eur": 1.06,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\btomates?\\b",
-      "vrac": true
+      "match": "\\btomates?\\b"
     },
     "courgette": {
       "label": "Courgettes",
@@ -102,11 +102,11 @@
       "pack_qty": 0.25,
       "pack_label": "250 g",
       "pack_price_eur": 1.17,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\bcourgettes?\\b",
-      "vrac": true
+      "match": "\\bcourgettes?\\b"
     },
     "concombre": {
       "label": "Concombre",
@@ -127,11 +127,11 @@
       "pack_qty": 0.3,
       "pack_label": "300 g",
       "pack_price_eur": 0.96,
+      "vrac": true,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
-      "match": "\\baubergines?\\b",
-      "vrac": true
+      "match": "\\baubergines?\\b"
     },
     "poivron": {
       "label": "Poivrons",
@@ -140,11 +140,11 @@
       "pack_qty": 0.2,
       "pack_label": "200 g",
       "pack_price_eur": 1.04,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\bpoivrons?\\b",
-      "vrac": true
+      "match": "\\bpoivrons?\\b"
     },
     "champignon": {
       "label": "Champignons de Paris",
@@ -153,11 +153,11 @@
       "pack_qty": 0.25,
       "pack_label": "250 g",
       "pack_price_eur": 1.57,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\bchampignons?\\b",
-      "vrac": true
+      "match": "\\bchampignons?\\b"
     },
     "poireau": {
       "label": "Poireaux",
@@ -166,11 +166,11 @@
       "pack_qty": 0.25,
       "pack_label": "250 g",
       "pack_price_eur": 0.66,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\bpoireaux?\\b",
-      "vrac": true
+      "match": "\\bpoireaux?\\b"
     },
     "haricots_verts": {
       "label": "Haricots verts",
@@ -179,11 +179,11 @@
       "pack_qty": 0.25,
       "pack_label": "250 g",
       "pack_price_eur": 1.84,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "haricots? verts?",
-      "vrac": true
+      "match": "haricots? verts?"
     },
     "chou_fleur": {
       "label": "Chou-fleur",
@@ -204,11 +204,11 @@
       "pack_qty": 0.3,
       "pack_label": "300 g",
       "pack_price_eur": 1.44,
+      "vrac": true,
       "source": "Open Prices (FR)",
       "source_date": "2026-08-28",
       "samples": 6,
-      "match": "\\bbrocolis?\\b",
-      "vrac": true
+      "match": "\\bbrocolis?\\b"
     },
     "epinards": {
       "label": "Épinards",
@@ -218,7 +218,7 @@
       "pack_label": "250 g",
       "pack_price_eur": 1.63,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bepinards?\\b"
     },
@@ -254,7 +254,7 @@
       "pack_label": "500 g",
       "pack_price_eur": 1.25,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "petits? pois|edamame"
     },
@@ -266,7 +266,7 @@
       "pack_label": "1 boîte",
       "pack_price_eur": 0.88,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bmais\\b"
     },
@@ -278,7 +278,7 @@
       "pack_label": "1 boîte",
       "pack_price_eur": 0.96,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "haricots? (rouges?|blancs?|noirs?)"
     },
@@ -290,7 +290,7 @@
       "pack_label": "1 boîte",
       "pack_price_eur": 0.88,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "pois chiches?"
     },
@@ -302,7 +302,7 @@
       "pack_label": "500 g",
       "pack_price_eur": 1.55,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\blentilles?\\b"
     },
@@ -314,7 +314,7 @@
       "pack_label": "20 cl",
       "pack_price_eur": 0.84,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "jus de citron"
     },
@@ -325,11 +325,11 @@
       "pack_qty": 0.2,
       "pack_label": "200 g",
       "pack_price_eur": 0.73,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\bcitrons?\\b",
-      "vrac": true
+      "match": "\\bcitrons?\\b"
     },
     "banane": {
       "label": "Bananes",
@@ -338,11 +338,11 @@
       "pack_qty": 0.5,
       "pack_label": "500 g",
       "pack_price_eur": 1.01,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\bbananes?\\b",
-      "vrac": true
+      "match": "\\bbananes?\\b"
     },
     "pomme": {
       "label": "Pommes",
@@ -351,11 +351,11 @@
       "pack_qty": 0.5,
       "pack_label": "500 g",
       "pack_price_eur": 1.43,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\bpommes?\\b",
-      "vrac": true
+      "match": "\\bpommes?\\b"
     },
     "orange": {
       "label": "Oranges",
@@ -364,11 +364,11 @@
       "pack_qty": 0.5,
       "pack_label": "500 g",
       "pack_price_eur": 1.29,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\boranges?\\b",
-      "vrac": true
+      "match": "\\boranges?\\b"
     },
     "clementine": {
       "label": "Clémentines",
@@ -377,11 +377,11 @@
       "pack_qty": 0.5,
       "pack_label": "500 g",
       "pack_price_eur": 2,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "clementines?|mandarines?",
-      "vrac": true
+      "match": "clementines?|mandarines?"
     },
     "poire": {
       "label": "Poires",
@@ -390,11 +390,11 @@
       "pack_qty": 0.5,
       "pack_label": "500 g",
       "pack_price_eur": 1.85,
+      "vrac": true,
       "source": "INSEE DS_IPC_PM",
       "source_date": "2026-01",
       "samples": 1,
-      "match": "\\bpoires?\\b",
-      "vrac": true
+      "match": "\\bpoires?\\b"
     },
     "kiwi": {
       "label": "Kiwi",
@@ -416,7 +416,7 @@
       "pack_label": "1 kg",
       "pack_price_eur": 2.4,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bfrites?\\b"
     },
@@ -428,7 +428,7 @@
       "pack_label": "500 g",
       "pack_price_eur": 5.75,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "poulet|dinde|volaille"
     },
@@ -440,7 +440,7 @@
       "pack_label": "500 g",
       "pack_price_eur": 5.9,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "(viande|boeuf) hachee?|steaks? haches?"
     },
@@ -476,7 +476,7 @@
       "pack_label": "200 g",
       "pack_price_eur": 1.96,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\b(lardons?|bacon)\\b"
     },
@@ -488,7 +488,7 @@
       "pack_label": "4 tranches",
       "pack_price_eur": 2.61,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bjambon\\b"
     },
@@ -500,7 +500,7 @@
       "pack_label": "400 g",
       "pack_price_eur": 4.2,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\b(saucisses?|chorizo|merguez|knacki)\\b"
     },
@@ -512,7 +512,7 @@
       "pack_label": "400 g",
       "pack_price_eur": 4.2,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bsaucisses? (fumees?|de (toulouse|montbeliard|morteau))\\b"
     },
@@ -536,7 +536,7 @@
       "pack_label": "2 pavés",
       "pack_price_eur": 6.24,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bsaumon\\b"
     },
@@ -548,7 +548,7 @@
       "pack_label": "1 boîte",
       "pack_price_eur": 1.75,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bthon\\b"
     },
@@ -570,9 +570,9 @@
       "unit_price_eur": 15,
       "pack_qty": 0.4,
       "pack_label": "400 g",
-      "pack_price_eur": 6.0,
+      "pack_price_eur": 6,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "colin d'alaska|\\b(cabillaud|colin|merlan|lieu|poisson blanc)\\b.* surgele"
     },
@@ -608,7 +608,7 @@
       "pack_label": "250 g",
       "pack_price_eur": 2.3,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\btofu\\b"
     },
@@ -620,7 +620,7 @@
       "pack_label": "×6",
       "pack_price_eur": 1.8,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\boeufs?\\b|\\bufs?\\b"
     },
@@ -632,7 +632,7 @@
       "pack_label": "350 g",
       "pack_price_eur": 2.63,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "beurre de cacahu|cacahuete"
     },
@@ -644,7 +644,7 @@
       "pack_label": "250 g",
       "pack_price_eur": 2.3,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bbeurre\\b"
     },
@@ -656,7 +656,7 @@
       "pack_label": "400 ml",
       "pack_price_eur": 1.4,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "lait de coco"
     },
@@ -668,7 +668,7 @@
       "pack_label": "1 L",
       "pack_price_eur": 1.15,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\blait\\b"
     },
@@ -680,7 +680,7 @@
       "pack_label": "20 cl",
       "pack_price_eur": 0.84,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bcreme\\b"
     },
@@ -692,7 +692,7 @@
       "pack_label": "500 g",
       "pack_price_eur": 1.6,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "yaourts?|skyr|fromage blanc"
     },
@@ -704,7 +704,7 @@
       "pack_label": "150 g",
       "pack_price_eur": 2.85,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bparmesan\\b"
     },
@@ -716,7 +716,7 @@
       "pack_label": "200 g",
       "pack_price_eur": 1.9,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "emmental|gruyere|comte|fromage rape"
     },
@@ -728,7 +728,7 @@
       "pack_label": "200 g",
       "pack_price_eur": 2.5,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bcheddar\\b"
     },
@@ -740,7 +740,7 @@
       "pack_label": "125 g",
       "pack_price_eur": 1.06,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bmozzarella\\b"
     },
@@ -752,7 +752,7 @@
       "pack_label": "200 g",
       "pack_price_eur": 2.2,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bfeta\\b"
     },
@@ -764,7 +764,7 @@
       "pack_label": "200 g",
       "pack_price_eur": 2.5,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bchevre\\b|buche de fromage"
     },
@@ -776,7 +776,7 @@
       "pack_label": "250 g",
       "pack_price_eur": 2.5,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "camembert|gorgonzola|bleu d|ricotta|mascarpone|fromage frais"
     },
@@ -788,7 +788,7 @@
       "pack_label": "500 g",
       "pack_price_eur": 1.6,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bgnocchis?\\b"
     },
@@ -800,7 +800,7 @@
       "pack_label": "500 g",
       "pack_price_eur": 0.95,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\b(pates?|spaghetti|coquillettes?|penne|fusilli|tagliatelles?|macaronis?|lasagnes?|nouilles?|ramen)\\b"
     },
@@ -812,7 +812,7 @@
       "pack_label": "1 kg",
       "pack_price_eur": 2.4,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\briz\\b"
     },
@@ -824,7 +824,7 @@
       "pack_label": "500 g",
       "pack_price_eur": 1.4,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\b(semoule|boulgour|quinoa)\\b"
     },
@@ -836,7 +836,7 @@
       "pack_label": "1 kg",
       "pack_price_eur": 1.1,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bfarine\\b"
     },
@@ -848,7 +848,7 @@
       "pack_label": "1 paquet",
       "pack_price_eur": 1.76,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "tortillas?|wraps?|naan|pita"
     },
@@ -860,7 +860,7 @@
       "pack_label": "1 paquet",
       "pack_price_eur": 1.5,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "pain de mie|brioche|pains? (burger|bagel|hot)"
     },
@@ -884,7 +884,7 @@
       "pack_label": "1 rouleau",
       "pack_price_eur": 1.1,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "pate (feuilletee|brisee|a pizza)"
     },
@@ -896,7 +896,7 @@
       "pack_label": "75 cl",
       "pack_price_eur": 7.88,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "huile d'?olive"
     },
@@ -908,7 +908,7 @@
       "pack_label": "1 L",
       "pack_price_eur": 2.4,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bhuile\\b"
     },
@@ -920,7 +920,7 @@
       "pack_label": "50 cl",
       "pack_price_eur": 1.1,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bvinaigre\\b"
     },
@@ -932,7 +932,7 @@
       "pack_label": "25 cl",
       "pack_price_eur": 1.8,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "sauce soja"
     },
@@ -944,7 +944,7 @@
       "pack_label": "250 g",
       "pack_price_eur": 2.2,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bmiel\\b"
     },
@@ -956,7 +956,7 @@
       "pack_label": "200 g",
       "pack_price_eur": 1.1,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bmoutarde\\b"
     },
@@ -968,7 +968,7 @@
       "pack_label": "1 pot",
       "pack_price_eur": 1.69,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bpesto\\b"
     },
@@ -980,7 +980,7 @@
       "pack_label": "1 flacon",
       "pack_price_eur": 1.89,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "mayonnaise|ketchup"
     },
@@ -992,7 +992,7 @@
       "pack_label": "300 g",
       "pack_price_eur": 3.45,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bmiso\\b"
     },
@@ -1004,7 +1004,7 @@
       "pack_label": "200 g",
       "pack_price_eur": 1.3,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bolives?\\b"
     },
@@ -1016,7 +1016,7 @@
       "pack_label": "1 boîte",
       "pack_price_eur": 0.9,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bbouillon\\b"
     },
@@ -1028,7 +1028,7 @@
       "pack_label": "250 g",
       "pack_price_eur": 1.2,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "chapelure|panko"
     },
@@ -1040,7 +1040,7 @@
       "pack_label": "1 kg",
       "pack_price_eur": 1.65,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bsucre\\b"
     },
@@ -1052,7 +1052,7 @@
       "pack_label": "500 g",
       "pack_price_eur": 0.6,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bsel\\b"
     },
@@ -1064,7 +1064,7 @@
       "pack_label": "1 flacon",
       "pack_price_eur": 1.4,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\b(poivre|cumin|paprika|curry|curcuma|piment|origan|thym|herbes de provence|ciboulette|persil|basilic|coriandre|aneth|muscade|cannelle|gingembre)\\b"
     },
@@ -1076,7 +1076,7 @@
       "pack_label": "200 g",
       "pack_price_eur": 2.1,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bchocolat\\b"
     },
@@ -1088,7 +1088,7 @@
       "pack_label": "200 g",
       "pack_price_eur": 2.8,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\b(amandes?|noix|noisettes?)\\b"
     },
@@ -1100,7 +1100,7 @@
       "pack_label": "250 g",
       "pack_price_eur": 3.5,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bcafe\\b"
     },
@@ -1112,7 +1112,7 @@
       "pack_label": "1 boîte",
       "pack_price_eur": 2.25,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "\\bthe\\b"
     },
@@ -1124,7 +1124,7 @@
       "pack_label": "1 L",
       "pack_price_eur": 2.4,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "jus d'?orange"
     },
@@ -1136,7 +1136,7 @@
       "pack_label": "6×1,5 L",
       "pack_price_eur": 1.98,
       "source": "Référence",
-      "source_date": "2026-12",
+      "source_date": "2027-01",
       "samples": 0,
       "match": "^eau$"
     }
